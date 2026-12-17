@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/x3p/iso5436-sample1-bin-x3p",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "X3P surface exchange / ISO5436-sample1_bin.x3p",
   "description": "X3P surface exchange (ISO5436-sample1_bin.x3p). Exercise the single file layout from OpenFMC/x3p.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["x3p"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.surfaces",
       "format.x3p",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.x3p"
     ]
   },
@@ -56,15 +59,65 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 4,
+              "unit": "m",
+              "step": 0.016016,
+              "origin": 0.0
+            },
+            {
+              "id": "y",
+              "length": 4,
+              "unit": "m",
+              "step": 0.016016,
+              "origin": 0.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          },
+          "values": [
+            0.486219120804151,
+            0.00346341436648013,
+            -0.80836857168283,
+            -0.579793099037002,
+            0.85762202739331,
+            1.04759602566142,
+            1.01879225277798,
+            null,
+            0.823683772970184,
+            0.797872489327661,
+            -0.557459388341694,
+            -0.23324785884922
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +130,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.surfaces",
       "format.x3p",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.x3p"
     ],
-    "selectionReason": "Exercise ISO5436-sample1_bin.x3p in the OpenFMC/x3p x3p series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise ISO5436-sample1_bin.x3p in the OpenFMC/x3p x3p series. Compare a 4 × 3 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

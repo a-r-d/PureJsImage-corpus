@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/eer/falcon-eer",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Cryo-EM EER / falcon.eer",
   "description": "Cryo-EM EER (falcon.eer). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.eer",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.eer"
     ]
   },
@@ -56,15 +58,55 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "imagecodecs",
+        "version": "2026.11.11",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 32
+            },
+            {
+              "id": "y",
+              "length": 10
+            },
+            {
+              "id": "group",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "group",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +122,12 @@
       "discipline.microscopy",
       "format.eer",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.eer"
     ],
-    "selectionReason": "Exercise falcon.eer in the a-r-d/PureJsImage eer series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise falcon.eer in the a-r-d/PureJsImage eer series. Compare a 5 × 3 window with imagecodecs.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nd2/bf007-nd2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Nikon ND2 / BF007.nd2",
   "description": "Nikon ND2 (BF007.nd2). Exercise the single file layout from OME Bio-Formats sample images.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.nd2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nd2"
     ]
   },
@@ -56,15 +58,49 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nd2",
+        "version": "0.12.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 164
+            },
+            {
+              "id": "y",
+              "length": 156
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 63,
+            "y": 65,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            41760, 38141, 35365, 33174, 30116, 44784, 41861, 41520, 34393, 35988, 50241, 41441,
+            39719, 40735, 37102
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +116,12 @@
       "discipline.microscopy",
       "format.nd2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nd2"
     ],
-    "selectionReason": "Exercise BF007.nd2 in the OME Bio-Formats sample images nd2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise BF007.nd2 in the OME Bio-Formats sample images nd2 series. Compare a 5 × 3 window with nd2.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

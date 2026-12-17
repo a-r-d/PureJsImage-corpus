@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/grib2/grib-mrms-echotop-18-00-50-20161015-133230-grib2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "GRIB2 / MRMS_EchoTop_18_00.50_20161015-133230.grib2",
   "description": "GRIB2 (grib/MRMS_EchoTop_18_00.50_20161015-133230.grib2). Exercise the single file layout from OSGeo/gdal.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ]
   },
@@ -56,15 +58,48 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "longitude",
+              "length": 3000
+            },
+            {
+              "id": "latitude",
+              "length": 1500
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "x": 1981,
+            "y": 722,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 19.0, 19.0, 19.0, -1.0, -1.0, 19.0, 19.0, 19.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +115,12 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ],
-    "selectionReason": "Exercise grib/MRMS_EchoTop_18_00.50_20161015-133230.grib2 in the OSGeo/gdal grib2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise grib/MRMS_EchoTop_18_00.50_20161015-133230.grib2 in the OSGeo/gdal grib2 series. Compare a 5 × 3 window with eccodes.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

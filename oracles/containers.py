@@ -1,0 +1,174 @@
+"""Array and HDF5 selections. Use file dimensions, dataset names and storage order."""
+from contextlib import ExitStack
+from zipfile import ZipFile
+
+import numpy as np
+from selection import indexed, samples
+
+
+def hierarchy(path, family):
+    import h5py
+    with ExitStack() as stack:
+        source = path
+        if path.suffix.lower() == ".zip":
+            archive = stack.enter_context(ZipFile(path))
+            name = next(n for n in archive.namelist() if n.endswith(".emd"))
+            source = stack.enter_context(archive.open(name))
+        h = stack.enter_context(h5py.File(source, "r"))
+        if family == "bdv":
+            data = h["t00000/s00/0/cells"][...]
+            result = samples(data, ["z", "y", "x"], dataset="t00000/s00")
+        elif family == "ims":
+            group = h["DataSet/ResolutionLevel 0/TimePoint 0/Channel 0"]
+            data = group["Data"]
+            width = int(group.attrs["ImageSizeX"])
+            result = samples(data[:, :, :width], ["z", "y", "x"], dataset="TimePoint 0/Channel 0")
+        elif family == "velox-emd":
+            key = sorted(h["Data/Image"])[0]
+            data = h["Data/Image"][key]["Data"][...]
+            result = samples(data.T, ["frame", "y", "x"], dataset=key)
+        elif family == "mat":
+            result = samples(h["A"][...], ["column", "row"], dataset="A")
+        elif family == "minc2":
+            ds = h["minc-2.0/image/0/image"]
+            axes = ds.attrs["dimorder"].decode().replace("space", "").split(",")
+            # This time series is nearly uniform within a slice. Sample
+            # across frames to expose a swapped time and spatial dimension.
+            if axes[0] == "time":
+                result = samples(np.moveaxis(ds[...], 0, -1), axes[1:] + ["time"], dataset="image")
+            else:
+                result = samples(ds[...], axes, dataset="image")
+        elif family == "hspy":
+            key = sorted(h["Experiments"])[0]
+            result = indexed(h["Experiments"][key]["data"][...], dataset=key)
+        elif family == "hdf5":
+            result = indexed(h["f32"][...], dataset="/f32")
+        elif family == "netcdf-4":
+            key = next(k for k in ("air", "temp") if k in h)
+            result = indexed(h[key][...], dataset="/" + key)
+        elif family == "nexus":
+            def signal(key, obj):
+                if isinstance(obj, h5py.Group) and "data" in obj and obj.attrs.get("NX_class") in ("NXdata", b"NXdata"):
+                    return obj.name
+            group = h.visititems(signal)
+            if not group and "entry1/testdata/nexustest_axistest1" in h:
+                # This fixture intentionally omits NX_class. Select the array with named coordinate axes.
+                group = "/entry1/testdata/nexustest_axistest1"
+            if not group:
+                raise ValueError("Missing NXdata group")
+            result = indexed(h[group]["data"][...], dataset=group)
+        elif family == "ncem-emd":
+            def array(key, obj):
+                if isinstance(obj, h5py.Dataset) and key.split("/")[-1] in ("data", "datacube", "realslice"):
+                    return obj.name
+            ds = h[h.visititems(array)]
+            result = samples(ds[...], [f"dim{i+1}" for i in range(ds.ndim)], dataset=ds.parent.name)
+        else:
+            raise ValueError(f"No HDF5 profile for {family}")
+    return "h5py", result
+
+
+def netcdf(path, family):
+    from netCDF4 import Dataset
+    with Dataset(path, "r") as root:
+        def variables(group):
+            for var in group.variables.values():
+                if var.ndim >= 2 and var.size and var.dtype.kind in "iuf" and "bounds" not in var.name:
+                    yield var
+            for child in group.groups.values():
+                yield from variables(child)
+        v = root["image"] if family == "minc1" else next(variables(root))
+        v.set_auto_maskandscale(False)
+        data = v[:]
+        dimensions = list(v.dimensions)
+        if family == "minc1":
+            if getattr(v, "signtype", "") == "unsigned":
+                data = data.view("u1")
+            return "netCDF4", samples(data, [d.removesuffix("space") for d in dimensions], dataset="image")
+        # Preserve file row order and encoded values, without GDAL's latitude flip.
+        if dimensions[:2] == ["x", "y"]:
+            data = np.moveaxis(data, (0, 1), (-1, -2))
+            dimensions = dimensions[2:] + ["y", "x"]
+        key = v.name if v.group().path == "/" else v.group().path + "/" + v.name
+        region = samples(data, dimensions[:-2] + ["y", "x"], dataset=key)
+        # Uniform CF coordinate vectors locate the sample nodes. Never infer
+        # a global affine from just the endpoints of a nonuniform vector.
+        xy = []
+        for dim in reversed(dimensions[-2:]):
+            coord = v.group().variables.get(dim)
+            if coord is None or coord.dimensions != (dim,) or coord.size < 2:
+                break
+            vector = coord[:].astype(float)
+            if np.ma.is_masked(vector) or not np.allclose(np.diff(vector), vector[1]-vector[0],
+                                                          atol=1e-12, rtol=1e-10):
+                break
+            xy.append((float(vector[0]), float(vector[1]-vector[0])))
+        if len(xy) == 2:
+            (x, dx), (y, dy) = xy
+            region.update(pixelRegistration="pixel-is-point", pixelToWorld=[dx, 0, x, 0, dy, y])
+        return "netCDF4", region
+
+
+def zarr_store(path, family):
+    import zarr
+    from zarr.storage import ZipStore
+    if path.name == "zarr.json":
+        data = zarr.open_array(str(path.parent), mode="r")[:]
+        return "zarr", samples(data, ["y", "x"])
+    with ZipStore(path, mode="r") as store:
+        if family == "zspy":
+            array = zarr.open_array(store=store, path="Experiments/__unnamed__/data", mode="r")
+            return "zarr", indexed(array[:], dataset="__unnamed__")
+        array = zarr.open_array(store=store, path="left/0", mode="r")
+        return "zarr", samples(array[:], ["y", "x"], dataset="left")
+
+
+def asdf_image(path):
+    import asdf
+    with asdf.open(path) as doc:
+        name = "image" if "image" in doc.tree else "arr"
+        return "asdf", samples(np.asarray(doc.tree[name]), ["y", "x"], dataset=name)
+
+
+def geo(path, family):
+    import rasterio
+    if path.suffix == ".hdr":
+        path = path.with_suffix(".bin")
+    # ASCII grids have no integer type declaration. Preserve decimal precision.
+    with rasterio.Env(AAIGRID_DATATYPE="Float64"), rasterio.open(path) as ds:
+        if family in ("geo-envi", "envi"):
+            region = samples(ds.read(), ["channel", "y", "x"])
+        else:
+            region = samples(ds.read(1), ["y", "x"])
+        if family != "envi" and not ds.transform.is_identity:
+            affine = list(ds.transform)[:6]
+            if family == "srtm-hgt":
+                # HGT nodes are at sample centers, including the tile boundary.
+                affine[2], affine[5] = map(float, ds.xy(0, 0))
+                region["pixelRegistration"] = "pixel-is-point"
+            region["pixelToWorld"] = affine
+        if family not in ("envi", "geo-envi") and ds.nodata is not None and not ds.dtypes[0].startswith("complex"):
+            s = region["selection"]
+            mask = ds.read_masks(1, window=rasterio.windows.Window(s["x"], s["y"], s["width"], s["height"]))
+            region.update(noData=None if np.isnan(ds.nodata) else ds.nodata,
+                          validMask=(mask != 0).ravel().tolist())
+        return "rasterio", region
+
+
+def grib(path):
+    import eccodes as ec
+    with path.open("rb") as stream:
+        handle = ec.codes_grib_new_from_file(stream)
+        try:
+            width, height = (ec.codes_get_long(handle, k) for k in ("Ni", "Nj"))
+            data = ec.codes_get_values(handle)
+            if width * height != data.size:
+                raise ValueError("Non-rectangular GRIB field")
+            if ec.codes_get_long(handle, "jPointsAreConsecutive"):
+                field = data.reshape(width, height).T
+            else:
+                field = data.reshape(height, width)
+            axes = ["latitude", "longitude"] if ec.codes_get(handle, "gridType") == "regular_ll" else ["y", "x"]
+            return "eccodes", samples(field, axes)
+        finally:
+            ec.codes_release(handle)

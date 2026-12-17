@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/panta-rhei/pantarhei-panta-rhei-sample-prz",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Panta Rhei electron microscopy archives / panta_rhei_sample.prz",
   "description": "Panta Rhei electron microscopy archives (pantarhei/panta_rhei_sample.prz). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "panta-rhei",
     "extensions": ["prz"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.microscopy", "format.panta-rhei", "layout.single-file"]
+    "features": [
+      "discipline.microscopy",
+      "format.panta-rhei",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,49 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 16
+            },
+            {
+              "id": "axis0",
+              "length": 16
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "fixedIndices": [],
+            "x": 4,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            39139, 39573, 38908, 38335, 38036, 38877, 38322, 37975, 38232, 38804, 37997, 38704,
+            39599, 40144, 40239
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +111,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.microscopy", "format.panta-rhei", "layout.single-file"],
-    "selectionReason": "Exercise pantarhei/panta_rhei_sample.prz in the RosettaSciIO test data panta-rhei series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.microscopy",
+      "format.panta-rhei",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise pantarhei/panta_rhei_sample.prz in the RosettaSciIO test data panta-rhei series. Compare a 5 × 3 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

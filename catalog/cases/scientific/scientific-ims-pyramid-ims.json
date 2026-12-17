@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ims/pyramid-ims",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Imaris IMS / pyramid.ims",
   "description": "Imaris IMS (pyramid.ims). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.ims",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ims"
     ]
   },
@@ -56,15 +58,56 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 3
+            },
+            {
+              "id": "z",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "dataset": "TimePoint 0/Channel 0",
+          "values": [12, 13, 14, 16, 17, 18, 20, 21, 22]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +123,12 @@
       "discipline.microscopy",
       "format.ims",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ims"
     ],
-    "selectionReason": "Exercise pyramid.ims in the a-r-d/PureJsImage ims series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise pyramid.ims in the a-r-d/PureJsImage ims series. Compare a 3 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

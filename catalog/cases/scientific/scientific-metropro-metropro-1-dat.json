@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/metropro/metropro-1-dat",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Zygo MetroPro DAT / metropro-1.dat",
   "description": "Zygo MetroPro DAT (metropro-1.dat). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.metropro",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.metropro"
     ]
   },
@@ -56,15 +58,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit m."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 640
+            },
+            {
+              "id": "y",
+              "length": 480
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 254,
+            "y": 204,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            5.07247203823339e-5, 5.072502479517432e-5, 5.07252161403883e-5, 5.072562492334544e-5,
+            5.07267034145515e-5, 5.072426811182813e-5, 5.072399848902662e-5, 5.072493782007706e-5,
+            5.072592933618586e-5, 5.072616416894847e-5, 5.0724242019298954e-5, 5.072432899439622e-5,
+            5.072517265283967e-5, 5.072517265283967e-5, 5.0725442275641186e-5
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +119,12 @@
       "discipline.surfaces",
       "format.metropro",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.metropro"
     ],
-    "selectionReason": "Exercise metropro-1.dat in the ContactEngineering/SurfaceTopography metropro series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise metropro-1.dat in the ContactEngineering/SurfaceTopography metropro series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

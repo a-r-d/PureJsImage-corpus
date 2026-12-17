@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/esri-ascii-grid/tiny",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Esri ASCII Grid with NODATA",
   "description": "Esri ASCII Grid with NODATA, written by the transparent generator esri-ascii-grid.",
   "domain": "geo",
@@ -20,6 +20,8 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.esri-ascii-grid"
     ]
   },
@@ -64,15 +66,49 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [1.0, 2.0, 3.0, 4.0, -9999.0, 6.0],
+          "pixelToWorld": [0.5, 0.0, -120.0, 0.0, -0.5, 45.0],
+          "noData": -9999.0,
+          "validMask": [true, true, true, true, false, true]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -95,9 +131,11 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.esri-ascii-grid"
     ],
-    "selectionReason": "Provides a small independently written esri-ascii-grid case for esri-ascii-grid.",
+    "selectionReason": "Provides a small independently written esri-ascii-grid case for esri-ascii-grid. Compare a 3 × 2 window with rasterio.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

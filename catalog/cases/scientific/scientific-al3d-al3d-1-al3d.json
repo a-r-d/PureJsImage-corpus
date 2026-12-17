@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/al3d/al3d-1-al3d",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Alicona 3D surface heights / al3d-1.al3d",
   "description": "Alicona 3D surface heights (al3d-1.al3d). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "al3d",
     "extensions": ["al3d"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.al3d", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.al3d",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit m."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 200
+            },
+            {
+              "id": "y",
+              "length": 296
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 78,
+            "y": 125,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            0.07634391635656357, 0.076343834400177, 0.07634374499320984, 0.07634365558624268,
+            0.07634355127811432, 0.076343834400177, 0.07634375244379044, 0.07634367793798447,
+            0.0763435810804367, 0.07634349167346954, 0.07634375244379044, 0.07634368538856506,
+            0.0763436108827591, 0.07634351402521133, 0.07634342461824417
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.al3d", "layout.single-file"],
-    "selectionReason": "Exercise al3d-1.al3d in the ContactEngineering/SurfaceTopography al3d series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.al3d",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise al3d-1.al3d in the ContactEngineering/SurfaceTopography al3d series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

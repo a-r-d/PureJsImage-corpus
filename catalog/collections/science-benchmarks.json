@@ -7,6 +7,7 @@
   "networkPolicy": "required",
   "maximumVendoredBytes": 26214400,
   "caseIds": [
+    "scientific/czi/plate1-blue-a-02-scene-1-p2-e1-01-czi",
     "scientific/dv/u2os-aurb-aura-001-r3d-dv",
     "scientific/eiger/200hz-0-1dpf-1-master-h5",
     "scientific/fits/tutorials-fits-cubes-reduced-tan-c14-fits",

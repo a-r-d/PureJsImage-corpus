@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/dicom/obxxxx1a",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "pydicom OBXXXX1A fixture",
   "description": "pydicom OBXXXX1A fixture, pinned by SHA-256 and exact upstream revision where available.",
   "domain": "scientific",
@@ -18,6 +18,8 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.dicom"
     ]
   },
@@ -62,15 +64,46 @@
     "notes": ["Kept external until an explicit tag and pixel privacy review passes."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "pydicom",
+        "version": "3.0.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 800
+            },
+            {
+              "id": "y",
+              "length": 600
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 298,
+            "y": 62,
+            "width": 5,
+            "height": 3
+          },
+          "values": [0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 0, 0, 255, 255, 255]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -91,9 +124,11 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.dicom"
     ],
-    "selectionReason": "Exercises the real dicom reader with independently hashed upstream bytes.",
+    "selectionReason": "Exercises the real dicom reader with independently hashed upstream bytes. Compare a 5 × 3 window with pydicom.",
     "priority": "high"
   },
   "notes": ["External because asset-level redistribution rights are not established."]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/dicom/slice-a-dcm",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "DICOM Part 10 Image / slice-a.dcm",
   "description": "DICOM Part 10 Image (slice-a.dcm). Exercise the companion set layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -14,6 +14,8 @@
       "discipline.medical",
       "format.dicom",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.dicom"
     ]
   },
@@ -79,15 +81,46 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "pydicom",
+        "version": "3.0.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [101, 102, 103, 104, 105, 106]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -104,10 +137,12 @@
       "discipline.medical",
       "format.dicom",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.dicom"
     ],
-    "selectionReason": "Exercise slice-a.dcm in the a-r-d/PureJsImage dicom series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise slice-a.dcm in the a-r-d/PureJsImage dicom series. Compare a 3 × 2 window with pydicom.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

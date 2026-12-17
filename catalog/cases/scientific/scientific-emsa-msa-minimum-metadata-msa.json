@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/emsa/msa-minimum-metadata-msa",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "EMSA/MAS spectrum / minimum_metadata.msa",
   "description": "EMSA/MAS spectrum (msa/minimum_metadata.msa). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.spectroscopy",
       "format.emsa",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.emsa"
     ]
   },
@@ -56,15 +58,42 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "spectral",
+              "length": 2
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["spectral"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 1
+          },
+          "values": [0.0, 1.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +109,12 @@
       "discipline.spectroscopy",
       "format.emsa",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.emsa"
     ],
-    "selectionReason": "Exercise msa/minimum_metadata.msa in the RosettaSciIO test data emsa series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise msa/minimum_metadata.msa in the RosettaSciIO test data emsa series. Compare 2 samples with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

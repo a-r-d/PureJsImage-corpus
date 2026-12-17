@@ -209,6 +209,8 @@ export async function validateSemantics(
           (family !== 'evt3' || region.timeWindow.fromUs > region.timeWindow.toUs)
         )
           issues.push(issue(corpusCase.id, 'invalid event time window'));
+        if (displayAxes.length === 1 && (height !== 1 || y !== 0 || region.reduction))
+          issues.push(issue(corpusCase.id, 'invalid one-dimensional series selection'));
         const count = width * height;
         if (region.validMask && (corpusCase.domain !== 'geo' || region.validMask.length !== count))
           issues.push(issue(corpusCase.id, 'invalid geo mask'));
@@ -224,7 +226,7 @@ export async function validateSemantics(
             ids.some((id) => !sizes.has(id)) ||
             fixedIndices.some((axis) => axis.index >= (sizes.get(axis.axisId) ?? 0)) ||
             x + width > (sizes.get(displayAxes[0]) ?? 0) ||
-            y + height > (sizes.get(displayAxes[1]) ?? 0)
+            (displayAxes.length === 2 && y + height > (sizes.get(displayAxes[1]) ?? 0))
           )
             issues.push(issue(corpusCase.id, 'selection outside declared axes'));
         }

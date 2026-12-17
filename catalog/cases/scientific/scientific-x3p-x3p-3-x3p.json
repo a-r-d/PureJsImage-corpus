@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/x3p/x3p-3-x3p",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "X3P surface exchange / x3p-3.x3p",
   "description": "X3P surface exchange (x3p-3.x3p). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["x3p"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.surfaces",
       "format.x3p",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.x3p"
     ]
   },
@@ -56,15 +59,58 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1199,
+              "unit": "m",
+              "step": 1.34685499659952e-6,
+              "origin": 0.0
+            },
+            {
+              "id": "y",
+              "length": 1199,
+              "unit": "m",
+              "step": 1.3447249966049e-6,
+              "origin": 0.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 477,
+            "y": 512,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -9.74543290794827e-5, -9.567064989823848e-5, -9.469857468502596e-5,
+            -9.475667320657521e-5, -9.535309800412506e-5, -9.610082634026185e-5,
+            -9.51280671870336e-5, -9.465019684284925e-5, -9.425092866877094e-5,
+            -9.484841575613245e-5, -9.526315261609852e-5, -9.442621376365423e-5,
+            -9.338487143395469e-5, -9.496651182416826e-5, -9.424160089110956e-5
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +123,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.surfaces",
       "format.x3p",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.x3p"
     ],
-    "selectionReason": "Exercise x3p-3.x3p in the ContactEngineering/SurfaceTopography x3p series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise x3p-3.x3p in the ContactEngineering/SurfaceTopography x3p series. Compare a 5 × 3 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

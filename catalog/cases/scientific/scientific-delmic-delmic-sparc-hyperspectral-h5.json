@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/delmic/delmic-sparc-hyperspectral-h5",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Delmic SPARC cathodoluminescence acquisitions / sparc-hyperspectral.h5",
   "description": "Delmic SPARC cathodoluminescence acquisitions (delmic/sparc-hyperspectral.h5). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "delmic",
     "extensions": ["h5"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.microscopy", "format.delmic", "layout.single-file"]
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,55 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 128
+            },
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["wavelength", "x"],
+            "fixedIndices": [
+              {
+                "axisId": "y",
+                "index": 1
+              }
+            ],
+            "x": 49,
+            "y": 0,
+            "width": 5,
+            "height": 2
+          },
+          "values": [807, 746, 659, 757, 720, 690, 712, 773, 731, 846]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +117,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.microscopy", "format.delmic", "layout.single-file"],
-    "selectionReason": "Exercise delmic/sparc-hyperspectral.h5 in the RosettaSciIO test data delmic series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise delmic/sparc-hyperspectral.h5 in the RosettaSciIO test data delmic series. Compare a 5 × 2 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

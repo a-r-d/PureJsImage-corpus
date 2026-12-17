@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ome-zarr/int16-2x3",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "OME-Zarr v3 directory array",
   "description": "OME-Zarr v3 directory array, written by the transparent generator ome-zarr.",
   "domain": "scientific",
@@ -20,6 +20,8 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ome-zarr"
     ]
   },
@@ -74,15 +76,46 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [8, 1, -1, 32767, -32768, 42]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -105,9 +138,11 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ome-zarr"
     ],
-    "selectionReason": "Provides a small independently written ome-zarr case for ome-zarr.",
+    "selectionReason": "Provides a small independently written ome-zarr case for ome-zarr. Compare a 3 × 2 window with zarr.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

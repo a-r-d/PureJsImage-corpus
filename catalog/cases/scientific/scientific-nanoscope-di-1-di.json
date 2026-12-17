@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nanoscope/di-1-di",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Bruker NanoScope raw images / di-1.di",
   "description": "Bruker NanoScope raw images (di-1.di). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.nanoscope",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanoscope"
     ]
   },
@@ -56,15 +58,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit nm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 512
+            },
+            {
+              "id": "y",
+              "length": 512
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 202,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -2.152254841074915, -2.2364212315080123, -2.319662716551735, -2.403829106984832,
+            -2.4870705920285547, -2.1753774758092823, -2.258618960853005, -2.342785351286102,
+            -2.4260268363298247, -2.510193226762922, -2.8246610591503183, -2.9079025441940405,
+            -2.8875546256277973, -2.8662818016721796, -2.9504481921052768
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +119,12 @@
       "discipline.surfaces",
       "format.nanoscope",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanoscope"
     ],
-    "selectionReason": "Exercise di-1.di in the ContactEngineering/SurfaceTopography nanoscope series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise di-1.di in the ContactEngineering/SurfaceTopography nanoscope series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

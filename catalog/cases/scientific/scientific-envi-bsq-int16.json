@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/envi/bsq-int16",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Scientific ENVI BSQ companion pair",
   "description": "Scientific ENVI BSQ companion pair, written by the transparent generator envi.",
   "domain": "scientific",
@@ -21,6 +21,8 @@
       "image.sample.signed",
       "interleave.bsq",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.envi"
     ]
   },
@@ -75,15 +77,55 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            },
+            {
+              "id": "channel",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [1101, 1102, 1103, 1104, 1105, 1106]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -107,9 +149,11 @@
       "image.sample.signed",
       "interleave.bsq",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.envi"
     ],
-    "selectionReason": "Provides a small independently written envi case for envi.",
+    "selectionReason": "Provides a small independently written envi case for envi. Compare a 3 × 2 window with rasterio.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

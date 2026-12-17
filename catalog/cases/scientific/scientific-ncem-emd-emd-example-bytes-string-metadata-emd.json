@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ncem-emd/emd-example-bytes-string-metadata-emd",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NCEM EMD 0.2 / example_bytes_string_metadata.emd",
   "description": "NCEM EMD 0.2 (emd/example_bytes_string_metadata.emd). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.ncem-emd",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ncem-emd"
     ]
   },
@@ -56,15 +58,43 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "dim1",
+              "length": 10
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["dim1"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 10,
+            "height": 1
+          },
+          "dataset": "/test_group/data_group",
+          "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +110,12 @@
       "discipline.microscopy",
       "format.ncem-emd",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ncem-emd"
     ],
-    "selectionReason": "Exercise emd/example_bytes_string_metadata.emd in the RosettaSciIO test data ncem-emd series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise emd/example_bytes_string_metadata.emd in the RosettaSciIO test data ncem-emd series. Compare 10 samples with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

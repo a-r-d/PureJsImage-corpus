@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/netcdf-4/climate-nc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NetCDF-4 / climate.nc",
   "description": "NetCDF-4 (climate.nc). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.arrays",
       "format.netcdf-4",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.netcdf4"
     ]
   },
@@ -56,15 +58,47 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 4
+            },
+            {
+              "id": "axis0",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          },
+          "dataset": "/temp",
+          "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +114,12 @@
       "discipline.arrays",
       "format.netcdf-4",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.netcdf4"
     ],
-    "selectionReason": "Exercise climate.nc in the a-r-d/PureJsImage netcdf-4 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise climate.nc in the a-r-d/PureJsImage netcdf-4 series. Compare a 4 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

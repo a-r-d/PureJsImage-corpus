@@ -56,7 +56,9 @@ export async function assembleRegion(
   channels: number,
   geo: boolean,
 ): Promise<Uint8Array> {
-  const { x, y, width, height } = region.selection;
+  const { x, y, width, height, displayAxes } = region.selection;
+  const series = displayAxes.length === 1;
+  if (series && (geo || height !== 1 || y !== 0)) throw new Error('Invalid series extent');
   const bytes = sampleBytes[region.sampleType];
   const stride = channels * bytes;
   const size = width * height * stride;
@@ -80,21 +82,24 @@ export async function assembleRegion(
         (geo ? block.componentCount : format.channels) !== channels
       )
         throw new Error('Block sample type or component count changed');
-      const left = nonnegative(block.x, 'x') - x,
-        top = nonnegative(block.y, 'y') - y;
-      const w = nonnegative(block.width, 'width'),
-        h = nonnegative(block.height, 'height');
+      const left = nonnegative(series ? block.start : block.x, 'x') - x,
+        top = series ? 0 : nonnegative(block.y, 'y') - y;
+      const w = nonnegative(series ? block.length : block.width, 'width'),
+        h = series ? 1 : nonnegative(block.height, 'height');
       if (!w || !h || left < 0 || top < 0 || left + w > width || top + h > height)
         throw new Error('Block outside requested region');
       const planar = geo ? block.layout === 'planar' : format.planar === true;
-      const row = geo
-        ? nonnegative(block.rowStrideElements, 'row stride') * bytes
-        : nonnegative(block.stride, 'stride');
+      const row = series
+        ? w * (planar ? bytes : stride)
+        : geo
+          ? nonnegative(block.rowStrideElements, 'row stride') * bytes
+          : nonnegative(block.stride, 'stride');
       const plane = geo
         ? nonnegative(block.planeStrideElements ?? (h * row) / bytes, 'plane stride') * bytes
         : nonnegative(block.planeStride ?? h * row, 'plane stride');
       if (!ArrayBuffer.isView(block.data)) throw new Error('Missing block data');
       const data = new Uint8Array(block.data.buffer, block.data.byteOffset, block.data.byteLength);
+      if (series && data.byteLength !== w * stride) throw new Error('Series is not tightly packed');
       const span = w * (planar ? bytes : stride);
       if (
         row % bytes ||
@@ -191,7 +196,10 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     failures,
   );
   if (region.pixelToWorld) {
-    const actual = record(level.geometry, 'geometry').pixelToWorld;
+    const geometry = record(level.geometry, 'geometry');
+    if (region.pixelRegistration && region.pixelRegistration !== geometry.pixelRegistration)
+      failures.push('Pixel registration mismatch');
+    const actual = geometry.pixelToWorld;
     if (
       !Array.isArray(actual) ||
       region.pixelToWorld.some(
@@ -200,9 +208,14 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
           !(Math.abs(actual[i] - v) <= 1e-10 * Math.max(1, Math.abs(v))),
       )
     )
-      failures.push('Pixel-to-world transform mismatch');
+      failures.push(`Pixel-to-world transform mismatch, observed ${JSON.stringify(actual)}`);
   }
-  const { x, y, width, height, displayAxes, fixedIndices } = region.selection;
+  const { x, y, width, height, fixedIndices } = region.selection;
+  // The catalog uses canonical X/Y roles. CF datasets may name them lon/lat.
+  const spatial = record(descriptor.spatialDimensions, 'geo spatial dimensions');
+  const displayAxes = ['x', 'y'].map((role) =>
+    stringValue(record(spatial[role], 'geo dimension').id, 'dimension id'),
+  );
   const view = record(
     await callable(dataset.createView, 'createView').call(dataset, {
       spatialDimensions: displayAxes,
@@ -217,7 +230,7 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     await callable(view.readPixelRegion, 'readPixelRegion').call(view, {
       region: { x, y, width, height },
     }),
-    1,
+    'values' in region ? region.values.length / (width * height) : 1,
     true,
   );
   if (region.validMask) {
@@ -299,9 +312,22 @@ export async function runRegions(
         arrayValue(descriptor.axes, 'axes').map((a) => record(a, 'axis')),
         issues,
       );
+      const { displayAxes, fixedIndices, x, width, resolutionLevel } = region.selection;
+      const series = displayAxes.length === 1;
+      if (series && typeof dataset.readSeries !== 'function')
+        throw new Error('UNSUPPORTED_OPERATION: No series reader');
+      const blocks = series
+        ? await callable(dataset.readSeries, 'readSeries').call(dataset, {
+            axisId: displayAxes[0],
+            fixedIndices,
+            start: x,
+            length: width,
+            ...(resolutionLevel === undefined ? {} : { resolutionLevel }),
+          })
+        : await callable(dataset.readPlane, 'readPlane').call(dataset, region.selection);
       data = await assembleRegion(
         region,
-        await callable(dataset.readPlane, 'readPlane').call(dataset, region.selection),
+        blocks,
         arrayValue(descriptor.components, 'components').length,
         false,
       );

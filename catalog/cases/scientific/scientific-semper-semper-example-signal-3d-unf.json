@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/semper/semper-example-signal-3d-unf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "SEMPER UNF microscopy images and spectra / example_signal_3d.unf",
   "description": "SEMPER UNF microscopy images and spectra (semper/example_signal_3d.unf). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "semper",
     "extensions": ["unf"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.microscopy", "format.semper", "layout.single-file"]
+    "features": [
+      "discipline.microscopy",
+      "format.semper",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,55 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "z",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 3
+            },
+            {
+              "id": "x",
+              "length": 3
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["z", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "values": [4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +117,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.microscopy", "format.semper", "layout.single-file"],
-    "selectionReason": "Exercise semper/example_signal_3d.unf in the RosettaSciIO test data semper series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.microscopy",
+      "format.semper",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise semper/example_signal_3d.unf in the RosettaSciIO test data semper series. Compare a 3 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/grib2/grib-mercator-2sp-grb2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "GRIB2 / mercator_2sp.grb2",
   "description": "GRIB2 (grib/mercator_2sp.grb2). Exercise the single file layout from OSGeo/gdal.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ]
   },
@@ -56,15 +58,49 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            123.0, 99.0, 107.0, 189.0, 173.0, 123.0, 115.0, 115.0, 90.0, 107.0, 123.0, 107.0, 148.0,
+            99.0, 115.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +116,12 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ],
-    "selectionReason": "Exercise grib/mercator_2sp.grb2 in the OSGeo/gdal grib2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise grib/mercator_2sp.grb2 in the OSGeo/gdal grib2 series. Compare a 5 × 3 window with eccodes.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

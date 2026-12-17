@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/zspy/zspy-signal1d-10x10-zipstore-zspy",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "HyperSpy ZSpy / signal1d_10x10-ZipStore.zspy",
   "description": "HyperSpy ZSpy (zspy/signal1d_10x10-ZipStore.zspy). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.zspy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.zspy"
     ]
   },
@@ -56,15 +58,47 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 10
+            },
+            {
+              "id": "axis0",
+              "length": 10
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "fixedIndices": [],
+            "x": 2,
+            "y": 3,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "__unnamed__",
+          "values": [32, 33, 34, 35, 36, 42, 43, 44, 45, 46, 52, 53, 54, 55, 56]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +114,12 @@
       "discipline.microscopy",
       "format.zspy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.zspy"
     ],
-    "selectionReason": "Exercise zspy/signal1d_10x10-ZipStore.zspy in the RosettaSciIO test data zspy series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise zspy/signal1d_10x10-ZipStore.zspy in the RosettaSciIO test data zspy series. Compare a 5 × 3 window with zarr.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

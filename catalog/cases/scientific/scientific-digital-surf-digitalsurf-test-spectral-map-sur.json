@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/digital-surf/digitalsurf-test-spectral-map-sur",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Digital Surf SUR/PRO / test_spectral_map.sur",
   "description": "Digital Surf SUR/PRO (digitalsurf/test_spectral_map.sur). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["sur"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.digital-surf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-surf"
     ]
   },
@@ -56,15 +59,66 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 310,
+              "unit": "mm",
+              "step": 1.084000246009964e-6,
+              "origin": 0.0003332748601678759
+            },
+            {
+              "id": "width",
+              "length": 10,
+              "unit": "mm",
+              "step": 8.252197585534304e-5,
+              "origin": 0.00701436772942543
+            },
+            {
+              "id": "height",
+              "length": 12,
+              "unit": "mm",
+              "step": 8.252197585534304e-5,
+              "origin": 0.003053313121199608
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavelength", "width"],
+            "fixedIndices": [
+              {
+                "axisId": "height",
+                "index": 6
+              }
+            ],
+            "x": 122,
+            "y": 3,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            38.0, 52.0, 25.0, 50.0, 53.0, 39.0, 26.0, 56.0, 42.0, 46.0, 39.0, 27.0, 34.0, 54.0, 53.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +131,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.digital-surf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-surf"
     ],
-    "selectionReason": "Exercise digitalsurf/test_spectral_map.sur in the RosettaSciIO test data digital-surf series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise digitalsurf/test_spectral_map.sur in the RosettaSciIO test data digital-surf series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

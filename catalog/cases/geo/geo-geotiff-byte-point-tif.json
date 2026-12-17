@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/geotiff/byte-point-tif",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "geotiff / byte_point.tif",
   "description": "geotiff (byte_point.tif). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
   "domain": "geo",
@@ -96,7 +96,8 @@
           },
           "sampleType": "uint8",
           "values": [140, 123, 107, 115, 132, 115, 132, 132, 123, 123, 123, 107, 132, 107, 115],
-          "pixelToWorld": [60, 0, 440690, 0, -60, 3751350]
+          "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3751320.0],
+          "pixelRegistration": "pixel-is-point"
         }
       ]
     },

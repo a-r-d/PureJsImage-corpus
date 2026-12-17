@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/dicom/tiled-slide-dcm",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "DICOM Part 10 Image / tiled-slide.dcm",
   "description": "DICOM Part 10 Image (tiled-slide.dcm). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.medical",
       "format.dicom",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.dicom"
     ]
   },
@@ -58,15 +60,68 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "pydicom",
+        "version": "3.0.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 5
+            },
+            {
+              "id": "y",
+              "length": 3
+            },
+            {
+              "id": "z",
+              "length": 2
+            },
+            {
+              "id": "optical-path",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "optical-path",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "slide",
+          "values": [
+            120, 10, 20, 121, 11, 20, 122, 12, 20, 123, 13, 20, 124, 14, 20, 130, 10, 21, 131, 11,
+            21, 132, 12, 21, 133, 13, 21, 134, 14, 21, 140, 10, 22, 141, 11, 22, 142, 12, 22, 143,
+            13, 22, 144, 14, 22
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -82,10 +137,12 @@
       "discipline.medical",
       "format.dicom",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.dicom"
     ],
-    "selectionReason": "Exercise tiled-slide.dcm in the a-r-d/PureJsImage dicom series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise tiled-slide.dcm in the a-r-d/PureJsImage dicom series. Compare a 5 × 3 window with pydicom.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

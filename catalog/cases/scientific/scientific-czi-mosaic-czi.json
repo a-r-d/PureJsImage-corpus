@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/czi/mosaic-czi",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Zeiss CZI / mosaic.czi",
   "description": "Zeiss CZI (mosaic.czi). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.czi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.czi"
     ]
   },
@@ -56,15 +58,47 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "aicspylibczi",
+        "version": "4.0.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          },
+          "dataset": "scene-1",
+          "values": [101, 102, 103, 104]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +114,12 @@
       "discipline.microscopy",
       "format.czi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.czi"
     ],
-    "selectionReason": "Exercise mosaic.czi in the a-r-d/PureJsImage czi series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise mosaic.czi in the a-r-d/PureJsImage czi series. Compare a 2 × 2 window with aicspylibczi.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

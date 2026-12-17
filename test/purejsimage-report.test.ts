@@ -1,3 +1,4 @@
+import { checkSmokeBaseline } from '../src/purejsimage/smoke.js';
 import { describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog/load.js';
 import type { CorpusCase } from '../src/catalog/types.js';
@@ -115,6 +116,7 @@ describe('PureJsImage corpus reporting', () => {
     const { cases } = await loadCatalog();
     const first = caseById(cases, 'ordinary/qoi/rgba-2x2');
     const second = { ...first, id: 'ordinary/png/example' };
+    expect(() => checkSmokeBaseline(report)).toThrow();
     const compact = compatibilitySnapshot(report, [first, second]);
     expect(compact.byComparison.structural).toMatchObject({ total: 2, pass: 1, unsupported: 1 });
     expect(compact.results[1]?.code).toBe('UNSUPPORTED_FORMAT');

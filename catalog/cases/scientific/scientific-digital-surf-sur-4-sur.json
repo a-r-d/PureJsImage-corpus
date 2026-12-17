@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/digital-surf/sur-4-sur",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Digital Surf SUR/PRO / sur-4.sur",
   "description": "Digital Surf SUR/PRO (sur-4.sur). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["sur"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.surfaces",
       "format.digital-surf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-surf"
     ]
   },
@@ -56,15 +59,63 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1232,
+              "unit": "mm",
+              "step": 0.00027600000612437725,
+              "origin": -1.7436000108718872
+            },
+            {
+              "id": "y",
+              "length": 1028,
+              "unit": "mm",
+              "step": 0.00027600000612437725,
+              "origin": 16.491439819335938
+            },
+            {
+              "id": "axis0",
+              "length": 4
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 2
+              }
+            ],
+            "x": 490,
+            "y": 439,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            14.0, 16.0, 18.0, 20.0, 21.0, 23.0, 26.0, 21.0, 20.0, 18.0, 15.0, 13.0, 18.0, 15.0, 18.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +128,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.surfaces",
       "format.digital-surf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-surf"
     ],
-    "selectionReason": "Exercise sur-4.sur in the ContactEngineering/SurfaceTopography digital-surf series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise sur-4.sur in the ContactEngineering/SurfaceTopography digital-surf series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/igor-binary-wave/win-version5-ibw",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Igor Binary Wave v5 / win-version5.ibw",
   "description": "Igor Binary Wave v5 (win-version5.ibw). Exercise the single file layout from wking/igor.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ]
   },
@@ -56,15 +58,42 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 5
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 1
+          },
+          "values": [5.0, 4.0, 3.0, 2.0, 1.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +109,12 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ],
-    "selectionReason": "Exercise win-version5.ibw in the wking/igor igor-binary-wave series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise win-version5.ibw in the wking/igor igor-binary-wave series. Compare 5 samples with igor2.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

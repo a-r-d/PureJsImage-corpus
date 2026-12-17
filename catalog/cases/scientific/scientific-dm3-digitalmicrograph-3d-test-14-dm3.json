@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/dm3/digitalmicrograph-3d-test-14-dm3",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Gatan DigitalMicrograph / test-14.dm3",
   "description": "Gatan DigitalMicrograph (digitalmicrograph/3D/test-14.dm3). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.dm3",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-micrograph"
     ]
   },
@@ -56,15 +58,56 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            },
+            {
+              "id": "z",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          },
+          "dataset": "image-1",
+          "values": [1, 1, 1, 1]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +123,12 @@
       "discipline.microscopy",
       "format.dm3",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-micrograph"
     ],
-    "selectionReason": "Exercise digitalmicrograph/3D/test-14.dm3 in the RosettaSciIO test data dm3 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise digitalmicrograph/3D/test-14.dm3 in the RosettaSciIO test data dm3 series. Compare a 2 × 2 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

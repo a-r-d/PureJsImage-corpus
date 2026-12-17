@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/blockfile/blockfile-test2-blo",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NanoMegas ASTAR blockfile / test2.blo",
   "description": "NanoMegas ASTAR blockfile (blockfile/test2.blo). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["blo"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.blockfile",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.blockfile"
     ]
   },
@@ -56,15 +59,75 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "kx",
+              "length": 5,
+              "unit": "cm",
+              "step": 0.016061676839061997,
+              "origin": 0.0
+            },
+            {
+              "id": "ky",
+              "length": 5,
+              "unit": "cm",
+              "step": 0.016061676839061997,
+              "origin": 0.0
+            },
+            {
+              "id": "scanX",
+              "length": 3,
+              "unit": "nm",
+              "step": 64.0,
+              "origin": 0.0
+            },
+            {
+              "id": "scanY",
+              "length": 2,
+              "unit": "nm",
+              "step": 64.0,
+              "origin": 0.0
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["kx", "ky"],
+            "fixedIndices": [
+              {
+                "axisId": "scanY",
+                "index": 1
+              },
+              {
+                "axisId": "scanX",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [25, 18, 20, 15, 24, 19, 13, 23, 18, 11, 0, 25, 0, 0, 14]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +140,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.blockfile",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.blockfile"
     ],
-    "selectionReason": "Exercise blockfile/test2.blo in the RosettaSciIO test data blockfile series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise blockfile/test2.blo in the RosettaSciIO test data blockfile series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

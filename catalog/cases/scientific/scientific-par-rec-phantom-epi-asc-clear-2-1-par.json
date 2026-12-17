@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/par-rec/phantom-epi-asc-clear-2-1-par",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Philips PAR + REC / phantom_EPI_asc_CLEAR_2_1.PAR",
   "description": "Philips PAR + REC (phantom_EPI_asc_CLEAR_2_1.PAR). Exercise the companion set layout from nipy/nibabel.",
   "domain": "scientific",
@@ -14,6 +14,8 @@
       "discipline.medical",
       "format.par-rec",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.par-rec"
     ]
   },
@@ -69,15 +71,63 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "voxel-x",
+              "length": 64
+            },
+            {
+              "id": "voxel-y",
+              "length": 64
+            },
+            {
+              "id": "voxel-z",
+              "length": 9
+            },
+            {
+              "id": "dynamic",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["voxel-x", "voxel-y"],
+            "fixedIndices": [
+              {
+                "axisId": "dynamic",
+                "index": 1
+              },
+              {
+                "axisId": "voxel-z",
+                "index": 4
+              }
+            ],
+            "x": 23,
+            "y": 26,
+            "width": 5,
+            "height": 3
+          },
+          "values": [1, 11, 17, 24, 41, 4, 12, 18, 50, 11, 7, 36, 41, 9, 433]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -94,10 +144,12 @@
       "discipline.medical",
       "format.par-rec",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.par-rec"
     ],
-    "selectionReason": "Exercise phantom_EPI_asc_CLEAR_2_1.PAR in the nipy/nibabel par-rec series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise phantom_EPI_asc_CLEAR_2_1.PAR in the nipy/nibabel par-rec series. Compare a 5 × 3 window with nibabel.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

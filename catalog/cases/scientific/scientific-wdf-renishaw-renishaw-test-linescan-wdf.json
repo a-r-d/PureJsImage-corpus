@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/wdf/renishaw-renishaw-test-linescan-wdf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Renishaw WiRE WDF / renishaw_test_linescan.wdf",
   "description": "Renishaw WiRE WDF (renishaw/renishaw_test_linescan.wdf). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.spectroscopy",
       "format.wdf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.wdf"
     ]
   },
@@ -56,15 +58,51 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 40
+            },
+            {
+              "id": "abs-distance",
+              "length": 5
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["wavelength", "abs-distance"],
+            "fixedIndices": [],
+            "x": 14,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            2.9576427936553955, 0.7397270202636719, 0.37002167105674744, 1.4807192087173462,
+            -0.37033793330192566, 0.0, -0.7397270202636719, 0.7400433421134949, 1.110539436340332,
+            0.7406758666038513, 0.0, 1.1095905303955078, 0.37002167105674744, 1.110539436340332,
+            0.37033793330192566
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +118,12 @@
       "discipline.spectroscopy",
       "format.wdf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.wdf"
     ],
-    "selectionReason": "Exercise renishaw/renishaw_test_linescan.wdf in the RosettaSciIO test data wdf series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise renishaw/renishaw_test_linescan.wdf in the RosettaSciIO test data wdf series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

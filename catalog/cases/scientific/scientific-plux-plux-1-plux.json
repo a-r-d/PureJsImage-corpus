@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/plux/plux-1-plux",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Sensofar PLUX surface archives / plux-1.plux",
   "description": "Sensofar PLUX surface archives (plux-1.plux). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "plux",
     "extensions": ["plux"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.plux", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.plux",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit µm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2583
+            },
+            {
+              "id": "y",
+              "length": 1023
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1031,
+            "y": 437,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -4.375267028808594, -4.393836975097656, -4.397426605224609, -4.3878278732299805,
+            -4.374519348144531, -4.467005729675293, -4.4878692626953125, -4.496479034423828,
+            -4.494807243347168, -4.487527847290039, -4.467979431152344, -4.4832353591918945,
+            -4.493206024169922, -4.499418258666992, -4.500922203063965
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.plux", "layout.single-file"],
-    "selectionReason": "Exercise plux-1.plux in the ContactEngineering/SurfaceTopography plux series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.plux",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise plux-1.plux in the ContactEngineering/SurfaceTopography plux series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

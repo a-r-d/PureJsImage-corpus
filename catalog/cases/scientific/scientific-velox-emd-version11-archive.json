@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/velox-emd/version11-archive",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Velox EMD version 11 archive",
   "description": "Velox EMD version 11 archive, pinned by SHA-256 and exact upstream revision where available.",
   "domain": "scientific",
@@ -18,6 +18,8 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.archive",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.velox-emd"
     ]
   },
@@ -62,15 +64,61 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 16
+            },
+            {
+              "id": "y",
+              "length": 16
+            },
+            {
+              "id": "frame",
+              "length": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 0
+              }
+            ],
+            "x": 4,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "3997ddbe7d8c448e97ed660387f5ac44",
+          "values": [
+            0.222222238779068, 0.444444477558136, 0.444444477558136, 0.888888955116272,
+            0.888888955116272, 0.222222238779068, 0.222222238779068, 0.4444444477558136,
+            0.8888888955116272, 1.1111111640930176, 0.222222238779068, 0.222222238779068,
+            0.5555555820465088, 0.8888888955116272, 1.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -91,9 +139,11 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.archive",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.velox-emd"
     ],
-    "selectionReason": "Exercises the real velox-emd reader with independently hashed upstream bytes.",
+    "selectionReason": "Exercises the real velox-emd reader with independently hashed upstream bytes. Compare a 5 × 3 window with h5py.",
     "priority": "high"
   },
   "notes": ["External because asset-level redistribution rights are not established."]

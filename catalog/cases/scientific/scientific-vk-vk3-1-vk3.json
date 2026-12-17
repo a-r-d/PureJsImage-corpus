@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/vk/vk3-1-vk3",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Keyence VK laser microscopy across generations / vk3-1.vk3",
   "description": "Keyence VK laser microscopy across generations (vk3-1.vk3). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "vk",
     "extensions": ["vk3"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.vk", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.vk",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,50 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit pm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024
+            },
+            {
+              "id": "y",
+              "length": 768
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 407,
+            "y": 327,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            4579000.0, 4380000.0, 4754000.0, 4529000.0, 4415000.0, 4538000.0, 4462000.0, 4504000.0,
+            4504000.0, 4597000.0, 4813000.0, 4643000.0, 4644000.0, 4644000.0, 4367000.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +112,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.vk", "layout.single-file"],
-    "selectionReason": "Exercise vk3-1.vk3 in the ContactEngineering/SurfaceTopography vk series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.vk",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise vk3-1.vk3 in the ContactEngineering/SurfaceTopography vk series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

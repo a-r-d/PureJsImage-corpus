@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/minc1/minc1-4d-mnc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NetCDF-backed MINC volumes / minc1_4d.mnc",
   "description": "NetCDF-backed MINC volumes (minc1_4d.mnc). Exercise the single file layout from nipy/nibabel.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "minc1",
     "extensions": ["mnc"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.medical", "format.minc1", "layout.single-file"]
+    "features": [
+      "discipline.medical",
+      "format.minc1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -53,15 +59,64 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            },
+            {
+              "id": "z",
+              "length": 10
+            },
+            {
+              "id": "time",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 5
+              }
+            ],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "image",
+          "values": [214, 207, 192, 153, 81, 224, 216, 192, 131, 35, 238, 227, 194, 113, 4]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -73,9 +128,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.medical", "format.minc1", "layout.single-file"],
-    "selectionReason": "Exercise minc1_4d.mnc in the nipy/nibabel minc1 series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.medical",
+      "format.minc1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise minc1_4d.mnc in the nipy/nibabel minc1 series. Compare a 5 × 3 window with netCDF4.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

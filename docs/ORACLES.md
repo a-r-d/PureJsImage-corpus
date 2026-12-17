@@ -56,14 +56,22 @@ and loop count. PureJsImage-specific results use `pass`, `known-unsupported`, `k
 
 A `regions` comparison requires a successful independent measurement and an
 explicit region read. Use zero-based pixel indices, an ordered pair of display
-axes and one fixed index per remaining axis. When axes are known, supply every
-length. The harness checks named axes and lengths, units, linear origins and
+axes and one fixed index per remaining axis. For a one-dimensional series use
+one display axis, set `x` to the start index and `width` to the length, and
+set `y` to zero and `height` to one. The worker requests the original axis
+through `readSeries` and checks the absolute positions and lengths of all chunks.
+When axes are known, supply every length. The harness checks named axes and lengths, units, linear origins and
 steps. It checks display order through the requested samples. Coordinate
 comparisons allow a relative error of 1e-9. Zero origins must match exactly.
 
 Use the primary geospatial level and band zero within the selected view.
 `pixelToWorld` stores the Rasterio affine coefficients in row order
-`[a,b,c,d,e,f]`. The mapping is `(a*x+b*y+c, d*x+e*y+f)` at pixel corners.
+`[a,b,c,d,e,f]`. The mapping is `(a*x+b*y+c, d*x+e*y+f)` at pixel corners
+unless `pixelRegistration` is `pixel-is-point`. For a point grid use the
+coordinates of the first sample as the origin. The Rasterio recipes use
+`ds.xy(0, 0)` for point grids, including HGT. The netCDF recipe checks that both
+coordinate vectors are uniform before deriving a node transform. The adapter
+maps the X and Y roles to the dataset's named dimensions, such as lon and lat.
 Tolerance is 1e-10 times the larger of one and the absolute coefficient.
 A geo `validMask` is row-major with true for valid pixels. Compare both the
 no-data marker and the validity inferred from the returned samples with
@@ -98,9 +106,10 @@ python3.12 -m venv .cache/oracles
 .cache/oracles/bin/python -m pip install -r oracles/environment.txt
 npm run corpus -- sync --collection numeric-smoke --offline
 .cache/oracles/bin/python oracles/regions.py --local
+.cache/oracles/bin/python oracles/test_regions.py
 ```
 
-The larger run downloads several gigabytes including medical data under
+The local selection covers 58 cases. The larger run downloads several gigabytes including medical data under
 pending privacy review. Use an isolated, approved environment. After sync
 there is no network requirement. Use `--case <id>` to check one measurement.
 
@@ -125,6 +134,51 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. Only the other 236
-cases have local Python replay. A single measurement covers its stated view
-and cannot certify the entire dataset.
+original tools for these 75 cases were not rerun here. The other 529 cases
+have local Python replay. A single measurement covers its stated view and
+cannot certify the entire dataset.
+
+## Additional measurement profiles
+
+The [additional recipes](../oracles/additional.py) cover 293 datasets across
+88 families. Each case records the implementation, package version and replay
+operation. Use `oracles/regions.py --case <id>` with the same Python environment
+as above for either replay operation. The script checks every input hash before
+calling a reader. It compares all expected fields and the evidence record.
+Warnings from upstream tools can include missing optional display plugins,
+absent ancillary metadata and date parsing. No display plugin is needed for
+the numeric arrays. Keep the logs local.
+
+* [Array selections](../oracles/selection.py) use up to 5 × 3 pixels or 17
+  consecutive samples. The default window starts two fifths of the way
+  across and three sevenths down the available range. The remaining axes
+  use their midpoint. On a flat window, small planes can use a peak or
+  a mask boundary. Nineteen new selections contain a single distinct
+  scalar, including fill-only fields, Boolean arrays and singletons.
+  They check the value, shape and type but have little power to detect
+  reordering. Complex numbers use real then imaginary components.
+* [Instrument signals](../oracles/signals.py) use RosettaSciIO's scientific
+  image for DM3 and DM4, the first EDS spectrum for Phenom and native
+  diffraction rows for BLO. Spectral axes with explicit linear calibration
+  can carry the unit, step and origin. SurfaceTopography reports physical
+  heights in the unit recorded in the evidence. The JPK selection uses the
+  measured retrace page in stored TIFF order. Two binary64 units in the last
+  place at the largest absolute selected height allow for rounding when
+  scaling and offsetting. The SXM instrument captures use forward current.
+* [Containers](../oracles/containers.py) select named HDF5 arrays and groups
+  with h5py, including raw MINC samples and the time axis of the 4D volume.
+  netCDF4 reads stored samples with automatic masking and scaling disabled.
+  Rasterio reads validity separately from sample values. ecCodes unpacks
+  the first rectangular GRIB field. These checks do not validate every
+  acquisition or the full scientific metadata hierarchy.
+* [Microscope profiles](../oracles/microscopy.py) include aicspylibczi,
+  nd2, tifffile, OpenSlide and imagecodecs. The mosaic CZI uses the single
+  tile of its second scene. The JPEG slide selections allow two code values
+  for decoder rounding. The tiled DICOM profile reconstructs the full tile
+  lattice with pydicom and drops padding beyond the declared matrix.
+* For narrow profiles such as the small LIF stacks, detached MetaImage,
+  forward SXM, X3P, short-delta CBF and the minimal ND2 position loop, the
+  independent implementation is a byte-level calculation using NumPy and
+  the file's own header. These recipes only handle the pinned layouts.
+  NumPy supplies array and arithmetic operations. It does not provide a
+  general vendor format reader. No expected sample comes from PureJsImage.

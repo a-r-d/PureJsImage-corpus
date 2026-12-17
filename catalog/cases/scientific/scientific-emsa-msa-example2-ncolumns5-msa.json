@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/emsa/msa-example2-ncolumns5-msa",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "EMSA/MAS spectrum / example2_NCOLUMNS5.msa",
   "description": "EMSA/MAS spectrum (msa/example2_NCOLUMNS5.msa). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["msa"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.spectroscopy",
       "format.emsa",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.emsa"
     ]
   },
@@ -56,15 +59,48 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "spectral",
+              "length": 80,
+              "unit": "eV",
+              "step": 10.0,
+              "origin": 200.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["spectral"],
+            "fixedIndices": [],
+            "x": 25,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            254.22, 281.55, 328.33, 348.92, 375.33, 385.51, 389.54, 378.77, 353.8, 328.91, 290.07,
+            246.09, 202.73, 176.47, 137.64, 119.56, 106.4
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +113,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.spectroscopy",
       "format.emsa",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.emsa"
     ],
-    "selectionReason": "Exercise msa/example2_NCOLUMNS5.msa in the RosettaSciIO test data emsa series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise msa/example2_NCOLUMNS5.msa in the RosettaSciIO test data emsa series. Compare 17 samples with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

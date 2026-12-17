@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/hamamatsu-img/hamamatsu-xaxis-other-img",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Hamamatsu streak camera IMG data / xaxis_other.img",
   "description": "Hamamatsu streak camera IMG data (hamamatsu/xaxis_other.img). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "hamamatsu-img",
     "extensions": ["img"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.microscopy", "format.hamamatsu-img", "layout.single-file"]
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,46 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "uncalibrated-x-axis",
+              "length": 672
+            },
+            {
+              "id": "vertical-ccd-position",
+              "length": 508
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["uncalibrated-x-axis", "vertical-ccd-position"],
+            "fixedIndices": [],
+            "x": 266,
+            "y": 216,
+            "width": 5,
+            "height": 3
+          },
+          "values": [389, 404, 404, 414, 395, 405, 400, 393, 398, 397, 397, 405, 398, 392, 391]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +108,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.microscopy", "format.hamamatsu-img", "layout.single-file"],
-    "selectionReason": "Exercise hamamatsu/xaxis_other.img in the RosettaSciIO test data hamamatsu-img series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise hamamatsu/xaxis_other.img in the RosettaSciIO test data hamamatsu-img series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

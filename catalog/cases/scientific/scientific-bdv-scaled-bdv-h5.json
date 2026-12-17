@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/bdv/scaled-bdv-h5",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "BigDataViewer HDF5 / scaled.bdv.h5",
   "description": "BigDataViewer HDF5 (scaled.bdv.h5). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.bdv",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.bdv"
     ]
   },
@@ -56,15 +58,56 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 8
+            },
+            {
+              "id": "y",
+              "length": 5
+            },
+            {
+              "id": "z",
+              "length": 1
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 0
+              }
+            ],
+            "x": 1,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "t00000/s00",
+          "values": [502, 501, 509, 510, 0, 42, 42, 42, 42, 42, 0, 0, 0, 0, 0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +123,12 @@
       "discipline.microscopy",
       "format.bdv",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.bdv"
     ],
-    "selectionReason": "Exercise scaled.bdv.h5 in the a-r-d/PureJsImage bdv series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise scaled.bdv.h5 in the a-r-d/PureJsImage bdv series. Compare a 5 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

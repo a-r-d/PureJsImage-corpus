@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/vicar/vicar-vicar-cfloat32-vic",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "VICAR / vicar_cfloat32.vic",
   "description": "VICAR (vicar/vicar_cfloat32.vic). Exercise the single file layout from OSGeo/gdal.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.planetary",
       "format.vicar",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.vicar"
     ]
   },
@@ -56,15 +58,49 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 4
+            },
+            {
+              "id": "y",
+              "length": 3
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          },
+          "values": [
+            1.0, 0.0, 2.0, 1.0, 3.0, 2.0, 4.0, 3.0, 11.0, 1.0, 12.0, 2.0, 13.0, 3.0, 14.0, 4.0,
+            21.0, 2.0, 22.0, 3.0, 23.0, 4.0, 24.0, 5.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +116,12 @@
       "discipline.planetary",
       "format.vicar",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.vicar"
     ],
-    "selectionReason": "Exercise vicar/vicar_cfloat32.vic in the OSGeo/gdal vicar series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise vicar/vicar_cfloat32.vic in the OSGeo/gdal vicar series. Compare a 4 × 3 window with rasterio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

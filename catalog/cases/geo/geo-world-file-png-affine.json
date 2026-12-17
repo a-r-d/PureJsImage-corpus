@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/world-file/png-affine",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "PNG plus world file affine transform",
   "description": "PNG plus world file affine transform, written by the transparent generator png-world.",
   "domain": "geo",
@@ -20,6 +20,8 @@
       "image.color.rgba",
       "image.sample.unsigned",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.image-world-file"
     ]
   },
@@ -74,15 +76,47 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          },
+          "values": [255, 0, 0, 255],
+          "pixelToWorld": [0.5, 0.0, -120.0, 0.0, -0.5, 45.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -105,9 +139,11 @@
       "image.color.rgba",
       "image.sample.unsigned",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.image-world-file"
     ],
-    "selectionReason": "Provides a small independently written image-world-file case for image-world-file.",
+    "selectionReason": "Provides a small independently written image-world-file case for image-world-file. Compare a 2 × 2 window with rasterio.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

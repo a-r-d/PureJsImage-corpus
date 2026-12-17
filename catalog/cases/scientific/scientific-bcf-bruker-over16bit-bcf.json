@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/bcf/bruker-over16bit-bcf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Bruker BCF / over16bit.bcf",
   "description": "Bruker BCF (bruker/over16bit.bcf). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.spectroscopy",
       "format.bcf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.bcf"
     ]
   },
@@ -56,15 +58,48 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 4
+            },
+            {
+              "id": "y",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          },
+          "values": [
+            30864, 30944, 31616, 31920, 30448, 30608, 30960, 31472, 30416, 30864, 31392, 31392
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +115,12 @@
       "discipline.spectroscopy",
       "format.bcf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.bcf"
     ],
-    "selectionReason": "Exercise bruker/over16bit.bcf in the RosettaSciIO test data bcf series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise bruker/over16bit.bcf in the RosettaSciIO test data bcf series. Compare a 4 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

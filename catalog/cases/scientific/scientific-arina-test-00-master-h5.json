@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/arina/test-00-master-h5",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Dectris ARINA master and detector frames / test_00_master.h5",
   "description": "Dectris ARINA master and detector frames (test_00_master.h5). Exercise the companion set layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,7 +13,9 @@
       "companion-files",
       "discipline.diffraction",
       "format.arina",
-      "layout.companion-set"
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
     ]
   },
   "layout": {
@@ -66,15 +68,63 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "qy",
+              "length": 192
+            },
+            {
+              "id": "qx",
+              "length": 192
+            },
+            {
+              "id": "y",
+              "length": 4
+            },
+            {
+              "id": "x",
+              "length": 4
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["qy", "qx"],
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 2
+              },
+              {
+                "axisId": "y",
+                "index": 2
+              }
+            ],
+            "x": 74,
+            "y": 81,
+            "width": 5,
+            "height": 3
+          },
+          "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -90,10 +140,12 @@
       "companion-files",
       "discipline.diffraction",
       "format.arina",
-      "layout.companion-set"
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
     ],
-    "selectionReason": "Exercise test_00_master.h5 in the RosettaSciIO test data arina series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise test_00_master.h5 in the RosettaSciIO test data arina series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

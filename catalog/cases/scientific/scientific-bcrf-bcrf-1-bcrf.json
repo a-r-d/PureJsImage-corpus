@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/bcrf/bcrf-1-bcrf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Floating-point BCR surface maps / bcrf-1.bcrf",
   "description": "Floating-point BCR surface maps (bcrf-1.bcrf). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "bcrf",
     "extensions": ["bcrf"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.bcrf", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.bcrf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit nm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 960
+            },
+            {
+              "id": "y",
+              "length": 600
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 382,
+            "y": 255,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            50637.943267822266, 50642.486572265625, 50643.60046386719, 50646.04949951172,
+            50648.921966552734, 50645.477294921875, 50646.583557128906, 50647.43423461914,
+            50645.77865600586, 50645.62225341797, 50645.48110961914, 50644.41680908203,
+            50643.58139038086, 50641.70837402344, 50640.31219482422
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.bcrf", "layout.single-file"],
-    "selectionReason": "Exercise bcrf-1.bcrf in the ContactEngineering/SurfaceTopography bcrf series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.bcrf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise bcrf-1.bcrf in the ContactEngineering/SurfaceTopography bcrf series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

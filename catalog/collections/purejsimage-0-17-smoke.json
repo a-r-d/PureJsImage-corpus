@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "purejsimage-0-17-smoke",
   "title": "PureJsImage 0.17 compatibility smoke",
-  "description": "Versioned offline compatibility baseline containing only cases expected to pass PureJsImage 0.17.",
+  "description": "Pinned PureJsImage 0.17 outcomes, including three known ENVI georeferencing discrepancies.",
   "intendedUse": "Strict PureJsImage 0.17 compatibility CI",
   "networkPolicy": "offline",
   "maximumVendoredBytes": 26214400,

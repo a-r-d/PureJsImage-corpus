@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/mat/matrix-mat",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "MATLAB v7.3 / matrix.mat",
   "description": "MATLAB v7.3 (matrix.mat). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -9,7 +9,14 @@
     "family": "mat",
     "extensions": ["mat"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.arrays", "format.mat", "layout.single-file", "purejsimage.reader.mat"]
+    "features": [
+      "discipline.arrays",
+      "format.mat",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mat"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +58,47 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "row",
+              "length": 2
+            },
+            {
+              "id": "column",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["row", "column"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          },
+          "dataset": "A",
+          "values": [1, 4, 2, 5, 3, 6]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +110,16 @@
     }
   },
   "coverage": {
-    "features": ["discipline.arrays", "format.mat", "layout.single-file", "purejsimage.reader.mat"],
-    "selectionReason": "Exercise matrix.mat in the a-r-d/PureJsImage mat series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.arrays",
+      "format.mat",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mat"
+    ],
+    "selectionReason": "Exercise matrix.mat in the a-r-d/PureJsImage mat series. Compare a 2 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

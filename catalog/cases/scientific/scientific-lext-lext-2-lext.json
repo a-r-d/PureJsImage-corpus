@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/lext/lext-2-lext",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Olympus LEXT microscopy / lext-2.lext",
   "description": "Olympus LEXT microscopy (lext-2.lext). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "lext",
     "extensions": ["lext"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.lext", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.lext",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit µm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024
+            },
+            {
+              "id": "y",
+              "length": 1024
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 407,
+            "y": 437,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            0.7251407554089999, 0.7251407554089999, 0.7241230356399999, 0.724400595577,
+            0.7251407554089999, 0.725387475353, 0.7248015154859999, 0.7248015154859999,
+            0.7246473155209999, 0.724400595577, 0.7271453549539999, 0.7271453549539999,
+            0.726744435045, 0.727083674968, 0.726744435045
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.lext", "layout.single-file"],
-    "selectionReason": "Exercise lext-2.lext in the ContactEngineering/SurfaceTopography lext series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.lext",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise lext-2.lext in the ContactEngineering/SurfaceTopography lext series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

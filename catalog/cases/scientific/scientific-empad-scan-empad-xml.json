@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/empad/scan-empad-xml",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "EMPAD XML + RAW / scan.empad.xml",
   "description": "EMPAD XML + RAW (scan.empad.xml). Exercise the companion set layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -14,6 +14,8 @@
       "discipline.microscopy",
       "format.empad",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.empad"
     ]
   },
@@ -67,15 +69,66 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "kx",
+              "length": 128
+            },
+            {
+              "id": "ky",
+              "length": 128
+            },
+            {
+              "id": "scanX",
+              "length": 3
+            },
+            {
+              "id": "scanY",
+              "length": 2
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["kx", "ky"],
+            "fixedIndices": [
+              {
+                "axisId": "scanY",
+                "index": 1
+              },
+              {
+                "axisId": "scanX",
+                "index": 1
+              }
+            ],
+            "x": 49,
+            "y": 53,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            406833.25, 406834.25, 406835.25, 406836.25, 406837.25, 406961.25, 406962.25, 406963.25,
+            406964.25, 406965.25, 407089.25, 407090.25, 407091.25, 407092.25, 407093.25
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -92,10 +145,12 @@
       "discipline.microscopy",
       "format.empad",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.empad"
     ],
-    "selectionReason": "Exercise scan.empad.xml in the a-r-d/PureJsImage empad series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise scan.empad.xml in the a-r-d/PureJsImage empad series. Compare a 5 × 3 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

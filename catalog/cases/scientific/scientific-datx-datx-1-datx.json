@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/datx/datx-1-datx",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Zygo DATX surface metrology / datx-1.datx",
   "description": "Zygo DATX surface metrology (datx-1.datx). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "datx",
     "extensions": ["datx"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.datx", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.datx",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit nm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1000
+            },
+            {
+              "id": "y",
+              "length": 1000
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 398,
+            "y": 427,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            7258.61572265625, 7338.92041015625, 7354.22412109375, 7333.66357421875,
+            7304.32373046875, 7237.55859375, 7360.5654296875, 7405.40380859375, 7378.1435546875,
+            7281.7998046875, 7275.87451171875, 7428.70947265625, 7487.3310546875, 7453.93017578125,
+            7296.150390625
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.datx", "layout.single-file"],
-    "selectionReason": "Exercise datx-1.datx in the ContactEngineering/SurfaceTopography datx series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.datx",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise datx-1.datx in the ContactEngineering/SurfaceTopography datx series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/opd/opd-1-opd",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Wyko optical profiler maps / opd-1.opd",
   "description": "Wyko optical profiler maps (opd-1.opd). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "opd",
     "extensions": ["opd"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.opd", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.opd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,53 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit mm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 640
+            },
+            {
+              "id": "y",
+              "length": 480
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 254,
+            "y": 204,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -0.0002803818568572533, -0.00027947805791819704, -0.0002821329716028577,
+            -0.00028187085752312487, -0.00027997551551592554, -0.0002784734220496157,
+            -0.0002795858799685866, -0.0002831137961234672, -0.0002826333195954267,
+            -0.00028261707832918004, -0.0002793510353877955, -0.0002820419929843065,
+            -0.000284210150414041, -0.00028307298650107624, -0.0002840307738866177
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +115,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.opd", "layout.single-file"],
-    "selectionReason": "Exercise opd-1.opd in the ContactEngineering/SurfaceTopography opd series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.opd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise opd-1.opd in the ContactEngineering/SurfaceTopography opd series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

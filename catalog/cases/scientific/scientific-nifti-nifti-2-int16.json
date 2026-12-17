@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nifti/nifti-2-int16",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NIfTI-2 single-file int16",
   "description": "NIfTI-2 single-file int16, written by the transparent generator nifti.",
   "domain": "scientific",
@@ -20,6 +20,8 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nifti"
     ]
   },
@@ -64,15 +66,46 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [0, 1, -1, 32767, -32768, 42]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -95,9 +128,11 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nifti"
     ],
-    "selectionReason": "Provides a small independently written nifti case for nifti.",
+    "selectionReason": "Provides a small independently written nifti case for nifti. Compare a 3 × 2 window with nibabel.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

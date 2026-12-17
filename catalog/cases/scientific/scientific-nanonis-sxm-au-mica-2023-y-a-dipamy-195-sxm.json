@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nanonis-sxm/au-mica-2023-y-a-dipamy-195-sxm",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Nanonis SXM / Au_mica_2023_Y_A_diPAMY_195.sxm",
   "description": "Nanonis SXM (Au_mica_2023_Y_A_diPAMY_195.sxm). Exercise the single file layout from FAIRmat-NFDI/pynxtools-spm.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.nanonis-sxm",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanonis-sxm"
     ]
   },
@@ -56,15 +58,54 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Forward current in amperes. Big-endian floats in file order."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 256
+            },
+            {
+              "id": "y",
+              "length": 256
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 100,
+            "y": 108,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "current-forward-2",
+          "values": [
+            -2.2177517600141528e-9, -2.336135729308353e-9, -2.3866391085647365e-9,
+            -2.571322710309687e-9, -2.6769455541142406e-9, -2.159477263674603e-9,
+            -2.2714379266375317e-9, -2.451131964065212e-9, -2.539980226146099e-9,
+            -2.6498572225364114e-9, -2.3127797454947085e-9, -2.4091160177874826e-9,
+            -2.5019313287799605e-9, -2.6426754118347162e-9, -2.839761759076964e-9
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +121,12 @@
       "discipline.surfaces",
       "format.nanonis-sxm",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanonis-sxm"
     ],
-    "selectionReason": "Exercise Au_mica_2023_Y_A_diPAMY_195.sxm in the FAIRmat-NFDI/pynxtools-spm nanonis-sxm series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise Au_mica_2023_Y_A_diPAMY_195.sxm in the FAIRmat-NFDI/pynxtools-spm nanonis-sxm series. Compare a 5 × 3 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

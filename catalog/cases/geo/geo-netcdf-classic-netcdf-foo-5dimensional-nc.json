@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf-classic/netcdf-foo-5dimensional-nc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "netcdf-classic / foo_5dimensional.nc",
   "description": "netcdf-classic (netcdf/foo_5dimensional.nc). Exercise the single file layout from OSGeo/gdal.",
   "domain": "geo",
@@ -9,7 +9,13 @@
     "family": "netcdf-classic",
     "extensions": ["nc"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"]
+    "features": [
+      "discipline.geo",
+      "format.netcdf-classic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,72 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            },
+            {
+              "id": "station",
+              "length": 10
+            },
+            {
+              "id": "time",
+              "length": 10
+            },
+            {
+              "id": "z",
+              "length": 2
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              },
+              {
+                "axisId": "time",
+                "index": 5
+              },
+              {
+                "axisId": "station",
+                "index": 5
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          },
+          "dataset": "temperature",
+          "values": [156.0, 556.0, 356.0, 756.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +134,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"],
-    "selectionReason": "Exercise netcdf/foo_5dimensional.nc in the OSGeo/gdal netcdf-classic series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.geo",
+      "format.netcdf-classic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise netcdf/foo_5dimensional.nc in the OSGeo/gdal netcdf-classic series. Compare a 2 × 2 window with netCDF4.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

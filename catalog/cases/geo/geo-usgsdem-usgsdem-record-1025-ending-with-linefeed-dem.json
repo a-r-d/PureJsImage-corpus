@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/usgsdem/usgsdem-record-1025-ending-with-linefeed-dem",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "USGS DEM elevation profiles / record_1025_ending_with_linefeed.dem",
   "description": "USGS DEM elevation profiles (usgsdem/record_1025_ending_with_linefeed.dem). Compare int16 samples in a 5 × 3 selection from x=1024, y=3.",
   "domain": "geo",
@@ -116,7 +116,8 @@
             false
           ],
           "noData": -32767.0,
-          "pixelToWorld": [1.171875, 0.0, 440720.0, 0.0, -600.0, 3751500.0]
+          "pixelToWorld": [1.171875, 0.0, 440720.5859375, 0.0, -600.0, 3751200.0],
+          "pixelRegistration": "pixel-is-point"
         }
       ]
     },

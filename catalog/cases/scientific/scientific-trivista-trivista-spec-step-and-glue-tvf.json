@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/trivista/trivista-spec-step-and-glue-tvf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "TriVista spectroscopy and line scans / spec_step_and_glue.tvf",
   "description": "TriVista spectroscopy and line scans (trivista/spec_step_and_glue.tvf). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "trivista",
     "extensions": ["tvf"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"]
+    "features": [
+      "discipline.spectroscopy",
+      "format.trivista",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,48 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 18000
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavelength"],
+            "fixedIndices": [],
+            "x": 7193,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            1098.477294921875, 1138.099609375, 1131.5982666015625, 1157.455078125,
+            1106.2156982421875, 1096.9229736328125, 1127.0455322265625, 1125.2371826171875,
+            1130.799072265625, 1112.8453369140625, 1083.524658203125, 1093.8388671875,
+            1072.18798828125, 1084.431884765625, 1128.70263671875, 1119.5465087890625,
+            1140.5531005859375
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +110,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"],
-    "selectionReason": "Exercise trivista/spec_step_and_glue.tvf in the RosettaSciIO test data trivista series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.spectroscopy",
+      "format.trivista",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise trivista/spec_step_and_glue.tvf in the RosettaSciIO test data trivista series. Compare 17 samples with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

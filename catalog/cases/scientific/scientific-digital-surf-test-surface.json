@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/digital-surf/test-surface",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Digital Surf surface",
   "description": "Digital Surf surface, pinned by SHA-256 and exact upstream revision where available.",
   "domain": "scientific",
@@ -11,6 +11,7 @@
     "mediaTypes": ["application/octet-stream"],
     "features": [
       "axes.xy",
+      "calibration.linear",
       "compression.unknown",
       "format.digital-surf",
       "frames.single",
@@ -18,6 +19,8 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-surf"
     ]
   },
@@ -62,15 +65,57 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 128,
+              "unit": "mm",
+              "step": 8.252197585534304e-5,
+              "origin": 0.0
+            },
+            {
+              "id": "y",
+              "length": 128,
+              "unit": "mm",
+              "step": 8.252197585534304e-5,
+              "origin": 0.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 49,
+            "y": 53,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            349.38689843046814, 325.6583890299007, 319.32439918991076, 342.8380685959055,
+            360.62908814646653, 344.3771385570253, 316.2247892682135, 311.65642938362,
+            339.3146386849148, 361.820498116369, 348.85174844398716, 335.2267487881836,
+            335.88103877165486, 353.0978383367219, 366.19939800574866
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -84,6 +129,7 @@
   "coverage": {
     "features": [
       "axes.xy",
+      "calibration.linear",
       "compression.unknown",
       "format.digital-surf",
       "frames.single",
@@ -91,9 +137,11 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-surf"
     ],
-    "selectionReason": "Exercises the real digital-surf reader with independently hashed upstream bytes.",
+    "selectionReason": "Exercises the real digital-surf reader with independently hashed upstream bytes. Compare a 5 × 3 window with rosettasciio.",
     "priority": "high"
   },
   "notes": ["External because asset-level redistribution rights are not established."]

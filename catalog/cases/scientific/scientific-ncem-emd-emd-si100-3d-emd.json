@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ncem-emd/emd-si100-3d-emd",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NCEM EMD 0.2 / Si100_3D.emd",
   "description": "NCEM EMD 0.2 (emd/Si100_3D.emd). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.ncem-emd",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ncem-emd"
     ]
   },
@@ -56,15 +58,59 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "dim3",
+              "length": 37
+            },
+            {
+              "id": "dim2",
+              "length": 22
+            },
+            {
+              "id": "dim1",
+              "length": 22
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["dim3", "dim2"],
+            "fixedIndices": [
+              {
+                "axisId": "dim1",
+                "index": 11
+              }
+            ],
+            "x": 12,
+            "y": 8,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "/4DSTEM_simulation/data/realslices/virtual_detector_depth0000",
+          "values": [
+            0.0, 0.07147542387247086, 0.0, 0.14329317212104797, 0.0, 0.0, 0.07190687209367752, 0.0,
+            0.14376087486743927, 0.0, 0.0, 0.07211214303970337, 0.0, 0.14377911388874054, 0.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +126,12 @@
       "discipline.microscopy",
       "format.ncem-emd",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ncem-emd"
     ],
-    "selectionReason": "Exercise emd/Si100_3D.emd in the RosettaSciIO test data ncem-emd series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise emd/Si100_3D.emd in the RosettaSciIO test data ncem-emd series. Compare a 5 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

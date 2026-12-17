@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/minc2/minc2-4d-d-mnc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "MINC2 / minc2-4d-d.mnc",
   "description": "MINC2 (minc2-4d-d.mnc). Exercise the single file layout from nipy/nibabel.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.medical",
       "format.minc2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.minc2"
     ]
   },
@@ -58,15 +60,64 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "time",
+              "length": 5
+            },
+            {
+              "id": "z",
+              "length": 16
+            },
+            {
+              "id": "y",
+              "length": 16
+            },
+            {
+              "id": "x",
+              "length": 16
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["time", "z"],
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 8
+              },
+              {
+                "axisId": "y",
+                "index": 8
+              }
+            ],
+            "x": 0,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "image",
+          "values": [0.0, 1.0, 2.0, 3.0, 4.0, 0.0, 1.0, 2.0, 3.0, 4.0, 0.0, 1.0, 2.0, 3.0, 4.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -82,10 +133,12 @@
       "discipline.medical",
       "format.minc2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.minc2"
     ],
-    "selectionReason": "Exercise minc2-4d-d.mnc in the nipy/nibabel minc2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise minc2-4d-d.mnc in the nipy/nibabel minc2 series. Compare a 5 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

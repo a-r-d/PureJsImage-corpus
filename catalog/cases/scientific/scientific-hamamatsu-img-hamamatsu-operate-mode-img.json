@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/hamamatsu-img/hamamatsu-operate-mode-img",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Hamamatsu streak camera IMG data / operate_mode.img",
   "description": "Hamamatsu streak camera IMG data (hamamatsu/operate_mode.img). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "hamamatsu-img",
     "extensions": ["img"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.microscopy", "format.hamamatsu-img", "layout.single-file"]
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,48 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 672
+            },
+            {
+              "id": "time",
+              "length": 512
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["wavelength", "time"],
+            "fixedIndices": [],
+            "x": 266,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            5970, 5900, 6161, 4056, 4814, 5742, 6388, 6517, 4714, 4051, 4546, 4687, 4126, 2881, 3640
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +110,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.microscopy", "format.hamamatsu-img", "layout.single-file"],
-    "selectionReason": "Exercise hamamatsu/operate_mode.img in the RosettaSciIO test data hamamatsu-img series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise hamamatsu/operate_mode.img in the RosettaSciIO test data hamamatsu-img series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

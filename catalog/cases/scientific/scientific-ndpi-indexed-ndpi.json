@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ndpi/indexed-ndpi",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Hamamatsu NDPI / indexed.ndpi",
   "description": "Hamamatsu NDPI (indexed.ndpi). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.ndpi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ndpi"
     ]
   },
@@ -58,15 +60,51 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "pillow",
+        "version": "13.0.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 16
+            },
+            {
+              "id": "y",
+              "length": 16
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 4,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 96, 96, 96, 32, 32, 32, 32, 32, 32, 32,
+            32, 32, 32, 32, 32, 96, 96, 96, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 96, 96,
+            96
+          ],
+          "tolerance": 2
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -82,10 +120,12 @@
       "discipline.microscopy",
       "format.ndpi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ndpi"
     ],
-    "selectionReason": "Exercise indexed.ndpi in the a-r-d/PureJsImage ndpi series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise indexed.ndpi in the a-r-d/PureJsImage ndpi series. Compare a 5 × 3 window with pillow.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

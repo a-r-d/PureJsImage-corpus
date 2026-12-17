@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/sdf/sdf-1-sdf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Surface Data File height fields / sdf-1.sdf",
   "description": "Surface Data File height fields (sdf-1.sdf). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "sdf",
     "extensions": ["sdf"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.sdf", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.sdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,50 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit µm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 7
+            },
+            {
+              "id": "y",
+              "length": 4
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            1.0, 0.99874, 0.99495, 0.98865, 0.97986, 0.99874, 0.99748, 0.99369, 0.9874, 0.97862,
+            0.99495, 0.99369, 0.98993, 0.98366, 0.97491
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +112,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.sdf", "layout.single-file"],
-    "selectionReason": "Exercise sdf-1.sdf in the ContactEngineering/SurfaceTopography sdf series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.sdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise sdf-1.sdf in the ContactEngineering/SurfaceTopography sdf series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

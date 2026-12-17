@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/bag/bag-true-n-nominal-bag",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Bathymetric Attributed Grid depths and uncertainty / true_n_nominal.bag",
   "description": "Bathymetric Attributed Grid depths and uncertainty (bag/true_n_nominal.bag). Compare float32 samples in a 5 × 3 selection from x=10, y=10.",
   "domain": "geo",
@@ -118,7 +118,8 @@
             true
           ],
           "noData": 1000000.0,
-          "pixelToWorld": [2.0, 0.0, 12344.12345678, 0.0, -2.0, 22142.12345678]
+          "pixelToWorld": [2.0, 0.0, 12345.12345678, 0.0, -2.0, 22141.12345678],
+          "pixelRegistration": "pixel-is-point"
         }
       ]
     },

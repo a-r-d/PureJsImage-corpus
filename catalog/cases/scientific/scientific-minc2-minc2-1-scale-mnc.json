@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/minc2/minc2-1-scale-mnc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "MINC2 / minc2_1_scale.mnc",
   "description": "MINC2 (minc2_1_scale.mnc). Exercise the single file layout from nipy/nibabel.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.medical",
       "format.minc2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.minc2"
     ]
   },
@@ -58,15 +60,56 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            },
+            {
+              "id": "z",
+              "length": 10
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 5
+              }
+            ],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "image",
+          "values": [215, 209, 196, 163, 102, 223, 216, 196, 144, 63, 235, 226, 198, 129, 37]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -82,10 +125,12 @@
       "discipline.medical",
       "format.minc2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.minc2"
     ],
-    "selectionReason": "Exercise minc2_1_scale.mnc in the nipy/nibabel minc2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise minc2_1_scale.mnc in the nipy/nibabel minc2 series. Compare a 5 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

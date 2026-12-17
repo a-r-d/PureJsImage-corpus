@@ -162,6 +162,10 @@ def measure(path, family, domain):
                 reg["noData"] = None if math.isnan(nodata) else nodata
             if domain == "geo" and not ds.transform.is_identity:
                 reg["pixelToWorld"] = list(ds.transform)[:6]
+                if ds.tags().get("AREA_OR_POINT") == "Point":
+                    # GDAL supplies the outer corner even for point grids.
+                    reg["pixelToWorld"][2], reg["pixelToWorld"][5] = map(float, ds.xy(0, 0))
+                    reg["pixelRegistration"] = "pixel-is-point"
             return "rasterio", reg
     if family == "fits":
         from astropy.io import fits
@@ -263,9 +267,19 @@ def verify(case, root):
         with path.open("rb") as stream:
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
-    result = reference(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
+    if any(e["operation"] == "additional.py" for e in case["certification"]["evidence"]):
+        from additional import reference as measure_case
+    else:
+        measure_case = reference
+    result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
+    expected = case["expected"]["comparison"]["regions"]
+    # JSON.stringify can spell a large float as an integer literal (e.g. a
+    # float32 netCDF fill value near 1e20). Compare the same binary64 numbers.
+    for region in expected:
+        if "values" in region and region["sampleType"].startswith("float"):
+            region["values"] = [float(v) if v is not None else None for v in region["values"]]
     if (result["evidence"] not in case["certification"]["evidence"] or
-            result["regions"] != case["expected"]["comparison"]["regions"]):
+            result["regions"] != expected):
         raise ValueError(f"Measurement or version drift for {case['id']}")
 
 
@@ -278,7 +292,7 @@ if __name__ == "__main__":
     for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
         if args.case and args.case != case["id"]:
             continue
-        if not any(e["operation"] == "regions.py" for e in case["certification"]["evidence"]):
+        if not any(e["operation"] in ("regions.py", "additional.py") for e in case["certification"]["evidence"]):
             continue
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

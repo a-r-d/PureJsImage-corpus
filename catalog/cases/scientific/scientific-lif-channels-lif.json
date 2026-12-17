@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/lif/channels-lif",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Leica LIF / channels.lif",
   "description": "Leica LIF (channels.lif). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["lif"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.lif",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.lif"
     ]
   },
@@ -56,15 +59,73 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3,
+              "unit": "um",
+              "step": 0.5,
+              "origin": 2.0
+            },
+            {
+              "id": "y",
+              "length": 2,
+              "unit": "um",
+              "step": 1.0,
+              "origin": 2.0
+            },
+            {
+              "id": "z",
+              "length": 2,
+              "unit": "um",
+              "step": -4.0,
+              "origin": 2.0
+            },
+            {
+              "id": "channel",
+              "length": 3
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "dataset": "Scan",
+          "values": [100.125, 101.125, 102.125, 110.125, 111.125, 112.125]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +138,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.lif",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.lif"
     ],
-    "selectionReason": "Exercise channels.lif in the a-r-d/PureJsImage lif series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise channels.lif in the a-r-d/PureJsImage lif series. Compare a 3 × 2 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

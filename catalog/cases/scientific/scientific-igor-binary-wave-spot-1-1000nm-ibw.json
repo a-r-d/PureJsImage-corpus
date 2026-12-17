@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/igor-binary-wave/spot-1-1000nm-ibw",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Igor Binary Wave v5 / spot_1-1000nm.ibw",
   "description": "Igor Binary Wave v5 (spot_1-1000nm.ibw). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ]
   },
@@ -56,15 +58,60 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 256
+            },
+            {
+              "id": "y",
+              "length": 256
+            },
+            {
+              "id": "dim2",
+              "length": 8
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "dim2",
+                "index": 4
+              }
+            ],
+            "x": 100,
+            "y": 108,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            101.70170593261719, 101.92549133300781, 101.30735778808594, 102.0491943359375,
+            102.2026596069336, 101.85150146484375, 102.59679412841797, 101.3857650756836,
+            101.0515365600586, 102.10328674316406, 101.47541046142578, 102.16832733154297,
+            101.73805236816406, 101.7647705078125, 102.14546966552734
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +127,12 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ],
-    "selectionReason": "Exercise spot_1-1000nm.ibw in the ContactEngineering/SurfaceTopography igor-binary-wave series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise spot_1-1000nm.ibw in the ContactEngineering/SurfaceTopography igor-binary-wave series. Compare a 5 × 3 window with igor2.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

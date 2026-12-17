@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/plu/plu-1-plu",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Sensofar PLU optical surface measurements / plu-1.plu",
   "description": "Sensofar PLU optical surface measurements (plu-1.plu). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "plu",
     "extensions": ["plu"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.plu", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.plu",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,51 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit µm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 768
+            },
+            {
+              "id": "y",
+              "length": 576
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 305,
+            "y": 245,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -107.2265625, -107.2109375, -107.203125, -107.19921875, -107.18359375, -107.21875,
+            -107.21484375, -107.20703125, -107.1953125, -107.1875, -107.21875, -107.2109375,
+            -107.20703125, -107.19921875, -107.18359375
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +113,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.plu", "layout.single-file"],
-    "selectionReason": "Exercise plu-1.plu in the ContactEngineering/SurfaceTopography plu series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.plu",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise plu-1.plu in the ContactEngineering/SurfaceTopography plu series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

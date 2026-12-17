@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/grib2/grib-png-nbits-zero-decimal-scaled-grb2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "GRIB2 / png_nbits_zero_decimal_scaled.grb2",
   "description": "GRIB2 (grib/png_nbits_zero_decimal_scaled.grb2). Exercise the single file layout from OSGeo/gdal.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ]
   },
@@ -56,15 +58,46 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "longitude",
+              "length": 1
+            },
+            {
+              "id": "latitude",
+              "length": 1
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "values": [25.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +113,12 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ],
-    "selectionReason": "Exercise grib/png_nbits_zero_decimal_scaled.grb2 in the OSGeo/gdal grib2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise grib/png_nbits_zero_decimal_scaled.grb2 in the OSGeo/gdal grib2 series. Compare a 1 × 1 window with eccodes.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

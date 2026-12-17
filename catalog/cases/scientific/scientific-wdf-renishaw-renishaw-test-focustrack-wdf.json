@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/wdf/renishaw-renishaw-test-focustrack-wdf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Renishaw WiRE WDF / renishaw_test_focustrack.wdf",
   "description": "Renishaw WiRE WDF (renishaw/renishaw_test_focustrack.wdf). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.spectroscopy",
       "format.wdf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.wdf"
     ]
   },
@@ -56,15 +58,50 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "shift",
+              "length": 1007
+            },
+            {
+              "id": "focustrack-z",
+              "length": 3
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["shift", "focustrack-z"],
+            "fixedIndices": [],
+            "x": 400,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            0.0, 5.644434928894043, 0.0, 0.8068844079971313, 2.4214582443237305, 1.612159252166748,
+            0.8063478469848633, 1.6132322549819946, 0.8068844079971313, -0.8071527481079102,
+            0.806079626083374, 0.0, 0.8066161274909973, 1.6137688159942627, 3.2286109924316406
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +117,12 @@
       "discipline.spectroscopy",
       "format.wdf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.wdf"
     ],
-    "selectionReason": "Exercise renishaw/renishaw_test_focustrack.wdf in the RosettaSciIO test data wdf series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise renishaw/renishaw_test_focustrack.wdf in the RosettaSciIO test data wdf series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

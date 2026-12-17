@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/dm4/digitalmicrograph-1d-test-monarccl-spectrum-ccd-dm4",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Gatan DigitalMicrograph / test-MonarcCL_spectrum-ccd.dm4",
   "description": "Gatan DigitalMicrograph (digitalmicrograph/1D/test-MonarcCL_spectrum-ccd.dm4). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["dm4"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.dm4",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-micrograph"
     ]
   },
@@ -56,15 +59,49 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 668,
+              "unit": "nm",
+              "step": 0.4181523025035858,
+              "origin": 186.65910176682246
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x"],
+            "fixedIndices": [],
+            "x": 260,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "dataset": "image-1",
+          "values": [
+            136.0, 126.0, 131.0, 156.0, 155.0, 166.0, 182.0, 185.0, 220.0, 209.0, 232.0, 231.0,
+            281.0, 259.0, 296.0, 308.0, 322.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +114,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.dm4",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-micrograph"
     ],
-    "selectionReason": "Exercise digitalmicrograph/1D/test-MonarcCL_spectrum-ccd.dm4 in the RosettaSciIO test data dm4 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise digitalmicrograph/1D/test-MonarcCL_spectrum-ccd.dm4 in the RosettaSciIO test data dm4 series. Compare 17 samples with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

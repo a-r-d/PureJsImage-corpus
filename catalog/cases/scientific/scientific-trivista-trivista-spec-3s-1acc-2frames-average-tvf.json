@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/trivista/trivista-spec-3s-1acc-2frames-average-tvf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "TriVista spectroscopy and line scans / spec_3s_1acc_2frames_average.tvf",
   "description": "TriVista spectroscopy and line scans (trivista/spec_3s_1acc_2frames_average.tvf). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "trivista",
     "extensions": ["tvf"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"]
+    "features": [
+      "discipline.spectroscopy",
+      "format.trivista",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,48 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 1024
+            },
+            {
+              "id": "time",
+              "length": 2
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavelength", "time"],
+            "fixedIndices": [],
+            "x": 407,
+            "y": 0,
+            "width": 5,
+            "height": 2
+          },
+          "values": [
+            28052.0, 33657.0, 53791.0, 65114.0, -421.0, 28045.0, 33484.0, 53578.0, 65114.0, -421.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +110,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"],
-    "selectionReason": "Exercise trivista/spec_3s_1acc_2frames_average.tvf in the RosettaSciIO test data trivista series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.spectroscopy",
+      "format.trivista",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise trivista/spec_3s_1acc_2frames_average.tvf in the RosettaSciIO test data trivista series. Compare a 5 × 2 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

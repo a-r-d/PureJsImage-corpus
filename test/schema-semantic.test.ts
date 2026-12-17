@@ -300,3 +300,24 @@ it('rejects inconsistent scientific selections, mode, archive and unpinned media
   c.expected.comparison.regions = [{ ...first, validMask: [true, true] }];
   expect(validators.case(c)).toBe(false);
 });
+
+it('restricts one-axis series to one row and checks the offset against the declared length', async () => {
+  const c = corpusCase('scientific/test/series');
+  c.domain = 'scientific';
+  c.expected.comparison = {
+    method: 'regions',
+    regions: [
+      {
+        sampleType: 'uint16',
+        values: [1, 2],
+        axes: [{ id: 'x', length: 4 }],
+        selection: { displayAxes: ['x'], fixedIndices: [], x: 3, y: 1, width: 2, height: 1 },
+      },
+    ],
+  };
+  const messages = (await validateSemantics(catalog([c]), '/does-not-matter')).map(
+    (i) => i.message,
+  );
+  expect(messages).toContain('invalid one-dimensional series selection');
+  expect(messages).toContain('selection outside declared axes');
+});

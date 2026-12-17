@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/czi/cell-division-zstd",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Zeiss CZI / cell-division-zstd",
   "description": "Zeiss CZI (cell-division-zstd). Exercise the single file layout from zeiss-microscopy/OAD.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.czi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.czi"
     ]
   },
@@ -56,15 +58,63 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "aicspylibczi",
+        "version": "4.0.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 320
+            },
+            {
+              "id": "y",
+              "length": 320
+            },
+            {
+              "id": "channel",
+              "length": 2
+            },
+            {
+              "id": "time",
+              "length": 16
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 8
+              },
+              {
+                "axisId": "channel",
+                "index": 1
+              }
+            ],
+            "x": 126,
+            "y": 135,
+            "width": 5,
+            "height": 3
+          },
+          "values": [508, 687, 734, 690, 689, 589, 708, 673, 577, 704, 718, 646, 577, 658, 792]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +130,12 @@
       "discipline.microscopy",
       "format.czi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.czi"
     ],
-    "selectionReason": "Exercise cell-division-zstd in the zeiss-microscopy/OAD czi series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise cell-division-zstd in the zeiss-microscopy/OAD czi series. Compare a 5 × 3 window with aicspylibczi.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/czi/plate1-blue-a-02-scene-1-p2-e1-01-czi",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Zeiss CZI / Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
   "description": "Zeiss CZI (Plate1-Blue-A-02-Scene-1-P2-E1-01.czi). Exercise the single file layout from OME Bio-Formats sample images.",
   "domain": "scientific",
@@ -14,6 +14,8 @@
       "discipline.microscopy",
       "format.czi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.czi"
     ]
   },
@@ -57,15 +59,63 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "aicspylibczi",
+        "version": "4.0.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 672
+            },
+            {
+              "id": "y",
+              "length": 512
+            },
+            {
+              "id": "z",
+              "length": 21
+            },
+            {
+              "id": "channel",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 10
+              }
+            ],
+            "x": 266,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [210, 191, 193, 188, 193, 259, 165, 218, 227, 218, 186, 269, 227, 178, 229]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -82,10 +132,12 @@
       "discipline.microscopy",
       "format.czi",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.czi"
     ],
-    "selectionReason": "Exercise Plate1-Blue-A-02-Scene-1-P2-E1-01.czi in the OME Bio-Formats sample images czi series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise Plate1-Blue-A-02-Scene-1-P2-E1-01.czi in the OME Bio-Formats sample images czi series. Compare a 5 × 3 window with aicspylibczi.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

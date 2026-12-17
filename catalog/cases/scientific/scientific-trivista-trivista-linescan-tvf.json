@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/trivista/trivista-linescan-tvf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "TriVista spectroscopy and line scans / linescan.tvf",
   "description": "TriVista spectroscopy and line scans (trivista/linescan.tvf). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "trivista",
     "extensions": ["tvf"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"]
+    "features": [
+      "discipline.spectroscopy",
+      "format.trivista",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,49 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 97
+            },
+            {
+              "id": "x",
+              "length": 21
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavelength", "x"],
+            "fixedIndices": [],
+            "x": 36,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            441.0, 443.0, 392.0, 455.0, 440.0, 441.0, 453.0, 374.0, 451.0, 424.0, 423.0, 439.0,
+            392.0, 451.0, 454.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +111,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"],
-    "selectionReason": "Exercise trivista/linescan.tvf in the RosettaSciIO test data trivista series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.spectroscopy",
+      "format.trivista",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise trivista/linescan.tvf in the RosettaSciIO test data trivista series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

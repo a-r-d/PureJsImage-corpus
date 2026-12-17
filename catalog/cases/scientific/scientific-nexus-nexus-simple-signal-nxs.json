@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nexus/nexus-simple-signal-nxs",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NeXus NXdata / simple_signal.nxs",
   "description": "NeXus NXdata (nexus/simple_signal.nxs). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.nexus",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nexus"
     ]
   },
@@ -56,15 +58,64 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis3",
+              "length": 40
+            },
+            {
+              "id": "axis2",
+              "length": 40
+            },
+            {
+              "id": "axis1",
+              "length": 1
+            },
+            {
+              "id": "axis0",
+              "length": 15
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["axis3", "axis2"],
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 7
+              },
+              {
+                "axisId": "axis1",
+                "index": 0
+              }
+            ],
+            "x": 14,
+            "y": 15,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "/entry1/rocks",
+          "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +131,12 @@
       "discipline.microscopy",
       "format.nexus",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nexus"
     ],
-    "selectionReason": "Exercise nexus/simple_signal.nxs in the RosettaSciIO test data nexus series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise nexus/simple_signal.nxs in the RosettaSciIO test data nexus series. Compare a 5 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

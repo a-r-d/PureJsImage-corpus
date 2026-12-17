@@ -803,6 +803,7 @@
           "minItems": 1,
           "maxItems": 32
         },
+        "pixelRegistration": { "enum": ["pixel-is-point", "pixel-is-area"] },
         "pixelToWorld": {
           "type": "array",
           "items": {
@@ -841,7 +842,7 @@
                 "type": "string",
                 "minLength": 1
               },
-              "minItems": 2,
+              "minItems": 1,
               "maxItems": 2,
               "uniqueItems": true
             },
@@ -966,6 +967,7 @@
         }
       ],
       "dependentRequired": {
+        "pixelRegistration": ["pixelToWorld"],
         "noData": ["validMask"],
         "validMask": ["noData"]
       }

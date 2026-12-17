@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/gsf/float32-3x2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Gwyddion Simple Field float32",
   "description": "Gwyddion Simple Field float32, written by the transparent generator gsf.",
   "domain": "scientific",
@@ -11,6 +11,7 @@
     "mediaTypes": ["application/octet-stream"],
     "features": [
       "axes.xy",
+      "calibration.linear",
       "compression.none",
       "endian.little",
       "format.gsf",
@@ -19,6 +20,8 @@
       "image.color.gray",
       "image.sample.float",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.gsf"
     ]
   },
@@ -63,15 +66,50 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3,
+              "unit": "m",
+              "step": 1.0
+            },
+            {
+              "id": "y",
+              "length": 2,
+              "unit": "m",
+              "step": 1.0
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [0.0, 1.0, -1.0, 3.5, -2.25, 42.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -85,6 +123,7 @@
   "coverage": {
     "features": [
       "axes.xy",
+      "calibration.linear",
       "compression.none",
       "endian.little",
       "format.gsf",
@@ -93,9 +132,11 @@
       "image.color.gray",
       "image.sample.float",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.gsf"
     ],
-    "selectionReason": "Provides a small independently written gsf case for gsf.",
+    "selectionReason": "Provides a small independently written gsf case for gsf. Compare a 3 × 2 window with numpy.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

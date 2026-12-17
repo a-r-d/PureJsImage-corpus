@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/igor-binary-wave/ibw-1-ibw",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Igor Binary Wave v5 / ibw-1.ibw",
   "description": "Igor Binary Wave v5 (ibw-1.ibw). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ]
   },
@@ -56,15 +58,60 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 512
+            },
+            {
+              "id": "y",
+              "length": 512
+            },
+            {
+              "id": "dim2",
+              "length": 4
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "dim2",
+                "index": 2
+              }
+            ],
+            "x": 202,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            47.92991638183594, 48.32503890991211, 48.698699951171875, 48.55980682373047,
+            48.305274963378906, 48.36666488647461, 48.13329315185547, 48.202857971191406,
+            48.5896110534668, 48.612701416015625, 47.159584045410156, 47.194175720214844,
+            47.42261505126953, 47.58903884887695, 47.92669677734375
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +127,12 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ],
-    "selectionReason": "Exercise ibw-1.ibw in the ContactEngineering/SurfaceTopography igor-binary-wave series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise ibw-1.ibw in the ContactEngineering/SurfaceTopography igor-binary-wave series. Compare a 5 × 3 window with igor2.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

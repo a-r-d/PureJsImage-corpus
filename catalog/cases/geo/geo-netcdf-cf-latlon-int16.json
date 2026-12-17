@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf/cf-latlon-int16",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "CF 1.8 latitude-longitude grid",
   "description": "CF 1.8 latitude-longitude grid, written by the transparent generator cf-netcdf.",
   "domain": "geo",
@@ -15,12 +15,15 @@
       "endian.big",
       "format.netcdf-cf",
       "frames.single",
+      "geo.affine",
       "geo.crs",
       "image.bit-depth.16",
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
       "metadata.cf-1.8",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.netcdf-cf"
     ]
   },
@@ -65,15 +68,49 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "dataset": "elevation",
+          "values": [1, 2, 3, 4, -9999, 6],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.5, 0, -119.75, 0, -0.5, 44.75]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -91,15 +128,18 @@
       "endian.big",
       "format.netcdf-cf",
       "frames.single",
+      "geo.affine",
       "geo.crs",
       "image.bit-depth.16",
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
       "metadata.cf-1.8",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.netcdf-cf"
     ],
-    "selectionReason": "Provides a small independently written netcdf-cf case for netcdf-cf.",
+    "selectionReason": "Provides a small independently written netcdf-cf case for netcdf-cf. Compare a 3 × 2 window with netCDF4.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/jobin-yvon/jobinyvon-jobinyvon-test-spec-3s-abs-cm-1-xml",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "HORIBA Jobin Yvon Raman XML spectra and maps / jobinyvon_test_spec_3s_abs-cm-1.xml",
   "description": "HORIBA Jobin Yvon Raman XML spectra and maps (jobinyvon/jobinyvon_test_spec_3s_abs-cm-1.xml). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "jobin-yvon",
     "extensions": ["xml"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.spectroscopy", "format.jobin-yvon", "layout.single-file"]
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,45 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavenumber",
+              "length": 34
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavenumber"],
+            "fixedIndices": [],
+            "x": 6,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            99.6667, 91.3333, 120.333, 99.3333, 93.0, 95.0, 96.6667, 87.3333, 89.6667, 91.6667,
+            94.6667, 89.3333, 93.3333, 88.6667, 92.0, 87.6667, 88.3333
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +107,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.spectroscopy", "format.jobin-yvon", "layout.single-file"],
-    "selectionReason": "Exercise jobinyvon/jobinyvon_test_spec_3s_abs-cm-1.xml in the RosettaSciIO test data jobin-yvon series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise jobinyvon/jobinyvon_test_spec_3s_abs-cm-1.xml in the RosettaSciIO test data jobin-yvon series. Compare 17 samples with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

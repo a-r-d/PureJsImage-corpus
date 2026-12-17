@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/igor-binary-wave/sample-0-ibw",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Igor Binary Wave v5 / sample_0.ibw",
   "description": "Igor Binary Wave v5 (sample_0.ibw). Exercise the single file layout from AFM-SPM/AFMReader.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ]
   },
@@ -56,15 +58,60 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 512
+            },
+            {
+              "id": "y",
+              "length": 512
+            },
+            {
+              "id": "dim2",
+              "length": 8
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "dim2",
+                "index": 4
+              }
+            ],
+            "x": 202,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -0.56671142578125, -0.30181884765625, 0.5499267578125, 0.08575439453125,
+            -0.552978515625, -0.0848388671875, -0.2618408203125, 0.263671875, 0.2752685546875,
+            -0.02593994140625, -0.09674072265625, -0.00946044921875, -0.3387451171875,
+            0.103759765625, 0.010986328125
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +127,12 @@
       "discipline.surfaces",
       "format.igor-binary-wave",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.igor-binary-wave"
     ],
-    "selectionReason": "Exercise sample_0.ibw in the AFM-SPM/AFMReader igor-binary-wave series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise sample_0.ibw in the AFM-SPM/AFMReader igor-binary-wave series. Compare a 5 × 3 window with igor2.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/mdt/mdt-1-mdt",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NT-MDT scanning probe data / mdt-1.mdt",
   "description": "NT-MDT scanning probe data (mdt-1.mdt). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "mdt",
     "extensions": ["mdt"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.mdt", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.mdt",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit µm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 64
+            },
+            {
+              "id": "y",
+              "length": 32
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 23,
+            "y": 12,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -0.006400000125169754, -0.004550000097602606, -0.0027000000700354576,
+            -0.0008500000424683094, 0.0009999999850988388, 0.07525000109151006, 0.07710000111907721,
+            0.07895000114664436, 0.0808000011742115, 0.08265000120177865, -0.04315000067278743,
+            -0.04130000064522028, -0.03945000061765313, -0.03760000059008598, -0.035750000562518834
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.mdt", "layout.single-file"],
-    "selectionReason": "Exercise mdt-1.mdt in the ContactEngineering/SurfaceTopography mdt series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.mdt",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise mdt-1.mdt in the ContactEngineering/SurfaceTopography mdt series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

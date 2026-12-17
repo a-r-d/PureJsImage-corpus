@@ -55,6 +55,7 @@ jobs:
           npm run report:purejsimage --
           --library .ci/purejsimage
           --collection purejsimage-0-17-smoke
+          --check-smoke-baseline
           --offline
           --output "${RUNNER_TEMP}/purejsimage-smoke"
       - name: Upload JSON and Markdown reports

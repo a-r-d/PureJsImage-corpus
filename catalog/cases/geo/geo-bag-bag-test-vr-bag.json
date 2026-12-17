@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/bag/bag-test-vr-bag",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Bathymetric Attributed Grid depths and uncertainty / test_vr.bag",
   "description": "Bathymetric Attributed Grid depths and uncertainty (bag/test_vr.bag). Compare float32 samples in a 5 × 3 selection from x=6, y=4.",
   "domain": "geo",
@@ -116,7 +116,8 @@
             true
           ],
           "noData": 1000000.0,
-          "pixelToWorld": [30.0, 0.0, 85.0, 0.0, -32.0, 500112.0]
+          "pixelToWorld": [30.0, 0.0, 100.0, 0.0, -32.0, 500096.0],
+          "pixelRegistration": "pixel-is-point"
         }
       ]
     },

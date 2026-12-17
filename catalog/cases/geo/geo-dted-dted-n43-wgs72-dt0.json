@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/dted/dted-n43-wgs72-dt0",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Digital Terrain Elevation Data profiles / n43_wgs72.dt0",
   "description": "Digital Terrain Elevation Data profiles (dted/n43_wgs72.dt0). Compare int16 samples in a 5 × 3 selection from x=121, y=121.",
   "domain": "geo",
@@ -115,9 +115,9 @@
           ],
           "noData": -32767.0,
           "pixelToWorld": [
-            0.008333333333333333, 0.0, -80.00416666666666, 0.0, -0.008333333333333333,
-            44.00416666666666
-          ]
+            0.008333333333333333, 0.0, -80.0, 0.0, -0.008333333333333333, 43.99999999999999
+          ],
+          "pixelRegistration": "pixel-is-point"
         }
       ]
     },

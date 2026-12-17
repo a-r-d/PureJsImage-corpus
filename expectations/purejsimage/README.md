@@ -9,9 +9,36 @@ record the Git state and fingerprint the exact built `dist/` tree; they are obse
 accepted baselines. Promote a reviewed result here only when its build identity and expectations
 are intentional.
 
-The [c155168 observation](c155168.json) records an offline run of the full
-catalog with four workers. It is a measured comparison, with no exemptions for
-known failures. The [scientific report](../../docs/SCIENTIFIC.md) documents the
-inputs and limits. To reproduce the compact file, run the harness with
-`--output .cache/pinned` and copy `.cache/pinned.summary.json` here after review.
-Expect new timestamps and runtime measurements.
+## Full compatibility runs
+
+The [numerical run](c155168-numerical.json) and [earlier observation](c155168.json)
+use the same PureJsImage revision and distribution. The second run adds 293
+numerical comparisons and corrects the earlier point-grid convention.
+Both snapshots preserve every failure. Check the case revision when comparing
+them. The [scientific report](../../docs/SCIENTIFIC.md) documents the inputs,
+changes and limits. For a new observation, run the harness with
+`--output .cache/pinned` and review `.cache/pinned.summary.json`. Expect new
+timestamps and runtime measurements.
+
+## Pinned package smoke test
+
+The [0.17.0 baseline](0.17-smoke.json) covers all 45 cases in the original
+offline collection. Each successful decode has its full output digest.
+Expected rejections record the error code. Three ENVI files pass their
+sample comparisons but fail the affine check. For a map reference of
+(−120, 45) with 0.01 degree pixels, Rasterio gives that position as the
+corner and the package reports (−120.005, 45.005). Keep the raw failure in
+the reports until the convention is resolved.
+
+Run this command against an unpacked `purejsimage@0.17.0` package to reproduce
+the CI check.
+
+```sh
+npm run report:purejsimage -- --library .ci/purejsimage --offline --collection purejsimage-0-17-smoke --check-smoke-baseline
+```
+
+The opt-in check compares the exact build digest, case list, verdicts,
+decoded output hashes or rejection codes and discrepancy messages. A changed
+transform, additional failure or unexpected pass fails this check. Without the
+flag the same three failures produce a nonzero exit code. No full-catalog
+verdict uses the smoke baseline.

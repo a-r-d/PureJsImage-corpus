@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/asdf/observations-asdf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "ASDF / observations.asdf",
   "description": "ASDF (observations.asdf). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.astronomy",
       "format.asdf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.asdf"
     ]
   },
@@ -56,15 +58,47 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "asdf",
+        "version": "6.0.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "dataset": "image",
+          "values": [-32768, -1, 0, 1, 42, 32767]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +114,12 @@
       "discipline.astronomy",
       "format.asdf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.asdf"
     ],
-    "selectionReason": "Exercise observations.asdf in the a-r-d/PureJsImage asdf series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise observations.asdf in the a-r-d/PureJsImage asdf series. Compare a 3 × 2 window with asdf.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf-4/netcdf-cf-dimsindiff-4326-nc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "netcdf-4 / cf_dimsindiff_4326.nc",
   "description": "netcdf-4 (netcdf/cf_dimsindiff_4326.nc). Exercise the single file layout from OSGeo/gdal.",
   "domain": "geo",
@@ -9,7 +9,13 @@
     "family": "netcdf-4",
     "extensions": ["nc"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.geo", "format.netcdf-4", "layout.single-file"]
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,50 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 11
+            },
+            {
+              "id": "y",
+              "length": 15
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 2,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "/data/temp",
+          "values": [
+            330.0, 331.0, 332.0, 333.0, 334.0, 341.0, 342.0, 343.0, 344.0, 345.0, 352.0, 353.0,
+            354.0, 355.0, 356.0
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +112,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.geo", "format.netcdf-4", "layout.single-file"],
-    "selectionReason": "Exercise netcdf/cf_dimsindiff_4326.nc in the OSGeo/gdal netcdf-4 series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise netcdf/cf_dimsindiff_4326.nc in the OSGeo/gdal netcdf-4 series. Compare a 5 × 3 window with netCDF4.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

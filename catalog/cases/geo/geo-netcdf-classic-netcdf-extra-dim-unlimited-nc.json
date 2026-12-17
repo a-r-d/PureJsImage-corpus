@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf-classic/netcdf-extra-dim-unlimited-nc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "netcdf-classic / extra_dim_unlimited.nc",
   "description": "netcdf-classic (netcdf/extra_dim_unlimited.nc). Exercise the single file layout from OSGeo/gdal.",
   "domain": "geo",
@@ -9,7 +9,13 @@
     "family": "netcdf-classic",
     "extensions": ["nc"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"]
+    "features": [
+      "discipline.geo",
+      "format.netcdf-classic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,60 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 3
+            },
+            {
+              "id": "time",
+              "length": 2
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "dataset": "pr",
+          "values": [
+            1.0000000200408773e20, 1.0000000200408773e20, 1.0000000200408773e20,
+            1.0000000200408773e20, 1.0000000200408773e20, 1.0000000200408773e20,
+            1.0000000200408773e20, 1.0000000200408773e20, 1.0000000200408773e20
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +122,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"],
-    "selectionReason": "Exercise netcdf/extra_dim_unlimited.nc in the OSGeo/gdal netcdf-classic series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.geo",
+      "format.netcdf-classic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise netcdf/extra_dim_unlimited.nc in the OSGeo/gdal netcdf-classic series. Compare a 3 × 3 window with netCDF4.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

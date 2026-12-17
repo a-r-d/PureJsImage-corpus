@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nexus/nexus-nxdata-tagged-as-string-nxs",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NeXus NXdata / nxdata_tagged_as_string.nxs",
   "description": "NeXus NXdata (nexus/nxdata_tagged_as_string.nxs). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.nexus",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nexus"
     ]
   },
@@ -56,15 +58,47 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 3
+            },
+            {
+              "id": "axis0",
+              "length": 2
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "dataset": "/entry1/dummy_byte",
+          "values": [0, 1, 2, 3, 4, 5]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +114,12 @@
       "discipline.microscopy",
       "format.nexus",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nexus"
     ],
-    "selectionReason": "Exercise nexus/nxdata_tagged_as_string.nxs in the RosettaSciIO test data nexus series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise nexus/nxdata_tagged_as_string.nxs in the RosettaSciIO test data nexus series. Compare a 3 × 2 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

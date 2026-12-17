@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/tvips/tvips-test-tvips-2345-000-tvips",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "TVIPS electron microscopy frame sequences / test_tvips_2345_000.tvips",
   "description": "TVIPS electron microscopy frame sequences (tvips/test_tvips_2345_000.tvips). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "tvips",
     "extensions": ["tvips"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.microscopy", "format.tvips", "layout.single-file"]
+    "features": [
+      "discipline.microscopy",
+      "format.tvips",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,55 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "dx",
+              "length": 5
+            },
+            {
+              "id": "dy",
+              "length": 4
+            },
+            {
+              "id": "time",
+              "length": 6
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["dx", "dy"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 3
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +117,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.microscopy", "format.tvips", "layout.single-file"],
-    "selectionReason": "Exercise tvips/test_tvips_2345_000.tvips in the RosettaSciIO test data tvips series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.microscopy",
+      "format.tvips",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise tvips/test_tvips_2345_000.tvips in the RosettaSciIO test data tvips series. Compare a 5 × 3 window with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

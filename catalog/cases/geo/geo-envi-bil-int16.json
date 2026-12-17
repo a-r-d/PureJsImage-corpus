@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/envi/bil-int16",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Geo-ENVI BIL companion pair",
   "description": "Geo-ENVI BIL companion pair, written by the transparent generator envi.",
   "domain": "geo",
@@ -16,12 +16,15 @@
       "endian.little",
       "format.geo-envi",
       "frames.single",
+      "geo.affine",
       "geo.crs",
       "image.bit-depth.16",
       "image.color.multiband",
       "image.sample.signed",
       "interleave.bil",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.geo-envi"
     ]
   },
@@ -76,15 +79,56 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            },
+            {
+              "id": "channel",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [101, 102, 103, 104, 105, 106],
+          "pixelToWorld": [0.01, -0.0, -120.0, -0.0, -0.01, 45.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -103,15 +147,18 @@
       "endian.little",
       "format.geo-envi",
       "frames.single",
+      "geo.affine",
       "geo.crs",
       "image.bit-depth.16",
       "image.color.multiband",
       "image.sample.signed",
       "interleave.bil",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.geo-envi"
     ],
-    "selectionReason": "Provides a small independently written geo-envi case for geo-envi.",
+    "selectionReason": "Provides a small independently written geo-envi case for geo-envi. Compare a 3 × 2 window with rasterio.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

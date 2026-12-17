@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/gwy/gwy-2-gwy",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Gwyddion GWY / gwy-2.gwy",
   "description": "Gwyddion GWY (gwy-2.gwy). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.gwy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.gwy"
     ]
   },
@@ -56,15 +58,53 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit m."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1000
+            },
+            {
+              "id": "y",
+              "length": 1000
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 398,
+            "y": 427,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            2.585423888867844e-10, 2.287105747844631e-10, 1.8893482264803474e-10,
+            1.9887876068214183e-10, 6.960756623874964e-11, 2.287105747844631e-10,
+            3.380938931596411e-10, 3.28149955125534e-10, 2.8837420298910565e-10,
+            1.7899088461392765e-10, 2.585423888867844e-10, 3.9775752136428366e-10,
+            4.2758933546660494e-10, 3.9775752136428366e-10, 3.1820601709142693e-10
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +120,12 @@
       "discipline.surfaces",
       "format.gwy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.gwy"
     ],
-    "selectionReason": "Exercise gwy-2.gwy in the ContactEngineering/SurfaceTopography gwy series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise gwy-2.gwy in the ContactEngineering/SurfaceTopography gwy series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

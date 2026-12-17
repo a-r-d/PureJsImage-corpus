@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/hspy/hspy-none-metadata-hdf5",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "HyperSpy HSpy / none_metadata.hdf5",
   "description": "HyperSpy HSpy (hspy/none_metadata.hdf5). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.hspy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.hspy"
     ]
   },
@@ -56,15 +58,43 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis0",
+              "length": 1
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["axis0"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "dataset": "__unnamed__",
+          "values": [0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +110,12 @@
       "discipline.microscopy",
       "format.hspy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.hspy"
     ],
-    "selectionReason": "Exercise hspy/none_metadata.hdf5 in the RosettaSciIO test data hspy series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise hspy/none_metadata.hdf5 in the RosettaSciIO test data hspy series. Compare 1 samples with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

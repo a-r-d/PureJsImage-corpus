@@ -80,11 +80,12 @@ export type Region = {
   timeWindow?: { fromUs: number; toUs: number };
   dataset?: string;
   axes?: Array<{ id: string; length: number; unit?: string; origin?: number; step?: number }>;
+  pixelRegistration?: 'pixel-is-point' | 'pixel-is-area';
   pixelToWorld?: number[];
   noData?: number | null;
   validMask?: boolean[];
   selection: {
-    displayAxes: [string, string];
+    displayAxes: [string] | [string, string];
     fixedIndices: Array<{ axisId: string; index: number }>;
     x: number;
     y: number;

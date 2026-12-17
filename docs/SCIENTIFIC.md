@@ -1,7 +1,7 @@
 # Scientific coverage and next measurements
 
 The catalog has 604 scientific and geospatial datasets in 166 format families.
-Start with the 33 offline cases in `numeric-smoke`. For real acquisitions, pick a
+Each has independent numerical evidence. Start with the 58 offline cases in `numeric-smoke`. For real acquisitions, pick a
 discipline from the [collection list](../README.md#scientific-collections).
 Review [privacy and rights](LICENSING.md) before downloading medical or slide
 collections. The [preservation plan](PRESERVATION.md) prioritizes rare examples.
@@ -16,9 +16,9 @@ collections. The [preservation plan](PRESERVATION.md) prioritizes rare examples.
 | Scientific and geospatial families | 34 | 166 |
 | Sources | 37 | 91 |
 | Scientific registry IDs with a case tag | 30 | 105 |
-| Single-oracle cases | 0 | 311 |
-| Generator-reviewed only | 51 | 51 |
-| Uncertified | 66 | 320 |
+| Single-oracle cases | 0 | 604 |
+| Generator-reviewed only | 51 | 26 |
+| Uncertified | 66 | 52 |
 | Unique fixture bytes in Git | 2,901,484 | 2,918,839 |
 | Unique external download bytes | 40,236,416 | 9,477,989,176 |
 | Unique external bytes after extraction | 40,236,416 | 9,674,978,030 |
@@ -32,12 +32,28 @@ numerical gaps by family. Storage counts each SHA-256 once per category.
 The 17,355 added Git fixture bytes are deterministic CC0 examples. The other
 532 new cases use external data. No new third-party file is stored in Git.
 
-The [oracle instructions](ORACLES.md) separate 236 local replays from 75
-published-reference cases. Across 106 families there are 324 selections,
-including 61 with linear calibration, 69 affine transforms, 30 validity masks
-and five spectral reductions. Nine masks contain invalid pixels. The local
-script and the compatibility worker check different things. The former
-recreates the independent expectation. The latter measures a consumer against it.
+The [oracle instructions](ORACLES.md) separate 529 locally replayed cases from
+75 published-reference cases. Across 166 families there are 617 selections,
+including 52 one-dimensional series, 97 selections with linear calibration,
+86 affine transforms, 33 validity masks and five spectral reductions. Ten masks
+contain invalid pixels. The local script recreates the independent expectation.
+The compatibility worker measures a consumer against it.
+
+### Closing the numerical backlog
+
+The second pass added measurements to all 293 remaining research cases across
+88 families. Of these, 268 previously lacked evidence and 25 had generator
+review alone. All 293 retain their full-decode requirement. The 78 cases
+outside these scientific and geo domains keep their prior contracts.
+No fixtures, external downloads or families were added in this pass.
+
+The new recipes include CZI scenes, ND2 positions, OME-TIFF stacks, Phenom
+spectra, surface heights, GRIB grids, raw NetCDF fields and time-varying
+MINC data. Each selection records its exact extent and axis choices. Nineteen
+of the 293 have only one distinct scalar in the selection. A constant array
+can still expose signedness or fill handling errors, but it cannot expose a
+permutation of identical samples. Ten earlier point grids also have revised
+origins from Rasterio's sample centers.
 
 ## Source selection
 
@@ -84,7 +100,7 @@ document metadata.
 
 ## Pinned compatibility results
 
-[The machine-readable observation](../expectations/purejsimage/c155168.json)
+[The machine-readable observation](../expectations/purejsimage/c155168-numerical.json)
 records the clean [PureJsImage main revision](https://github.com/a-r-d/PureJsImage/commit/c155168a0dd82e3e5ed0d14ee1d215b45450a589),
 the complete build hash, worker RSS, elapsed times, operations, error codes and
 actual reader IDs on success. The run used Node 26.15.0 on Linux x64, four
@@ -93,19 +109,31 @@ input. The rows below overlap.
 
 | Selection | Cases | Pass | Failed contract | Unsupported |
 | --- | ---: | ---: | ---: | ---: |
-| All | 682 | 437 | 48 | 197 |
-| Scientific and geospatial | 604 | 361 | 46 | 197 |
-| Independent comparisons | 311 | 226 | 18 | 67 |
-| Local oracle replay cases | 236 | 151 | 18 | 67 |
+| All | 682 | 421 | 64 | 197 |
+| Scientific and geospatial | 604 | 345 | 62 | 197 |
+| New numerical comparisons | 293 | 118 | 45 | 130 |
+| Local oracle replay cases | 529 | 270 | 62 | 197 |
 | Published references | 75 | 75 | 0 | 0 |
-| Structural and rejection contracts | 371 | 211 | 30 | 130 |
+| One-dimensional series | 52 | 9 | 16 | 27 |
+| Structural and rejection contracts | 78 | 76 | 2 | 0 |
 
-100 distinct scientific reader IDs passed at least one case. The remaining
-five registrations cover PNG, JPEG, WebP, BMP and JP2, which used the ordinary
-codec adapter. A structural pass can include a generic container opening an
-untagged dataset. Check the actual implementation in the observation. A failed
-contract may reflect an unsupported variant, an ambiguous convention, the
-harness, or incorrect samples. There are no global failure exemptions.
+Compared with the [earlier run](../expectations/purejsimage/c155168.json)
+of the same build, 18 prior passes now fail. Thirteen DigitalMicrograph files
+expose a thumbnail without the requested scientific image. Three ENVI layouts
+differ by half a pixel from Rasterio. Two BLO diffraction arrays differ in
+row order. For `scientific/blockfile/blockfile-test2-blo`, RosettaSciIO gives
+25 at (0, 0) with scan X and Y both 1. The reader returns 21. Check detector
+orientation before treating this as corruption.
+
+Two prior failures now pass. Point registration resolves the GeoTIFF origin
+and the harness now exercises HyperSpy's series reader when it accepts any
+axis. The library revision is unchanged. In the new batch, 195 cases carry a
+reader tag, with 113 passes, 30 failed contracts and 52 unsupported cases.
+Across the whole catalog, 99 distinct scientific reader IDs passed at least
+one case. BLO has no passing case. PNG, JPEG, WebP, BMP and JP2 ran through
+the ordinary codec adapter. A failed contract can reflect an unsupported
+variant, a convention, the harness or incorrect samples. All verdicts are
+included in the table.
 
 For reproduction, build a clean checkout of the cited revision with its locked
 dependencies and `npm run build`. From this repository run the commands below.
@@ -123,17 +151,17 @@ npm run report:purejsimage -- --library ../PureJsImage --offline --jobs 4 --outp
 
 ## Large-file and browser checks
 
-All 15 cases in `large-range` passed. The 14 independently measured cases
+All 15 cases in `large-range` passed. These independently measured cases
 are also in `science-benchmarks`. The [Hamamatsu slide](https://openslide.cs.cmu.edu/download/openslide-testdata/Hamamatsu/)
 has 6,901,027,524 input bytes and 188,160 × 101,376 pixels. A full RGB8
 plane would require 57,224,724,480 bytes. The worker read three pixels at
-(3841, 101370) with a 512 MiB V8 old-space limit and 124,448 KiB peak
+(3841, 101370) with a 512 MiB V8 old-space limit and 122,912 KiB peak
 process RSS. It matched OpenSlide within two code values per JPEG channel.
 This demonstrates a bounded crop. The run did not decode a full slide or
 constrain total system RAM.
 
-The slowest end-to-end cases included that slide at 21,485 ms and the
-50 × 50 Bruker BCF v2 map at 4,095 ms. Times include local hash checks,
+The slowest end-to-end cases included that slide at 21,280 ms and the
+50 × 50 Bruker BCF v2 map at 4,390 ms. Times include local hash checks,
 layout copies, worker startup and contention. Worker RSS excludes the
 parent's staging costs. Profile staging separately from per-reader CPU and
 memory before treating these observations as performance regressions.
@@ -157,22 +185,24 @@ cross-origin remote servers and other engines require separate runs.
 1. **Resolve numerical differences.** In the Renishaw StreamLine WDF, the
    5 × 3 selection at (16, 19), shift 197 starts at 583.4625854492188 in
    RosettaSciIO and 1606.1759033203125 in the consumer. Verify scan order with
-   a second reader or vendor export. Check pixel corners and centers on five
-   ENVI rasters and the point-registered GeoTIFF. Investigate the missing DM3
+   a second reader or vendor export. Check the BLO row direction and the
+   ENVI pixel convention on the eight rasters with affine differences. Investigate the missing DM3
    Z calibration, integer ASCII grid promotion and FITS BLANK handling. Record
    separate raw and physical profiles when their units or types differ.
 2. **Separate recognition from interpretation.** Fourteen Delmic files hit
-   HDF5 dataspace errors. Five historical HyperSpy cases failed format
-   recognition with the named reader. Review NCEM groups and OME-Zarr store
+   HDF5 dataspace errors. Four HyperSpy contracts failed and another
+   case was unsupported. Separate scientific images from previews in DM3
+   and DM4. Review NCEM groups and OME-Zarr store
    versions before claiming container support. The unsupported set includes
    12 GRIB2 cases and nine each in Jobin Yvon, SEMPER, TriVista and WDF.
    Keep the two negative geo recognition failures and the BCF frame-limit
    failure visible. Add bounded band or spectral checks before raising limits.
-3. **Close the evidence gap.** Of the 604 research cases, 268 are uncertified
-   and 25 have generator review only. Prioritize CZI scenes, ND2, OME-TIFF,
-   OME-Zarr, NetCDF and rare metrology sources. Add a second oracle for
+3. **Deepen the evidence.** Add second implementations for point and area
    transforms, masks, quantitative microscopy and patient-space ordering.
-   Preserve signed and unsigned 64-bit values as canonical digests.
+   Prioritize nonconstant acquisitions for the flat selections, additional
+   time and focal planes, cropped reads at tile seams and independent
+   reproduction of the 75 published-reference cases. Keep raw and calibrated
+   values separate and preserve wide integers as canonical digests.
 4. **Recover missing acquisitions.** The [ITK testing store](https://github.com/InsightSoftwareConsortium/ITKTestingData)
    needs a mapping from content links to the tests that name each dataset.
    [EMPIAR-10973](https://www.ebi.ac.uk/empiar/EMPIAR-10973/) could not be

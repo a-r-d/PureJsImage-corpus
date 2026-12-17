@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/npy/int16-2x3",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NPY version 1 int16 array",
   "description": "NPY version 1 int16 array, written by the transparent generator npy.",
   "domain": "scientific",
@@ -19,6 +19,8 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.npy"
     ]
   },
@@ -63,15 +65,46 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 3
+            },
+            {
+              "id": "axis0",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [0, 1, -1, 32767, -32768, 42]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -93,9 +126,11 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.npy"
     ],
-    "selectionReason": "Provides a small independently written npy case for npy.",
+    "selectionReason": "Provides a small independently written npy case for npy. Compare a 3 × 2 window with numpy.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

@@ -245,6 +245,7 @@ export function buildCoverage(catalog: Catalog): Record<string, unknown> {
       cases: verified.length,
       families: measured.size,
       regions: regions.length,
+      series: regions.filter((r) => r.selection.displayAxes.length === 1).length,
       calibrated: regions.filter((r) => r.axes?.some((a) => a.step !== undefined)).length,
       transforms: regions.filter((r) => r.pixelToWorld).length,
       masks: regions.filter((r) => r.validMask).length,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/cbf/uint8-3x2",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "CBF uncompressed uint8 array",
   "description": "CBF uncompressed uint8 array, written by the transparent generator cbf.",
   "domain": "scientific",
@@ -19,6 +19,8 @@
       "image.color.gray",
       "image.sample.unsigned",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.cbf"
     ]
   },
@@ -63,15 +65,46 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [0, 1, 2, 3, 4, 5]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -93,9 +126,11 @@
       "image.color.gray",
       "image.sample.unsigned",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.cbf"
     ],
-    "selectionReason": "Provides a small independently written cbf case for cbf.",
+    "selectionReason": "Provides a small independently written cbf case for cbf. Compare a 3 × 2 window with numpy.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/grib2/grib-gfs-t06z-pgrb2-1p0-grib2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "GRIB2 / gfs.t06z.pgrb2.1p0.grib2",
   "description": "GRIB2 (grib/gfs.t06z.pgrb2.1p0.grib2). Exercise the single file layout from OSGeo/gdal.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ]
   },
@@ -56,15 +58,50 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "longitude",
+              "length": 36
+            },
+            {
+              "id": "latitude",
+              "length": 18
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "x": 12,
+            "y": 6,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            101584.734375, 101790.3359375, 101646.1328125, 102086.734375, 102201.53125,
+            101064.53125, 101176.3359375, 101397.734375, 101356.1328125, 101294.3359375,
+            100894.734375, 100959.734375, 100684.734375, 100857.3359375, 100909.1328125
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +117,12 @@
       "discipline.weather",
       "format.grib2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.grib2"
     ],
-    "selectionReason": "Exercise grib/gfs.t06z.pgrb2.1p0.grib2 in the OSGeo/gdal grib2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise grib/gfs.t06z.pgrb2.1p0.grib2 in the OSGeo/gdal grib2 series. Compare a 5 × 3 window with eccodes.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

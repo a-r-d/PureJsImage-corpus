@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/geotiff/cint16-tif",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "geotiff / cint16.tif",
   "description": "geotiff (cint16.tif). Exercise the single file layout from OSGeo/gdal.",
   "domain": "geo",
@@ -9,7 +9,14 @@
     "family": "geotiff",
     "extensions": ["tif"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.geo", "format.geotiff", "layout.single-file"]
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +58,51 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            140.0, 0.0, 123.0, 0.0, 107.0, 0.0, 115.0, 0.0, 132.0, 0.0, 115.0, 0.0, 132.0, 0.0,
+            132.0, 0.0, 123.0, 0.0, 123.0, 0.0, 123.0, 0.0, 107.0, 0.0, 132.0, 0.0, 107.0, 0.0,
+            115.0, 0.0
+          ],
+          "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3751320.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,16 @@
     }
   },
   "coverage": {
-    "features": ["discipline.geo", "format.geotiff", "layout.single-file"],
-    "selectionReason": "Exercise cint16.tif in the OSGeo/gdal geotiff series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise cint16.tif in the OSGeo/gdal geotiff series. Compare a 5 × 3 window with rasterio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

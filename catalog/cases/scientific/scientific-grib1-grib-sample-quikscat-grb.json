@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/grib1/grib-sample-quikscat-grb",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "GRIB edition 1 meteorological grids / Sample_QuikSCAT.grb",
   "description": "GRIB edition 1 meteorological grids (grib/Sample_QuikSCAT.grb). Exercise the single file layout from OSGeo/gdal.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "grib1",
     "extensions": ["grb"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.weather", "format.grib1", "layout.single-file"]
+    "features": [
+      "discipline.weather",
+      "format.grib1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,46 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "longitude",
+              "length": 66
+            },
+            {
+              "id": "latitude",
+              "length": 74
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "x": 24,
+            "y": 30,
+            "width": 5,
+            "height": 3
+          },
+          "values": [9999.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +108,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.weather", "format.grib1", "layout.single-file"],
-    "selectionReason": "Exercise grib/Sample_QuikSCAT.grb in the OSGeo/gdal grib1 series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.weather",
+      "format.grib1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise grib/Sample_QuikSCAT.grb in the OSGeo/gdal grib1 series. Compare a 5 × 3 window with eccodes.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

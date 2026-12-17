@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/mirax/scan-mrxs",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "MIRAX MRXS / scan.mrxs",
   "description": "MIRAX MRXS (scan.mrxs). Exercise the directory tree layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -14,6 +14,8 @@
       "discipline.microscopy",
       "format.mirax",
       "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.mirax"
     ]
   },
@@ -94,15 +96,52 @@
     ]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "openslide-python",
+        "version": "1.4.7",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 44
+            },
+            {
+              "id": "y",
+              "length": 8
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 15,
+            "y": 2,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            180, 180, 180, 255, 180, 180, 180, 255, 180, 180, 180, 255, 180, 180, 180, 255, 180,
+            180, 180, 255, 180, 180, 180, 255, 180, 180, 180, 255, 180, 180, 180, 255, 180, 180,
+            180, 255, 180, 180, 180, 255, 180, 180, 180, 255, 180, 180, 180, 255, 180, 180, 180,
+            255, 180, 180, 180, 255, 180, 180, 180, 255
+          ],
+          "tolerance": 2
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -119,10 +158,12 @@
       "discipline.microscopy",
       "format.mirax",
       "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.mirax"
     ],
-    "selectionReason": "Exercise scan.mrxs in the a-r-d/PureJsImage mirax series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise scan.mrxs in the a-r-d/PureJsImage mirax series. Compare a 5 × 3 window with openslide-python.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

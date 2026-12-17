@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/dm3/digitalmicrograph-1d-test-eds-spectrum-dm3",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Gatan DigitalMicrograph / test-EDS_spectrum.dm3",
   "description": "Gatan DigitalMicrograph (digitalmicrograph/1D/test-EDS_spectrum.dm3). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["dm3"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.dm3",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-micrograph"
     ]
   },
@@ -56,15 +59,48 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 4096,
+              "unit": "keV",
+              "step": 0.004999999888241291,
+              "origin": -0.47799998168647306
+            }
+          ],
+          "sampleType": "uint32",
+          "selection": {
+            "displayAxes": ["x"],
+            "fixedIndices": [],
+            "x": 88,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "dataset": "image-1",
+          "values": [
+            165, 242, 278, 368, 503, 726, 1631, 3108, 3525, 2646, 1281, 597, 395, 323, 241, 171, 122
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +113,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.dm3",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.digital-micrograph"
     ],
-    "selectionReason": "Exercise digitalmicrograph/1D/test-EDS_spectrum.dm3 in the RosettaSciIO test data dm3 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise digitalmicrograph/1D/test-EDS_spectrum.dm3 in the RosettaSciIO test data dm3 series. Compare 17 samples with rosettasciio.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/lif/pr2729-frameordercombinedscantypes-lif",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Leica LIF / PR2729_frameOrderCombinedScanTypes.lif",
   "description": "Leica LIF (PR2729_frameOrderCombinedScanTypes.lif). Exercise the single file layout from OME Bio-Formats sample images.",
   "domain": "scientific",
@@ -10,9 +10,12 @@
     "extensions": ["lif"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.lif",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.lif"
     ]
   },
@@ -56,15 +59,92 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 64,
+              "unit": "m",
+              "step": 3.968253968253968e-6,
+              "origin": 0.0
+            },
+            {
+              "id": "y",
+              "length": 64,
+              "unit": "m",
+              "step": 3.968253968253968e-6,
+              "origin": 0.0
+            },
+            {
+              "id": "time",
+              "length": 2,
+              "unit": "s",
+              "step": 8.271,
+              "origin": 0.0
+            },
+            {
+              "id": "dim10",
+              "length": 4
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "unit": "m",
+              "step": -6.227615e-6,
+              "origin": -2.035168e-8
+            },
+            {
+              "id": "channel",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 1
+              },
+              {
+                "axisId": "dim10",
+                "index": 2
+              },
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 23,
+            "y": 26,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "MemBlock_86",
+          "values": [77, 77, 79, 79, 77, 77, 79, 79, 77, 77, 79, 79, 77, 77, 71]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -77,13 +157,16 @@
   },
   "coverage": {
     "features": [
+      "calibration.linear",
       "discipline.microscopy",
       "format.lif",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.lif"
     ],
-    "selectionReason": "Exercise PR2729_frameOrderCombinedScanTypes.lif in the OME Bio-Formats sample images lif series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise PR2729_frameOrderCombinedScanTypes.lif in the OME Bio-Formats sample images lif series. Compare a 5 × 3 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

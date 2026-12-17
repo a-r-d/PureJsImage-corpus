@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nd2/meoh-high-fluo-003-nd2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Nikon ND2 / MeOh_high_fluo_003.nd2",
   "description": "Nikon ND2 (MeOh_high_fluo_003.nd2). Exercise the single file layout from OME Bio-Formats sample images.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.nd2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nd2"
     ]
   },
@@ -56,15 +58,55 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nd2",
+        "version": "0.12.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 800
+            },
+            {
+              "id": "y",
+              "length": 600
+            },
+            {
+              "id": "time",
+              "length": 13
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 6
+              }
+            ],
+            "x": 318,
+            "y": 255,
+            "width": 5,
+            "height": 3
+          },
+          "values": [88, 59, 34, 23, 95, 103, 39, 63, 65, 46, 31, 62, 28, 34, 56]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +122,12 @@
       "discipline.microscopy",
       "format.nd2",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nd2"
     ],
-    "selectionReason": "Exercise MeOh_high_fluo_003.nd2 in the OME Bio-Formats sample images nd2 series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise MeOh_high_fluo_003.nd2 in the OME Bio-Formats sample images nd2 series. Compare a 5 × 3 window with nd2.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

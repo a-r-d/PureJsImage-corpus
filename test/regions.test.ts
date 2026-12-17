@@ -79,26 +79,38 @@ it('checks native geo samples, affine coordinates and no-data mask separately', 
     validMask: [true, false],
   };
   c.expected.comparison = { method: 'regions', regions: [r] };
-  const geometry = { pixelToWorld: affine.slice(), noData: { kind: 'scalar', value: 772 } };
+  c.expected.operations = ['metadata', 'region-read'];
+  r.pixelRegistration = 'pixel-is-point';
+  const geometry = {
+    pixelRegistration: 'pixel-is-point',
+    pixelToWorld: affine.slice(),
+    noData: { kind: 'scalar', value: 772 },
+  };
   const dataset = {
     descriptor: {
       sampleType: 'uint16',
+      spatialDimensions: { x: { id: 'lon' }, y: { id: 'lat' } },
       primaryLevelId: 'base',
       axes: [],
       levels: [{ id: 'base', width: 5, height: 8, geometry }],
     },
-    createView: () => ({ readPixelRegion: () => blocks(tile) }),
+    createView: vi.fn(() => ({ readPixelRegion: () => blocks(tile) })),
   };
   const document = { datasets: [{ id: 'sample' }], openDataset: () => dataset };
   const result = await runRegions(c, document, 'geo', 'test');
   expect(verdictFor(c, result)).toBe('pass');
   expect(verdictFor(c, { ...result, metadata: {} })).toBe('fail');
+  expect(dataset.createView).toHaveBeenCalledWith(
+    expect.objectContaining({ spatialDimensions: ['lon', 'lat'] }),
+  );
+  geometry.pixelRegistration = 'pixel-is-area';
   geometry.pixelToWorld[1] = 2;
   r.validMask = [true, true];
   r.axes = [{ id: 'x', length: 6 }];
   const changed = await runRegions(c, document, 'geo', 'test');
   expect(changed.regionFailures).toEqual([
     expect.stringContaining('x.length'),
+    expect.stringContaining('registration'),
     expect.stringContaining('transform'),
     expect.stringContaining('mask'),
   ]);
@@ -138,4 +150,62 @@ it('requires explicit NaNs and absolute tolerance for floating point samples', (
   expect(compareSamples({ ...expected, tolerance: 0.24 }, data)).toContain('Sample 1');
   expect(compareSamples({ ...expected, values: [0, 2] }, data)).toContain('Sample 0');
   expect(compareSamples(expected, data.subarray(4))).toContain('count');
+});
+
+it('assembles an offset spectrum across chunks and requires both requested operations', async () => {
+  const series: Region = { ...region, selection: { ...selection, displayAxes: ['energy'], y: 0 } };
+  const release = vi.fn();
+  const first = { start: 3, length: 1, format: block.format, data: Uint8Array.of(1, 2), release };
+  const second = { ...first, start: 4, data: Uint8Array.of(3, 4) };
+  const dataset = {
+    descriptor: { sampleType: 'uint16', axes: [{ id: 'energy', length: 12 }], components: [{}] },
+    readSeries: vi.fn(() => blocks(second, first)),
+  };
+  const document = { datasets: [{ id: 'eds' }], openDataset: () => dataset };
+  const c = (await loadCatalog()).cases.find((item) => item.format.family === 'emsa');
+  if (!c) throw new Error('Missing series fixture');
+  c.expected.operations = ['metadata', 'full-decode', 'region-read'];
+  c.expected.comparison = { method: 'regions', regions: [series] };
+  const result = await runRegions(c, document, 'scientific', 'test');
+  expect(dataset.readSeries).toHaveBeenCalledWith({
+    axisId: 'energy',
+    fixedIndices: [],
+    start: 3,
+    length: 2,
+  });
+  expect(release).toHaveBeenCalledTimes(2);
+  expect(result.regionFailures).toEqual([]);
+  expect(verdictFor(c, result)).toBe('fail');
+  expect(
+    verdictFor(c, { ...result, executedOperations: [...result.executedOperations, 'full-decode'] }),
+  ).toBe('pass');
+  for (const bad of [
+    { start: 2 },
+    { length: 3 },
+    { data: Uint8Array.of(1) },
+    { data: Uint8Array.of(1, 2, 3) },
+  ]) {
+    release.mockClear();
+    await expect(assembleRegion(series, blocks({ ...first, ...bad }), 1, false)).rejects.toThrow();
+    expect(release).toHaveBeenCalledOnce();
+  }
+  await expect(assembleRegion(series, blocks(first), 1, false)).rejects.toThrow('Incomplete');
+  await expect(assembleRegion(series, blocks(first, first), 1, false)).rejects.toThrow(
+    'Overlapping',
+  );
+  await expect(assembleRegion(series, blocks(first), 1, true)).rejects.toThrow('series extent');
+});
+
+it('compares large integers using the complete big-endian word', () => {
+  const data = new Uint8Array(8);
+  const view = new DataView(data.buffer);
+  view.setBigUint64(0, 9007199254740993n);
+  const wide: Region = {
+    selection: { ...selection, width: 1 },
+    sampleType: 'uint64',
+    sha256: createHash('sha256').update(data).digest('hex'),
+  };
+  expect(compareSamples(wide, data)).toBeUndefined();
+  view.setBigUint64(0, 9007199254740992n);
+  expect(compareSamples(wide, data)).toContain('digest mismatch');
 });

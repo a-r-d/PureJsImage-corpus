@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/xisf/uint16-rgb-zlib-xisf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "XISF / uint16-rgb-zlib.xisf",
   "description": "XISF (uint16-rgb-zlib.xisf). Exercise the single file layout from a-r-d/PureJsImage.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.astronomy",
       "format.xisf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.xisf"
     ]
   },
@@ -56,15 +58,50 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "xisf",
+        "version": "1.0.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 32
+            },
+            {
+              "id": "y",
+              "length": 8
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 10,
+            "y": 2,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            74, 1074, 2074, 75, 1075, 2075, 76, 1076, 2076, 77, 1077, 2077, 78, 1078, 2078, 106,
+            1106, 2106, 107, 1107, 2107, 108, 1108, 2108, 109, 1109, 2109, 110, 1110, 2110, 138,
+            1138, 2138, 139, 1139, 2139, 140, 1140, 2140, 141, 1141, 2141, 142, 1142, 2142
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +117,12 @@
       "discipline.astronomy",
       "format.xisf",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.xisf"
     ],
-    "selectionReason": "Exercise uint16-rgb-zlib.xisf in the a-r-d/PureJsImage xisf series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise uint16-rgb-zlib.xisf in the a-r-d/PureJsImage xisf series. Compare a 5 × 3 window with xisf.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

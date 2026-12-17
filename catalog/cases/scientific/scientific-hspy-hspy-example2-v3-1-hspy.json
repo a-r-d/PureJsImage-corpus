@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/hspy/hspy-example2-v3-1-hspy",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "HyperSpy HSpy / example2_v3.1.hspy",
   "description": "HyperSpy HSpy (hspy/example2_v3.1.hspy). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.hspy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.hspy"
     ]
   },
@@ -56,15 +58,49 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 16
+            },
+            {
+              "id": "axis0",
+              "length": 16
+            }
+          ],
+          "sampleType": "int32",
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "fixedIndices": [],
+            "x": 4,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "test_diffraction_pattern",
+          "values": [
+            868, 969, 979, 1031, 1026, 938, 993, 996, 998, 1168, 1043, 1032, 987, 1061, 1046
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +116,12 @@
       "discipline.microscopy",
       "format.hspy",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.hspy"
     ],
-    "selectionReason": "Exercise hspy/example2_v3.1.hspy in the RosettaSciIO test data hspy series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise hspy/example2_v3.1.hspy in the RosettaSciIO test data hspy series. Compare a 5 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

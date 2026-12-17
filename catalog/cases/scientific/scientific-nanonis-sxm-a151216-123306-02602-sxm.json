@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nanonis-sxm/a151216-123306-02602-sxm",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Nanonis SXM / A151216.123306-02602.sxm",
   "description": "Nanonis SXM (A151216.123306-02602.sxm). Exercise the single file layout from FAIRmat-NFDI/pynxtools-spm.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.nanonis-sxm",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanonis-sxm"
     ]
   },
@@ -56,15 +58,54 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Forward current in amperes. Big-endian floats in file order."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 128
+            },
+            {
+              "id": "y",
+              "length": 128
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 49,
+            "y": 53,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "current-forward-4",
+          "values": [
+            1.469693778569786e-13, 1.6093448459725962e-13, 1.7882499951313302e-13,
+            1.9360061513998272e-13, 1.916062659012771e-13, 1.585666141576056e-13,
+            1.636046034975483e-13, 1.7987841034391994e-13, 1.8590264419006408e-13,
+            1.9711013691473683e-13, 1.4913164290714792e-13, 1.6414038910613632e-13,
+            1.7933637702031296e-13, 1.733886878475463e-13, 1.864686925917916e-13
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +121,12 @@
       "discipline.surfaces",
       "format.nanonis-sxm",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanonis-sxm"
     ],
-    "selectionReason": "Exercise A151216.123306-02602.sxm in the FAIRmat-NFDI/pynxtools-spm nanonis-sxm series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise A151216.123306-02602.sxm in the FAIRmat-NFDI/pynxtools-spm nanonis-sxm series. Compare a 5 × 3 window with numpy.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

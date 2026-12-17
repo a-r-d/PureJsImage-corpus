@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/jpk/jpk-1-jpk",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "JPK image TIFF / jpk-1.jpk",
   "description": "JPK image TIFF (jpk-1.jpk). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.surfaces",
       "format.jpk",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.jpk"
     ]
   },
@@ -56,15 +58,55 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Measured height retrace in m, in TIFF row order."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 512
+            },
+            {
+              "id": "y",
+              "length": 376
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 202,
+            "y": 159,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "channel/4",
+          "values": [
+            2.652173541991359e-6, 2.6521637222724787e-6, 2.6521910817143117e-6,
+            2.6521929498816227e-6, 2.652240196096044e-6, 2.6522739441438367e-6,
+            2.652286679256211e-6, 2.6523086552187223e-6, 2.652323584769882e-6,
+            2.6523766512464048e-6, 2.6519973659202533e-6, 2.6520407652887465e-6,
+            2.6519790789303766e-6, 2.652027598656035e-6, 2.6520430176144058e-6
+          ],
+          "tolerance": 8.470329472543003e-22
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +122,12 @@
       "discipline.surfaces",
       "format.jpk",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.jpk"
     ],
-    "selectionReason": "Exercise jpk-1.jpk in the ContactEngineering/SurfaceTopography jpk series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise jpk-1.jpk in the ContactEngineering/SurfaceTopography jpk series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

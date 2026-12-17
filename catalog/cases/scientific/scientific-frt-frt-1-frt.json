@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/frt/frt-1-frt",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "FRT surface topography / frt-1.frt",
   "description": "FRT surface topography (frt-1.frt). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "frt",
     "extensions": ["frt"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.frt", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.frt",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit m."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 500
+            },
+            {
+              "id": "y",
+              "length": 500
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 198,
+            "y": 213,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            7.865474410229806e-5, 7.869380779442732e-5, 7.870357371745964e-5, 7.874263740958892e-5,
+            7.875240333262124e-5, 7.871333964049196e-5, 7.87328714865566e-5, 7.874263740958892e-5,
+            7.87328714865566e-5, 7.87817011017182e-5, 7.87328714865566e-5, 7.877193517868588e-5,
+            7.876216925565356e-5, 7.875240333262124e-5, 7.879146702475052e-5
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.frt", "layout.single-file"],
-    "selectionReason": "Exercise frt-1.frt in the ContactEngineering/SurfaceTopography frt series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.frt",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise frt-1.frt in the ContactEngineering/SurfaceTopography frt series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

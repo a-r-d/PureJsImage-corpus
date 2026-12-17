@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/mi/mi-1-mi",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Molecular Imaging scanning probe measurements / mi-1.mi",
   "description": "Molecular Imaging scanning probe measurements (mi-1.mi). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
   "domain": "scientific",
@@ -9,7 +9,13 @@
     "family": "mi",
     "extensions": ["mi"],
     "mediaTypes": ["application/octet-stream"],
-    "features": ["discipline.surfaces", "format.mi", "layout.single-file"]
+    "features": [
+      "discipline.surfaces",
+      "format.mi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
   },
   "layout": {
     "kind": "single-file",
@@ -51,15 +57,52 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit µm."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 256
+            },
+            {
+              "id": "y",
+              "length": 256
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 100,
+            "y": 108,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -0.5416500091552735, -0.5422700500488282, -0.5428900909423828, -0.5434215545654297,
+            -0.5443073272705079, -0.5414728546142579, -0.5424472045898439, -0.5435101318359375,
+            -0.5442187500000001, -0.5450159454345703, -0.5420043182373048, -0.542801513671875,
+            -0.5433329772949219, -0.5442187500000001, -0.5452816772460938
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -71,9 +114,15 @@
     }
   },
   "coverage": {
-    "features": ["discipline.surfaces", "format.mi", "layout.single-file"],
-    "selectionReason": "Exercise mi-1.mi in the ContactEngineering/SurfaceTopography mi series. This profile still needs a numerical reference.",
+    "features": [
+      "discipline.surfaces",
+      "format.mi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise mi-1.mi in the ContactEngineering/SurfaceTopography mi series. Compare a 5 × 3 window with SurfaceTopography.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }

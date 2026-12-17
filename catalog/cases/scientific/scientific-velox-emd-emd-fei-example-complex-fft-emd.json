@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/velox-emd/emd-fei-example-complex-fft-emd",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "FEI/Thermo Velox EMD / fei_example_complex_fft.emd",
   "description": "FEI/Thermo Velox EMD (emd/fei_example_complex_fft.emd). Exercise the single file layout from RosettaSciIO test data.",
   "domain": "scientific",
@@ -13,6 +13,8 @@
       "discipline.microscopy",
       "format.velox-emd",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.velox-emd"
     ]
   },
@@ -56,15 +58,60 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 4
+            },
+            {
+              "id": "frame",
+              "length": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 0
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "dataset": "127c4de271cd4bbe93cf30a3ba2a9989",
+          "values": [
+            1075972736.0, -2.0, 4416991.0, 5043133.0, -3661529.5, -2775066.0, -6432275.0,
+            -3521356.5, 3843952.0, 6317418.0, -1210374.375, 2766943.0, 916342.0, -8037859.0,
+            -3544622.25, -2628890.0, 356399.5625, -1509323.25
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -80,10 +127,12 @@
       "discipline.microscopy",
       "format.velox-emd",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.velox-emd"
     ],
-    "selectionReason": "Exercise emd/fei_example_complex_fft.emd in the RosettaSciIO test data velox-emd series. This profile still needs a numerical reference.",
+    "selectionReason": "Exercise emd/fei_example_complex_fft.emd in the RosettaSciIO test data velox-emd series. Compare a 3 × 3 window with h5py.",
     "priority": "medium"
   },
-  "notes": ["Structural compatibility only. No independent sample comparison."]
+  "notes": []
 }
