@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hamamatsu-img/hamamatsu-photon-counting-img",
+  "caseRevision": 2,
+  "title": "Hamamatsu streak camera IMG data / photon_counting.img",
+  "description": "Hamamatsu streak camera IMG data (hamamatsu/photon_counting.img). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "hamamatsu-img",
+    "extensions": ["img"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "photon_counting.img",
+    "requiredPaths": ["photon_counting.img"]
+  },
+  "assets": [
+    {
+      "sha256": "899043b308fe736797060fea471acb733e7e23e1bc2367c1bed06c327d5a92ce",
+      "bytes": 695814,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/photon_counting.img",
+      "path": "photon_counting.img",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/photon_counting.img",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/photon_counting.img",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, hamamatsu/photon_counting.img",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 672
+            },
+            {
+              "id": "time",
+              "length": 512
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["wavelength", "time"],
+            "fixedIndices": [],
+            "x": 266,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 695814,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise hamamatsu/photon_counting.img in the RosettaSciIO test data hamamatsu-img series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

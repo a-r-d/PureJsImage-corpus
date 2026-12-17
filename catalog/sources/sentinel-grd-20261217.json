@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sentinel-grd-20261217",
+  "project": "Sentinel-1 GRD on AWS",
+  "homepage": "https://registry.opendata.aws/sentinel-1/",
+  "sourceType": "http-index",
+  "trackingRef": "website",
+  "pinnedRevision": "snapshot-2026-12-17",
+  "evidence": {
+    "sourceUrls": ["https://registry.opendata.aws/sentinel-1/"],
+    "licenseUrls": ["https://registry.opendata.aws/sentinel-1/"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

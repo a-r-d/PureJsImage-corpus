@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/opd/opd-1-opd",
+  "caseRevision": 2,
+  "title": "Wyko optical profiler maps / opd-1.opd",
+  "description": "Wyko optical profiler maps (opd-1.opd). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "opd",
+    "extensions": ["opd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.opd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "opd-1.opd",
+    "requiredPaths": ["opd-1.opd"]
+  },
+  "assets": [
+    {
+      "sha256": "e185389a17b2cdda5c750dfdbfe77e7b9a42df5534e1d2e34028b334003414fb",
+      "bytes": 4020870,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opd-1.opd",
+      "path": "opd-1.opd",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opd-1.opd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opd-1.opd",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, opd-1.opd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit mm."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 640
+            },
+            {
+              "id": "y",
+              "length": 480
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 254,
+            "y": 204,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -0.0002803818568572533, -0.00027947805791819704, -0.0002821329716028577,
+            -0.00028187085752312487, -0.00027997551551592554, -0.0002784734220496157,
+            -0.0002795858799685866, -0.0002831137961234672, -0.0002826333195954267,
+            -0.00028261707832918004, -0.0002793510353877955, -0.0002820419929843065,
+            -0.000284210150414041, -0.00028307298650107624, -0.0002840307738866177
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4020870,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.opd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise opd-1.opd in the ContactEngineering/SurfaceTopography opd series. Compare a 5 × 3 window with SurfaceTopography.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/flir/sampleflir-jpg",
+  "caseRevision": 1,
+  "title": "FLIR radiometric JPEG / SampleFLIR.jpg",
+  "description": "FLIR radiometric JPEG (SampleFLIR.jpg). Compare uint16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "flir",
+    "extensions": ["jpg"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.cameras",
+      "format.flir",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.flir"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "SampleFLIR.jpg",
+    "requiredPaths": ["SampleFLIR.jpg"]
+  },
+  "assets": [
+    {
+      "sha256": "2bd7ac42d752fcf6053d8fa54ef9315dfa8eab2f5b2c72a449f9c1a9af1c3a73",
+      "bytes": 653618,
+      "resolvedUrl": "https://raw.githubusercontent.com/gtatters/Thermimage/cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1/Uploads/SampleFLIR.jpg",
+      "path": "SampleFLIR.jpg",
+      "role": "primary",
+      "sourceId": "gtatters-thermimage-cb244da",
+      "sourcePath": "gtatters/Thermimage/cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1/Uploads/SampleFLIR.jpg",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "gtatters-thermimage-cb244da",
+    "originalUrl": "https://raw.githubusercontent.com/gtatters/Thermimage/cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1/Uploads/SampleFLIR.jpg",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/gtatters/Thermimage/tree/cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1",
+    "attribution": "gtatters/Thermimage contributors, SampleFLIR.jpg",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Pillow",
+        "version": "reference-c155168",
+        "operation": "Published selection 28 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Pillow crop (213,189,216,191) from the independent 16-bit detector export https://raw.githubusercontent.com/gtatters/Thermimage/cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1/Uploads/SampleFLIR.png, SHA-256 f97edff43247c8cb9461f32cb5db2aaef7a8d020b83e4c601cb9c5e56494eebb."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "thermal",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 213,
+            "y": 189,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [19055, 19054, 19059, 19060, 19055, 19052]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 653618,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.cameras",
+      "format.flir",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.flir"
+    ],
+    "selectionReason": "Replay 1 published selection for SampleFLIR.jpg with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

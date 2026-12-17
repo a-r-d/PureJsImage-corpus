@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/n5/gzip-attributes-json",
+  "caseRevision": 1,
+  "title": "N5 / attributes.json",
+  "description": "N5 (gzip/attributes.json). Compare uint16 samples in a 5 × 4 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "n5",
+    "extensions": ["json"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.n5",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.n5"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "gzip/attributes.json",
+    "requiredPaths": ["gzip/attributes.json", "gzip/0/0", "gzip/0/1", "gzip/1/0", "gzip/1/1"]
+  },
+  "assets": [
+    {
+      "sha256": "d1130e45186c2838cc2c7877b70aff4f366c83a17f4c4436407884ad1517530c",
+      "bytes": 220,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/attributes.json",
+      "path": "gzip/attributes.json",
+      "role": "directory-object",
+      "sourceId": "google-tensorstore-d40d399",
+      "sourcePath": "google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/attributes.json",
+      "storage": "external"
+    },
+    {
+      "sha256": "b0337e4f4cadb894ea2297b277c05402d0e0702037a1c53108b8b66a9ad196b0",
+      "bytes": 44,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/0/0",
+      "path": "gzip/0/0",
+      "role": "directory-object",
+      "sourceId": "google-tensorstore-d40d399",
+      "sourcePath": "google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/0/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "4660683d9a8f7e6a6ab435b7d5bfcd549f489c11ce640cf434915d2cc8bf779f",
+      "bytes": 44,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/0/1",
+      "path": "gzip/0/1",
+      "role": "directory-object",
+      "sourceId": "google-tensorstore-d40d399",
+      "sourcePath": "google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/0/1",
+      "storage": "external"
+    },
+    {
+      "sha256": "541c1911c1d15589309b721f14400aeac78f5a6d5cd48aaf8e09dfc961dfada0",
+      "bytes": 44,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/1/0",
+      "path": "gzip/1/0",
+      "role": "directory-object",
+      "sourceId": "google-tensorstore-d40d399",
+      "sourcePath": "google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/1/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "fc4a90e70264020cfc70f4209b7b18e60a4b688b661446fa4f0f671e52ddc61e",
+      "bytes": 44,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/1/1",
+      "path": "gzip/1/1",
+      "role": "directory-object",
+      "sourceId": "google-tensorstore-d40d399",
+      "sourcePath": "google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/1/1",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "google-tensorstore-d40d399",
+    "originalUrl": "https://raw.githubusercontent.com/google/tensorstore/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9/tensorstore/driver/n5/testdata/gzip/attributes.json",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/google/tensorstore/tree/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9",
+    "attribution": "google/tensorstore contributors, gzip/attributes.json",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Python",
+        "version": "reference-c155168",
+        "operation": "Published selection 78 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "TensorStore gzip fixture. Python gzip.decompress on each payload after 12 bytes and NumPy >u2 shaped (3,2) in Fortran order. Drop the last padding column. Each sample equals 4*x+y."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 5,
+            "height": 4
+          },
+          "values": [0, 4, 8, 12, 16, 1, 5, 9, 13, 17, 2, 6, 10, 14, 18, 3, 7, 11, 15, 19]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 396,
+      "maxFrames": 1,
+      "maxDecodedPixels": 20,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.n5",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.n5"
+    ],
+    "selectionReason": "Replay 1 published selection for gzip/attributes.json with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

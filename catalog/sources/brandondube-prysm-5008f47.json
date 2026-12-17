@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "brandondube-prysm-5008f47",
+  "project": "brandondube/prysm",
+  "homepage": "https://github.com/brandondube/prysm",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "5008f47803af6ff69eed474fca049456076e4a7d",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/brandondube/prysm/tree/5008f47803af6ff69eed474fca049456076e4a7d"
+    ],
+    "licenseUrls": [
+      "https://github.com/brandondube/prysm/tree/5008f47803af6ff69eed474fca049456076e4a7d"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

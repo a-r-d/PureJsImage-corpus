@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/nanonis-sxm/float32-3x2",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "Nanonis SXM float32 scan",
   "description": "Nanonis SXM float32 scan, written by the transparent generator nanonis-sxm.",
   "domain": "scientific",
@@ -19,6 +19,8 @@
       "image.color.gray",
       "image.sample.float",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanonis-sxm"
     ]
   },
@@ -63,15 +65,47 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Forward height in metres."
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [0.0, 1.0, -1.0, 3.5, -2.25, 42.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -93,9 +127,11 @@
       "image.color.gray",
       "image.sample.float",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.nanonis-sxm"
     ],
-    "selectionReason": "Provides a small independently written nanonis-sxm case for nanonis-sxm.",
+    "selectionReason": "Provides a small independently written nanonis-sxm case for nanonis-sxm. Compare a 3 × 2 window with numpy.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hamamatsu-img/hamamatsu-focus-mode-img",
+  "caseRevision": 2,
+  "title": "Hamamatsu streak camera IMG data / focus_mode.img",
+  "description": "Hamamatsu streak camera IMG data (hamamatsu/focus_mode.img). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "hamamatsu-img",
+    "extensions": ["img"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "focus_mode.img",
+    "requiredPaths": ["focus_mode.img"]
+  },
+  "assets": [
+    {
+      "sha256": "9c6994e078e8daf941a6a46a0061a543405887e9f61f62618b01b0f754ce5c93",
+      "bytes": 1382309,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/focus_mode.img",
+      "path": "focus_mode.img",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/focus_mode.img",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/focus_mode.img",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, hamamatsu/focus_mode.img",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 672
+            },
+            {
+              "id": "vertical-ccd-position",
+              "length": 512
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["wavelength", "vertical-ccd-position"],
+            "fixedIndices": [],
+            "x": 266,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [582, 619, 560, 505, 540, 699, 713, 780, 729, 670, 982, 843, 891, 769, 833]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1382309,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.hamamatsu-img",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise hamamatsu/focus_mode.img in the RosettaSciIO test data hamamatsu-img series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

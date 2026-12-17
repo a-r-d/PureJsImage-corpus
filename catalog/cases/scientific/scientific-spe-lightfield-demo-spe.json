@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/spe/lightfield-demo-spe",
+  "caseRevision": 1,
+  "title": "Princeton Instruments SPE 3 / lightfield_demo.spe",
+  "description": "Princeton Instruments SPE 3 (lightfield_demo.spe). Compare float64 samples in a 2 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "spe",
+    "extensions": ["spe"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.cameras",
+      "format.spe",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.spe"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "lightfield_demo.spe",
+    "requiredPaths": ["lightfield_demo.spe"]
+  },
+  "assets": [
+    {
+      "sha256": "7f9a709d1ea7664bd7b138c457deaa04d53b106e2211a1eae1d0870e73dedcc6",
+      "bytes": 3195311,
+      "resolvedUrl": "https://raw.githubusercontent.com/AntoineTUE/spexread/b435f59bd23d89609eed1fb45b18f27d2de2507e/tests/test_files/lightfield_demo.spe",
+      "path": "lightfield_demo.spe",
+      "role": "primary",
+      "sourceId": "antoinetue-spexread-b435f59",
+      "sourcePath": "AntoineTUE/spexread/b435f59bd23d89609eed1fb45b18f27d2de2507e/tests/test_files/lightfield_demo.spe",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "antoinetue-spexread-b435f59",
+    "originalUrl": "https://raw.githubusercontent.com/AntoineTUE/spexread/b435f59bd23d89609eed1fb45b18f27d2de2507e/tests/test_files/lightfield_demo.spe",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/AntoineTUE/spexread/tree/b435f59bd23d89609eed1fb45b18f27d2de2507e",
+    "attribution": "AntoineTUE/spexread contributors, lightfield_demo.spe",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 8 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "ElementTree selects indices 511 through 514 using the XML wavelength table. NumPy 2.3.5 sums those columns from little-endian uint16 rows of 1024 at byte 161796 with a frame stride of 315424 bytes."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "roi/1",
+          "sampleType": "float64",
+          "selection": {
+            "x": 75,
+            "y": 8,
+            "displayAxes": ["y", "frame"],
+            "fixedIndices": [],
+            "width": 2,
+            "height": 2
+          },
+          "reduction": {
+            "spectralAxis": "x",
+            "from": 500,
+            "to": 500.5,
+            "reduction": "sum"
+          },
+          "values": [37476, 37348, 35524, 35412]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3195311,
+      "maxFrames": 1,
+      "maxDecodedPixels": 4,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.cameras",
+      "format.spe",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.spe"
+    ],
+    "selectionReason": "Replay 1 published selection for lightfield_demo.spe with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

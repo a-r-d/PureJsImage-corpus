@@ -2,15 +2,22 @@
   "schemaVersion": 1,
   "id": "geo-small",
   "title": "Small geospatial readers",
-  "description": "Small geospatial readers cases.",
+  "description": "Small geospatial readers",
   "intendedUse": "Small geospatial readers",
   "networkPolicy": "offline",
   "maximumVendoredBytes": 26214400,
-  "caseIds": [],
-  "selectors": [
-    {
-      "domain": "geo"
-    }
+  "caseIds": [
+    "geo/envi/bil-int16",
+    "geo/envi/bip-int16",
+    "geo/envi/bsq-int16",
+    "geo/esri-ascii-grid/tiny",
+    "geo/geotiff/wgs84-2x2",
+    "geo/geozarr/int16-2x3",
+    "geo/netcdf/cf-latlon-int16",
+    "geo/netcdf/classic-int16",
+    "geo/srtm-hgt/n00e000-1201",
+    "geo/world-file/png-affine"
   ],
+  "selectors": [],
   "exclusions": []
 }

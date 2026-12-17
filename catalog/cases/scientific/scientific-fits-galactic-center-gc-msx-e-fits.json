@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/galactic-center-gc-msx-e-fits",
+  "caseRevision": 1,
+  "title": "FITS / gc_msx_e.fits",
+  "description": "FITS (galactic_center/gc_msx_e.fits). Compare float64 samples in a 5 × 3 selection from x=149, y=149.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "gc_msx_e.fits",
+    "requiredPaths": ["gc_msx_e.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "3687fb3763911825f981e74b6a9b82c0e618f7e592b1e0cb17e2c63164e28cd6",
+      "bytes": 181440,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_msx_e.fits",
+      "path": "gc_msx_e.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_msx_e.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_msx_e.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, galactic_center/gc_msx_e.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 149
+            },
+            {
+              "id": "y",
+              "length": 149
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 57,
+            "y": 62,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            0.000023770227926434018, 0.000026031215043076372, 0.000026009248927039152,
+            0.00003436195333961223, 0.00004748895571538014, 0.00003027153002221894,
+            0.000036387859267961176, 0.00004135187464271439, 0.000049243510602536844,
+            0.000048223681005765684, 0.00005070877841717447, 0.00005045696707384195,
+            0.000060105538068455644, 0.00006762592170161952, 0.000052338301657073316
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 181440,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for galactic_center/gc_msx_e.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

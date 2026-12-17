@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/nitf/nitf-rgb-ntf",
+  "caseRevision": 1,
+  "title": "National Imagery Transmission Format images / rgb.ntf",
+  "description": "National Imagery Transmission Format images (nitf/rgb.ntf). Compare uint8 samples in a 5 × 3 selection from x=50, y=50.",
+  "domain": "geo",
+  "format": {
+    "family": "nitf",
+    "extensions": ["ntf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.nitf",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "rgb.ntf",
+    "requiredPaths": ["rgb.ntf"]
+  },
+  "assets": [
+    {
+      "sha256": "8fe5a3067f73d125938c9038d1c7b107d678f8ea9dda94fc6145b0cf92d6a12d",
+      "bytes": 8432,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/rgb.ntf",
+      "path": "rgb.ntf",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/rgb.ntf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/rgb.ntf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, nitf/rgb.ntf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 50
+            },
+            {
+              "id": "y",
+              "length": 50
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 18,
+            "y": 20,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [79, 100, 100, 88, 118, 102, 87, 125, 142, 107, 88, 111, 89, 143, 126],
+          "pixelToWorld": [
+            0.0035034013605442214, 0, -44.84202947845805, 0, -0.0035034013605442214,
+            -22.930748299319728
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8432,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.nitf",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for nitf/rgb.ntf with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/x3p/x3p-3-x3p",
+  "caseRevision": 2,
+  "title": "X3P surface exchange / x3p-3.x3p",
+  "description": "X3P surface exchange (x3p-3.x3p). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "x3p",
+    "extensions": ["x3p"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.surfaces",
+      "format.x3p",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.x3p"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "x3p-3.x3p",
+    "requiredPaths": ["x3p-3.x3p"]
+  },
+  "assets": [
+    {
+      "sha256": "25e56a7abe9b18e80d98b140309678b95acb07e4efbd1e665419abee88e596fe",
+      "bytes": 10403564,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/x3p-3.x3p",
+      "path": "x3p-3.x3p",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/x3p-3.x3p",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/x3p-3.x3p",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, x3p-3.x3p",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1199,
+              "unit": "m",
+              "step": 1.34685499659952e-6,
+              "origin": 0.0
+            },
+            {
+              "id": "y",
+              "length": 1199,
+              "unit": "m",
+              "step": 1.3447249966049e-6,
+              "origin": 0.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 477,
+            "y": 512,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -9.74543290794827e-5, -9.567064989823848e-5, -9.469857468502596e-5,
+            -9.475667320657521e-5, -9.535309800412506e-5, -9.610082634026185e-5,
+            -9.51280671870336e-5, -9.465019684284925e-5, -9.425092866877094e-5,
+            -9.484841575613245e-5, -9.526315261609852e-5, -9.442621376365423e-5,
+            -9.338487143395469e-5, -9.496651182416826e-5, -9.424160089110956e-5
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 10403564,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.surfaces",
+      "format.x3p",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.x3p"
+    ],
+    "selectionReason": "Exercise x3p-3.x3p in the ContactEngineering/SurfaceTopography x3p series. Compare a 5 × 3 window with numpy.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/galactic-center-gc-2mass-h-fits",
+  "caseRevision": 1,
+  "title": "FITS / gc_2mass_h.fits",
+  "description": "FITS (galactic_center/gc_2mass_h.fits). Compare float64 samples in a 5 × 3 selection from x=721, y=720.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "gc_2mass_h.fits",
+    "requiredPaths": ["gc_2mass_h.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "73ce70037ca12f9b35ecbee76f684065aef6baf4dc586980105481aa84ea7f2e",
+      "bytes": 1045440,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_2mass_h.fits",
+      "path": "gc_2mass_h.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_2mass_h.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_2mass_h.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, galactic_center/gc_2mass_h.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 721
+            },
+            {
+              "id": "y",
+              "length": 720
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 286,
+            "y": 307,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            503.0060731833811, 495.81896420178373, 503.921628467661, 503.41807306130704,
+            509.9185155796945, 500.2136295663273, 495.2696310312158, 506.5309610278588,
+            537.797173986018, 532.8073976866925, 496.0020752586397, 497.1007415997756,
+            499.25229651783343, 551.8509475997148, 568.0562761314694
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1045440,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for galactic_center/gc_2mass_h.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

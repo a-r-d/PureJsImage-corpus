@@ -1,3 +1,4 @@
+import { preservation, uniqueSize } from './preservation.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Catalog, CorpusCase } from '../catalog/types.js';
@@ -9,6 +10,138 @@ const README_CASE_COUNT_TOKEN = '{{CASE_COUNT}}';
 const README_FORMAT_COUNT_TOKEN = '{{FORMAT_COUNT}}';
 
 const FORMAT_DESCRIPTIONS: Record<string, string> = {
+  afni: 'AFNI HEAD + BRIK.',
+  al3d: 'Alicona 3D surface heights.',
+  arina: 'Dectris ARINA master and detector frames.',
+  asdf: 'ASDF.',
+  'astro-zarr': 'Astronomy Zarr.',
+  bag: 'Bathymetric Attributed Grid depths and uncertainty.',
+  bcf: 'Bruker BCF.',
+  bcrf: 'Floating-point BCR surface maps.',
+  bdv: 'BigDataViewer HDF5.',
+  bsb: 'BSB nautical charts with indexed colors.',
+  byn: 'Canadian geoid grids.',
+  chgcar: 'VASP CHGCAR.',
+  czi: 'Zeiss CZI.',
+  datx: 'Zygo DATX surface metrology.',
+  delmic: 'Delmic SPARC cathodoluminescence acquisitions.',
+  dsn6: 'DSN6 / BRIX.',
+  dted: 'Digital Terrain Elevation Data profiles.',
+  dv: 'DeltaVision DV.',
+  'ebsd-text': 'ANG/CTF orientation map.',
+  ebsp: 'Oxford EBSP.',
+  edf: 'ESRF EDF.',
+  eer: 'Cryo-EM EER.',
+  ehdr: 'ESRI labeled binary rasters and detached headers.',
+  eiger: 'EIGER NXmx.',
+  elid: 'Phenom ELID electron microscopy data.',
+  empad: 'EMPAD XML + RAW.',
+  ers: 'ER Mapper raster headers and binary arrays.',
+  evt3: 'Prophesee EVT3.',
+  fit2d: 'Fit2D diffraction arrays.',
+  'fit2d-mask': 'Fit2D detector mask bits.',
+  flir: 'FLIR radiometric JPEG.',
+  frt: 'FRT surface topography.',
+  'gaussian-cube': 'Gaussian Cube.',
+  'ge-detector': 'GE flat panel detector exposures.',
+  'grass-ascii': 'GRASS ASCII grid extents and values.',
+  grib1: 'GRIB edition 1 meteorological grids.',
+  grib2: 'GRIB2.',
+  gsc: 'GSC binary grids.',
+  gtx: 'NOAA vertical datum shift grids.',
+  gwy: 'Gwyddion GWY.',
+  gxf: 'Geosoft Grid Exchange Format.',
+  h5oina: 'Oxford H5OINA.',
+  'hamamatsu-img': 'Hamamatsu streak camera IMG data.',
+  hdf5: 'HDF5.',
+  hfa: 'Erdas Imagine hierarchical raster files.',
+  hspy: 'HyperSpy HSpy.',
+  'igor-binary-wave': 'Igor Binary Wave v5.',
+  ims: 'Imaris IMS.',
+  imzml: 'imzML + IBD.',
+  iris: 'Vaisala IRIS radar data.',
+  isg: 'International Service for the Geoid grids.',
+  isis3: 'USGS ISIS3.',
+  jdem: 'Japanese digital elevation model.',
+  'jobin-yvon': 'HORIBA Jobin Yvon Raman XML spectra and maps.',
+  jpk: 'JPK image TIFF.',
+  kcd: 'KappaCCD detector frames.',
+  lan: 'Erdas LAN packed and byte imagery.',
+  lcp: 'FARSITE landscape raster layers.',
+  leveller: 'Leveller terrain surfaces.',
+  lext: 'Olympus LEXT microscopy.',
+  lif: 'Leica LIF.',
+  lsm: 'Zeiss LSM.',
+  mar345: 'MAR345.',
+  marccd: 'MAR CCD detector frames.',
+  mat: 'MATLAB v7.3.',
+  mat5: 'MATLAB Level 5.',
+  mdt: 'NT-MDT scanning probe data.',
+  metropro: 'Zygo MetroPro DAT.',
+  mgh: 'FreeSurfer MGH / MGZ.',
+  mi: 'Molecular Imaging scanning probe measurements.',
+  mib: 'Quantum Detectors Merlin MIB.',
+  'micro-manager': 'Micro-Manager multipage TIFF.',
+  minc1: 'NetCDF-backed MINC volumes.',
+  minc2: 'MINC2.',
+  mirax: 'MIRAX MRXS.',
+  mpa: 'Multi-parameter acquisition histogram.',
+  n5: 'N5.',
+  'nanonis-3ds': 'Nanonis 3DS.',
+  nanoscope: 'Bruker NanoScope raw images.',
+  nd2: 'Nikon ND2.',
+  ndpi: 'Hamamatsu NDPI.',
+  neuroglancer: 'Neuroglancer precomputed.',
+  'nexrad-level2': 'NEXRAD Level II.',
+  nexus: 'NeXus NXdata.',
+  nid: 'Nanosurf NID.',
+  nitf: 'National Imagery Transmission Format images.',
+  npz: 'NumPy NPZ.',
+  ntv2: 'NTv2 horizontal grid shifts in both byte orders.',
+  'nwt-grc': 'Northwood classified grids.',
+  'nwt-grd': 'Northwood numeric grids.',
+  'odim-h5': 'ODIM_H5 radar.',
+  oir: 'Olympus OIR.',
+  opd: 'Wyko optical profiler maps.',
+  opdx: 'Dektak OPDx profilometry.',
+  opendx: 'OpenDX.',
+  'panta-rhei': 'Panta Rhei electron microscopy archives.',
+  'par-rec': 'Philips PAR + REC.',
+  pcidsk: 'PCI Geomatics raster segments and tiles.',
+  pcraster: 'PCRaster drainage maps.',
+  pds3: 'NASA PDS3.',
+  pds4: 'NASA PDS4.',
+  'philips-tiff': 'Philips TIFF.',
+  plu: 'Sensofar PLU optical surface measurements.',
+  plux: 'Sensofar PLUX surface archives.',
+  ptu: 'PicoQuant PTU.',
+  rmf: 'Raster Matrix Format maps and elevations.',
+  scanimage: 'ScanImage TIFF.',
+  scn: 'Leica SCN.',
+  sdf: 'Surface Data File height fields.',
+  sdt: 'Becker & Hickl SDT.',
+  segy: 'SEG-Y.',
+  semper: 'SEMPER UNF microscopy images and spectra.',
+  sentinel1: 'Sentinel-1 SAFE.',
+  sfrm: 'Bruker SFRM.',
+  sif: 'Andor SIF.',
+  smv: 'ADSC SMV.',
+  spe: 'Princeton Instruments SPE 3.',
+  spx: 'Bruker SPX X-ray spectra.',
+  surfer: 'Golden Software Surfer ASCII and binary grids.',
+  terragen: 'Terragen floating-point elevations.',
+  trivista: 'TriVista spectroscopy and line scans.',
+  tvips: 'TVIPS electron microscopy frame sequences.',
+  usgsdem: 'USGS DEM elevation profiles.',
+  ventana: 'Ventana BIF.',
+  vicar: 'VICAR.',
+  vk: 'Keyence VK laser microscopy across generations.',
+  vti: 'VTK XML ImageData.',
+  wdf: 'Renishaw WiRE WDF.',
+  xisf: 'XISF.',
+  xsf: 'XCrySDen XSF.',
+  zarr: 'Zarr.',
+  zspy: 'HyperSpy ZSpy.',
   'aperio-svs': 'Aperio pyramidal whole-slide microscopy images.',
   avif: 'AV1 Image File Format still images and metadata.',
   blockfile: 'NanoMegas ASTAR microscopy block data.',
@@ -87,10 +220,47 @@ function featureValues(corpusCase: CorpusCase, prefix: string): string[] {
 
 export function buildCoverage(catalog: Catalog): Record<string, unknown> {
   const cases = catalog.cases;
+  const assets = cases.flatMap((c) => c.assets);
+  const external = assets.filter((a) => a.storage === 'external');
+  const research = cases.filter((c) => c.domain === 'scientific' || c.domain === 'geo');
+  const verified = cases.filter((c) => c.expected.comparison.method === 'regions');
+  const regions = verified.flatMap((c) =>
+    c.expected.comparison.method === 'regions' ? c.expected.comparison.regions : [],
+  );
+  const measured = new Set(verified.map((c) => c.format.family));
   return {
     schemaVersion: 1,
     totalCases: cases.length,
+    families: new Set(cases.map((c) => c.format.family)).size,
+    research: {
+      cases: research.length,
+      families: new Set(research.map((c) => c.format.family)).size,
+    },
+    uniqueStorage: {
+      inGit: uniqueSize(assets.filter((a) => a.storage !== 'external')),
+      externalMembers: uniqueSize(external),
+      externalDownloads: uniqueSize(external.map((a) => a.archive ?? a)),
+    },
+    numerical: {
+      cases: verified.length,
+      families: measured.size,
+      regions: regions.length,
+      series: regions.filter((r) => r.selection.displayAxes.length === 1).length,
+      calibrated: regions.filter((r) => r.axes?.some((a) => a.step !== undefined)).length,
+      transforms: regions.filter((r) => r.pixelToWorld).length,
+      masks: regions.filter((r) => r.validMask).length,
+      reductions: regions.filter((r) => r.reduction).length,
+      missingResearchFamilies: [
+        ...new Set(research.map((c) => c.format.family).filter((f) => !measured.has(f))),
+      ].sort(),
+    },
     dimensions: {
+      discipline: countBy(cases, (c) => featureValues(c, 'discipline.')),
+      comparison: countBy(cases, (c) => [c.expected.comparison.method]),
+      numericalEvidence: countBy(verified, (c) =>
+        featureValues(c, 'oracle.').filter((k) => k !== 'region'),
+      ),
+      numericalCasesByFamily: countBy(verified, (c) => [c.format.family]),
       formatFamily: countBy(cases, (item) => [item.format.family]),
       dialect: countBy(cases, (item) => [item.format.dialect ?? 'unspecified']),
       layoutType: countBy(cases, (item) => [item.layout.kind]),
@@ -133,7 +303,7 @@ function coverageMarkdown(coverage: Record<string, unknown>): string {
 function notice(catalog: Catalog): string {
   const groups = new Map<string, { evidence: string; attribution: Set<string>; cases: string[] }>();
   for (const corpusCase of catalog.cases) {
-    const key = corpusCase.rights.licenseName;
+    const key = `${corpusCase.rights.licenseName}\n${corpusCase.rights.evidenceUrl}`;
     const group = groups.get(key) ?? {
       evidence: corpusCase.rights.evidenceUrl,
       attribution: new Set<string>(),
@@ -150,7 +320,7 @@ function notice(catalog: Catalog): string {
     '',
   ];
   for (const [license, group] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
-    lines.push(`## ${license}`, '', `Evidence: ${group.evidence}`, '');
+    lines.push(`## ${license.split('\n')[0]}`, '', `Evidence: ${group.evidence}`, '');
     if (group.attribution.size > 0) {
       lines.push('Attribution:', '');
       for (const value of [...group.attribution].sort()) lines.push(`- ${value}`);
@@ -248,6 +418,7 @@ export function generatedFiles(catalog: Catalog): Record<string, string> {
       .join('\n')}\n`,
     'NOTICE.md': notice(catalog),
     'coverage.json': stableJson(coverage),
+    'preservation.json': stableJson(preservation(catalog)),
     'coverage.md': coverageMarkdown(coverage),
   };
 }

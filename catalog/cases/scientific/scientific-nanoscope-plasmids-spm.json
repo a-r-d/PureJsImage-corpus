@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nanoscope/plasmids-spm",
+  "caseRevision": 1,
+  "title": "Bruker NanoScope raw images / plasmids.spm",
+  "description": "Bruker NanoScope raw images (plasmids.spm). Compare int32 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "nanoscope",
+    "extensions": ["spm"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nanoscope",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nanoscope"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "plasmids.spm",
+    "requiredPaths": ["plasmids.spm"]
+  },
+  "assets": [
+    {
+      "sha256": "628da14982bed8d5fca9742c3a4b93650f0d9254b1f5dca476350a655b60f1b6",
+      "bytes": 8469568,
+      "resolvedUrl": "https://raw.githubusercontent.com/AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/plasmids.spm",
+      "path": "plasmids.spm",
+      "role": "primary",
+      "sourceId": "afm-spm-topostats-1a298e4",
+      "sourcePath": "AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/plasmids.spm",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "afm-spm-topostats-1a298e4",
+    "originalUrl": "https://raw.githubusercontent.com/AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/plasmids.spm",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/AFM-SPM/TopoStats/tree/1a298e48bcfb7c06555652bef310fe030b584147",
+    "attribution": "AFM-SPM/TopoStats contributors, plasmids.spm",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 85 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 and od. Read the last Height retrace at byte 7420992 as 512 × 512 little-endian signed 32-bit words without applying a height conversion."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "channel/7",
+          "sampleType": "int32",
+          "selection": {
+            "x": 495,
+            "y": 505,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [-152646275, -151934991, -152447304, -152302915, -152209963, -152529666]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8469568,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nanoscope",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nanoscope"
+    ],
+    "selectionReason": "Replay 1 published selection for plasmids.spm with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

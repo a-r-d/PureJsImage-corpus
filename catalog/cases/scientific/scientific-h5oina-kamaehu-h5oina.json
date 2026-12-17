@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/h5oina/kamaehu-h5oina",
+  "caseRevision": 1,
+  "title": "Oxford H5OINA / kamaehu.h5oina",
+  "description": "Oxford H5OINA (kamaehu.h5oina). Compare float32 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "h5oina",
+    "extensions": ["h5oina"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.h5oina",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.h5oina"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "kamaehu.h5oina",
+    "requiredPaths": ["kamaehu.h5oina"]
+  },
+  "assets": [
+    {
+      "sha256": "90f6ab1e29188e16b4e1d46f889a423442b53d80671a61df6adb7bba7c486ad6",
+      "bytes": 25632532,
+      "resolvedUrl": "https://media.githubusercontent.com/media/cljdevitre/Kamaehu_evo_2025/7670d1cb18bff325fb60fcc6793e0581e34037e2/Other_Data/EBSD/Kam_R3/Kam_R3/h5oina/Kam_R3%20R3mount%20L1-FI9%20L1-FI9.h5oina",
+      "path": "kamaehu.h5oina",
+      "role": "primary",
+      "sourceId": "cljdevitre-kamaehu-evo-2025-7670d1c",
+      "sourcePath": "media/cljdevitre/Kamaehu_evo_2025/7670d1cb18bff325fb60fcc6793e0581e34037e2/Other_Data/EBSD/Kam_R3/Kam_R3/h5oina/Kam_R3 R3mount L1-FI9 L1-FI9.h5oina",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "cljdevitre-kamaehu-evo-2025-7670d1c",
+    "originalUrl": "https://media.githubusercontent.com/media/cljdevitre/Kamaehu_evo_2025/7670d1cb18bff325fb60fcc6793e0581e34037e2/Other_Data/EBSD/Kam_R3/Kam_R3/h5oina/Kam_R3%20R3mount%20L1-FI9%20L1-FI9.h5oina",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/cljdevitre/Kamaehu_evo_2025/tree/7670d1cb18bff325fb60fcc6793e0581e34037e2",
+    "attribution": "cljdevitre/Kamaehu_evo_2025 contributors, kamaehu.h5oina",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "hdf5",
+        "version": "reference-c155168",
+        "operation": "Published selection 23 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Save the Kāmāʻehuakanaloa EBSD file as kamaehu.h5oina. Read Euler, X and Y with libhdf5 H5LTread_dataset. Select Euler[np.lexsort((X, Y)), 2].reshape(241, 276)[127:129, 215:218] in radians."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "/1/EBSD/Data/Euler",
+          "sampleType": "float32",
+          "selection": {
+            "x": 215,
+            "y": 127,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "euler",
+                "index": 2
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            3.0267505645751953, 3.028238296508789, 3.031289577484131, 0, 3.0291223526000977,
+            3.0279245376586914
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 25632532,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.h5oina",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.h5oina"
+    ],
+    "selectionReason": "Replay 1 published selection for kamaehu.h5oina with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

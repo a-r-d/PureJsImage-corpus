@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/grib1/grib-sample-quikscat-grb",
+  "caseRevision": 2,
+  "title": "GRIB edition 1 meteorological grids / Sample_QuikSCAT.grb",
+  "description": "GRIB edition 1 meteorological grids (grib/Sample_QuikSCAT.grb). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "scientific",
+  "format": {
+    "family": "grib1",
+    "extensions": ["grb"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.weather",
+      "format.grib1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Sample_QuikSCAT.grb",
+    "requiredPaths": ["Sample_QuikSCAT.grb"]
+  },
+  "assets": [
+    {
+      "sha256": "fd786c9e194eff81ff8c830f8fabaffb08ec1b1ef223e8944e2fa8a46632e951",
+      "bytes": 19534,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/Sample_QuikSCAT.grb",
+      "path": "Sample_QuikSCAT.grb",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/Sample_QuikSCAT.grb",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/Sample_QuikSCAT.grb",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, grib/Sample_QuikSCAT.grb",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "longitude",
+              "length": 66
+            },
+            {
+              "id": "latitude",
+              "length": 74
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "x": 24,
+            "y": 30,
+            "width": 5,
+            "height": 3
+          },
+          "values": [9999.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 19534,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.weather",
+      "format.grib1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise grib/Sample_QuikSCAT.grb in the OSGeo/gdal grib1 series. Compare a 5 × 3 window with eccodes.",
+    "priority": "medium"
+  },
+  "notes": []
+}

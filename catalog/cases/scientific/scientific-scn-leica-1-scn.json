@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/scn/leica-1-scn",
+  "caseRevision": 1,
+  "title": "Leica SCN / Leica-1.scn",
+  "description": "Leica SCN (Leica-1.scn). Compare uint8 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "scn",
+    "extensions": ["scn"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.scn",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.scn"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Leica-1.scn",
+    "requiredPaths": ["Leica-1.scn"]
+  },
+  "assets": [
+    {
+      "sha256": "63a3c00fef5215497a9725cf19092a93f7f5ff855ce8561af74b087631831a97",
+      "bytes": 291812870,
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Leica/Leica-1.scn",
+      "path": "Leica-1.scn",
+      "role": "primary",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Leica/Leica-1.scn",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openslide-20261217",
+    "originalUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Leica/Leica-1.scn",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/",
+    "attribution": "OpenSlide slide archive contributors, Leica-1.scn",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "libtiff",
+        "version": "reference-c155168",
+        "operation": "Published selection 70 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff, IFD 3, JPEGCOLORMODE_RGB"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "region-0",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 17919,
+            "y": 18943,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            136, 93, 172, 174, 103, 161, 191, 120, 176, 175, 115, 167, 183, 106, 158, 188, 114, 165
+          ],
+          "tolerance": 2
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 291812870,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.scn",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.scn"
+    ],
+    "selectionReason": "Replay 1 published selection for Leica-1.scn with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

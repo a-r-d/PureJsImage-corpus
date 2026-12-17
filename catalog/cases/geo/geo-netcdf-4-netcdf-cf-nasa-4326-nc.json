@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/netcdf-cf-nasa-4326-nc",
+  "caseRevision": 2,
+  "title": "netcdf-4 / cf_nasa_4326.nc",
+  "description": "netcdf-4 (netcdf/cf_nasa_4326.nc). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "cf_nasa_4326.nc",
+    "requiredPaths": ["cf_nasa_4326.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "1e2f81ce54db2e36806e1554f687278d79b54685b34b4de2bcfe87a4dfabc09f",
+      "bytes": 18815,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/cf_nasa_4326.nc",
+      "path": "cf_nasa_4326.nc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/cf_nasa_4326.nc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/cf_nasa_4326.nc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, netcdf/cf_nasa_4326.nc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 11
+            },
+            {
+              "id": "y",
+              "length": 15
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 2,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "/science/grids/data/temp",
+          "values": [
+            330.0, 331.0, 332.0, 333.0, 334.0, 341.0, 342.0, 343.0, 344.0, 345.0, 352.0, 353.0,
+            354.0, 355.0, 356.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 18815,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise netcdf/cf_nasa_4326.nc in the OSGeo/gdal netcdf-4 series. Compare a 5 × 3 window with netCDF4.",
+    "priority": "medium"
+  },
+  "notes": []
+}

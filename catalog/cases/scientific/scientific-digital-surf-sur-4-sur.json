@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/digital-surf/sur-4-sur",
+  "caseRevision": 2,
+  "title": "Digital Surf SUR/PRO / sur-4.sur",
+  "description": "Digital Surf SUR/PRO (sur-4.sur). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "digital-surf",
+    "extensions": ["sur"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.surfaces",
+      "format.digital-surf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-surf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sur-4.sur",
+    "requiredPaths": ["sur-4.sur"]
+  },
+  "assets": [
+    {
+      "sha256": "7ce3334bede35fa36ff2931c3e8b9b7168204f9425137818a8d8b0e2e44413ce",
+      "bytes": 12667209,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/sur-4.sur",
+      "path": "sur-4.sur",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/sur-4.sur",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/sur-4.sur",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, sur-4.sur",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1232,
+              "unit": "mm",
+              "step": 0.00027600000612437725,
+              "origin": -1.7436000108718872
+            },
+            {
+              "id": "y",
+              "length": 1028,
+              "unit": "mm",
+              "step": 0.00027600000612437725,
+              "origin": 16.491439819335938
+            },
+            {
+              "id": "axis0",
+              "length": 4
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 2
+              }
+            ],
+            "x": 490,
+            "y": 439,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            14.0, 16.0, 18.0, 20.0, 21.0, 23.0, 26.0, 21.0, 20.0, 18.0, 15.0, 13.0, 18.0, 15.0, 18.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 12667209,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.surfaces",
+      "format.digital-surf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-surf"
+    ],
+    "selectionReason": "Exercise sur-4.sur in the ContactEngineering/SurfaceTopography digital-surf series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

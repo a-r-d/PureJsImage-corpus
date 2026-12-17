@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/surfer/gsg-gsg-binary-grd",
+  "caseRevision": 1,
+  "title": "Golden Software Surfer ASCII and binary grids / gsg_binary.grd",
+  "description": "Golden Software Surfer ASCII and binary grids (gsg/gsg_binary.grd). Compare float32 samples in a 5 × 3 selection from x=20, y=20.",
+  "domain": "geo",
+  "format": {
+    "family": "surfer",
+    "extensions": ["grd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.surfer",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "gsg_binary.grd",
+    "requiredPaths": ["gsg_binary.grd"]
+  },
+  "assets": [
+    {
+      "sha256": "9bf48b35738c7f63fa09a059e91d6227ced10edd5ec59286d40aafb4097973b4",
+      "bytes": 1656,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gsg/gsg_binary.grd",
+      "path": "gsg_binary.grd",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gsg/gsg_binary.grd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gsg/gsg_binary.grd",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, gsg/gsg_binary.grd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            140.0, 123.0, 107.0, 115.0, 132.0, 115.0, 132.0, 132.0, 123.0, 123.0, 123.0, 107.0,
+            132.0, 107.0, 115.0
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": 1.701410009187828e38,
+          "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3751320.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1656,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.surfer",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for gsg/gsg_binary.grd with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

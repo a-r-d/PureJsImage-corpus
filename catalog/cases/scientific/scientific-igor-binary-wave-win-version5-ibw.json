@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/igor-binary-wave/win-version5-ibw",
+  "caseRevision": 2,
+  "title": "Igor Binary Wave v5 / win-version5.ibw",
+  "description": "Igor Binary Wave v5 (win-version5.ibw). Exercise the single file layout from wking/igor.",
+  "domain": "scientific",
+  "format": {
+    "family": "igor-binary-wave",
+    "extensions": ["ibw"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "win-version5.ibw",
+    "requiredPaths": ["win-version5.ibw"]
+  },
+  "assets": [
+    {
+      "sha256": "981383c28a78e5064711bb2aa534775fe2c4242b3ef9aaca27b540178446ec4f",
+      "bytes": 483,
+      "resolvedUrl": "https://raw.githubusercontent.com/wking/igor/c9344ceb607d7b9bb3fde6f5a64943507454b9e7/test/data/win-version5.ibw",
+      "path": "win-version5.ibw",
+      "role": "primary",
+      "sourceId": "wking-igor-c9344ce",
+      "sourcePath": "wking/igor/c9344ceb607d7b9bb3fde6f5a64943507454b9e7/test/data/win-version5.ibw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "wking-igor-c9344ce",
+    "originalUrl": "https://raw.githubusercontent.com/wking/igor/c9344ceb607d7b9bb3fde6f5a64943507454b9e7/test/data/win-version5.ibw",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/wking/igor/tree/c9344ceb607d7b9bb3fde6f5a64943507454b9e7",
+    "attribution": "wking/igor contributors, win-version5.ibw",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 5
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 1
+          },
+          "values": [5.0, 4.0, 3.0, 2.0, 1.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 483,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ],
+    "selectionReason": "Exercise win-version5.ibw in the wking/igor igor-binary-wave series. Compare 5 samples with igor2.",
+    "priority": "medium"
+  },
+  "notes": []
+}

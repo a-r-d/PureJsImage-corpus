@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/jobin-yvon/jobinyvon-jobinyvon-test-map-x3-y2-xml",
+  "caseRevision": 2,
+  "title": "HORIBA Jobin Yvon Raman XML spectra and maps / jobinyvon_test_map_x3-y2.xml",
+  "description": "HORIBA Jobin Yvon Raman XML spectra and maps (jobinyvon/jobinyvon_test_map_x3-y2.xml). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "jobin-yvon",
+    "extensions": ["xml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "jobinyvon_test_map_x3-y2.xml",
+    "requiredPaths": ["jobinyvon_test_map_x3-y2.xml"]
+  },
+  "assets": [
+    {
+      "sha256": "36ac9f66d13d939e0faefe0d787e58918182aa823e4274309de0c51c6fcdeee8",
+      "bytes": 13476,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_map_x3-y2.xml",
+      "path": "jobinyvon_test_map_x3-y2.xml",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_map_x3-y2.xml",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_map_x3-y2.xml",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, jobinyvon/jobinyvon_test_map_x3-y2.xml",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 34
+            },
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavelength", "x"],
+            "fixedIndices": [
+              {
+                "axisId": "y",
+                "index": 1
+              }
+            ],
+            "x": 11,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            120.5, 120.0, 122.0, 126.0, 118.0, 148.5, 158.5, 152.0, 147.0, 160.5, 115.5, 125.5,
+            129.0, 133.5, 124.5
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 13476,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise jobinyvon/jobinyvon_test_map_x3-y2.xml in the RosettaSciIO test data jobin-yvon series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

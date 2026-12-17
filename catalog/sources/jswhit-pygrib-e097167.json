@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "jswhit-pygrib-e097167",
+  "project": "jswhit/pygrib",
+  "homepage": "https://github.com/jswhit/pygrib",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "e097167c8ee8ed98c84efa55352e29015f849cf8",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/jswhit/pygrib/tree/e097167c8ee8ed98c84efa55352e29015f849cf8"
+    ],
+    "licenseUrls": [
+      "https://github.com/jswhit/pygrib/tree/e097167c8ee8ed98c84efa55352e29015f849cf8"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

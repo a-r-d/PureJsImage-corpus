@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/semper/semper-example-with-title-unf",
+  "caseRevision": 2,
+  "title": "SEMPER UNF microscopy images and spectra / example_with_title.unf",
+  "description": "SEMPER UNF microscopy images and spectra (semper/example_with_title.unf). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "semper",
+    "extensions": ["unf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.semper",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example_with_title.unf",
+    "requiredPaths": ["example_with_title.unf"]
+  },
+  "assets": [
+    {
+      "sha256": "9497c2097cd3e9756c9d4d15ea7475c27d36e699edc3e6f9780a901766fb5d44",
+      "bytes": 659,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/semper/example_with_title.unf",
+      "path": "example_with_title.unf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/semper/example_with_title.unf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/semper/example_with_title.unf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, semper/example_with_title.unf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "y",
+              "length": 4
+            },
+            {
+              "id": "x",
+              "length": 4
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["y", "x"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          },
+          "values": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 659,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.semper",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise semper/example_with_title.unf in the RosettaSciIO test data semper series. Compare a 4 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

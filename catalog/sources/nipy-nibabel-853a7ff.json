@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "nipy-nibabel-853a7ff",
+  "project": "nipy/nibabel",
+  "homepage": "https://github.com/nipy/nibabel",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "853a7ff435ff3ae353037cd971b43749242e2b1b",
+  "evidence": {
+    "sourceUrls": ["https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b"],
+    "licenseUrls": ["https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

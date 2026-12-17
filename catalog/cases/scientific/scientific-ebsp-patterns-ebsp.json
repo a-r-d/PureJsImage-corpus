@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ebsp/patterns-ebsp",
+  "caseRevision": 1,
+  "title": "Oxford EBSP / patterns.ebsp",
+  "description": "Oxford EBSP (patterns.ebsp). Compare uint8 samples in a 5 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "ebsp",
+    "extensions": ["ebsp"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.ebsp",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.ebsp"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "patterns.ebsp",
+    "requiredPaths": ["patterns.ebsp"]
+  },
+  "assets": [
+    {
+      "sha256": "a6440b417499ab88659cd9650d9915d48d870941abd9b1ce1a2c859ab3fad20f",
+      "bytes": 32786,
+      "resolvedUrl": "https://raw.githubusercontent.com/pyxem/kikuchipy/4794377ff1a902145b568ef035e902eebe78dd0a/src/kikuchipy/data/oxford_binary/patterns.ebsp",
+      "path": "patterns.ebsp",
+      "role": "primary",
+      "sourceId": "pyxem-kikuchipy-4794377",
+      "sourcePath": "pyxem/kikuchipy/4794377ff1a902145b568ef035e902eebe78dd0a/src/kikuchipy/data/oxford_binary/patterns.ebsp",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "pyxem-kikuchipy-4794377",
+    "originalUrl": "https://raw.githubusercontent.com/pyxem/kikuchipy/4794377ff1a902145b568ef035e902eebe78dd0a/src/kikuchipy/data/oxford_binary/patterns.ebsp",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/pyxem/kikuchipy/tree/4794377ff1a902145b568ef035e902eebe78dd0a",
+    "attribution": "pyxem/kikuchipy contributors, patterns.ebsp",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Python",
+        "version": "reference-c155168",
+        "operation": "Published selection 24 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Use Python struct.unpack_from(\"<9Q\", data, 8) on the kikuchipy fixture. The first logical slot points to the last physical record at 29152. Skip its 16-byte header and select rows [21:24], columns [32:37] from the 60 × 60 uint8 pattern."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "patterns",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 32,
+            "y": 21,
+            "displayAxes": ["patternX", "patternY"],
+            "fixedIndices": [
+              {
+                "axisId": "pattern",
+                "index": 0
+              }
+            ],
+            "width": 5,
+            "height": 3
+          },
+          "values": [223, 225, 209, 204, 199, 215, 207, 200, 202, 210, 213, 206, 206, 197, 193]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 32786,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.ebsp",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.ebsp"
+    ],
+    "selectionReason": "Replay 1 published selection for patterns.ebsp with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

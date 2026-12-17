@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/lcp/lcp-test-usgs-lfnm-alb83-lcp",
+  "caseRevision": 1,
+  "title": "FARSITE landscape raster layers / test_USGS_LFNM_Alb83.lcp",
+  "description": "FARSITE landscape raster layers (lcp/test_USGS_LFNM_Alb83.lcp). Compare int16 samples in a 5 × 3 selection from x=51, y=47.",
+  "domain": "geo",
+  "format": {
+    "family": "lcp",
+    "extensions": ["lcp"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.lcp",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_USGS_LFNM_Alb83.lcp",
+    "requiredPaths": ["test_USGS_LFNM_Alb83.lcp"]
+  },
+  "assets": [
+    {
+      "sha256": "df08a6b8bb010e629541f99db85b08c99012a97cec6e5e967a53c49d85ff3073",
+      "bytes": 45668,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/lcp/test_USGS_LFNM_Alb83.lcp",
+      "path": "test_USGS_LFNM_Alb83.lcp",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/lcp/test_USGS_LFNM_Alb83.lcp",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/lcp/test_USGS_LFNM_Alb83.lcp",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, lcp/test_USGS_LFNM_Alb83.lcp",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 51
+            },
+            {
+              "id": "y",
+              "length": 47
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 18,
+            "y": 18,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [
+            1272, 1269, 1267, 1263, 1260, 1275, 1273, 1271, 1267, 1264, 1276, 1275, 1274, 1271, 1267
+          ],
+          "pixelToWorld": [30, 0, -1328145, 0, -30, 2961735]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 45668,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.lcp",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for lcp/test_USGS_LFNM_Alb83.lcp with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

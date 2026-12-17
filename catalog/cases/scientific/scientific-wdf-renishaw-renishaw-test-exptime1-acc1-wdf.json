@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/wdf/renishaw-renishaw-test-exptime1-acc1-wdf",
+  "caseRevision": 2,
+  "title": "Renishaw WiRE WDF / renishaw_test_exptime1_acc1.wdf",
+  "description": "Renishaw WiRE WDF (renishaw/renishaw_test_exptime1_acc1.wdf). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "wdf",
+    "extensions": ["wdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "renishaw_test_exptime1_acc1.wdf",
+    "requiredPaths": ["renishaw_test_exptime1_acc1.wdf"]
+  },
+  "assets": [
+    {
+      "sha256": "bc23e1f2644d37dd5b572e587bbcf6db08f33dc7e1480c232b04ef17efa63ba6",
+      "bytes": 261046,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_exptime1_acc1.wdf",
+      "path": "renishaw_test_exptime1_acc1.wdf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_exptime1_acc1.wdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_exptime1_acc1.wdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, renishaw/renishaw_test_exptime1_acc1.wdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "shift",
+              "length": 1015
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["shift"],
+            "fixedIndices": [],
+            "x": 399,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            19.519498825073242, 13.66661262512207, 17.57516860961914, 13.672537803649902,
+            17.58278465270996, 14.655492782592773, 15.635908126831055, 19.54911231994629,
+            12.709671020507812, 16.623929977416992, 14.671341896057129, 14.674509048461914,
+            19.570234298706055, 18.595733642578125, 17.62080955505371, 17.624605178833008,
+            20.566469192504883
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 261046,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ],
+    "selectionReason": "Exercise renishaw/renishaw_test_exptime1_acc1.wdf in the RosettaSciIO test data wdf series. Compare 17 samples with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

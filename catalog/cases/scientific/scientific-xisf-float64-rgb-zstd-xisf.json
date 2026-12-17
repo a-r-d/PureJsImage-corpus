@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/xisf/float64-rgb-zstd-xisf",
+  "caseRevision": 2,
+  "title": "XISF / float64-rgb-zstd.xisf",
+  "description": "XISF (float64-rgb-zstd.xisf). Exercise the single file layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "xisf",
+    "extensions": ["xisf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.xisf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.xisf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "float64-rgb-zstd.xisf",
+    "requiredPaths": ["float64-rgb-zstd.xisf"]
+  },
+  "assets": [
+    {
+      "sha256": "80d5a60fbb99cf8c09c11ffc4b26d79e5a3f73ee8dd2bb004b2bf0ba2fcf3958",
+      "bytes": 4407,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/xisf/float64-rgb-zstd.xisf",
+      "path": "float64-rgb-zstd.xisf",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/xisf/float64-rgb-zstd.xisf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/xisf/float64-rgb-zstd.xisf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, float64-rgb-zstd.xisf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "xisf",
+        "version": "1.0.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 32
+            },
+            {
+              "id": "y",
+              "length": 8
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 10,
+            "y": 2,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -7.6875, 23.5625, 54.8125, -7.65625, 23.59375, 54.84375, -7.625, 23.625, 54.875,
+            -7.59375, 23.65625, 54.90625, -7.5625, 23.6875, 54.9375, -6.6875, 24.5625, 55.8125,
+            -6.65625, 24.59375, 55.84375, -6.625, 24.625, 55.875, -6.59375, 24.65625, 55.90625,
+            -6.5625, 24.6875, 55.9375, -5.6875, 25.5625, 56.8125, -5.65625, 25.59375, 56.84375,
+            -5.625, 25.625, 56.875, -5.59375, 25.65625, 56.90625, -5.5625, 25.6875, 56.9375
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4407,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.xisf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.xisf"
+    ],
+    "selectionReason": "Exercise float64-rgb-zstd.xisf in the a-r-d/PureJsImage xisf series. Compare a 5 × 3 window with xisf.",
+    "priority": "medium"
+  },
+  "notes": []
+}

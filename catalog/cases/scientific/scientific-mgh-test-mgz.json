@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mgh/test-mgz",
+  "caseRevision": 2,
+  "title": "FreeSurfer MGH / MGZ / test.mgz",
+  "description": "FreeSurfer MGH / MGZ (test.mgz). Exercise the single file layout from nipy/nibabel.",
+  "domain": "scientific",
+  "format": {
+    "family": "mgh",
+    "extensions": ["mgz"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.mgh",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mgh"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test.mgz",
+    "requiredPaths": ["test.mgz"]
+  },
+  "assets": [
+    {
+      "sha256": "ee0d09022fa30dca0c16959a769893141122fe8c04b19708e2264576d2b7a6e9",
+      "bytes": 680,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/test.mgz",
+      "path": "test.mgz",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/test.mgz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/test.mgz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, test.mgz",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "voxel-x",
+              "length": 3
+            },
+            {
+              "id": "voxel-y",
+              "length": 4
+            },
+            {
+              "id": "voxel-z",
+              "length": 5
+            },
+            {
+              "id": "frame",
+              "length": 2
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["voxel-x", "voxel-y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 1
+              },
+              {
+                "axisId": "voxel-z",
+                "index": 2
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "values": [
+            -0.2951812446117401, 0.9617233872413635, 0.7061880826950073, 0.051197368651628494,
+            0.5181750059127808, -0.6794000864028931, 0.8456444144248962, -0.7096996307373047,
+            -0.6334218978881836
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 680,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.mgh",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mgh"
+    ],
+    "selectionReason": "Exercise test.mgz in the nipy/nibabel mgh series. Compare a 3 × 3 window with nibabel.",
+    "priority": "medium"
+  },
+  "notes": []
+}

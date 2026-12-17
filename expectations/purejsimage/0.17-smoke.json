@@ -1,0 +1,283 @@
+{
+  "packageName": "purejsimage",
+  "version": "0.17.0",
+  "distSha256": "31c16b30e05684565ea4404ac71712299be82966d69a627ca3de37a06f3b8b97",
+  "results": [
+    {
+      "caseId": "geo/envi/bil-int16",
+      "verdict": "fail",
+      "output": "89f4de5b56ac90f33b07271613a588a5bc5cf15493884129373e694b685f2952",
+      "failures": [
+        "raster region 0 Pixel-to-world transform mismatch, observed [0.01,0,-120.005,0,-0.01,45.005]"
+      ]
+    },
+    {
+      "caseId": "geo/envi/bip-int16",
+      "verdict": "fail",
+      "output": "89f4de5b56ac90f33b07271613a588a5bc5cf15493884129373e694b685f2952",
+      "failures": [
+        "raster region 0 Pixel-to-world transform mismatch, observed [0.01,0,-120.005,0,-0.01,45.005]"
+      ]
+    },
+    {
+      "caseId": "geo/envi/bsq-int16",
+      "verdict": "fail",
+      "output": "89f4de5b56ac90f33b07271613a588a5bc5cf15493884129373e694b685f2952",
+      "failures": [
+        "raster region 0 Pixel-to-world transform mismatch, observed [0.01,0,-120.005,0,-0.01,45.005]"
+      ]
+    },
+    {
+      "caseId": "geo/esri-ascii-grid/tiny",
+      "verdict": "pass",
+      "output": "49a2707429d3f40adb082efdc833bf8ccc214a520015cfcb82cd2ae14ebb857e",
+      "failures": []
+    },
+    {
+      "caseId": "geo/geotiff/wgs84-2x2",
+      "verdict": "pass",
+      "output": "1a99818a28342fd94814228861f76b018083ff3138f3acb9f3d467f7e0aa21a2",
+      "failures": []
+    },
+    {
+      "caseId": "geo/netcdf/cf-latlon-int16",
+      "verdict": "pass",
+      "output": "97c1371200236775bf6523dafb613e834cc437f1910b4e961bb8e2fdc24c1934",
+      "failures": []
+    },
+    {
+      "caseId": "geo/srtm-hgt/n00e000-1201",
+      "verdict": "pass",
+      "output": "88cf45016372df10cdfc964f0d93ed6a5f6fe09aeb3a95b20c92a3b3fd4142d9",
+      "failures": []
+    },
+    {
+      "caseId": "geo/world-file/png-affine",
+      "verdict": "pass",
+      "output": "a7f18dd826dab74edd63e93ee1448c69c9c86d4da422a99a6ee31b6acf3b9b7c",
+      "failures": []
+    },
+    {
+      "caseId": "negative/meta-image/mismatched-dimensions",
+      "verdict": "pass",
+      "output": "INVALID_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/meta-image/missing-companion",
+      "verdict": "pass",
+      "output": "INVALID_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/png/bad-checksum",
+      "verdict": "pass",
+      "output": "INVALID_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/png/invalid-chunk-length",
+      "verdict": "pass",
+      "output": "INVALID_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/qoi/decompression-bomb",
+      "verdict": "pass",
+      "output": "LIMIT_EXCEEDED",
+      "failures": []
+    },
+    {
+      "caseId": "negative/qoi/dimension-limit",
+      "verdict": "pass",
+      "output": "LIMIT_EXCEEDED",
+      "failures": []
+    },
+    {
+      "caseId": "negative/qoi/integer-overflow",
+      "verdict": "pass",
+      "output": "LIMIT_EXCEEDED",
+      "failures": []
+    },
+    {
+      "caseId": "negative/qoi/invalid-magic",
+      "verdict": "pass",
+      "output": "UNSUPPORTED_FORMAT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/qoi/truncated-header",
+      "verdict": "pass",
+      "output": "TRUNCATED_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/qoi/truncated-payload",
+      "verdict": "pass",
+      "output": "TRUNCATED_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/qoi/zero-dimensions",
+      "verdict": "pass",
+      "output": "INVALID_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "negative/tiff/bad-ifd-offset",
+      "verdict": "pass",
+      "output": "TRUNCATED_INPUT",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/ico/rgba-1x1",
+      "verdict": "pass",
+      "output": "a1add91f7d3e1a891b7ea77f2dbd4d26a533670f1001379f3d15912fd78c2592",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/netpbm/pam-rgba",
+      "verdict": "pass",
+      "output": "ad8f05b504254e3ccc32be7dd55c24737c6c7e6131d5d29f7be6b829f95cc0a4",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/netpbm/pbm-ascii",
+      "verdict": "pass",
+      "output": "245529c7889e935fbcd3edbd6bc4acec7ebe3b21cd7b0e82b5efa1f2072461f0",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/netpbm/pgm-binary",
+      "verdict": "pass",
+      "output": "63ffc41805234dd5a9c94574c67cd87abd53ee43b2881bde01bd76a14d6df7a7",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/netpbm/ppm-binary",
+      "verdict": "pass",
+      "output": "f2418a129df800e9353445326eb0a685ad0ee68ee4b96bfe571670e44f7a8c7c",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/pfm/rgb-big-endian",
+      "verdict": "pass",
+      "output": "f2418a129df800e9353445326eb0a685ad0ee68ee4b96bfe571670e44f7a8c7c",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/pfm/rgb-little-endian",
+      "verdict": "pass",
+      "output": "f2418a129df800e9353445326eb0a685ad0ee68ee4b96bfe571670e44f7a8c7c",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/qoi/rgba-2x2",
+      "verdict": "pass",
+      "output": "a22fdaead4ea9d059b1285208ed23dbaac0471bdb2df01b774b1793bd1380fd1",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/radiance/rgbe-2x2",
+      "verdict": "pass",
+      "output": "f2418a129df800e9353445326eb0a685ad0ee68ee4b96bfe571670e44f7a8c7c",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/tga/rgb-2x2",
+      "verdict": "pass",
+      "output": "f2418a129df800e9353445326eb0a685ad0ee68ee4b96bfe571670e44f7a8c7c",
+      "failures": []
+    },
+    {
+      "caseId": "ordinary/tiff/gray-2x2",
+      "verdict": "pass",
+      "output": "147e504fd3e01cd15535129b1333fbcdacd2e3ad976444e5af9457f82a5efe2f",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/cbf/uint8-3x2",
+      "verdict": "pass",
+      "output": "34e7c14c3ee08f5842c518c1ef786052d9a82e8b9fc4911157cd65302c346888",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/envi/bsq-int16",
+      "verdict": "pass",
+      "output": "a0e093a46e2de0e99470a8ce2975a23e7223ee5ec339379b2c8612d548c4f9d1",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/fits/int16-3x2",
+      "verdict": "pass",
+      "output": "8610ca120007a5d981b331befd34fcf017ec7e8fd7558bbe1d62323790ec0b39",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/gsf/float32-3x2",
+      "verdict": "pass",
+      "output": "9ff3c42e095bad3f7c538ef88a0832693e0e52703aca830acbdbd720e8d0d0b9",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/meta-image/int16-3x2",
+      "verdict": "pass",
+      "output": "8610ca120007a5d981b331befd34fcf017ec7e8fd7558bbe1d62323790ec0b39",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/mrc/int16-3x2",
+      "verdict": "pass",
+      "output": "8610ca120007a5d981b331befd34fcf017ec7e8fd7558bbe1d62323790ec0b39",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/nanonis-sxm/float32-3x2",
+      "verdict": "pass",
+      "output": "9ff3c42e095bad3f7c538ef88a0832693e0e52703aca830acbdbd720e8d0d0b9",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/nifti/nifti-1-int16",
+      "verdict": "pass",
+      "output": "8610ca120007a5d981b331befd34fcf017ec7e8fd7558bbe1d62323790ec0b39",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/nifti/nifti-2-int16",
+      "verdict": "pass",
+      "output": "8610ca120007a5d981b331befd34fcf017ec7e8fd7558bbe1d62323790ec0b39",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/npy/int16-2x3",
+      "verdict": "pass",
+      "output": "8610ca120007a5d981b331befd34fcf017ec7e8fd7558bbe1d62323790ec0b39",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/nrrd/int16-3x2",
+      "verdict": "pass",
+      "output": "8610ca120007a5d981b331befd34fcf017ec7e8fd7558bbe1d62323790ec0b39",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/ome-tiff/uint8-2x2",
+      "verdict": "pass",
+      "output": "1a99818a28342fd94814228861f76b018083ff3138f3acb9f3d467f7e0aa21a2",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/rpl/uint16-3x2",
+      "verdict": "pass",
+      "output": "52a36ac0d5520c87521c2e47402864dade8dcf4e69c8165161d3c38144e639e5",
+      "failures": []
+    },
+    {
+      "caseId": "scientific/x3p/float32-3x2",
+      "verdict": "pass",
+      "output": "e3e0bae10b3174dd77539ff46a3f4452f7d4524f9ec001cc1ac0c6d5b1233464",
+      "failures": []
+    }
+  ]
+}

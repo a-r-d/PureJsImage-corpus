@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/ntv2/ntv2-test-ntv2-le-gsb",
+  "caseRevision": 1,
+  "title": "NTv2 horizontal grid shifts in both byte orders / test_ntv2_le.gsb",
+  "description": "NTv2 horizontal grid shifts in both byte orders (ntv2/test_ntv2_le.gsb). Compare float32 samples in a 2 × 2 selection from x=2, y=2.",
+  "domain": "geo",
+  "format": {
+    "family": "ntv2",
+    "extensions": ["gsb"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.ntv2",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_ntv2_le.gsb",
+    "requiredPaths": ["test_ntv2_le.gsb"]
+  },
+  "assets": [
+    {
+      "sha256": "77e992d5c44c35b14c221cf197e79ac9bb1dd3fd20dde2e218ee421bc51f44e9",
+      "bytes": 432,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ntv2/test_ntv2_le.gsb",
+      "path": "test_ntv2_le.gsb",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ntv2/test_ntv2_le.gsb",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ntv2/test_ntv2_le.gsb",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, ntv2/test_ntv2_le.gsb",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            -0.3137980103492737, -0.2888669967651367, -0.15988300740718842, 0.07435200363397598
+          ],
+          "pixelToWorld": [7.800000000000001, 0, -5.55, 0, -5.550000000000001, 52.05]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 432,
+      "maxFrames": 1,
+      "maxDecodedPixels": 4,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.ntv2",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for ntv2/test_ntv2_le.gsb with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

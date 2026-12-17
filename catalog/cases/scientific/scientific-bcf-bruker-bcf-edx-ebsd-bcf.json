@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/bcf/bruker-bcf-edx-ebsd-bcf",
+  "caseRevision": 2,
+  "title": "Bruker BCF / bcf-edx-ebsd.bcf",
+  "description": "Bruker BCF (bruker/bcf-edx-ebsd.bcf). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "bcf",
+    "extensions": ["bcf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.bcf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.bcf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "bcf-edx-ebsd.bcf",
+    "requiredPaths": ["bcf-edx-ebsd.bcf"]
+  },
+  "assets": [
+    {
+      "sha256": "ffbc663fde128439bfe636120aebd3028f73fa97ae15e478836e9e081f17dce7",
+      "bytes": 1203433,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/bruker/bcf-edx-ebsd.bcf",
+      "path": "bcf-edx-ebsd.bcf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/bruker/bcf-edx-ebsd.bcf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/bruker/bcf-edx-ebsd.bcf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, bruker/bcf-edx-ebsd.bcf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 100
+            },
+            {
+              "id": "y",
+              "length": 87
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 38,
+            "y": 36,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            27072, 29504, 28336, 26656, 27760, 28096, 26784, 27744, 28144, 26608, 27648, 26880,
+            28752, 29920, 27856
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1203433,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.bcf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.bcf"
+    ],
+    "selectionReason": "Exercise bruker/bcf-edx-ebsd.bcf in the RosettaSciIO test data bcf series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

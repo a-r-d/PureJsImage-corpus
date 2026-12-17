@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "scipy-scipy-8c75ae7",
+  "project": "scipy/scipy",
+  "homepage": "https://github.com/scipy/scipy",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "8c75ae75176236f233824e9a0483c26a69e6dfec",
+  "evidence": {
+    "sourceUrls": ["https://github.com/scipy/scipy/tree/8c75ae75176236f233824e9a0483c26a69e6dfec"],
+    "licenseUrls": ["https://github.com/scipy/scipy/tree/8c75ae75176236f233824e9a0483c26a69e6dfec"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

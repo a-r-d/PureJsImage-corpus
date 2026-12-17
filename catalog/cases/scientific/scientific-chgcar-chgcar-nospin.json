@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/chgcar/chgcar-nospin",
+  "caseRevision": 1,
+  "title": "VASP CHGCAR / CHGCAR.nospin",
+  "description": "VASP CHGCAR (CHGCAR.nospin). Compare float64 samples in a 7 × 5 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "chgcar",
+    "extensions": ["nospin"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.chemistry",
+      "format.chgcar",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.chgcar"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "CHGCAR.nospin",
+    "requiredPaths": ["CHGCAR.nospin"]
+  },
+  "assets": [
+    {
+      "path": "CHGCAR.nospin",
+      "bytes": 596890,
+      "sha256": "b58e1fb93dedfa746c3f5d1efe033a0560938b375adddd6ff40ef932a73a3c3a",
+      "archive": {
+        "kind": "gzip",
+        "sha256": "1d0f7cab991845fb6b5576839727948d189d339e908c5908ea8ffd935337a715",
+        "bytes": 187620
+      },
+      "resolvedUrl": "https://raw.githubusercontent.com/materialsproject/pymatgen/349ab92fdd819c52a5f55a5226ab8dd958fe07af/test-files/io/vasp/outputs/CHGCAR.nospin.gz",
+      "role": "primary",
+      "sourceId": "materialsproject-pymatgen-349ab92",
+      "sourcePath": "materialsproject/pymatgen/349ab92fdd819c52a5f55a5226ab8dd958fe07af/test-files/io/vasp/outputs/CHGCAR.nospin.gz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "materialsproject-pymatgen-349ab92",
+    "originalUrl": "https://raw.githubusercontent.com/materialsproject/pymatgen/349ab92fdd819c52a5f55a5226ab8dd958fe07af/test-files/io/vasp/outputs/CHGCAR.nospin.gz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/materialsproject/pymatgen/tree/349ab92fdd819c52a5f55a5226ab8dd958fe07af",
+    "attribution": "materialsproject/pymatgen contributors, CHGCAR.nospin",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 19 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "ed9b38438d9af64caa1b4a67d37acc0c5c6cfcbc10c0a4bfaf6e103175f7406d",
+        "notes": "Gunzip to CHGCAR.nospin. NumPy read the first 32³ numbers after the grid counts, reshaped as Z,Y,X. Density integral 0.9999999934509902."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "field",
+          "sampleType": "float64",
+          "selection": {
+            "x": 13,
+            "y": 22,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 8
+              }
+            ],
+            "width": 7,
+            "height": 5
+          },
+          "sha256": "ed9b38438d9af64caa1b4a67d37acc0c5c6cfcbc10c0a4bfaf6e103175f7406d"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 596890,
+      "maxFrames": 1,
+      "maxDecodedPixels": 35,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.chemistry",
+      "format.chgcar",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.chgcar"
+    ],
+    "selectionReason": "Replay 1 published selection for CHGCAR.nospin with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

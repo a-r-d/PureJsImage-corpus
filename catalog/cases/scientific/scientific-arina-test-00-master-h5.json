@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/arina/test-00-master-h5",
+  "caseRevision": 2,
+  "title": "Dectris ARINA master and detector frames / test_00_master.h5",
+  "description": "Dectris ARINA master and detector frames (test_00_master.h5). Exercise the companion set layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "arina",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.diffraction",
+      "format.arina",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "test_00_master.h5",
+    "requiredPaths": ["test_00_master.h5", "test_00_data_000001.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "15374fc39af0cf87fa51d1f9dd557217d95facb2aa8f159f2507bc2d52c670d3",
+      "bytes": 386913,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/arina/test_00_master.h5",
+      "path": "test_00_master.h5",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/arina/test_00_master.h5",
+      "storage": "external"
+    },
+    {
+      "sha256": "e2d30c3bda5d9ddce1ffe3e48e031d0f3c16039bfc9df5ff0a909679a9f74f78",
+      "bytes": 17742,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/arina/test_00_data_000001.h5",
+      "path": "test_00_data_000001.h5",
+      "role": "payload",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/arina/test_00_data_000001.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/arina/test_00_master.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, test_00_master.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "qy",
+              "length": 192
+            },
+            {
+              "id": "qx",
+              "length": 192
+            },
+            {
+              "id": "y",
+              "length": 4
+            },
+            {
+              "id": "x",
+              "length": 4
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["qy", "qx"],
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 2
+              },
+              {
+                "axisId": "y",
+                "index": 2
+              }
+            ],
+            "x": 74,
+            "y": 81,
+            "width": 5,
+            "height": 3
+          },
+          "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 404655,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.diffraction",
+      "format.arina",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise test_00_master.h5 in the RosettaSciIO test data arina series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

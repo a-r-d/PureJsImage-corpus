@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/l1448-l1448-13co-fits",
+  "caseRevision": 1,
+  "title": "FITS / l1448_13co.fits",
+  "description": "FITS (l1448/l1448_13co.fits). Compare float32 samples in a 5 × 3 selection from x=105, y=105, axis-3=53.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "l1448_13co.fits",
+    "requiredPaths": ["l1448_13co.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "de4d44cd2841d34cfe98915ab322f83e302f13b9599ef8629079249e53ad6d49",
+      "bytes": 2341440,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/l1448/l1448_13co.fits",
+      "path": "l1448_13co.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/l1448/l1448_13co.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/l1448/l1448_13co.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, l1448/l1448_13co.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 105
+            },
+            {
+              "id": "y",
+              "length": 105
+            },
+            {
+              "id": "axis-3",
+              "length": 53,
+              "step": 66.42361,
+              "origin": 2528.194896950001,
+              "unit": "m s-1"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 40,
+            "y": 43,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "axis-3",
+                "index": 26
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            1.394052267074585, 1.760327935218811, 1.5870287418365479, 1.0579168796539307,
+            1.3061703443527222, 1.433386206626892, 1.5450444221496582, 1.3862712383270264,
+            1.2773149013519287, 1.157670259475708, 1.617215633392334, 1.7095708847045898,
+            1.385331630706787, 1.422743797302246, 1.269240140914917
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2341440,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for l1448/l1448_13co.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

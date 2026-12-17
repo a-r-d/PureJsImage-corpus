@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geotiff/byte-point-tif",
+  "caseRevision": 2,
+  "title": "geotiff / byte_point.tif",
+  "description": "geotiff (byte_point.tif). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+  "domain": "geo",
+  "format": {
+    "family": "geotiff",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "byte_point.tif",
+    "requiredPaths": ["byte_point.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "45d0f68b312e0a8502f256a746454570e865e3dd9348f789c15e79043060b22e",
+      "bytes": 686,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/byte_point.tif",
+      "path": "byte_point.tif",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/byte_point.tif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/byte_point.tif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, byte_point.tif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [140, 123, 107, 115, 132, 115, 132, 132, 123, 123, 123, 107, 132, 107, 115],
+          "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3751320.0],
+          "pixelRegistration": "pixel-is-point"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 686,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for byte_point.tif with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

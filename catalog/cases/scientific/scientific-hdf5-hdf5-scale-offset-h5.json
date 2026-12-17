@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hdf5/hdf5-scale-offset-h5",
+  "caseRevision": 1,
+  "title": "HDF5 / scale_offset.h5",
+  "description": "HDF5 (hdf5/scale_offset.h5). Compare float32 samples in a 1 × 1 selection from axis1=1, axis0=1.",
+  "domain": "scientific",
+  "format": {
+    "family": "hdf5",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "scale_offset.h5",
+    "requiredPaths": ["scale_offset.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "7914c84c1a5cc89fef76e314855db91eb639749a39f5ae6a53c18606a6c54d46",
+      "bytes": 6857,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/scale_offset.h5",
+      "path": "scale_offset.h5",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/scale_offset.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/scale_offset.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, hdf5/scale_offset.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 1
+            },
+            {
+              "id": "axis0",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [0],
+          "dataset": "/z"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 6857,
+      "maxFrames": 1,
+      "maxDecodedPixels": 1,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ],
+    "selectionReason": "Check native values and dimensions for hdf5/scale_offset.h5 with h5py.",
+    "priority": "high"
+  },
+  "notes": []
+}

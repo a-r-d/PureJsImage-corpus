@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/npz/coordinates-npz",
+  "caseRevision": 1,
+  "title": "NumPy NPZ / coordinates.npz",
+  "description": "NumPy NPZ (coordinates.npz). Compare uint16 samples in a 5 × 3 selection from axis2=24, axis1=16, axis0=3.",
+  "domain": "scientific",
+  "format": {
+    "family": "npz",
+    "extensions": ["npz"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.npz",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.npz"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "coordinates.npz",
+    "requiredPaths": ["coordinates.npz"]
+  },
+  "assets": [
+    {
+      "sha256": "bc85df86dfc06c0fe8e6c64f105c444fdae8875486955dc9fd3ead6ba93dfb2d",
+      "bytes": 3126,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/coordinates.npz",
+      "path": "coordinates.npz",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/coordinates.npz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/coordinates.npz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, coordinates.npz",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis2",
+              "length": 24
+            },
+            {
+              "id": "axis1",
+              "length": 16
+            },
+            {
+              "id": "axis0",
+              "length": 3
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis2", "axis1"],
+            "x": 7,
+            "y": 5,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "uint16",
+          "values": [511, 512, 513, 514, 515, 535, 536, 537, 538, 539, 559, 560, 561, 562, 563],
+          "dataset": "image"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3126,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.npz",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.npz"
+    ],
+    "selectionReason": "Check native values and dimensions for coordinates.npz with numpy.",
+    "priority": "high"
+  },
+  "notes": []
+}

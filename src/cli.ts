@@ -181,14 +181,15 @@ program.command('audit-links').action(async () => {
 
 program
   .command('serve')
+  .option('--offline', 'serve only verified local and cached inputs')
   .option('--collection <id>', 'collection to serve', 'smoke')
   .option('--port <number>', 'port', '8787')
-  .action(async (options: { collection: string; port: string }) => {
+  .action(async (options: { collection: string; port: string; offline?: boolean }) => {
     const cases = selectCollection(await loadCatalog(), options.collection);
     const server = await createCorpusServer(cases, {
       root: fromRoot(),
       cacheRoot: fromRoot('.cache'),
-      offline: false,
+      offline: options.offline ?? false,
     });
     const port = Number(options.port);
     if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid port');

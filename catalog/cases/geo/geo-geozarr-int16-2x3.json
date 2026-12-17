@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/geozarr/int16-2x3",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "GeoZarr v3 directory array",
   "description": "GeoZarr v3 directory array, written by the transparent generator geozarr.",
   "domain": "geo",
@@ -22,6 +22,8 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.geozarr"
     ]
   },
@@ -76,15 +78,48 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [7, 1, -1, 32767, -32768, 42],
+          "noData": 0.0,
+          "validMask": [true, true, true, true, true, true]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -109,9 +144,11 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.geozarr"
     ],
-    "selectionReason": "Provides a small independently written geozarr case for geozarr.",
+    "selectionReason": "Provides a small independently written geozarr case for geozarr. Compare a 3 × 2 window with rasterio.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

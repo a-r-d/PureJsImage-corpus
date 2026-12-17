@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/ers/ers-ers-dem-ers",
+  "caseRevision": 1,
+  "title": "ER Mapper raster headers and binary arrays / ers_dem.ers",
+  "description": "ER Mapper raster headers and binary arrays (ers/ers_dem.ers). Compare float32 samples in a 5 × 3 selection from x=30, y=36.",
+  "domain": "geo",
+  "format": {
+    "family": "ers",
+    "extensions": ["ers"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.ers",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "ers_dem.ers",
+    "requiredPaths": ["ers_dem.ers", "ers_dem"]
+  },
+  "assets": [
+    {
+      "sha256": "6b8fd86b114999795fa9c36b9043866a87b02e4b7fad23a4fb5ac74f5b61e682",
+      "bytes": 783,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ers/ers_dem.ers",
+      "path": "ers_dem.ers",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ers/ers_dem.ers",
+      "storage": "external"
+    },
+    {
+      "sha256": "b85c6aec6c4aefc2d0df2793c811c660dbcafd3f52e4252c22d01fa6e96db3df",
+      "bytes": 4832,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ers/ers_dem",
+      "path": "ers_dem",
+      "role": "payload",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ers/ers_dem",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ers/ers_dem.ers",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, ers/ers_dem.ers",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 30
+            },
+            {
+              "id": "y",
+              "length": 36
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 10,
+            "y": 14,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            20.001876831054688, 33.31707000732422, 42.06538391113281, 40.734107971191406,
+            26.261049270629883, 10.29804515838623, 29.536317825317383, 39.285587310791016,
+            54.097476959228516, 37.564430236816406, -9999.0, 64.99606323242188, 37.270294189453125,
+            46.46372604370117, 47.00001525878906
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -9999.0,
+          "pixelToWorld": [0.025, 0.0, 143.59625, 0.0, -0.025, -39.38125000003]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 5615,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.ers",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for ers/ers_dem.ers with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

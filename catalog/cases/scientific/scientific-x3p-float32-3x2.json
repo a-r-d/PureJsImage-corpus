@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/x3p/float32-3x2",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "X3P archive float32 surface",
   "description": "X3P archive float32 surface, written by the transparent generator x3p.",
   "domain": "scientific",
@@ -11,6 +11,7 @@
     "mediaTypes": ["application/octet-stream"],
     "features": [
       "axes.xy",
+      "calibration.linear",
       "compression.zip",
       "endian.little",
       "format.x3p",
@@ -19,6 +20,8 @@
       "image.color.gray",
       "image.sample.float",
       "layout.archive",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.x3p"
     ]
   },
@@ -63,15 +66,52 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3,
+              "unit": "m",
+              "step": 1.0,
+              "origin": 0.0
+            },
+            {
+              "id": "y",
+              "length": 2,
+              "unit": "m",
+              "step": 1.0,
+              "origin": 0.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [0.0, 1.0, -1.0, 3.5, -2.25, 42.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -85,6 +125,7 @@
   "coverage": {
     "features": [
       "axes.xy",
+      "calibration.linear",
       "compression.zip",
       "endian.little",
       "format.x3p",
@@ -93,9 +134,11 @@
       "image.color.gray",
       "image.sample.float",
       "layout.archive",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.x3p"
     ],
-    "selectionReason": "Provides a small independently written x3p case for x3p.",
+    "selectionReason": "Provides a small independently written x3p case for x3p. Compare a 3 × 2 window with numpy.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

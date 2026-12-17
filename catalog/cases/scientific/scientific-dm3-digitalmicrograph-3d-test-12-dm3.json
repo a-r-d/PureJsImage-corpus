@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dm3/digitalmicrograph-3d-test-12-dm3",
+  "caseRevision": 1,
+  "title": "Gatan DigitalMicrograph / test-12.dm3",
+  "description": "Gatan DigitalMicrograph (digitalmicrograph/3D/test-12.dm3). Compare float64 samples in a 2 × 2 selection from x=2, y=2, z=2.",
+  "domain": "scientific",
+  "format": {
+    "family": "dm3",
+    "extensions": ["dm3"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test-12.dm3",
+    "requiredPaths": ["test-12.dm3"]
+  },
+  "assets": [
+    {
+      "sha256": "501bfedf28226228b1f93973616d7186906fde84780a42d3ba50d4fa19a1f53d",
+      "bytes": 33627,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/3D/test-12.dm3",
+      "path": "test-12.dm3",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/3D/test-12.dm3",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/3D/test-12.dm3",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalmicrograph/3D/test-12.dm3",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2,
+              "origin": 0,
+              "step": 1
+            },
+            {
+              "id": "y",
+              "length": 2,
+              "origin": 0,
+              "step": 1
+            },
+            {
+              "id": "z",
+              "length": 2,
+              "origin": 0,
+              "step": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "float64",
+          "values": [5, 6, 7, 8],
+          "dataset": "image-1"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 33627,
+      "maxFrames": 1,
+      "maxDecodedPixels": 4,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ],
+    "selectionReason": "Check native values and dimensions for digitalmicrograph/3D/test-12.dm3 with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

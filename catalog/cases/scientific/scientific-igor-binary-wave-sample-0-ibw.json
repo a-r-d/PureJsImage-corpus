@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/igor-binary-wave/sample-0-ibw",
+  "caseRevision": 2,
+  "title": "Igor Binary Wave v5 / sample_0.ibw",
+  "description": "Igor Binary Wave v5 (sample_0.ibw). Exercise the single file layout from AFM-SPM/AFMReader.",
+  "domain": "scientific",
+  "format": {
+    "family": "igor-binary-wave",
+    "extensions": ["ibw"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sample_0.ibw",
+    "requiredPaths": ["sample_0.ibw"]
+  },
+  "assets": [
+    {
+      "sha256": "84a7fad6032cc735fef6db2781c1d74d385f25b9ead4c3561f50560943233985",
+      "bytes": 8533952,
+      "resolvedUrl": "https://raw.githubusercontent.com/AFM-SPM/AFMReader/df11c6e540d9f39e7b8f9781963fdd862370a576/tests/resources/sample_0.ibw",
+      "path": "sample_0.ibw",
+      "role": "primary",
+      "sourceId": "afm-spm-afmreader-df11c6e",
+      "sourcePath": "AFM-SPM/AFMReader/df11c6e540d9f39e7b8f9781963fdd862370a576/tests/resources/sample_0.ibw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "afm-spm-afmreader-df11c6e",
+    "originalUrl": "https://raw.githubusercontent.com/AFM-SPM/AFMReader/df11c6e540d9f39e7b8f9781963fdd862370a576/tests/resources/sample_0.ibw",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/AFM-SPM/AFMReader/tree/df11c6e540d9f39e7b8f9781963fdd862370a576",
+    "attribution": "AFM-SPM/AFMReader contributors, sample_0.ibw",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 512
+            },
+            {
+              "id": "y",
+              "length": 512
+            },
+            {
+              "id": "dim2",
+              "length": 8
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "dim2",
+                "index": 4
+              }
+            ],
+            "x": 202,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            -0.56671142578125, -0.30181884765625, 0.5499267578125, 0.08575439453125,
+            -0.552978515625, -0.0848388671875, -0.2618408203125, 0.263671875, 0.2752685546875,
+            -0.02593994140625, -0.09674072265625, -0.00946044921875, -0.3387451171875,
+            0.103759765625, 0.010986328125
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8533952,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ],
+    "selectionReason": "Exercise sample_0.ibw in the AFM-SPM/AFMReader igor-binary-wave series. Compare a 5 × 3 window with igor2.",
+    "priority": "medium"
+  },
+  "notes": []
+}

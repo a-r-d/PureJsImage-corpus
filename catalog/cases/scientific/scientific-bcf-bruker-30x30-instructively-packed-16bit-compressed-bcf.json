@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/bcf/bruker-30x30-instructively-packed-16bit-compressed-bcf",
+  "caseRevision": 1,
+  "title": "Bruker BCF / 30x30_instructively_packed_16bit_compressed.bcf",
+  "description": "Bruker BCF (bruker/30x30_instructively_packed_16bit_compressed.bcf). Compare float64 samples in a 5 × 3 selection from x=30, y=30.",
+  "domain": "scientific",
+  "format": {
+    "family": "bcf",
+    "extensions": ["bcf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.bcf",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.bcf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "30x30_instructively_packed_16bit_compressed.bcf",
+    "requiredPaths": ["30x30_instructively_packed_16bit_compressed.bcf"]
+  },
+  "assets": [
+    {
+      "sha256": "2ed9597332ee09e760ccc192f84750c18fa6c260b72e4916ac1939691efa259e",
+      "bytes": 954648,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/bruker/30x30_instructively_packed_16bit_compressed.bcf",
+      "path": "30x30_instructively_packed_16bit_compressed.bcf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/bruker/30x30_instructively_packed_16bit_compressed.bcf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/bruker/30x30_instructively_packed_16bit_compressed.bcf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, bruker/30x30_instructively_packed_16bit_compressed.bcf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 30
+            },
+            {
+              "id": "y",
+              "length": 30
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 10,
+            "y": 11,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [502, 577, 544, 542, 540, 495, 538, 513, 515, 492, 532, 504, 495, 484, 480],
+          "dataset": "map/0",
+          "reduction": {
+            "spectralAxis": "energy",
+            "from": 1.747,
+            "to": 1.758,
+            "reduction": "sum"
+          }
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 954648,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.bcf",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.bcf"
+    ],
+    "selectionReason": "Check native values and dimensions for bruker/30x30_instructively_packed_16bit_compressed.bcf with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

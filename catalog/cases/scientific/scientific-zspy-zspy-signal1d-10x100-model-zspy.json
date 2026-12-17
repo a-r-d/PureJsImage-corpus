@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/zspy/zspy-signal1d-10x100-model-zspy",
+  "caseRevision": 2,
+  "title": "HyperSpy ZSpy / signal1d_10x100-model.zspy",
+  "description": "HyperSpy ZSpy (zspy/signal1d_10x100-model.zspy). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "zspy",
+    "extensions": ["zspy"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.zspy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.zspy"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "signal1d_10x100-model.zspy",
+    "requiredPaths": ["signal1d_10x100-model.zspy"]
+  },
+  "assets": [
+    {
+      "sha256": "0ae2c5bc3c737802f23a725a281634a7dd9aa83e2fc2326aa30252941271bc58",
+      "bytes": 53366,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/zspy/signal1d_10x100-model.zspy",
+      "path": "signal1d_10x100-model.zspy",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/zspy/signal1d_10x100-model.zspy",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/zspy/signal1d_10x100-model.zspy",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, zspy/signal1d_10x100-model.zspy",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 100
+            },
+            {
+              "id": "axis0",
+              "length": 10
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "fixedIndices": [],
+            "x": 38,
+            "y": 3,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "__unnamed__",
+          "values": [367, 323, 321, 323, 341, 448, 409, 441, 424, 438, 529, 553, 561, 549, 508]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 53366,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.zspy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.zspy"
+    ],
+    "selectionReason": "Exercise zspy/signal1d_10x100-model.zspy in the RosettaSciIO test data zspy series. Compare a 5 × 3 window with zarr.",
+    "priority": "medium"
+  },
+  "notes": []
+}

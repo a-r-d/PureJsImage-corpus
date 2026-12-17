@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/blockfile/blockfile-test2-blo",
+  "caseRevision": 2,
+  "title": "NanoMegas ASTAR blockfile / test2.blo",
+  "description": "NanoMegas ASTAR blockfile (blockfile/test2.blo). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "blockfile",
+    "extensions": ["blo"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.blockfile",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.blockfile"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test2.blo",
+    "requiredPaths": ["test2.blo"]
+  },
+  "assets": [
+    {
+      "sha256": "96099a906d02e16938a70402d64d8a5365717455fb8f5a4ccfd6e8c0c676fa20",
+      "bytes": 4294,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/blockfile/test2.blo",
+      "path": "test2.blo",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/blockfile/test2.blo",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/blockfile/test2.blo",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, blockfile/test2.blo",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "kx",
+              "length": 5,
+              "unit": "cm",
+              "step": 0.016061676839061997,
+              "origin": 0.0
+            },
+            {
+              "id": "ky",
+              "length": 5,
+              "unit": "cm",
+              "step": 0.016061676839061997,
+              "origin": 0.0
+            },
+            {
+              "id": "scanX",
+              "length": 3,
+              "unit": "nm",
+              "step": 64.0,
+              "origin": 0.0
+            },
+            {
+              "id": "scanY",
+              "length": 2,
+              "unit": "nm",
+              "step": 64.0,
+              "origin": 0.0
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["kx", "ky"],
+            "fixedIndices": [
+              {
+                "axisId": "scanY",
+                "index": 1
+              },
+              {
+                "axisId": "scanX",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [25, 18, 20, 15, 24, 19, 13, 23, 18, 11, 0, 25, 0, 0, 14]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4294,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.blockfile",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.blockfile"
+    ],
+    "selectionReason": "Exercise blockfile/test2.blo in the RosettaSciIO test data blockfile series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

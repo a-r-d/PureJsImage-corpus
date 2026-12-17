@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/jobin-yvon/jobinyvon-jobinyvon-test-spec-3s-ev-xml",
+  "caseRevision": 2,
+  "title": "HORIBA Jobin Yvon Raman XML spectra and maps / jobinyvon_test_spec_3s_eV.xml",
+  "description": "HORIBA Jobin Yvon Raman XML spectra and maps (jobinyvon/jobinyvon_test_spec_3s_eV.xml). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "jobin-yvon",
+    "extensions": ["xml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "jobinyvon_test_spec_3s_eV.xml",
+    "requiredPaths": ["jobinyvon_test_spec_3s_eV.xml"]
+  },
+  "assets": [
+    {
+      "sha256": "8e024979dd679a7b243c3240a14017e5726281e0e53f5b51bd63398e6d5937db",
+      "bytes": 10494,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_spec_3s_eV.xml",
+      "path": "jobinyvon_test_spec_3s_eV.xml",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_spec_3s_eV.xml",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_spec_3s_eV.xml",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, jobinyvon/jobinyvon_test_spec_3s_eV.xml",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "energy",
+              "length": 34
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["energy"],
+            "fixedIndices": [],
+            "x": 6,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            99.6667, 91.3333, 120.333, 99.3333, 93.0, 95.0, 96.6667, 87.3333, 89.6667, 91.6667,
+            94.6667, 89.3333, 93.3333, 88.6667, 92.0, 87.6667, 88.3333
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 10494,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise jobinyvon/jobinyvon_test_spec_3s_eV.xml in the RosettaSciIO test data jobin-yvon series. Compare 17 samples with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

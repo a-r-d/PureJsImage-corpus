@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/digital-surf/digitalsurf-test-rgb-sur",
+  "caseRevision": 2,
+  "title": "Digital Surf SUR/PRO / test_RGB.sur",
+  "description": "Digital Surf SUR/PRO (digitalsurf/test_RGB.sur). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "digital-surf",
+    "extensions": ["sur"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.digital-surf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-surf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_RGB.sur",
+    "requiredPaths": ["test_RGB.sur"]
+  },
+  "assets": [
+    {
+      "sha256": "802f3d915bf9feb7c264ef3f1242df35033da7227e5a7a5924fd37f8f49f4778",
+      "bytes": 87286,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_RGB.sur",
+      "path": "test_RGB.sur",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_RGB.sur",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_RGB.sur",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalsurf/test_RGB.sur",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 200,
+              "unit": "mm",
+              "step": 0.35277777910232544,
+              "origin": 208.84445190429688
+            },
+            {
+              "id": "y",
+              "length": 200,
+              "unit": "mm",
+              "step": 0.35277777910232544,
+              "origin": 210.60833740234375
+            },
+            {
+              "id": "axis0",
+              "length": 3
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 1
+              }
+            ],
+            "x": 78,
+            "y": 84,
+            "width": 5,
+            "height": 3
+          },
+          "values": [117, 117, 114, 111, 109, 115, 115, 114, 113, 112, 116, 115, 114, 113, 113]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 87286,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.digital-surf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-surf"
+    ],
+    "selectionReason": "Exercise digitalsurf/test_RGB.sur in the RosettaSciIO test data digital-surf series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

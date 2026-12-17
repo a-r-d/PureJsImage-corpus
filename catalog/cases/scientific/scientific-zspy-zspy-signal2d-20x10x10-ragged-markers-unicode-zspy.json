@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/zspy/zspy-signal2d-20x10x10-ragged-markers-unicode-zspy",
+  "caseRevision": 2,
+  "title": "HyperSpy ZSpy / signal2d_20x10x10-ragged_markers_unicode.zspy",
+  "description": "HyperSpy ZSpy (zspy/signal2d_20x10x10-ragged_markers_unicode.zspy). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "zspy",
+    "extensions": ["zspy"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.zspy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.zspy"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "signal2d_20x10x10-ragged_markers_unicode.zspy",
+    "requiredPaths": ["signal2d_20x10x10-ragged_markers_unicode.zspy"]
+  },
+  "assets": [
+    {
+      "sha256": "56e9f93f98c2dc3c15de9e1532b31d6ff1199f8c51a11d38d2509e03cfc29093",
+      "bytes": 20380,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/zspy/signal2d_20x10x10-ragged_markers_unicode.zspy",
+      "path": "signal2d_20x10x10-ragged_markers_unicode.zspy",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/zspy/signal2d_20x10x10-ragged_markers_unicode.zspy",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/zspy/signal2d_20x10x10-ragged_markers_unicode.zspy",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, zspy/signal2d_20x10x10-ragged_markers_unicode.zspy",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis2",
+              "length": 10
+            },
+            {
+              "id": "axis1",
+              "length": 10
+            },
+            {
+              "id": "axis0",
+              "length": 5
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["axis2", "axis1"],
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 2
+              }
+            ],
+            "x": 2,
+            "y": 3,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "__unnamed__",
+          "values": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 20380,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.zspy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.zspy"
+    ],
+    "selectionReason": "Exercise zspy/signal2d_20x10x10-ragged_markers_unicode.zspy in the RosettaSciIO test data zspy series. Compare a 5 × 3 window with zarr.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/esri-ascii-grid/aaigrid-pixel-per-line-asc",
+  "caseRevision": 1,
+  "title": "esri-ascii-grid / pixel_per_line.asc",
+  "description": "esri-ascii-grid (aaigrid/pixel_per_line.asc). Compare float64 samples in a 5 × 3 selection from x=15, y=12.",
+  "domain": "geo",
+  "format": {
+    "family": "esri-ascii-grid",
+    "extensions": ["asc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "pixel_per_line.asc",
+    "requiredPaths": ["pixel_per_line.asc", "pixel_per_line.prj"]
+  },
+  "assets": [
+    {
+      "sha256": "3295cba2ded9d7c7923ec0e6db5c9ae5018fef50490c7d0434ec5d98dd9483a2",
+      "bytes": 2963,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/pixel_per_line.asc",
+      "path": "pixel_per_line.asc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/pixel_per_line.asc",
+      "storage": "external"
+    },
+    {
+      "sha256": "f242af2efae45d2c5622ea6afd7c914b4b7c844831f5e46120a4ea3d621cd8ea",
+      "bytes": 1132,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/pixel_per_line.prj",
+      "path": "pixel_per_line.prj",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/pixel_per_line.prj",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/pixel_per_line.asc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, aaigrid/pixel_per_line.asc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 15
+            },
+            {
+              "id": "y",
+              "length": 12
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 4,
+            "y": 3,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            78.4, 173.0, 266.0, 332.0, 264.0, 303.0, 562.0, 756.0, 759.0, 618.0, 585.0, 1080.0,
+            1400.0, 1280.0, 817.0
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -99999.0,
+          "pixelToWorld": [50.0, 0.0, 100000.0, 0.0, -50.0, 650600.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4095,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for aaigrid/pixel_per_line.asc with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

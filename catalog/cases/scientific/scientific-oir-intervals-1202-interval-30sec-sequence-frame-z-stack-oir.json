@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/oir/intervals-1202-interval-30sec-sequence-frame-z-stack-oir",
+  "caseRevision": 1,
+  "title": "Olympus OIR / 1202-interval_30sec_sequence_frame_z stack.oir",
+  "description": "Olympus OIR (intervals/1202-interval_30sec_sequence_frame_z stack.oir). Compare uint16 samples in a 4 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "oir",
+    "extensions": ["oir"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.oir",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.oir"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "intervals/1202-interval_30sec_sequence_frame_z stack.oir",
+    "requiredPaths": ["intervals/1202-interval_30sec_sequence_frame_z stack.oir"]
+  },
+  "assets": [
+    {
+      "sha256": "1f7e18de60233adf8e81128181cc2f4737713e052eb1b5b0573bf30c170a2d62",
+      "bytes": 51778648,
+      "resolvedUrl": "https://downloads.openmicroscopy.org/images/Olympus-OIR/imagesc-105684/1202-interval_30sec_sequence_frame_z%20stack.oir",
+      "path": "intervals/1202-interval_30sec_sequence_frame_z stack.oir",
+      "role": "primary",
+      "sourceId": "ome-images-20261217",
+      "sourcePath": "images/Olympus-OIR/imagesc-105684/1202-interval_30sec_sequence_frame_z stack.oir",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ome-images-20261217",
+    "originalUrl": "https://downloads.openmicroscopy.org/images/Olympus-OIR/imagesc-105684/1202-interval_30sec_sequence_frame_z%20stack.oir",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://downloads.openmicroscopy.org/images/",
+    "attribution": "OME Bio-Formats sample images contributors, intervals/1202-interval_30sec_sequence_frame_z stack.oir",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 3 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy joined type 4 records in physical order, skipped the two reference images and reshaped to (5,8,2,512,512). The final CH3 crop crosses two fragments."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 170,
+            "y": 14,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 7
+              },
+              {
+                "axisId": "time",
+                "index": 4
+              }
+            ],
+            "width": 4,
+            "height": 3
+          },
+          "values": [1685, 2781, 3782, 2720, 1973, 2749, 2812, 2622, 2550, 2279, 3050, 1646]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 51778648,
+      "maxFrames": 1,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.oir",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.oir"
+    ],
+    "selectionReason": "Replay 1 published selection for intervals/1202-interval_30sec_sequence_frame_z stack.oir with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

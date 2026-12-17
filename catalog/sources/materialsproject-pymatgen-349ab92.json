@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "materialsproject-pymatgen-349ab92",
+  "project": "materialsproject/pymatgen",
+  "homepage": "https://github.com/materialsproject/pymatgen",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "349ab92fdd819c52a5f55a5226ab8dd958fe07af",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/materialsproject/pymatgen/tree/349ab92fdd819c52a5f55a5226ab8dd958fe07af"
+    ],
+    "licenseUrls": [
+      "https://github.com/materialsproject/pymatgen/tree/349ab92fdd819c52a5f55a5226ab8dd958fe07af"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

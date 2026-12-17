@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/lan/lan-fakelan4bit-lan",
+  "caseRevision": 1,
+  "title": "Erdas LAN packed and byte imagery / fakelan4bit.lan",
+  "description": "Erdas LAN packed and byte imagery (lan/fakelan4bit.lan). Compare uint8 samples in a 2 × 2 selection from x=2, y=2.",
+  "domain": "geo",
+  "format": {
+    "family": "lan",
+    "extensions": ["lan"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.lan",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "fakelan4bit.lan",
+    "requiredPaths": ["fakelan4bit.lan"]
+  },
+  "assets": [
+    {
+      "sha256": "2e98ad2000852b117e6e04291c66462512858535aa8b932893bff9065eef504b",
+      "bytes": 130,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/lan/fakelan4bit.lan",
+      "path": "fakelan4bit.lan",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/lan/fakelan4bit.lan",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/lan/fakelan4bit.lan",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, lan/fakelan4bit.lan",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [1, 2, 3, 4],
+          "pixelToWorld": [1, 0, 1, 0, -1, 49]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 130,
+      "maxFrames": 1,
+      "maxDecodedPixels": 4,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.lan",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for lan/fakelan4bit.lan with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

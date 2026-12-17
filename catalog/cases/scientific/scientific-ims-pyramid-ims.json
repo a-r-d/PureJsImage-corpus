@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ims/pyramid-ims",
+  "caseRevision": 2,
+  "title": "Imaris IMS / pyramid.ims",
+  "description": "Imaris IMS (pyramid.ims). Exercise the single file layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "ims",
+    "extensions": ["ims"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.ims",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ims"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "pyramid.ims",
+    "requiredPaths": ["pyramid.ims"]
+  },
+  "assets": [
+    {
+      "sha256": "1df0f752b58d87ef0d025f67ce64b683478f6ca9f79f5186627a3fdbe7bb7445",
+      "bytes": 11104,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/pyramid.ims",
+      "path": "pyramid.ims",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/pyramid.ims",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/pyramid.ims",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, pyramid.ims",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 3
+            },
+            {
+              "id": "z",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "dataset": "TimePoint 0/Channel 0",
+          "values": [12, 13, 14, 16, 17, 18, 20, 21, 22]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 11104,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.ims",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ims"
+    ],
+    "selectionReason": "Exercise pyramid.ims in the a-r-d/PureJsImage ims series. Compare a 3 × 3 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

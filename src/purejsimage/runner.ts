@@ -4,7 +4,12 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import type { CorpusCase } from '../catalog/types.js';
 import { materializeCase } from '../materialize/index.js';
-import { evaluateResult, renderPureJsImageReport, summarizeResults } from './report.js';
+import {
+  compatibilitySnapshot,
+  evaluateResult,
+  renderPureJsImageReport,
+  summarizeResults,
+} from './report.js';
 import type {
   PureJsImageCaseResult,
   PureJsImageCorpusReport,
@@ -20,6 +25,7 @@ export interface RunPureJsImageOptions {
   libraryPath: string;
   cases: CorpusCase[];
   offline: boolean;
+  jobs?: number;
   outputBase: string;
   selection: PureJsImageCorpusReport['selection'];
   onProgress?: (completed: number, total: number, result: PureJsImageCaseResult) => void;
@@ -297,11 +303,21 @@ export async function runPureJsImageCorpus(
   const startedAt = new Date();
   const library = await identifyPureJsImageLibrary(options.libraryPath);
   const results: PureJsImageCaseResult[] = [];
-  for (const corpusCase of options.cases) {
-    const result = await runCase(corpusCase, options);
-    results.push(result);
-    options.onProgress?.(results.length, options.cases.length, result);
+  const jobs = options.jobs ?? 1;
+  if (!Number.isInteger(jobs) || jobs < 1 || jobs > 4) throw new Error('Expected 1 to 4 jobs');
+  let next = 0,
+    completed = 0;
+  async function runNext(): Promise<void> {
+    while (next < options.cases.length) {
+      const index = next++;
+      const corpusCase = options.cases[index];
+      if (!corpusCase) throw new Error('Missing case');
+      const result = await runCase(corpusCase, options);
+      results[index] = result;
+      options.onProgress?.(++completed, options.cases.length, result);
+    }
   }
+  await Promise.all(Array.from({ length: jobs }, runNext));
   const finishedAt = new Date();
   const report: PureJsImageCorpusReport = {
     schemaVersion: 1,
@@ -309,10 +325,11 @@ export async function runPureJsImageCorpus(
     finishedAt: finishedAt.toISOString(),
     library,
     execution: {
+      jobs,
       isolation: 'child-process-per-case',
       codec: 'metadata+canonical-rgba8-frame-decode',
-      scientific: 'metadata+full-plane-decode',
-      geo: 'metadata+full-primary-resolution-decode',
+      scientific: 'metadata+planes-series-or-regions',
+      geo: 'metadata+primary-or-regions',
       minimumTimeoutMs: 5_000,
       timeoutGraceMs: 2_000,
       minimumHeapMiB: 64,
@@ -325,6 +342,10 @@ export async function runPureJsImageCorpus(
   await mkdir(dirname(outputBase), { recursive: true });
   await Promise.all([
     writeFile(`${outputBase}.json`, `${JSON.stringify(report, null, 2)}\n`),
+    writeFile(
+      `${outputBase}.summary.json`,
+      `${JSON.stringify(compatibilitySnapshot(report, options.cases), null, 2)}\n`,
+    ),
     writeFile(`${outputBase}.md`, renderPureJsImageReport(report)),
   ]);
   return report;

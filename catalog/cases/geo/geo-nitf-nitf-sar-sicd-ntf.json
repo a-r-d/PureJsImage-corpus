@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/nitf/nitf-sar-sicd-ntf",
+  "caseRevision": 2,
+  "title": "National Imagery Transmission Format images / sar_sicd.ntf",
+  "description": "National Imagery Transmission Format images (nitf/sar_sicd.ntf). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "nitf",
+    "extensions": ["ntf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.nitf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sar_sicd.ntf",
+    "requiredPaths": ["sar_sicd.ntf"]
+  },
+  "assets": [
+    {
+      "sha256": "e3db831f01df2b0e408f21c424a6d228802f6ca7e355ce15b9368d947f5b7727",
+      "bytes": 7955,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/sar_sicd.ntf",
+      "path": "sar_sicd.ntf",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/sar_sicd.ntf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/sar_sicd.ntf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, nitf/sar_sicd.ntf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 10
+            },
+            {
+              "id": "y",
+              "length": 5
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 2,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            1315.7181396484375, -2425.782958984375, -3882.69384765625, 1917.607421875, 6346.234375,
+            11515.3662109375, 18714.484375, -3079.332763671875, 380.98333740234375,
+            -18952.138671875, -3894.04931640625, -3878.98095703125, -9170.564453125,
+            2692.973388671875, -422.23370361328125, 9597.1025390625, 7322.22216796875,
+            3190.412109375, 2613.591064453125, -2907.85986328125, -9224.98046875, 2189.138671875,
+            -2718.796630859375, 5780.56640625, -748.8176879882812, 4400.93359375,
+            -1778.1944580078125, 7334.8994140625, 2609.5869140625, 6106.54736328125
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 7955,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.nitf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise nitf/sar_sicd.ntf in the OSGeo/gdal nitf series. Compare a 5 × 3 window with rasterio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

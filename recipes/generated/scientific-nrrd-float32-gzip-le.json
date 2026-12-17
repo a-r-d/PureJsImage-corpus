@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-nrrd-float32-gzip-le",
+  "kind": "generated",
+  "caseId": "scientific/nrrd/float32-gzip-le",
+  "description": "Distinguish X, Y and Z increments in nrrd with float32-gzip-le storage.",
+  "generator": "calibrated-volume",
+  "parameters": {
+    "container": "nrrd",
+    "sample": "float32",
+    "order": "gzip",
+    "little": true
+  }
+}

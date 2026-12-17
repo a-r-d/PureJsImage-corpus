@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-ebsd-text-two-phase-ang",
+  "kind": "generated",
+  "caseId": "scientific/ebsd-text/two-phase-ang",
+  "description": "Separate phase and position columns on a rectangular orientation grid.",
+  "generator": "orientation-map",
+  "parameters": {}
+}

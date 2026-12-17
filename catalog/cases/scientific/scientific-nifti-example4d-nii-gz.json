@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nifti/example4d-nii-gz",
+  "caseRevision": 1,
+  "title": "NIfTI-1/2 / example4d.nii.gz",
+  "description": "NIfTI-1/2 (example4d.nii.gz). Compare int16 samples in a 5 × 3 selection from voxel-x=128, voxel-y=96, voxel-z=24, time=2.",
+  "domain": "scientific",
+  "format": {
+    "family": "nifti",
+    "extensions": ["gz"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example4d.nii.gz",
+    "requiredPaths": ["example4d.nii.gz"]
+  },
+  "assets": [
+    {
+      "sha256": "42097dfbab9d2a036b41ae5c97a359591cf2cf5c3f8dc6ca6455c0b8a7f22696",
+      "bytes": 346451,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d.nii.gz",
+      "path": "example4d.nii.gz",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d.nii.gz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d.nii.gz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, example4d.nii.gz",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "voxel-x",
+              "length": 128
+            },
+            {
+              "id": "voxel-y",
+              "length": 96
+            },
+            {
+              "id": "voxel-z",
+              "length": 24
+            },
+            {
+              "id": "time",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["voxel-x", "voxel-y"],
+            "x": 49,
+            "y": 39,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "voxel-z",
+                "index": 12
+              },
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "int16",
+          "values": [466, 436, 384, 361, 429, 511, 448, 411, 387, 445, 508, 430, 406, 419, 415]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 346451,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ],
+    "selectionReason": "Check native values and dimensions for example4d.nii.gz with nibabel.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ge-detector/ge-image-1frame-intact-header-ge",
+  "caseRevision": 1,
+  "title": "GE flat panel detector exposures / GE_image_1frame_intact_header.ge",
+  "description": "GE flat panel detector exposures (GE_image_1frame_intact_header.ge). Compare uint16 samples in a 5 × 3 selection from x=2048, y=2048.",
+  "domain": "scientific",
+  "format": {
+    "family": "ge-detector",
+    "extensions": ["ge"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.ge-detector",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "GE_image_1frame_intact_header.ge",
+    "requiredPaths": ["GE_image_1frame_intact_header.ge"]
+  },
+  "assets": [
+    {
+      "sha256": "fdd24db34bc46579dba3223419e930231cf92fb722097170f56e11e2901a515a",
+      "bytes": 8396800,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/GE_image_1frame_intact_header.ge",
+      "path": "GE_image_1frame_intact_header.ge",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/GE_image_1frame_intact_header.ge",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/GE_image_1frame_intact_header.ge",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, GE_image_1frame_intact_header.ge",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "fabio",
+        "version": "2026.6.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2048
+            },
+            {
+              "id": "y",
+              "length": 2048
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 817,
+            "y": 876,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint16",
+          "values": [
+            2254, 2241, 2247, 2241, 2238, 2257, 2232, 2238, 2235, 2232, 2238, 2241, 2247, 2235, 2235
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8396800,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.ge-detector",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for GE_image_1frame_intact_header.ge with fabio.",
+    "priority": "high"
+  },
+  "notes": []
+}

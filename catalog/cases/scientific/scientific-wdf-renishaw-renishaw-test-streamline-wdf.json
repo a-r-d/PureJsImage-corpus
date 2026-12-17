@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
+  "caseRevision": 1,
+  "title": "Renishaw WiRE WDF / renishaw_test_streamline.wdf",
+  "description": "Renishaw WiRE WDF (renishaw/renishaw_test_streamline.wdf). Compare float32 samples in a 5 × 3 selection from x=45, y=49, shift=394.",
+  "domain": "scientific",
+  "format": {
+    "family": "wdf",
+    "extensions": ["wdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "renishaw_test_streamline.wdf",
+    "requiredPaths": ["renishaw_test_streamline.wdf"]
+  },
+  "assets": [
+    {
+      "sha256": "857acee66c0c4fa7b009cb68f1eb6ac2493769271de0e0ef81902e64a0890f80",
+      "bytes": 3689873,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_streamline.wdf",
+      "path": "renishaw_test_streamline.wdf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_streamline.wdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_streamline.wdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, renishaw/renishaw_test_streamline.wdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 45
+            },
+            {
+              "id": "y",
+              "length": 49
+            },
+            {
+              "id": "shift",
+              "length": 394
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 16,
+            "y": 19,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "shift",
+                "index": 197
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            583.4625854492188, 608.6004028320312, 621.8308715820312, 652.2608642578125,
+            664.1682739257812, 481.5881652832031, 504.07989501953125, 505.4029541015625,
+            546.4172973632812, 574.2012329101562, 527.8947143554688, 518.6334228515625,
+            498.7877197265625, 501.4338073730469, 505.4029541015625
+          ],
+          "dataset": "image"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3689873,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ],
+    "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_streamline.wdf with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

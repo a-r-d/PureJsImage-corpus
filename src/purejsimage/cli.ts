@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { resolve } from 'node:path';
+import { checkSmokeBaseline } from './smoke.js';
 import { Command } from 'commander';
 import { loadCatalog, selectCollection } from '../catalog/load.js';
 import { fromRoot } from '../catalog/paths.js';
@@ -12,7 +13,9 @@ interface CliOptions {
   collection?: string;
   case?: string;
   offline?: boolean;
+  jobs: string;
   allowFailures?: boolean;
+  checkSmokeBaseline?: boolean;
 }
 
 const program = new Command();
@@ -34,12 +37,19 @@ program
   .option('--collection <id>', 'run one collection instead of the complete corpus')
   .option('--case <case-id>', 'run one case instead of the complete corpus')
   .option('--offline', 'require every external asset to exist in the local cache')
+  .option('--jobs <count>', 'isolated cases in flight (1 to 4)', '1')
   .option(
     '--allow-failures',
     'exit successfully for library failures while still failing on timeout, crash, or unavailable data',
   )
+  .option('--check-smoke-baseline', 'require the exact PureJsImage 0.17 smoke observation')
   .action(async (options: CliOptions) => {
     if (options.case && options.collection) throw new Error('Select either --case or --collection');
+    if (
+      options.checkSmokeBaseline &&
+      (options.collection !== 'purejsimage-0-17-smoke' || options.allowFailures)
+    )
+      throw new Error('Use --check-smoke-baseline with --collection purejsimage-0-17-smoke alone');
     const catalog = await loadCatalog();
     let cases = catalog.cases;
     let selection: PureJsImageCorpusReport['selection'] = { kind: 'all' };
@@ -59,6 +69,7 @@ program
       libraryPath: resolve(options.library),
       cases,
       offline: options.offline ?? false,
+      jobs: Number(options.jobs),
       outputBase,
       selection,
       onProgress: (completed, total, result) => {
@@ -70,8 +81,12 @@ program
     process.stdout.write(
       `Wrote ${outputBase}.json and ${outputBase}.md: ${report.summary.pass} pass, ${report.summary.fail} fail, ${report.summary.unsupported} unsupported, ${report.summary.timeout} timeout, ${report.summary.crash} crash, ${report.summary.unavailable} unavailable.\n`,
     );
+    if (options.checkSmokeBaseline) {
+      checkSmokeBaseline(report);
+      process.stdout.write('Matched the pinned 0.17 smoke baseline.\n');
+    }
     if (
-      (!options.allowFailures && report.summary.fail > 0) ||
+      (!options.checkSmokeBaseline && !options.allowFailures && report.summary.fail > 0) ||
       report.summary.timeout > 0 ||
       report.summary.crash > 0 ||
       report.summary.unavailable > 0

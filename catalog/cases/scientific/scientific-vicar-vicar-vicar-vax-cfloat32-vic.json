@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/vicar/vicar-vicar-vax-cfloat32-vic",
+  "caseRevision": 2,
+  "title": "VICAR / vicar_vax_cfloat32.vic",
+  "description": "VICAR (vicar/vicar_vax_cfloat32.vic). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "scientific",
+  "format": {
+    "family": "vicar",
+    "extensions": ["vic"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.planetary",
+      "format.vicar",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.vicar"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "vicar_vax_cfloat32.vic",
+    "requiredPaths": ["vicar_vax_cfloat32.vic"]
+  },
+  "assets": [
+    {
+      "sha256": "1cd5667af569a47ec842fe1355d12f18172b70732896860ce869d316196d50cf",
+      "bytes": 608,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/vicar/vicar_vax_cfloat32.vic",
+      "path": "vicar_vax_cfloat32.vic",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/vicar/vicar_vax_cfloat32.vic",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/vicar/vicar_vax_cfloat32.vic",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, vicar/vicar_vax_cfloat32.vic",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 4
+            },
+            {
+              "id": "y",
+              "length": 3
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          },
+          "values": [
+            1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 4.0, 4.0, 11.0, 11.0, 12.0, 12.0, 13.0, 13.0, 14.0, 14.0,
+            21.0, 21.0, 22.0, 22.0, 23.0, 23.0, 24.0, 24.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 608,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.planetary",
+      "format.vicar",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.vicar"
+    ],
+    "selectionReason": "Exercise vicar/vicar_vax_cfloat32.vic in the OSGeo/gdal vicar series. Compare a 4 × 3 window with rasterio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

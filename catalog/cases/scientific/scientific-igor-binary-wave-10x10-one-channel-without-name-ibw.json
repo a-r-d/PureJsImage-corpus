@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/igor-binary-wave/10x10-one-channel-without-name-ibw",
+  "caseRevision": 2,
+  "title": "Igor Binary Wave v5 / 10x10-one_channel_without_name.ibw",
+  "description": "Igor Binary Wave v5 (10x10-one_channel_without_name.ibw). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "igor-binary-wave",
+    "extensions": ["ibw"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "10x10-one_channel_without_name.ibw",
+    "requiredPaths": ["10x10-one_channel_without_name.ibw"]
+  },
+  "assets": [
+    {
+      "sha256": "776078bd69bb5414765285448514b3ceec779dcd7e8f13568a9deca2b9697faa",
+      "bytes": 816,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/10x10-one_channel_without_name.ibw",
+      "path": "10x10-one_channel_without_name.ibw",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/10x10-one_channel_without_name.ibw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/10x10-one_channel_without_name.ibw",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, 10x10-one_channel_without_name.ibw",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 10
+            },
+            {
+              "id": "y",
+              "length": 10
+            },
+            {
+              "id": "dim2",
+              "length": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "dim2",
+                "index": 0
+              }
+            ],
+            "x": 2,
+            "y": 3,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            1.0, 1.0, 1.0, 1.1421356201171875, 2.0, 1.0, 1.0, 1.0, 1.1421356201171875, 2.0, 1.0,
+            1.0, 1.0, 1.1421356201171875, 2.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 816,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ],
+    "selectionReason": "Exercise 10x10-one_channel_without_name.ibw in the ContactEngineering/SurfaceTopography igor-binary-wave series. Compare a 5 × 3 window with igor2.",
+    "priority": "medium"
+  },
+  "notes": []
+}

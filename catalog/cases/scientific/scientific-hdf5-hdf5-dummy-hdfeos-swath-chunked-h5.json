@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hdf5/hdf5-dummy-hdfeos-swath-chunked-h5",
+  "caseRevision": 1,
+  "title": "HDF5 / dummy_HDFEOS_swath_chunked.h5",
+  "description": "HDF5 (hdf5/dummy_HDFEOS_swath_chunked.h5). Compare float32 samples in a 5 × 3 selection from axis2=40, axis1=30, axis0=20.",
+  "domain": "scientific",
+  "format": {
+    "family": "hdf5",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "dummy_HDFEOS_swath_chunked.h5",
+    "requiredPaths": ["dummy_HDFEOS_swath_chunked.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "b521030186564aa6b120b75a405f730f680029f28bfee37d1337ef2917a30c83",
+      "bytes": 128709,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/dummy_HDFEOS_swath_chunked.h5",
+      "path": "dummy_HDFEOS_swath_chunked.h5",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/dummy_HDFEOS_swath_chunked.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/dummy_HDFEOS_swath_chunked.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, hdf5/dummy_HDFEOS_swath_chunked.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis2",
+              "length": 40
+            },
+            {
+              "id": "axis1",
+              "length": 30
+            },
+            {
+              "id": "axis0",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis2", "axis1"],
+            "x": 14,
+            "y": 11,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 10
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            12454, 12455, 12456, 12457, 12458, 12494, 12495, 12496, 12497, 12498, 12534, 12535,
+            12536, 12537, 12538
+          ],
+          "dataset": "/HDFEOS/SWATHS/MySwath/Data Fields/MyDataField"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 128709,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ],
+    "selectionReason": "Check native values and dimensions for hdf5/dummy_HDFEOS_swath_chunked.h5 with h5py.",
+    "priority": "high"
+  },
+  "notes": []
+}

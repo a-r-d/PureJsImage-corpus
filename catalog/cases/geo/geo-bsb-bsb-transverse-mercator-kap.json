@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/bsb/bsb-transverse-mercator-kap",
+  "caseRevision": 1,
+  "title": "BSB nautical charts with indexed colors / transverse_mercator.kap",
+  "description": "BSB nautical charts with indexed colors (bsb/transverse_mercator.kap). Compare uint8 samples in a 5 × 3 selection from x=50, y=50.",
+  "domain": "geo",
+  "format": {
+    "family": "bsb",
+    "extensions": ["kap"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.bsb",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "transverse_mercator.kap",
+    "requiredPaths": ["transverse_mercator.kap"]
+  },
+  "assets": [
+    {
+      "sha256": "3ae7b9362836687f66abddad80dd00eb520053f7daee3139917967f2cce6519c",
+      "bytes": 5266,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bsb/transverse_mercator.kap",
+      "path": "transverse_mercator.kap",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bsb/transverse_mercator.kap",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bsb/transverse_mercator.kap",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, bsb/transverse_mercator.kap",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 50
+            },
+            {
+              "id": "y",
+              "length": 50
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 18,
+            "y": 20,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [51, 105, 24, 5, 54, 54, 5, 17, 38, 105, 5, 54, 5, 56, 17],
+          "pixelToWorld": [
+            1.2711141208521481, 0.009061669923118732, 28487.663732540146, 0.015209115943624896,
+            -1.2678218345588839, 6539651.728643506
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 5266,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.bsb",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for bsb/transverse_mercator.kap with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

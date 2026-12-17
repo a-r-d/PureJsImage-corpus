@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/minc1/minc1-4d-mnc",
+  "caseRevision": 2,
+  "title": "NetCDF-backed MINC volumes / minc1_4d.mnc",
+  "description": "NetCDF-backed MINC volumes (minc1_4d.mnc). Exercise the single file layout from nipy/nibabel.",
+  "domain": "scientific",
+  "format": {
+    "family": "minc1",
+    "extensions": ["mnc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.minc1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "minc1_4d.mnc",
+    "requiredPaths": ["minc1_4d.mnc"]
+  },
+  "assets": [
+    {
+      "sha256": "4fc90aa5a51274a99ffec492e1bdddea5c84743123d4345126415d79ccc1da55",
+      "bytes": 11804,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc1_4d.mnc",
+      "path": "minc1_4d.mnc",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc1_4d.mnc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc1_4d.mnc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, minc1_4d.mnc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            },
+            {
+              "id": "z",
+              "length": 10
+            },
+            {
+              "id": "time",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 5
+              }
+            ],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "image",
+          "values": [214, 207, 192, 153, 81, 224, 216, 192, 131, 35, 238, 227, 194, 113, 4]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 11804,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.minc1",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise minc1_4d.mnc in the nipy/nibabel minc1 series. Compare a 5 × 3 window with netCDF4.",
+    "priority": "medium"
+  },
+  "notes": []
+}

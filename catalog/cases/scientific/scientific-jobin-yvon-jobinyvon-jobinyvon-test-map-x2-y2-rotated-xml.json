@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/jobin-yvon/jobinyvon-jobinyvon-test-map-x2-y2-rotated-xml",
+  "caseRevision": 2,
+  "title": "HORIBA Jobin Yvon Raman XML spectra and maps / jobinyvon_test_map_x2-y2_rotated.xml",
+  "description": "HORIBA Jobin Yvon Raman XML spectra and maps (jobinyvon/jobinyvon_test_map_x2-y2_rotated.xml). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "jobin-yvon",
+    "extensions": ["xml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "jobinyvon_test_map_x2-y2_rotated.xml",
+    "requiredPaths": ["jobinyvon_test_map_x2-y2_rotated.xml"]
+  },
+  "assets": [
+    {
+      "sha256": "d507e981ee86591f93338d20ad49b85001b0129231c063b84517c36b0ae8037e",
+      "bytes": 13559,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_map_x2-y2_rotated.xml",
+      "path": "jobinyvon_test_map_x2-y2_rotated.xml",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_map_x2-y2_rotated.xml",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_map_x2-y2_rotated.xml",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, jobinyvon/jobinyvon_test_map_x2-y2_rotated.xml",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 34
+            },
+            {
+              "id": "xa",
+              "length": 3
+            },
+            {
+              "id": "ya",
+              "length": 2
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavelength", "xa"],
+            "fixedIndices": [
+              {
+                "axisId": "ya",
+                "index": 1
+              }
+            ],
+            "x": 11,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            12.5, 14.0, 12.0, 19.0, 9.0, 18.5, 10.0, 9.5, 13.0, 9.5, -1.0, -3.5, 3.5, 8.0, 0.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 13559,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.jobin-yvon",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise jobinyvon/jobinyvon_test_map_x2-y2_rotated.xml in the RosettaSciIO test data jobin-yvon series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

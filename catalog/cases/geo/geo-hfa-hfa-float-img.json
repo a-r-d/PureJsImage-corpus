@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/hfa/hfa-float-img",
+  "caseRevision": 1,
+  "title": "Erdas Imagine hierarchical raster files / float.img",
+  "description": "Erdas Imagine hierarchical raster files (hfa/float.img). Compare float32 samples in a 5 × 3 selection from x=201, y=201.",
+  "domain": "geo",
+  "format": {
+    "family": "hfa",
+    "extensions": ["img"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.hfa",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "float.img",
+    "requiredPaths": ["float.img"]
+  },
+  "assets": [
+    {
+      "sha256": "a4e0d77c45d3617d972b9acb4d1f72c57df994f38586445c6691bea778f762cf",
+      "bytes": 113988,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hfa/float.img",
+      "path": "float.img",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hfa/float.img",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hfa/float.img",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, hfa/float.img",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 201
+            },
+            {
+              "id": "y",
+              "length": 201
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 78,
+            "y": 84,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            41.02923583984375, 41.028507232666016, 41.02778244018555, 41.02705764770508,
+            41.026329040527344, 41.02975845336914, 41.02903366088867, 41.0283088684082,
+            41.02758026123047, 41.02685546875, 41.0302848815918, 41.02956008911133,
+            41.028831481933594, 41.028106689453125, 41.027381896972656
+          ],
+          "pixelToWorld": [100, 0, 135362.5, 0, -100, 7122712.5]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 113988,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.hfa",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for hfa/float.img with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

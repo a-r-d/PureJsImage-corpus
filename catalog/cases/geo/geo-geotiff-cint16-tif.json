@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geotiff/cint16-tif",
+  "caseRevision": 2,
+  "title": "geotiff / cint16.tif",
+  "description": "geotiff (cint16.tif). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "geotiff",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "cint16.tif",
+    "requiredPaths": ["cint16.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "b4b60961818d2386f19d43c15dcc7fc0a46c6eac83a3c02478e120213fb2916b",
+      "bytes": 1936,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/cint16.tif",
+      "path": "cint16.tif",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/cint16.tif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/cint16.tif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, cint16.tif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            140.0, 0.0, 123.0, 0.0, 107.0, 0.0, 115.0, 0.0, 132.0, 0.0, 115.0, 0.0, 132.0, 0.0,
+            132.0, 0.0, 123.0, 0.0, 123.0, 0.0, 123.0, 0.0, 107.0, 0.0, 132.0, 0.0, 107.0, 0.0,
+            115.0, 0.0
+          ],
+          "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3751320.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1936,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise cint16.tif in the OSGeo/gdal geotiff series. Compare a 5 × 3 window with rasterio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

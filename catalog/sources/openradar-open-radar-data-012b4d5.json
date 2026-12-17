@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "openradar-open-radar-data-012b4d5",
+  "project": "openradar/open-radar-data",
+  "homepage": "https://github.com/openradar/open-radar-data",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "012b4d52fa65ef778980cfe8ebfdb77b3ab87803",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/openradar/open-radar-data/tree/012b4d52fa65ef778980cfe8ebfdb77b3ab87803"
+    ],
+    "licenseUrls": [
+      "https://github.com/openradar/open-radar-data/tree/012b4d52fa65ef778980cfe8ebfdb77b3ab87803"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/usgsdem/usgsdem-record-1025-ending-with-linefeed-dem",
+  "caseRevision": 2,
+  "title": "USGS DEM elevation profiles / record_1025_ending_with_linefeed.dem",
+  "description": "USGS DEM elevation profiles (usgsdem/record_1025_ending_with_linefeed.dem). Compare int16 samples in a 5 × 3 selection from x=1024, y=3.",
+  "domain": "geo",
+  "format": {
+    "family": "usgsdem",
+    "extensions": ["dem"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.usgsdem",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "record_1025_ending_with_linefeed.dem",
+    "requiredPaths": ["record_1025_ending_with_linefeed.dem"]
+  },
+  "assets": [
+    {
+      "sha256": "8bccd259145f44e1741409e9de885a19e98f121d479470c4e870e62309c091c2",
+      "bytes": 1050625,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/usgsdem/record_1025_ending_with_linefeed.dem",
+      "path": "record_1025_ending_with_linefeed.dem",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/usgsdem/record_1025_ending_with_linefeed.dem",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/usgsdem/record_1025_ending_with_linefeed.dem",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, usgsdem/record_1025_ending_with_linefeed.dem",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024
+            },
+            {
+              "id": "y",
+              "length": 3
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 407,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [
+            123, 123, 123, 107, 107, 115, 115, 115, 140, 140, -32767, -32767, -32767, -32767, -32767
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -32767.0,
+          "pixelToWorld": [1.171875, 0.0, 440720.5859375, 0.0, -600.0, 3751200.0],
+          "pixelRegistration": "pixel-is-point"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1050625,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.usgsdem",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for usgsdem/record_1025_ending_with_linefeed.dem with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

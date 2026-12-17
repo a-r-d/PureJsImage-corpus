@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/delmic/delmic-sparc-e-k-spot-h5",
+  "caseRevision": 2,
+  "title": "Delmic SPARC cathodoluminescence acquisitions / sparc-e-k-spot.h5",
+  "description": "Delmic SPARC cathodoluminescence acquisitions (delmic/sparc-e-k-spot.h5). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "delmic",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sparc-e-k-spot.h5",
+    "requiredPaths": ["sparc-e-k-spot.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "9b413d37b0d8d7db9ea0e69d4995d16b928a5c6548be3d90b8519ab61c088177",
+      "bytes": 331561,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-e-k-spot.h5",
+      "path": "sparc-e-k-spot.h5",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-e-k-spot.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-e-k-spot.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, delmic/sparc-e-k-spot.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 320
+            },
+            {
+              "id": "angle",
+              "length": 270
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["wavelength", "angle"],
+            "fixedIndices": [],
+            "x": 126,
+            "y": 114,
+            "width": 5,
+            "height": 3
+          },
+          "values": [269, 427, 389, 306, 317, 311, 415, 251, 353, 265, 283, 340, 253, 314, 320]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 331561,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise delmic/sparc-e-k-spot.h5 in the RosettaSciIO test data delmic series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

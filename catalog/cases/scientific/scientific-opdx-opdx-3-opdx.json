@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/opdx/opdx-3-opdx",
+  "caseRevision": 2,
+  "title": "Dektak OPDx profilometry / opdx-3.opdx",
+  "description": "Dektak OPDx profilometry (opdx-3.opdx). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "opdx",
+    "extensions": ["opdx"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.opdx",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "opdx-3.opdx",
+    "requiredPaths": ["opdx-3.opdx"]
+  },
+  "assets": [
+    {
+      "sha256": "a0cdd9868607b94a207d45a4898719e32762dbc4e2173bd470446d26edfde10b",
+      "bytes": 74567,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opdx-3.opdx",
+      "path": "opdx-3.opdx",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opdx-3.opdx",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opdx-3.opdx",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, opdx-3.opdx",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit µm."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3001
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x"],
+            "fixedIndices": [],
+            "x": 1193,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            -0.0009701008991300379, -0.000611253589167269, -0.0009533289203916707,
+            -0.001371674452465147, -0.0009528286857468664, -0.0008733016651913055,
+            -0.0012028856984955716, -0.001487726978942654, -0.0014892137590838685,
+            -0.0012681274436248278, -0.001377955242676687, -0.0016330083261747307,
+            -0.0016199862296366416, -0.001694156956494812, -0.0017307135941511684,
+            -0.0017386729495673654, -0.0017672842610403684
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 74567,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.opdx",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise opdx-3.opdx in the ContactEngineering/SurfaceTopography opdx series. Compare 17 samples with SurfaceTopography.",
+    "priority": "medium"
+  },
+  "notes": []
+}

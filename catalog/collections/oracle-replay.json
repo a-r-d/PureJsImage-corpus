@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "oracle-replay",
+  "title": "Offline oracle replay after sync",
+  "description": "Offline oracle replay after sync",
+  "intendedUse": "Offline oracle replay after sync",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "feature": "oracle.replay"
+    }
+  ],
+  "exclusions": []
+}

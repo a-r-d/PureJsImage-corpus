@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dm4/digitalmicrograph-2d-test-monarccl-spectrum-si-dm4",
+  "caseRevision": 1,
+  "title": "Gatan DigitalMicrograph / test-MonarcCL_spectrum-SI.dm4",
+  "description": "Gatan DigitalMicrograph (digitalmicrograph/2D/test-MonarcCL_spectrum-SI.dm4). Compare float32 samples in a 3 × 3 selection from x=3, y=3, Wavelength=670.",
+  "domain": "scientific",
+  "format": {
+    "family": "dm4",
+    "extensions": ["dm4"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test-MonarcCL_spectrum-SI.dm4",
+    "requiredPaths": ["test-MonarcCL_spectrum-SI.dm4"]
+  },
+  "assets": [
+    {
+      "sha256": "56b5ea782b8c4bb6b4fd85c7a0f9d9318f0ac96a0879bb27cf4ae2cd2be405ce",
+      "bytes": 273314,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test-MonarcCL_spectrum-SI.dm4",
+      "path": "test-MonarcCL_spectrum-SI.dm4",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test-MonarcCL_spectrum-SI.dm4",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test-MonarcCL_spectrum-SI.dm4",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalmicrograph/2D/test-MonarcCL_spectrum-SI.dm4",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "dimension-0",
+              "length": 3,
+              "origin": 0.0,
+              "step": 0.015058605000376701,
+              "unit": "µm"
+            },
+            {
+              "id": "dimension-1",
+              "length": 3,
+              "origin": 0.0,
+              "step": 0.015058605000376701,
+              "unit": "µm"
+            },
+            {
+              "id": "dimension-2",
+              "length": 670,
+              "origin": 315.86302464682376,
+              "step": 0.1466745287179947,
+              "unit": "nm"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["dimension-0", "dimension-1"],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "dimension-2",
+                "index": 335
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            319.862060546875, 332.2420654296875, 382.882080078125, 333.68206787109375,
+            311.56207275390625, 381.32208251953125, 337.7620849609375, 320.04205322265625,
+            408.42205810546875
+          ],
+          "dataset": "image-1"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 273314,
+      "maxFrames": 1,
+      "maxDecodedPixels": 9,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ],
+    "selectionReason": "Check native values and dimensions for digitalmicrograph/2D/test-MonarcCL_spectrum-SI.dm4 with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

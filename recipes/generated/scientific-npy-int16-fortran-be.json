@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-npy-int16-fortran-be",
+  "kind": "generated",
+  "caseId": "scientific/npy/int16-fortran-be",
+  "description": "Distinguish X, Y and Z increments in npy with int16-fortran-be storage.",
+  "generator": "calibrated-volume",
+  "parameters": {
+    "container": "npy",
+    "sample": "int16",
+    "order": "fortran",
+    "little": false
+  }
+}

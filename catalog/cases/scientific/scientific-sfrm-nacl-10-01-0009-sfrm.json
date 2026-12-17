@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/sfrm/nacl-10-01-0009-sfrm",
+  "caseRevision": 1,
+  "title": "Bruker SFRM / NaCl_10_01_0009.sfrm",
+  "description": "Bruker SFRM (NaCl_10_01_0009.sfrm). Compare int32 samples in a 512 × 512 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "sfrm",
+    "extensions": ["sfrm"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.sfrm",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sfrm"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "NaCl_10_01_0009.sfrm",
+    "requiredPaths": ["NaCl_10_01_0009.sfrm"]
+  },
+  "assets": [
+    {
+      "sha256": "ff03fa579c6cabb928cadb9b5f9e55cb3308346f555b6d58a9fb20f20871c37b",
+      "bytes": 270016,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/NaCl_10_01_0009.sfrm",
+      "path": "NaCl_10_01_0009.sfrm",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/NaCl_10_01_0009.sfrm",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/NaCl_10_01_0009.sfrm",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, NaCl_10_01_0009.sfrm",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "FabIO",
+        "version": "2026.6.0",
+        "operation": "Published selection 13 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "026d0db4e11de43d177977fee4db4981ecd8987aa3045d51404e727a39555cb8",
+        "notes": "FabIO 2026.6.0 fabio.open(path).data.astype(\">i4\").tobytes(). All 262144 signed samples also match the uncompressed vendor export NaCl_10_01_0009_set_to_4-bytes.tiff in the same folder."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "int32",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 512,
+            "height": 512
+          },
+          "sha256": "026d0db4e11de43d177977fee4db4981ecd8987aa3045d51404e727a39555cb8"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 270016,
+      "maxFrames": 1,
+      "maxDecodedPixels": 262144,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.sfrm",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sfrm"
+    ],
+    "selectionReason": "Replay 1 published selection for NaCl_10_01_0009.sfrm with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/esri-ascii-grid/aaigrid-nodata-nan-asc",
+  "caseRevision": 1,
+  "title": "esri-ascii-grid / nodata_nan.asc",
+  "description": "esri-ascii-grid (aaigrid/nodata_nan.asc). Compare float64 samples in a 3 × 2 selection from x=3, y=2.",
+  "domain": "geo",
+  "format": {
+    "family": "esri-ascii-grid",
+    "extensions": ["asc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "samples.nan"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "nodata_nan.asc",
+    "requiredPaths": ["nodata_nan.asc"]
+  },
+  "assets": [
+    {
+      "sha256": "078aca2225beb4cd6cbcfb30d037f1e4c1414ec9920ed245ac185fbf71d208f6",
+      "bytes": 107,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/nodata_nan.asc",
+      "path": "nodata_nan.asc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/nodata_nan.asc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/nodata_nan.asc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, aaigrid/nodata_nan.asc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [null, -1.0, 0.0, 1.0, 2.0, 3.0],
+          "validMask": [false, true, true, true, true, true],
+          "noData": null,
+          "pixelToWorld": [1.0, 0.0, 0.0, 0.0, -1.0, 2.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 107,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "samples.nan"
+    ],
+    "selectionReason": "Check native values and dimensions for aaigrid/nodata_nan.asc with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nanoscope/di-7-di",
+  "caseRevision": 2,
+  "title": "Bruker NanoScope raw images / di-7.di",
+  "description": "Bruker NanoScope raw images (di-7.di). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "nanoscope",
+    "extensions": ["di"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nanoscope",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nanoscope"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "di-7.di",
+    "requiredPaths": ["di-7.di"]
+  },
+  "assets": [
+    {
+      "sha256": "ea7155a05abd2891e1710043b63be7e7efdcf22751854b4d66d6e5899f210afa",
+      "bytes": 6372416,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/di-7.di",
+      "path": "di-7.di",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/di-7.di",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/di-7.di",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, di-7.di",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit nm."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 512
+            },
+            {
+              "id": "y",
+              "length": 512
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 202,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            145.4365597719366, 145.30382410645925, 145.13960412466793, 145.03796184365444,
+            144.89287368520775, 145.0116549906229, 144.93233873221666, 144.8462383759735,
+            144.7808717101679, 144.6600928383482, 144.76093895327682, 144.73184313521747,
+            144.68919342386914, 144.6640784362341, 144.5664217531065
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 6372416,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nanoscope",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nanoscope"
+    ],
+    "selectionReason": "Exercise di-7.di in the ContactEngineering/SurfaceTopography nanoscope series. Compare a 5 × 3 window with SurfaceTopography.",
+    "priority": "medium"
+  },
+  "notes": []
+}

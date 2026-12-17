@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/esri-ascii-grid/aaigrid-float64-asc",
+  "caseRevision": 1,
+  "title": "esri-ascii-grid / float64.asc",
+  "description": "esri-ascii-grid (aaigrid/float64.asc). Compare float64 samples in a 5 × 3 selection from x=5, y=5.",
+  "domain": "geo",
+  "format": {
+    "family": "esri-ascii-grid",
+    "extensions": ["asc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "float64.asc",
+    "requiredPaths": ["float64.asc"]
+  },
+  "assets": [
+    {
+      "sha256": "f45c2d088940411011b199da4242c5a55eebc4c7b6d8fcc949b05e9f9b30bc73",
+      "bytes": 574,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/float64.asc",
+      "path": "float64.asc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/float64.asc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/float64.asc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, aaigrid/float64.asc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 5
+            },
+            {
+              "id": "y",
+              "length": 5
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            -1.234567890123, -1.234567890123, -1.234567890123, -1.234567890123, -1.234567890123,
+            -1.234567890123, -1.234567890123, -1.234567890123, -1.234567890123, -1.234567890123,
+            -1.234567890123, -1.234567890123, -1.234567890123, -1.234567890123, -1.234567890123
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -1.234567890123,
+          "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3750420.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 574,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for aaigrid/float64.asc with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nanonis-sxm/au-mica-2023-y-a-dipamy-195-sxm",
+  "caseRevision": 2,
+  "title": "Nanonis SXM / Au_mica_2023_Y_A_diPAMY_195.sxm",
+  "description": "Nanonis SXM (Au_mica_2023_Y_A_diPAMY_195.sxm). Exercise the single file layout from FAIRmat-NFDI/pynxtools-spm.",
+  "domain": "scientific",
+  "format": {
+    "family": "nanonis-sxm",
+    "extensions": ["sxm"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-sxm",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nanonis-sxm"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Au_mica_2023_Y_A_diPAMY_195.sxm",
+    "requiredPaths": ["Au_mica_2023_Y_A_diPAMY_195.sxm"]
+  },
+  "assets": [
+    {
+      "sha256": "fb0d522e71e21a0fe7bf165e8598118a7b5f752f8b7d4d26ce23d8d6e5dbfec6",
+      "bytes": 1056059,
+      "resolvedUrl": "https://raw.githubusercontent.com/FAIRmat-NFDI/pynxtools-spm/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e/tests/data/nanonis/stm/version_gen_5_with_default_config/Au_mica_2023_Y_A_diPAMY_195.sxm",
+      "path": "Au_mica_2023_Y_A_diPAMY_195.sxm",
+      "role": "primary",
+      "sourceId": "fairmat-nfdi-pynxtools-spm-28268e7",
+      "sourcePath": "FAIRmat-NFDI/pynxtools-spm/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e/tests/data/nanonis/stm/version_gen_5_with_default_config/Au_mica_2023_Y_A_diPAMY_195.sxm",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "fairmat-nfdi-pynxtools-spm-28268e7",
+    "originalUrl": "https://raw.githubusercontent.com/FAIRmat-NFDI/pynxtools-spm/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e/tests/data/nanonis/stm/version_gen_5_with_default_config/Au_mica_2023_Y_A_diPAMY_195.sxm",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e",
+    "attribution": "FAIRmat-NFDI/pynxtools-spm contributors, Au_mica_2023_Y_A_diPAMY_195.sxm",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Forward current in amperes. Big-endian floats in file order."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 256
+            },
+            {
+              "id": "y",
+              "length": 256
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 100,
+            "y": 108,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "current-forward-2",
+          "values": [
+            -2.2177517600141528e-9, -2.336135729308353e-9, -2.3866391085647365e-9,
+            -2.571322710309687e-9, -2.6769455541142406e-9, -2.159477263674603e-9,
+            -2.2714379266375317e-9, -2.451131964065212e-9, -2.539980226146099e-9,
+            -2.6498572225364114e-9, -2.3127797454947085e-9, -2.4091160177874826e-9,
+            -2.5019313287799605e-9, -2.6426754118347162e-9, -2.839761759076964e-9
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1056059,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-sxm",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nanonis-sxm"
+    ],
+    "selectionReason": "Exercise Au_mica_2023_Y_A_diPAMY_195.sxm in the FAIRmat-NFDI/pynxtools-spm nanonis-sxm series. Compare a 5 × 3 window with numpy.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/photometry-spitzer-example-image-fits",
+  "caseRevision": 1,
+  "title": "FITS / spitzer_example_image.fits",
+  "description": "FITS (photometry/spitzer_example_image.fits). Compare float32 samples in a 5 × 3 selection from x=1025, y=513.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "spitzer_example_image.fits",
+    "requiredPaths": ["spitzer_example_image.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "4b9cf15419de311fc683a9c378327a0b28bfee29d01e4fdbb9dc5780417f7ebc",
+      "bytes": 2113920,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/photometry/spitzer_example_image.fits",
+      "path": "spitzer_example_image.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/photometry/spitzer_example_image.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/photometry/spitzer_example_image.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, photometry/spitzer_example_image.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1025
+            },
+            {
+              "id": "y",
+              "length": 513
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 408,
+            "y": 218,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            3.7004809379577637, 3.1821951866149902, 4.457424163818359, 3.275830030441284,
+            2.6545791625976562, 3.586074113845825, 2.8803274631500244, 3.031604528427124,
+            3.0629777908325195, 3.1491427421569824, 3.192573308944702, 2.9935359954833984,
+            3.609191656112671, 3.7830913066864014, 3.373342275619507
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2113920,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for photometry/spitzer_example_image.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

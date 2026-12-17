@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ndpi/indexed-ndpi",
+  "caseRevision": 2,
+  "title": "Hamamatsu NDPI / indexed.ndpi",
+  "description": "Hamamatsu NDPI (indexed.ndpi). Exercise the single file layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "ndpi",
+    "extensions": ["ndpi"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.ndpi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ndpi"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "indexed.ndpi",
+    "requiredPaths": ["indexed.ndpi"]
+  },
+  "assets": [
+    {
+      "sha256": "5919a32db3bf1825163b08d4a62a5754ea003d3527594104a80e72e8743d9522",
+      "bytes": 900,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/indexed.ndpi",
+      "path": "indexed.ndpi",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/indexed.ndpi",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/indexed.ndpi",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, indexed.ndpi",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Synthetic test object from the scientific container fixtures. No local redistribution."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "pillow",
+        "version": "13.0.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 16
+            },
+            {
+              "id": "y",
+              "length": 16
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 4,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 96, 96, 96, 32, 32, 32, 32, 32, 32, 32,
+            32, 32, 32, 32, 32, 96, 96, 96, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 96, 96,
+            96
+          ],
+          "tolerance": 2
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 900,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.ndpi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ndpi"
+    ],
+    "selectionReason": "Exercise indexed.ndpi in the a-r-d/PureJsImage ndpi series. Compare a 5 × 3 window with pillow.",
+    "priority": "medium"
+  },
+  "notes": []
+}

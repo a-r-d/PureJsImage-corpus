@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "ashirsch-spe2py-cf5534b",
+  "project": "ashirsch/spe2py",
+  "homepage": "https://github.com/ashirsch/spe2py",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "cf5534bb997774e5edf2fa4f7385214ea835cd8b",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/ashirsch/spe2py/tree/cf5534bb997774e5edf2fa4f7385214ea835cd8b"
+    ],
+    "licenseUrls": [
+      "https://github.com/ashirsch/spe2py/tree/cf5534bb997774e5edf2fa4f7385214ea835cd8b"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

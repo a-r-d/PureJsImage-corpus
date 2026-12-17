@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/galactic-center-gc-bolocam-gps-fits",
+  "caseRevision": 1,
+  "title": "FITS / gc_bolocam_gps.fits",
+  "description": "FITS (galactic_center/gc_bolocam_gps.fits). Compare float32 samples in a 5 × 3 selection from x=640, y=638.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "gc_bolocam_gps.fits",
+    "requiredPaths": ["gc_bolocam_gps.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "f442e8a6499c461048f8e74fa780dd2098e6e6c9522e8571fffcc8063d0708a9",
+      "bytes": 1644480,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_bolocam_gps.fits",
+      "path": "gc_bolocam_gps.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_bolocam_gps.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_bolocam_gps.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, galactic_center/gc_bolocam_gps.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 640
+            },
+            {
+              "id": "y",
+              "length": 638
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 254,
+            "y": 272,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            0.5320035219192505, 0.49650606513023376, 0.595879852771759, 0.6062174439430237,
+            0.6474885940551758, 0.5959984660148621, 0.6695263385772705, 0.7282338738441467,
+            0.8516976833343506, 0.9533115029335022, 0.6860405802726746, 0.780377209186554,
+            0.8929934501647949, 0.9935013651847839, 1.1544142961502075
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1644480,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for galactic_center/gc_bolocam_gps.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

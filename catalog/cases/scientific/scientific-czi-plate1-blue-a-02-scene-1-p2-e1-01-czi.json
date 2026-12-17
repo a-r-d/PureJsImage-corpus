@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/czi/plate1-blue-a-02-scene-1-p2-e1-01-czi",
+  "caseRevision": 2,
+  "title": "Zeiss CZI / Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
+  "description": "Zeiss CZI (Plate1-Blue-A-02-Scene-1-P2-E1-01.czi). Exercise the single file layout from OME Bio-Formats sample images.",
+  "domain": "scientific",
+  "format": {
+    "family": "czi",
+    "extensions": ["czi"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.czi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.czi"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
+    "requiredPaths": ["Plate1-Blue-A-02-Scene-1-P2-E1-01.czi"]
+  },
+  "assets": [
+    {
+      "sha256": "494936fa5a8c2e53b73672980986e2c44f3779e9b709ebfd406ffda723336376",
+      "bytes": 43560352,
+      "resolvedUrl": "https://downloads.openmicroscopy.org/images/Zeiss-CZI/idr0011/Plate1-Blue-A_TS-Stinger/Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
+      "path": "Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
+      "role": "primary",
+      "sourceId": "ome-images-20261217",
+      "sourcePath": "images/Zeiss-CZI/idr0011/Plate1-Blue-A_TS-Stinger/Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ome-images-20261217",
+    "originalUrl": "https://downloads.openmicroscopy.org/images/Zeiss-CZI/idr0011/Plate1-Blue-A_TS-Stinger/Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://downloads.openmicroscopy.org/images/",
+    "attribution": "OME Bio-Formats sample images contributors, Plate1-Blue-A-02-Scene-1-P2-E1-01.czi",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "aicspylibczi",
+        "version": "4.0.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 672
+            },
+            {
+              "id": "y",
+              "length": 512
+            },
+            {
+              "id": "z",
+              "length": 21
+            },
+            {
+              "id": "channel",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 10
+              }
+            ],
+            "x": 266,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [210, 191, 193, 188, 193, 259, 165, 218, 227, 218, 186, 269, 227, 178, 229]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 43560352,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.czi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.czi"
+    ],
+    "selectionReason": "Exercise Plate1-Blue-A-02-Scene-1-P2-E1-01.czi in the OME Bio-Formats sample images czi series. Compare a 5 × 3 window with aicspylibczi.",
+    "priority": "medium"
+  },
+  "notes": []
+}

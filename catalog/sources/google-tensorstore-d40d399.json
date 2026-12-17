@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "google-tensorstore-d40d399",
+  "project": "google/tensorstore",
+  "homepage": "https://github.com/google/tensorstore",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/google/tensorstore/tree/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9"
+    ],
+    "licenseUrls": [
+      "https://github.com/google/tensorstore/tree/d40d3996aba8e2d1e8235bc03e3b3a17ae7fa0f9"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

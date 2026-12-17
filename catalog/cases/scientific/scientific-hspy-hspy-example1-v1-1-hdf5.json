@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hspy/hspy-example1-v1-1-hdf5",
+  "caseRevision": 2,
+  "title": "HyperSpy HSpy / example1_v1.1.hdf5",
+  "description": "HyperSpy HSpy (hspy/example1_v1.1.hdf5). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "hspy",
+    "extensions": ["hdf5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.hspy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hspy"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example1_v1.1.hdf5",
+    "requiredPaths": ["example1_v1.1.hdf5"]
+  },
+  "assets": [
+    {
+      "sha256": "9dca0b4ffd196ca823d10770a2867c08c824ec8f36adfd77ebae6d1d61d5b203",
+      "bytes": 24400,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hspy/example1_v1.1.hdf5",
+      "path": "example1_v1.1.hdf5",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hspy/example1_v1.1.hdf5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hspy/example1_v1.1.hdf5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, hspy/example1_v1.1.hdf5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis0",
+              "length": 21
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["axis0"],
+            "fixedIndices": [],
+            "x": 1,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "dataset": "NIO EELS OK SHELL",
+          "values": [
+            3996.0, 3932.0, 3923.0, 5602.0, 5288.0, 7234.0, 7809.0, 4710.0, 5015.0, 4366.0, 4524.0,
+            4832.0, 5474.0, 5718.0, 5034.0, 4651.0, 4613.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 24400,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.hspy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hspy"
+    ],
+    "selectionReason": "Exercise hspy/example1_v1.1.hdf5 in the RosettaSciIO test data hspy series. Compare 17 samples with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

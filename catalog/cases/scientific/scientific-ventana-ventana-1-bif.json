@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ventana/ventana-1-bif",
+  "caseRevision": 1,
+  "title": "Ventana BIF / Ventana-1.bif",
+  "description": "Ventana BIF (Ventana-1.bif). Compare uint8 samples in a 4 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "ventana",
+    "extensions": ["bif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.ventana",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.ventana"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Ventana-1.bif",
+    "requiredPaths": ["Ventana-1.bif"]
+  },
+  "assets": [
+    {
+      "sha256": "2eb05cd8f628c36408c3fde09beeeebaaae90181c4f840d5475ec7594bdcbbb6",
+      "bytes": 227377284,
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Ventana/Ventana-1.bif",
+      "path": "Ventana-1.bif",
+      "role": "primary",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Ventana/Ventana-1.bif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openslide-20261217",
+    "originalUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Ventana/Ventana-1.bif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/",
+    "attribution": "OpenSlide slide archive contributors, Ventana-1.bif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "libtiff",
+        "version": "reference-c155168",
+        "operation": "Published selection 89 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff IFD 2, RGB. Use raw columns 12274, 12275, 12300, 12301 to split the third overlap at its midpoint."
+      },
+      {
+        "implementation": "libtiff",
+        "version": "reference-c155168",
+        "operation": "Published selection 90 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff IFD 4, RGB. Use raw columns 1019, 1020, 1027, 1028 at the first 6-pixel overlap."
+      },
+      {
+        "implementation": "libtiff",
+        "version": "reference-c155168",
+        "operation": "Published selection 91 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff TIFFReadScanline, IFD 1, 8-bit Probability_Image."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "pyramid",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 12226,
+            "y": 10239,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 4,
+            "height": 2
+          },
+          "values": [
+            209, 174, 181, 199, 159, 167, 174, 152, 173, 135, 117, 139, 199, 166, 175, 179, 144,
+            151, 156, 133, 149, 128, 104, 117
+          ],
+          "tolerance": 2
+        },
+        {
+          "dataset": "pyramid",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 1019,
+            "y": 2559,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "resolutionLevel": 2,
+            "width": 4,
+            "height": 2
+          },
+          "values": [
+            136, 139, 182, 67, 67, 117, 41, 48, 94, 61, 64, 109, 140, 147, 193, 96, 93, 140, 60, 56,
+            107, 44, 39, 93
+          ],
+          "tolerance": 2
+        },
+        {
+          "dataset": "probability",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 323,
+            "y": 1484,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 4,
+            "height": 2
+          },
+          "values": [75, 104, 134, 163, 67, 94, 122, 150]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 227377284,
+      "maxFrames": 3,
+      "maxDecodedPixels": 24,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.ventana",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.ventana"
+    ],
+    "selectionReason": "Replay 3 published selections for Ventana-1.bif with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

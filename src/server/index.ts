@@ -1,3 +1,4 @@
+import { rangeProbes, rangePage } from './ranges.js';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
@@ -70,6 +71,12 @@ export async function createCorpusServer(
       return;
     }
     const pathname = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
+    if (pathname === '/range-check') {
+      response.setHeader('Content-Type', 'text/html; charset=utf-8');
+      response.setHeader('Cache-Control', 'no-store');
+      response.end(request.method === 'GET' ? rangePage(await rangeProbes(assets)) : undefined);
+      return;
+    }
     const asset = assets.get(pathname);
     if (!asset) {
       response.writeHead(404);

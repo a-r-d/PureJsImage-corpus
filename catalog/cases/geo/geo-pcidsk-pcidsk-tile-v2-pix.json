@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/pcidsk/pcidsk-tile-v2-pix",
+  "caseRevision": 1,
+  "title": "PCI Geomatics raster segments and tiles / tile_v2.pix",
+  "description": "PCI Geomatics raster segments and tiles (pcidsk/tile_v2.pix). Compare uint8 samples in a 5 × 3 selection from x=65, y=65.",
+  "domain": "geo",
+  "format": {
+    "family": "pcidsk",
+    "extensions": ["pix"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.pcidsk",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "tile_v2.pix",
+    "requiredPaths": ["tile_v2.pix"]
+  },
+  "assets": [
+    {
+      "sha256": "4fd3677c7dfe6d51cd95f0c7a3cdcc731a09644c070dc1f3879c80fa92a520fd",
+      "bytes": 49664,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/pcidsk/tile_v2.pix",
+      "path": "tile_v2.pix",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/pcidsk/tile_v2.pix",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/pcidsk/tile_v2.pix",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, pcidsk/tile_v2.pix",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 65
+            },
+            {
+              "id": "y",
+              "length": 65
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 24,
+            "y": 26,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [67, 63, 65, 65, 65, 64, 64, 64, 65, 65, 66, 62, 57, 57, 59],
+          "pixelToWorld": [30, 0, 428720, 0, -30, 3734400]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 49664,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.pcidsk",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for pcidsk/tile_v2.pix with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

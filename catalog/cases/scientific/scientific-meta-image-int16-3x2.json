@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/meta-image/int16-3x2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "MetaImage MHD plus RAW",
   "description": "MetaImage MHD plus RAW, written by the transparent generator meta-image.",
   "domain": "scientific",
@@ -20,6 +20,8 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.meta-image"
     ]
   },
@@ -74,15 +76,46 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "values": [0, 1, -1, 32767, -32768, 42]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -105,9 +138,11 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.meta-image"
     ],
-    "selectionReason": "Provides a small independently written meta-image case for meta-image.",
+    "selectionReason": "Provides a small independently written meta-image case for meta-image. Compare a 3 × 2 window with numpy.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

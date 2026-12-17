@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/digital-surf/digitalsurf-test-spectrum-pro",
+  "caseRevision": 2,
+  "title": "Digital Surf SUR/PRO / test_spectrum.pro",
+  "description": "Digital Surf SUR/PRO (digitalsurf/test_spectrum.pro). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "digital-surf",
+    "extensions": ["pro"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.digital-surf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-surf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_spectrum.pro",
+    "requiredPaths": ["test_spectrum.pro"]
+  },
+  "assets": [
+    {
+      "sha256": "14a6971914cd2fbb0def79b70d72bc4bc105b6e18060d3a400d37a11758013e9",
+      "bytes": 2580,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_spectrum.pro",
+      "path": "test_spectrum.pro",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_spectrum.pro",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_spectrum.pro",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalsurf/test_spectrum.pro",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "wavelength",
+              "length": 512,
+              "unit": "mm",
+              "step": 1.084000246009964e-6,
+              "origin": 0.00017284281784668565
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["wavelength"],
+            "fixedIndices": [],
+            "x": 198,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            2813.8925267540108, 2804.1218270008394, 2788.17342740373, 2779.3039276277923,
+            2766.019227963392, 2758.153628162094, 2750.1531283642034, 2743.4647285331666,
+            2737.169128692207, 2731.772828828529, 2721.148229096929, 2715.308929244442,
+            2705.1722295005166, 2698.4928296692524, 2689.7055298912383, 2685.788729990185,
+            2673.8449302919107
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2580,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.digital-surf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-surf"
+    ],
+    "selectionReason": "Exercise digitalsurf/test_spectrum.pro in the RosettaSciIO test data digital-surf series. Compare 17 samples with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

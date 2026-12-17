@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/rpl/rosetta-float32",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "RosettaSciIO RPL plus RAW float32",
   "description": "RosettaSciIO RPL plus RAW float32, pinned by SHA-256 and exact upstream revision where available.",
   "domain": "scientific",
@@ -19,6 +19,8 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.rpl"
     ]
   },
@@ -74,15 +76,42 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "1",
+              "length": 3
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["1"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 1
+          },
+          "values": [0.0, 1.0, 2.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -104,9 +133,11 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.rpl"
     ],
-    "selectionReason": "Exercises the real rpl reader with independently hashed upstream bytes.",
+    "selectionReason": "Exercises the real rpl reader with independently hashed upstream bytes. Compare 3 samples with rosettasciio.",
     "priority": "high"
   },
   "notes": ["External because asset-level redistribution rights are not established."]

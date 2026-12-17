@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/xsf/labr3-00001-xsf",
+  "caseRevision": 1,
+  "title": "XCrySDen XSF / labr3_00001.xsf",
+  "description": "XCrySDen XSF (labr3_00001.xsf). Compare float64 samples in a 7 × 5 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "xsf",
+    "extensions": ["xsf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.chemistry",
+      "format.xsf",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.xsf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "labr3_00001.xsf",
+    "requiredPaths": ["labr3_00001.xsf"]
+  },
+  "assets": [
+    {
+      "path": "labr3_00001.xsf",
+      "bytes": 13652185,
+      "sha256": "fc3e44b82d9656cab6a952d3b54b697577065c2a4f07819be82a7e4eadc85a55",
+      "archive": {
+        "kind": "gzip",
+        "sha256": "e69733bd1d60ff65f46d7cab5929670e2cb42603f4d0c113d01357444d8a64d7",
+        "bytes": 4042737
+      },
+      "resolvedUrl": "https://raw.githubusercontent.com/wannier-developers/wannier90/94ca672d92fe15833e64e4e066e5cb534b94abcf/utility/w90pov/examples/4.LaBr3_1/labr3_00001.xsf.gz",
+      "role": "primary",
+      "sourceId": "wannier-developers-wannier90-94ca672",
+      "sourcePath": "wannier-developers/wannier90/94ca672d92fe15833e64e4e066e5cb534b94abcf/utility/w90pov/examples/4.LaBr3_1/labr3_00001.xsf.gz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "wannier-developers-wannier90-94ca672",
+    "originalUrl": "https://raw.githubusercontent.com/wannier-developers/wannier90/94ca672d92fe15833e64e4e066e5cb534b94abcf/utility/w90pov/examples/4.LaBr3_1/labr3_00001.xsf.gz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/wannier-developers/wannier90/tree/94ca672d92fe15833e64e4e066e5cb534b94abcf",
+    "attribution": "wannier-developers/wannier90 contributors, labr3_00001.xsf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 20 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "0649e3aebb0884018c3d80ec3955f81bc5fe3cbea4e3500ec795b2a836f71c55",
+        "notes": "Gunzip to labr3_00001.xsf. NumPy reshaped the Wannier90 UNKNOWN grid as (72,120,120) in Z,Y,X order, retaining both endpoints."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "UNKNOWN",
+          "sampleType": "float64",
+          "selection": {
+            "x": 54,
+            "y": 51,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 34
+              }
+            ],
+            "width": 7,
+            "height": 5
+          },
+          "sha256": "0649e3aebb0884018c3d80ec3955f81bc5fe3cbea4e3500ec795b2a836f71c55"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 13652185,
+      "maxFrames": 1,
+      "maxDecodedPixels": 35,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.chemistry",
+      "format.xsf",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.xsf"
+    ],
+    "selectionReason": "Replay 1 published selection for labr3_00001.xsf with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

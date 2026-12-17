@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ncem-emd/si100",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NCEM EMD Si100 array",
   "description": "NCEM EMD Si100 array, pinned by SHA-256 and exact upstream revision where available.",
   "domain": "scientific",
@@ -18,6 +18,8 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ncem-emd"
     ]
   },
@@ -62,15 +64,62 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "dim3",
+              "length": 208
+            },
+            {
+              "id": "dim2",
+              "length": 7
+            },
+            {
+              "id": "dim1",
+              "length": 7
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["dim3", "dim2"],
+            "fixedIndices": [
+              {
+                "axisId": "dim1",
+                "index": 3
+              }
+            ],
+            "x": 81,
+            "y": 1,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "/4DSTEM_simulation/data/realslices/virtual_detector_depth0000",
+          "values": [
+            4.557997272058856e-6, 3.219240852558869e-6, 3.478742655715905e-6, 4.0666895984031726e-6,
+            6.390638645825675e-6, 2.9778986572637223e-5, 2.757440415734891e-5,
+            2.6735298888524994e-5, 3.1553667213302106e-5, 4.2625128116924316e-5,
+            6.75573101034388e-5, 6.74875991535373e-5, 6.341754487948492e-5, 7.601828110637143e-5,
+            9.953261906048283e-5
+          ]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -91,9 +140,11 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ncem-emd"
     ],
-    "selectionReason": "Exercises the real ncem-emd reader with independently hashed upstream bytes.",
+    "selectionReason": "Exercises the real ncem-emd reader with independently hashed upstream bytes. Compare a 5 × 3 window with h5py.",
     "priority": "high"
   },
   "notes": ["External because asset-level redistribution rights are not established."]

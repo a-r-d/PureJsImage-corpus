@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/igor-binary-wave/ibw-1-ibw",
+  "caseRevision": 2,
+  "title": "Igor Binary Wave v5 / ibw-1.ibw",
+  "description": "Igor Binary Wave v5 (ibw-1.ibw). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "igor-binary-wave",
+    "extensions": ["ibw"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "ibw-1.ibw",
+    "requiredPaths": ["ibw-1.ibw"]
+  },
+  "assets": [
+    {
+      "sha256": "780eafd1c6b3b81ccdd5a3572410796d970f33c0e3145f2c7c95494ad952fb14",
+      "bytes": 4292178,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/ibw-1.ibw",
+      "path": "ibw-1.ibw",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/ibw-1.ibw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/ibw-1.ibw",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, ibw-1.ibw",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "igor2",
+        "version": "0.5.17",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 512
+            },
+            {
+              "id": "y",
+              "length": 512
+            },
+            {
+              "id": "dim2",
+              "length": 4
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "dim2",
+                "index": 2
+              }
+            ],
+            "x": 202,
+            "y": 218,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            47.92991638183594, 48.32503890991211, 48.698699951171875, 48.55980682373047,
+            48.305274963378906, 48.36666488647461, 48.13329315185547, 48.202857971191406,
+            48.5896110534668, 48.612701416015625, 47.159584045410156, 47.194175720214844,
+            47.42261505126953, 47.58903884887695, 47.92669677734375
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4292178,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.igor-binary-wave"
+    ],
+    "selectionReason": "Exercise ibw-1.ibw in the ContactEngineering/SurfaceTopography igor-binary-wave series. Compare a 5 × 3 window with igor2.",
+    "priority": "medium"
+  },
+  "notes": []
+}

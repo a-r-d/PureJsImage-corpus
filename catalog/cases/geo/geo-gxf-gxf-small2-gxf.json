@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/gxf/gxf-small2-gxf",
+  "caseRevision": 1,
+  "title": "Geosoft Grid Exchange Format / small2.gxf",
+  "description": "Geosoft Grid Exchange Format (gxf/small2.gxf). Compare float32 samples in a 5 × 3 selection from x=10, y=8.",
+  "domain": "geo",
+  "format": {
+    "family": "gxf",
+    "extensions": ["gxf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.gxf",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "small2.gxf",
+    "requiredPaths": ["small2.gxf"]
+  },
+  "assets": [
+    {
+      "sha256": "86bc6dacac83e71fe2152e385d05299baf770e2bf4d535cc252f78eb5d281308",
+      "bytes": 573,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gxf/small2.gxf",
+      "path": "small2.gxf",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gxf/small2.gxf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gxf/small2.gxf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, gxf/small2.gxf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 10
+            },
+            {
+              "id": "y",
+              "length": 8
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 2,
+            "y": 2,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            46, 91, 115, -999999995904, -999999995904, -999999995904, 15, 48, 62, 11, -999999995904,
+            -999999995904, 10, 15, 45
+          ],
+          "pixelToWorld": [12.5, 0, 1749993.75, 0, -12.5, 4343.75]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 573,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.gxf",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for gxf/small2.gxf with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

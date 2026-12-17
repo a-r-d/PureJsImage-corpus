@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/czi/cell-division-zstd",
+  "caseRevision": 2,
+  "title": "Zeiss CZI / cell-division-zstd",
+  "description": "Zeiss CZI (cell-division-zstd). Exercise the single file layout from zeiss-microscopy/OAD.",
+  "domain": "scientific",
+  "format": {
+    "family": "czi",
+    "extensions": ["czi"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.czi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.czi"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "CellDivision_T=16_CH=2_ZSTD.czi",
+    "requiredPaths": ["CellDivision_T=16_CH=2_ZSTD.czi"]
+  },
+  "assets": [
+    {
+      "sha256": "4f5141674715e445e0fa5e139162b5fa4de2dac834fe764c8e05a25a2b0eb71d",
+      "bytes": 5134240,
+      "resolvedUrl": "https://raw.githubusercontent.com/zeiss-microscopy/OAD/425157f60a68ef756a44fd950e3bfb16811309ab/jupyter_notebooks/pylibCZIrw/data/CellDivision_T=16_CH=2_ZSTD.czi",
+      "path": "CellDivision_T=16_CH=2_ZSTD.czi",
+      "role": "primary",
+      "sourceId": "zeiss-microscopy-oad-425157f",
+      "sourcePath": "zeiss-microscopy/OAD/425157f60a68ef756a44fd950e3bfb16811309ab/jupyter_notebooks/pylibCZIrw/data/CellDivision_T=16_CH=2_ZSTD.czi",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "zeiss-microscopy-oad-425157f",
+    "originalUrl": "https://raw.githubusercontent.com/zeiss-microscopy/OAD/425157f60a68ef756a44fd950e3bfb16811309ab/jupyter_notebooks/pylibCZIrw/data/CellDivision_T=16_CH=2_ZSTD.czi",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/zeiss-microscopy/OAD/tree/425157f60a68ef756a44fd950e3bfb16811309ab",
+    "attribution": "zeiss-microscopy/OAD contributors, cell-division-zstd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "aicspylibczi",
+        "version": "4.0.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 320
+            },
+            {
+              "id": "y",
+              "length": 320
+            },
+            {
+              "id": "channel",
+              "length": 2
+            },
+            {
+              "id": "time",
+              "length": 16
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 8
+              },
+              {
+                "axisId": "channel",
+                "index": 1
+              }
+            ],
+            "x": 126,
+            "y": 135,
+            "width": 5,
+            "height": 3
+          },
+          "values": [508, 687, 734, 690, 689, 589, 708, 673, 577, 704, 718, 646, 577, 658, 792]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 5134240,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.czi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.czi"
+    ],
+    "selectionReason": "Exercise cell-division-zstd in the zeiss-microscopy/OAD czi series. Compare a 5 × 3 window with aicspylibczi.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/wdf/renishaw-renishaw-test-focustrack-invariant-wdf",
+  "caseRevision": 2,
+  "title": "Renishaw WiRE WDF / renishaw_test_focustrack_invariant.wdf",
+  "description": "Renishaw WiRE WDF (renishaw/renishaw_test_focustrack_invariant.wdf). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "wdf",
+    "extensions": ["wdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "renishaw_test_focustrack_invariant.wdf",
+    "requiredPaths": ["renishaw_test_focustrack_invariant.wdf"]
+  },
+  "assets": [
+    {
+      "sha256": "e2a6d79ab342e7217ed8025c3edd266675112359540bb36a026726bc2513a61a",
+      "bytes": 121831,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_focustrack_invariant.wdf",
+      "path": "renishaw_test_focustrack_invariant.wdf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_focustrack_invariant.wdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_focustrack_invariant.wdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, renishaw/renishaw_test_focustrack_invariant.wdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "shift",
+              "length": 1010
+            },
+            {
+              "id": "z",
+              "length": 10
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["shift", "z"],
+            "fixedIndices": [],
+            "x": 402,
+            "y": 3,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            414.25469970703125, 441.3164367675781, 433.693359375, 416.4277038574219,
+            443.5058288574219, 379.5729064941406, 437.462158203125, 427.9107971191406,
+            429.9230651855469, 437.720947265625, 412.32794189453125, 462.5150451660156,
+            393.2153015136719, 441.4905090332031, 451.2189636230469
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 121831,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ],
+    "selectionReason": "Exercise renishaw/renishaw_test_focustrack_invariant.wdf in the RosettaSciIO test data wdf series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

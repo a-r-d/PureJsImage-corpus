@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ncem-emd/emd-si100-1x1x3-zstart6-7875-emd",
+  "caseRevision": 2,
+  "title": "NCEM EMD 0.2 / Si100_1x1x3-zStart6.7875.emd",
+  "description": "NCEM EMD 0.2 (emd/Si100_1x1x3-zStart6.7875.emd). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "ncem-emd",
+    "extensions": ["emd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.ncem-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ncem-emd"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Si100_1x1x3-zStart6.7875.emd",
+    "requiredPaths": ["Si100_1x1x3-zStart6.7875.emd"]
+  },
+  "assets": [
+    {
+      "sha256": "80bf01f4e0869c43cb9d6c095c2d09febc3c4c542947e820b6aec5f291583811",
+      "bytes": 111056,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/Si100_1x1x3-zStart6.7875.emd",
+      "path": "Si100_1x1x3-zStart6.7875.emd",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/Si100_1x1x3-zStart6.7875.emd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/Si100_1x1x3-zStart6.7875.emd",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, emd/Si100_1x1x3-zStart6.7875.emd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "dim3",
+              "length": 208
+            },
+            {
+              "id": "dim2",
+              "length": 7
+            },
+            {
+              "id": "dim1",
+              "length": 7
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["dim3", "dim2"],
+            "fixedIndices": [
+              {
+                "axisId": "dim1",
+                "index": 3
+              }
+            ],
+            "x": 81,
+            "y": 1,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "/4DSTEM_simulation/data/realslices/virtual_detector_depth0000",
+          "values": [
+            4.054177679790882e-6, 2.2590154458157485e-6, 4.6413888412644155e-6,
+            9.148077879217453e-6, 1.1805037502199411e-5, 2.191834573750384e-5,
+            2.6007390260929242e-5, 2.1670992282452062e-5, 3.1996161851566285e-5,
+            4.9047241191146895e-5, 5.5011798394843936e-5, 6.436993135139346e-5,
+            5.038252129452303e-5, 5.8947673096554354e-5, 9.540421888232231e-5
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 111056,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.ncem-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ncem-emd"
+    ],
+    "selectionReason": "Exercise emd/Si100_1x1x3-zStart6.7875.emd in the RosettaSciIO test data ncem-emd series. Compare a 5 × 3 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

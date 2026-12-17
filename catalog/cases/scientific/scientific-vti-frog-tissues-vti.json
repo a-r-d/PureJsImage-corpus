@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/vti/frog-tissues-vti",
+  "caseRevision": 1,
+  "title": "VTK XML ImageData / frog_tissues.vti",
+  "description": "VTK XML ImageData (frog_tissues.vti). Compare uint8 samples in a 4 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "vti",
+    "extensions": ["vti"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.vti",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.vti"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "frog_tissues.vti",
+    "requiredPaths": ["frog_tissues.vti"]
+  },
+  "assets": [
+    {
+      "sha256": "844e3e324548fcebab4e14fa30be1400d34fafa7a0a14030b643b38db89da66c",
+      "bytes": 380427,
+      "resolvedUrl": "https://raw.githubusercontent.com/pyvista/pyvista/025023c40f7be4cec4dc47882ee467525d127a66/pyvista/examples/frog_tissues.vti",
+      "path": "frog_tissues.vti",
+      "role": "primary",
+      "sourceId": "pyvista-pyvista-025023c",
+      "sourcePath": "pyvista/pyvista/025023c40f7be4cec4dc47882ee467525d127a66/pyvista/examples/frog_tissues.vti",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "pyvista-pyvista-025023c",
+    "originalUrl": "https://raw.githubusercontent.com/pyvista/pyvista/025023c40f7be4cec4dc47882ee467525d127a66/pyvista/examples/frog_tissues.vti",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/pyvista/pyvista/tree/025023c40f7be4cec4dc47882ee467525d127a66",
+    "attribution": "pyvista/pyvista contributors, frog_tissues.vti",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "VTK",
+        "version": "9.3.1",
+        "operation": "Published selection 48 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "VTK 9.3.1 vtkXMLImageDataReader. Reshape the point scalars to (136, 470, 500) in C order and select [68, 229:231, 136:140]."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "point/MetaImage",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 136,
+            "y": 229,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 68
+              }
+            ],
+            "width": 4,
+            "height": 2
+          },
+          "values": [8, 9, 9, 9, 8, 9, 9, 9]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 380427,
+      "maxFrames": 1,
+      "maxDecodedPixels": 8,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.vti",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.vti"
+    ],
+    "selectionReason": "Replay 1 published selection for frog_tissues.vti with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

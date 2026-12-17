@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/bag/bag-test-vr-bag",
+  "caseRevision": 2,
+  "title": "Bathymetric Attributed Grid depths and uncertainty / test_vr.bag",
+  "description": "Bathymetric Attributed Grid depths and uncertainty (bag/test_vr.bag). Compare float32 samples in a 5 × 3 selection from x=6, y=4.",
+  "domain": "geo",
+  "format": {
+    "family": "bag",
+    "extensions": ["bag"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.bag",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_vr.bag",
+    "requiredPaths": ["test_vr.bag"]
+  },
+  "assets": [
+    {
+      "sha256": "28b43af5d7c60a9309907747c6de02f3a7bf090d0118809c87331d7a52cb55e3",
+      "bytes": 17480,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bag/test_vr.bag",
+      "path": "test_vr.bag",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bag/test_vr.bag",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bag/test_vr.bag",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, bag/test_vr.bag",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 6
+            },
+            {
+              "id": "y",
+              "length": 4
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            10.0, 5.0, -5.0, -10.0, -5.0, 10.0, 5.0, -5.0, -10.0, -5.0, 10.0, 5.0, -5.0, -10.0, -5.0
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": 1000000.0,
+          "pixelToWorld": [30.0, 0.0, 100.0, 0.0, -32.0, 500096.0],
+          "pixelRegistration": "pixel-is-point"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 17480,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.bag",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for bag/test_vr.bag with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

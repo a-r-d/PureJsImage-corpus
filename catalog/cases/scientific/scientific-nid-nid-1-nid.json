@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nid/nid-1-nid",
+  "caseRevision": 1,
+  "title": "Nanosurf NID / nid-1.nid",
+  "description": "Nanosurf NID (nid-1.nid). Compare int32 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "nid",
+    "extensions": ["nid"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nid",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nid"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "nid-1.nid",
+    "requiredPaths": ["nid-1.nid"]
+  },
+  "assets": [
+    {
+      "sha256": "8cf8349e387979343022e1474a7238366aa326b686490c6cd61c3c426463bf36",
+      "bytes": 2127900,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/nid-1.nid",
+      "path": "nid-1.nid",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/nid-1.nid",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/nid-1.nid",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, nid-1.nid",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 37 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 reads eight 256 × 256 little-endian signed int32 images starting at byte 30748. The second image is forward Z. A difference of Gaussians with widths 1.5 and 7 locates an off-center peak at (54,106)."
+      },
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 38 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 reads the sixth 256 × 256 image at byte 1341468. The same feature peaks at (53,106) in the backward pass with no reversal of either axis."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "channel/1/forward",
+          "sampleType": "int32",
+          "selection": {
+            "x": 52,
+            "y": 105,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [-518410756, -518939024, -520594384, -517076296, -518084092, -519356696]
+        },
+        {
+          "dataset": "channel/1/backward",
+          "sampleType": "int32",
+          "selection": {
+            "x": 52,
+            "y": 105,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [-504482556, -505811988, -507156864, -503703036, -504591776, -506221632]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2127900,
+      "maxFrames": 2,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nid",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nid"
+    ],
+    "selectionReason": "Replay 2 published selections for nid-1.nid with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

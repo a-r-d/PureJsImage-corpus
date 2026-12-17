@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mpa/mpa-test-mpa",
+  "caseRevision": 1,
+  "title": "Multi-parameter acquisition histogram / mpa_test.mpa",
+  "description": "Multi-parameter acquisition histogram (mpa_test.mpa). Compare float64 samples in a 5 × 3 selection from x=1024, y=1024.",
+  "domain": "scientific",
+  "format": {
+    "family": "mpa",
+    "extensions": ["mpa"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.mpa",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "mpa_test.mpa",
+    "requiredPaths": ["mpa_test.mpa"]
+  },
+  "assets": [
+    {
+      "sha256": "9560e1f8aaa2198df72861374b95a6900a6e784ef7815d591a9739e2f7cddf6a",
+      "bytes": 3163403,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/mpa_test.mpa",
+      "path": "mpa_test.mpa",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/mpa_test.mpa",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/mpa_test.mpa",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, mpa_test.mpa",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "fabio",
+        "version": "2026.6.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024
+            },
+            {
+              "id": "y",
+              "length": 1024
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 407,
+            "y": 437,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3163403,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.mpa",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for mpa_test.mpa with fabio.",
+    "priority": "high"
+  },
+  "notes": []
+}

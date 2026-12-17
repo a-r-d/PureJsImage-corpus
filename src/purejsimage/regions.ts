@@ -1,0 +1,350 @@
+import { createHash } from 'node:crypto';
+import type { CorpusCase, Region, SampleType } from '../catalog/types.js';
+import type { PureJsImageWorkerSuccess } from './types.js';
+import { record, callable, numberValue, arrayValue, stringValue } from './guards.js';
+
+type Fields = Record<string, unknown>;
+const sampleBytes: Record<SampleType, number> = {
+  int8: 1,
+  uint8: 1,
+  int16: 2,
+  uint16: 2,
+  int32: 4,
+  uint32: 4,
+  float32: 4,
+  float64: 8,
+  int64: 8,
+  uint64: 8,
+};
+
+function valueAt(data: DataView, type: SampleType, offset: number): number {
+  switch (type) {
+    case 'uint8':
+      return data.getUint8(offset);
+    case 'int8':
+      return data.getInt8(offset);
+    case 'uint16':
+      return data.getUint16(offset);
+    case 'int16':
+      return data.getInt16(offset);
+    case 'uint32':
+      return data.getUint32(offset);
+    case 'int32':
+      return data.getInt32(offset);
+    case 'float32':
+      return data.getFloat32(offset);
+    case 'float64':
+      return data.getFloat64(offset);
+    default: {
+      const value = Number(type === 'int64' ? data.getBigInt64(offset) : data.getBigUint64(offset));
+      if (!Number.isSafeInteger(value)) throw new Error('Use a region digest for wide integers');
+      return value;
+    }
+  }
+}
+
+function nonnegative(value: unknown, label: string): number {
+  const n = numberValue(value, label);
+  if (!Number.isSafeInteger(n) || n < 0) throw new Error(`Invalid ${label}`);
+  return n;
+}
+
+// Scientific blocks expose canonical big-endian bytes. Geo tiles use native typed arrays.
+export async function assembleRegion(
+  region: Region,
+  blocks: unknown,
+  channels: number,
+  geo: boolean,
+): Promise<Uint8Array> {
+  const { x, y, width, height, displayAxes } = region.selection;
+  const series = displayAxes.length === 1;
+  if (series && (geo || height !== 1 || y !== 0)) throw new Error('Invalid series extent');
+  const bytes = sampleBytes[region.sampleType];
+  const stride = channels * bytes;
+  const size = width * height * stride;
+  if (!Number.isSafeInteger(size) || size < 1 || size > 32 * 1024 * 1024)
+    throw new Error('Region exceeds 32 MiB or is empty');
+  const pixels = new Uint8Array(size);
+  const seen = new Uint8Array(width * height);
+  if (
+    !blocks ||
+    typeof blocks !== 'object' ||
+    !(Symbol.asyncIterator in blocks) ||
+    typeof blocks[Symbol.asyncIterator] !== 'function'
+  )
+    throw new Error('Expected raster blocks');
+  for await (const item of blocks as AsyncIterable<unknown>) {
+    const block = record(item, 'block');
+    try {
+      const format = geo ? block : record(block.format, 'format');
+      if (
+        format.sampleType !== region.sampleType ||
+        (geo ? block.componentCount : format.channels) !== channels
+      )
+        throw new Error('Block sample type or component count changed');
+      const left = nonnegative(series ? block.start : block.x, 'x') - x,
+        top = series ? 0 : nonnegative(block.y, 'y') - y;
+      const w = nonnegative(series ? block.length : block.width, 'width'),
+        h = series ? 1 : nonnegative(block.height, 'height');
+      if (!w || !h || left < 0 || top < 0 || left + w > width || top + h > height)
+        throw new Error('Block outside requested region');
+      const planar = geo ? block.layout === 'planar' : format.planar === true;
+      const row = series
+        ? w * (planar ? bytes : stride)
+        : geo
+          ? nonnegative(block.rowStrideElements, 'row stride') * bytes
+          : nonnegative(block.stride, 'stride');
+      const plane = geo
+        ? nonnegative(block.planeStrideElements ?? (h * row) / bytes, 'plane stride') * bytes
+        : nonnegative(block.planeStride ?? h * row, 'plane stride');
+      if (!ArrayBuffer.isView(block.data)) throw new Error('Missing block data');
+      const data = new Uint8Array(block.data.buffer, block.data.byteOffset, block.data.byteLength);
+      if (series && data.byteLength !== w * stride) throw new Error('Series is not tightly packed');
+      const span = w * (planar ? bytes : stride);
+      if (
+        row % bytes ||
+        plane % bytes ||
+        row < span ||
+        (planar && channels > 1 && plane < (h - 1) * row + span) ||
+        (planar ? (channels - 1) * plane : 0) + (h - 1) * row + span > data.length
+      )
+        throw new Error('Invalid block strides or truncated data');
+      const swap = geo && new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
+      for (let j = 0; j < h; j++) {
+        const base = (top + j) * width + left;
+        if (seen.subarray(base, base + w).includes(1)) throw new Error('Overlapping region blocks');
+        seen.fill(1, base, base + w);
+        if (!swap && (!planar || channels === 1)) {
+          pixels.set(data.subarray(j * row, j * row + w * stride), base * stride);
+          continue;
+        }
+        for (let i = 0; i < w; i++)
+          for (let c = 0; c < channels; c++) {
+            const source = j * row + (planar ? c * plane + i * bytes : i * stride + c * bytes);
+            const dest = (base + i) * stride + c * bytes;
+            for (let b = 0; b < bytes; b++)
+              pixels[dest + b] = data[source + (swap ? bytes - 1 - b : b)] ?? 0;
+          }
+      }
+    } finally {
+      if (typeof block.release === 'function') block.release();
+    }
+  }
+  if (seen.includes(0)) throw new Error('Incomplete region');
+  return pixels;
+}
+
+export function compareSamples(region: Region, pixels: Uint8Array): string | undefined {
+  if ('sha256' in region) {
+    const actual = createHash('sha256').update(pixels).digest('hex');
+    if (actual !== region.sha256) return `Region digest mismatch, observed ${actual}`;
+    return;
+  }
+  const data = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+  const bytes = sampleBytes[region.sampleType];
+  if (region.values.length * bytes !== pixels.length) return 'Unexpected sample count';
+  for (const [index, want] of region.values.entries()) {
+    const actual = valueAt(data, region.sampleType, index * bytes);
+    if (want === null ? Number.isNaN(actual) : Math.abs(want - actual) <= (region.tolerance ?? 0))
+      continue;
+    return (
+      'Sample ' +
+      index +
+      ' expected ' +
+      (want ?? 'NaN') +
+      ' ± ' +
+      (region.tolerance ?? 0) +
+      ', received ' +
+      actual
+    );
+  }
+}
+
+function compareAxes(region: Region, axes: Fields[], failures: string[]) {
+  for (const expected of region.axes ?? []) {
+    const axis = axes.find((a) => a.id === expected.id);
+    if (!axis) {
+      failures.push(`Missing axis ${expected.id}`);
+      continue;
+    }
+    const coordinates = axis.coordinates ? record(axis.coordinates, 'coordinates') : {};
+    for (const key of ['length', 'unit', 'origin', 'step'] as const) {
+      const want = expected[key];
+      const value = key === 'step' || key === 'origin' ? coordinates[key] : axis[key];
+      if (want === undefined || want === value) continue;
+      if (
+        typeof want === 'number' &&
+        typeof value === 'number' &&
+        key !== 'length' &&
+        Math.abs(want - value) <= Math.abs(want) * 1e-9
+      )
+        continue;
+      failures.push(`${expected.id}.${key} expected ${want}, received ${String(value)}`);
+    }
+  }
+}
+
+async function readGeo(dataset: Fields, descriptor: Fields, region: Region, failures: string[]) {
+  const level = arrayValue(descriptor.levels, 'levels')
+    .map((v) => record(v, 'level'))
+    .find((l) => l.id === descriptor.primaryLevelId);
+  if (!level) throw new Error('Missing primary level');
+  const axes = arrayValue(descriptor.axes, 'axes').map((v) => record(v, 'axis'));
+  compareAxes(
+    region,
+    [{ id: 'x', length: level.width }, { id: 'y', length: level.height }, ...axes],
+    failures,
+  );
+  if (region.pixelToWorld) {
+    const geometry = record(level.geometry, 'geometry');
+    if (region.pixelRegistration && region.pixelRegistration !== geometry.pixelRegistration)
+      failures.push('Pixel registration mismatch');
+    const actual = geometry.pixelToWorld;
+    if (
+      !Array.isArray(actual) ||
+      region.pixelToWorld.some(
+        (v, i) =>
+          typeof actual[i] !== 'number' ||
+          !(Math.abs(actual[i] - v) <= 1e-10 * Math.max(1, Math.abs(v))),
+      )
+    )
+      failures.push(`Pixel-to-world transform mismatch, observed ${JSON.stringify(actual)}`);
+  }
+  const { x, y, width, height, fixedIndices } = region.selection;
+  // The catalog uses canonical X/Y roles. CF datasets may name them lon/lat.
+  const spatial = record(descriptor.spatialDimensions, 'geo spatial dimensions');
+  const displayAxes = ['x', 'y'].map((role) =>
+    stringValue(record(spatial[role], 'geo dimension').id, 'dimension id'),
+  );
+  const view = record(
+    await callable(dataset.createView, 'createView').call(dataset, {
+      spatialDimensions: displayAxes,
+      nonSpatial: fixedIndices.map((a) => ({ kind: 'index', ...a })),
+      sourceBands: [0],
+      levelId: level.id,
+    }),
+    'view',
+  );
+  const pixels = await assembleRegion(
+    region,
+    await callable(view.readPixelRegion, 'readPixelRegion').call(view, {
+      region: { x, y, width, height },
+    }),
+    'values' in region ? region.values.length / (width * height) : 1,
+    true,
+  );
+  if (region.validMask) {
+    const marker = record(record(level.geometry, 'geometry').noData, 'no data');
+    const sentinel =
+      marker.kind === 'components' ? arrayValue(marker.values, 'no-data values')[0] : marker.value;
+    const value = sentinel === 'NaN' ? Number.NaN : sentinel;
+    if (
+      typeof value !== 'number' ||
+      (region.noData === null ? !Number.isNaN(value) : region.noData !== value)
+    )
+      failures.push('No-data marker mismatch');
+    else {
+      const samples = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+      if (
+        region.validMask.some((valid, index) => {
+          const v = valueAt(samples, region.sampleType, index * sampleBytes[region.sampleType]);
+          return valid === (v === value || (Number.isNaN(v) && Number.isNaN(value)));
+        })
+      )
+        failures.push('Validity mask mismatch');
+    }
+  }
+  return pixels;
+}
+
+export async function runRegions(
+  c: CorpusCase,
+  document: Fields,
+  adapter: 'scientific' | 'geo',
+  implementation: string,
+  scientific?: Fields,
+  readers?: Fields,
+): Promise<PureJsImageWorkerSuccess> {
+  const comparison = c.expected.comparison;
+  if (comparison.method !== 'regions') throw new Error('Expected regions');
+  const summaries = arrayValue(document.datasets, 'datasets');
+  const failures: string[] = [];
+  let outputBytes = 0,
+    decodedPixels = 0;
+  for (const [index, region] of comparison.regions.entries()) {
+    decodedPixels += region.selection.width * region.selection.height;
+    if (
+      decodedPixels > c.expected.resourceLimits.maxDecodedPixels ||
+      index >= c.expected.resourceLimits.maxFrames
+    )
+      throw new Error('Region limit exceeded');
+    const id = region.dataset ?? stringValue(record(summaries[0], 'dataset').id, 'dataset id');
+    const selected = region.timeWindow
+      ? record(
+          callable(readers?.selectEvt3Window, 'selectEvt3Window')(document, region.timeWindow),
+          'event window',
+        )
+      : document;
+    const source = await callable(selected.openDataset, 'openDataset').call(selected, id);
+    const dataset = record(
+      region.reduction
+        ? callable(scientific?.reduceSpectralRange, 'reduceSpectralRange')(source, region.reduction)
+        : source,
+      'dataset',
+    );
+    const descriptor = record(dataset.descriptor, 'descriptor');
+    const issues: string[] = [];
+    if (descriptor.sampleType !== region.sampleType) {
+      failures.push(
+        id +
+          ' sample type expected ' +
+          region.sampleType +
+          ', received ' +
+          String(descriptor.sampleType),
+      );
+      continue;
+    }
+    let data: Uint8Array;
+    if (adapter === 'geo') data = await readGeo(dataset, descriptor, region, issues);
+    else {
+      compareAxes(
+        region,
+        arrayValue(descriptor.axes, 'axes').map((a) => record(a, 'axis')),
+        issues,
+      );
+      const { displayAxes, fixedIndices, x, width, resolutionLevel } = region.selection;
+      const series = displayAxes.length === 1;
+      if (series && typeof dataset.readSeries !== 'function')
+        throw new Error('UNSUPPORTED_OPERATION: No series reader');
+      const blocks = series
+        ? await callable(dataset.readSeries, 'readSeries').call(dataset, {
+            axisId: displayAxes[0],
+            fixedIndices,
+            start: x,
+            length: width,
+            ...(resolutionLevel === undefined ? {} : { resolutionLevel }),
+          })
+        : await callable(dataset.readPlane, 'readPlane').call(dataset, region.selection);
+      data = await assembleRegion(
+        region,
+        blocks,
+        arrayValue(descriptor.components, 'components').length,
+        false,
+      );
+    }
+    outputBytes += data.byteLength;
+    const mismatch = compareSamples(region, data);
+    if (mismatch) issues.push(mismatch);
+    for (const issue of issues) failures.push(`${id} region ${index} ${issue}`);
+  }
+  return {
+    kind: 'success',
+    adapter,
+    implementation,
+    operation: 'metadata+region-read',
+    executedOperations: ['metadata', 'region-read'],
+    outputBytes,
+    regionFailures: failures,
+    metadata: { datasetCount: summaries.length, decodedPixels, regions: comparison.regions.length },
+  };
+}

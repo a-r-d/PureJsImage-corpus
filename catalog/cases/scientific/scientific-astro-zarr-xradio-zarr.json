@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/astro-zarr/xradio-zarr",
+  "caseRevision": 1,
+  "title": "Astronomy Zarr / xradio.zarr",
+  "description": "Astronomy Zarr (xradio.zarr). Exercise the directory tree layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "astro-zarr",
+    "extensions": ["zarr"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.astronomy",
+      "format.astro-zarr",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.astro-zarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "xradio.zarr/.zgroup",
+    "requiredPaths": [
+      "xradio.zarr/.zgroup",
+      "xradio.zarr/l/0",
+      "xradio.zarr/m/0",
+      "xradio.zarr/time/0",
+      "xradio.zarr/.zattrs",
+      "xradio.zarr/l/.zarray",
+      "xradio.zarr/l/.zattrs",
+      "xradio.zarr/m/.zarray",
+      "xradio.zarr/m/.zattrs",
+      "xradio.zarr/velocity/0",
+      "xradio.zarr/SKY/.zarray",
+      "xradio.zarr/SKY/.zattrs",
+      "xradio.zarr/frequency/0",
+      "xradio.zarr/time/.zarray",
+      "xradio.zarr/time/.zattrs",
+      "xradio.zarr/SKY/0.0.0.0.0",
+      "xradio.zarr/polarization/0",
+      "xradio.zarr/FLAG_SKY/.zarray",
+      "xradio.zarr/FLAG_SKY/.zattrs",
+      "xradio.zarr/velocity/.zarray",
+      "xradio.zarr/velocity/.zattrs",
+      "xradio.zarr/frequency/.zarray",
+      "xradio.zarr/frequency/.zattrs",
+      "xradio.zarr/FLAG_SKY/0.0.0.0.0",
+      "xradio.zarr/beam_params_label/0",
+      "xradio.zarr/polarization/.zarray",
+      "xradio.zarr/polarization/.zattrs",
+      "xradio.zarr/beam_params_label/.zarray",
+      "xradio.zarr/beam_params_label/.zattrs",
+      "xradio.zarr/BEAM_FIT_PARAMS_SKY/.zarray",
+      "xradio.zarr/BEAM_FIT_PARAMS_SKY/.zattrs",
+      "xradio.zarr/BEAM_FIT_PARAMS_SKY/0.0.0.0"
+    ]
+  },
+  "assets": [
+    {
+      "sha256": "7c578b275a7ccb234a2427d173bed71c9e7dc5d413052265b68ab5f9b2812ff3",
+      "bytes": 22,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/.zgroup",
+      "path": "xradio.zarr/.zgroup",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/.zgroup",
+      "storage": "external"
+    },
+    {
+      "sha256": "69db8d57d1a34aaedac107efac13402dbb46614028a05df1ea9d563cf3dac9ab",
+      "bytes": 48,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/l/0",
+      "path": "xradio.zarr/l/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/l/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "82fc292e729848e308ef5d34d69bd4bf12875080bc531ef83f9ddae8fa763562",
+      "bytes": 40,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/m/0",
+      "path": "xradio.zarr/m/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/m/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "7e035c72f0d4622777d14d7a9964a9392c14ecef044dd6ecf93cd05a2c3948fa",
+      "bytes": 24,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/time/0",
+      "path": "xradio.zarr/time/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/time/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "40a6b30914a0b5d36b1b073beb26e75be1f2f71493fd09770ef80d741d77cf27",
+      "bytes": 1251,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/.zattrs",
+      "path": "xradio.zarr/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "dbf39e7093627263961f2bae22683b51e27354e6cf9619991eff2b1b44b7e31c",
+      "bytes": 293,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/l/.zarray",
+      "path": "xradio.zarr/l/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/l/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "36e0b099817129e65a2f80fc37c6d3a28e71aecdc990250b52328e7419f61059",
+      "bytes": 327,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/l/.zattrs",
+      "path": "xradio.zarr/l/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/l/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "61c65e6d194f81658274b3e4040ced4c76478b97e418839ecf7a847ec540f1e8",
+      "bytes": 293,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/m/.zarray",
+      "path": "xradio.zarr/m/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/m/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "edae4cc849ff490a26d657dcf6b21b514ee427a8b27e08dd7ab686de217b2b48",
+      "bytes": 328,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/m/.zattrs",
+      "path": "xradio.zarr/m/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/m/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "6eaaade3f8c55483349c84eef59a62bccd459536a23108038a75f9b809e01c60",
+      "bytes": 32,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/velocity/0",
+      "path": "xradio.zarr/velocity/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/velocity/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "18ff53ba0c8ee1384b40624f887a9d3fa3f598f564ec0c505ce76330f3676bb3",
+      "bytes": 349,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/SKY/.zarray",
+      "path": "xradio.zarr/SKY/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/SKY/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "d5cf524a7181f313b496101f28f89c581c451bca5c4c77ce25f22afe88549a98",
+      "bytes": 232,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/SKY/.zattrs",
+      "path": "xradio.zarr/SKY/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/SKY/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "0394fbc94bf82dd876293067d6965691c9b61492fee78317158dccd81fbabc9d",
+      "bytes": 32,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/frequency/0",
+      "path": "xradio.zarr/frequency/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/frequency/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "2e649da2d36999dffd998bc3701c7a20ef6ba95f633e23020bc8f5e5360531d3",
+      "bytes": 293,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/time/.zarray",
+      "path": "xradio.zarr/time/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/time/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "9895e34178404b7d7aabde89ada5ee77a68f7a8284a2f6a8980e5519b9b72df6",
+      "bytes": 114,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/time/.zattrs",
+      "path": "xradio.zarr/time/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/time/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "be17b82d7ff43966c1a3d31c30c053fa6192863ed7c6892d207bcafa0708dde8",
+      "bytes": 104,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/SKY/0.0.0.0.0",
+      "path": "xradio.zarr/SKY/0.0.0.0.0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/SKY/0.0.0.0.0",
+      "storage": "external"
+    },
+    {
+      "sha256": "1fe3798ad238f4d7b78f73bb456e372e38cd684f16b84e039ba54b0465a99312",
+      "bytes": 24,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/polarization/0",
+      "path": "xradio.zarr/polarization/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/polarization/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "3e447b9f0e69e1417f07ef8cb7b8153c59ab4f57421c914d49a550e47df83e78",
+      "bytes": 348,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/FLAG_SKY/.zarray",
+      "path": "xradio.zarr/FLAG_SKY/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/FLAG_SKY/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "d4124ce28c1b264b53358f5d31d698a1b5121cf80125011818d7ba3768de99a7",
+      "bytes": 145,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/FLAG_SKY/.zattrs",
+      "path": "xradio.zarr/FLAG_SKY/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/FLAG_SKY/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "eca08fd1ad0081d83dbebce4b8b4d674b0ae7aee95079d9902430907a757b03a",
+      "bytes": 293,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/velocity/.zarray",
+      "path": "xradio.zarr/velocity/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/velocity/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "099bbdc3a9a763ea28e83459bb7430b2cbb86e3829e6d690ed9bb2d12930893a",
+      "bytes": 114,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/velocity/.zattrs",
+      "path": "xradio.zarr/velocity/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/velocity/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "eca08fd1ad0081d83dbebce4b8b4d674b0ae7aee95079d9902430907a757b03a",
+      "bytes": 293,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/frequency/.zarray",
+      "path": "xradio.zarr/frequency/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/frequency/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "96218841b52ef20985939cdf28512ee7b1bac104d7e05f12326b8958e37a9253",
+      "bytes": 603,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/frequency/.zattrs",
+      "path": "xradio.zarr/frequency/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/frequency/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "ac16f917c4a30053d3cef8dc17267db70c1029ed2218f9c60a107615ec949689",
+      "bytes": 64,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/FLAG_SKY/0.0.0.0.0",
+      "path": "xradio.zarr/FLAG_SKY/0.0.0.0.0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/FLAG_SKY/0.0.0.0.0",
+      "storage": "external"
+    },
+    {
+      "sha256": "1df5470fd35c7a65233131a6b0fb8252963d904b1d5b8b6c81df03d94b6fe0f5",
+      "bytes": 76,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/beam_params_label/0",
+      "path": "xradio.zarr/beam_params_label/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/beam_params_label/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "02706eb2f1d8a1eff35c4bee5e9f205b6773838cd517a90d8ba090c90587e881",
+      "bytes": 292,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/polarization/.zarray",
+      "path": "xradio.zarr/polarization/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/polarization/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "056f491906b55e2da5c417eacae944826bb816395290e3114f948ec24a18377d",
+      "bytes": 51,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/polarization/.zattrs",
+      "path": "xradio.zarr/polarization/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/polarization/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "8a9b2c07c03ac55d61de07177792814cb47e4b712b7e44c7735eacb6e65feb75",
+      "bytes": 292,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/beam_params_label/.zarray",
+      "path": "xradio.zarr/beam_params_label/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/beam_params_label/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "0df8dd011eb9d5a1ef02f7fa51f65018188c120bf39ee15c00451251a06a46a1",
+      "bytes": 56,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/beam_params_label/.zattrs",
+      "path": "xradio.zarr/beam_params_label/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/beam_params_label/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "61e0eebf94050252dcc9d231217592631608fa62599d051e6782bbf654966aaa",
+      "bytes": 335,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/BEAM_FIT_PARAMS_SKY/.zarray",
+      "path": "xradio.zarr/BEAM_FIT_PARAMS_SKY/.zarray",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/BEAM_FIT_PARAMS_SKY/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "c5e872ee20257fd336292251fa31956d02b1b75b5a7d5528828971442df16dbd",
+      "bytes": 185,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/BEAM_FIT_PARAMS_SKY/.zattrs",
+      "path": "xradio.zarr/BEAM_FIT_PARAMS_SKY/.zattrs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/BEAM_FIT_PARAMS_SKY/.zattrs",
+      "storage": "external"
+    },
+    {
+      "sha256": "e726baa50ca983a3d09c0bfb74a710f935793b8b5d09099a6ec4d79a7bd21fa2",
+      "bytes": 112,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/BEAM_FIT_PARAMS_SKY/0.0.0.0",
+      "path": "xradio.zarr/BEAM_FIT_PARAMS_SKY/0.0.0.0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/BEAM_FIT_PARAMS_SKY/0.0.0.0",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/xradio.zarr/.zgroup",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, xradio.zarr",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "m",
+              "length": 3
+            },
+            {
+              "id": "l",
+              "length": 4
+            },
+            {
+              "id": "polarization",
+              "length": 2
+            },
+            {
+              "id": "frequency",
+              "length": 2
+            },
+            {
+              "id": "time",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["m", "l"],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "polarization",
+                "index": 1
+              },
+              {
+                "axisId": "frequency",
+                "index": 1
+              },
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [36.0, 37.0, 38.0, 39.0, 40.0, 41.0, 42.0, 43.0, 44.0],
+          "dataset": "SKY"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 7065,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.astronomy",
+      "format.astro-zarr",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.astro-zarr"
+    ],
+    "selectionReason": "Check named celestial dimensions and array order against Zarr Python for SKY.",
+    "priority": "medium"
+  },
+  "notes": [
+    "The library supplies the input fixture only. Zarr Python reads the declared dimension names and decodes the selected variable."
+  ]
+}

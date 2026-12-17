@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "science-planetary",
+  "title": "Planetary imaging",
+  "description": "Planetary imaging",
+  "intendedUse": "Planetary imaging",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "feature": "discipline.planetary"
+    }
+  ],
+  "exclusions": []
+}

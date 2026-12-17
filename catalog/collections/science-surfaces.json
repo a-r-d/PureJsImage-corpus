@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "science-surfaces",
+  "title": "Surface metrology and scanning probes",
+  "description": "Surface metrology and scanning probes",
+  "intendedUse": "Surface metrology and scanning probes",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "feature": "discipline.surfaces"
+    }
+  ],
+  "exclusions": []
+}

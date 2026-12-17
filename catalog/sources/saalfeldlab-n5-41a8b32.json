@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "saalfeldlab-n5-41a8b32",
+  "project": "saalfeldlab/n5",
+  "homepage": "https://github.com/saalfeldlab/n5",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "41a8b3297165d15bcfde7431f27b18dd494d843f",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/saalfeldlab/n5/tree/41a8b3297165d15bcfde7431f27b18dd494d843f"
+    ],
+    "licenseUrls": [
+      "https://github.com/saalfeldlab/n5/tree/41a8b3297165d15bcfde7431f27b18dd494d843f"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

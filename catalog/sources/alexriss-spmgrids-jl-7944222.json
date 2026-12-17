@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "alexriss-spmgrids-jl-7944222",
+  "project": "alexriss/SpmGrids.jl",
+  "homepage": "https://github.com/alexriss/SpmGrids.jl",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "79442226bc1aaea06da92db1f5395e5b1164414e",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/alexriss/SpmGrids.jl/tree/79442226bc1aaea06da92db1f5395e5b1164414e"
+    ],
+    "licenseUrls": [
+      "https://github.com/alexriss/SpmGrids.jl/tree/79442226bc1aaea06da92db1f5395e5b1164414e"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

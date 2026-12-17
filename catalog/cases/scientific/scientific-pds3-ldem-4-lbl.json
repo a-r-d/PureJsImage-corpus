@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/pds3/ldem-4-lbl",
+  "caseRevision": 1,
+  "title": "NASA PDS3 / ldem_4.lbl",
+  "description": "NASA PDS3 (ldem_4.lbl). Compare float64 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "pds3",
+    "extensions": ["lbl"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.pds3",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.pds3"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "ldem_4.lbl",
+    "requiredPaths": ["ldem_4.lbl", "LDEM_4.IMG"]
+  },
+  "assets": [
+    {
+      "sha256": "b5a197b4d417e3b5e0e84f8fe15f9a1d2203b8eb5d7213236c0ffbc86e940cc6",
+      "bytes": 5107,
+      "resolvedUrl": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+      "path": "ldem_4.lbl",
+      "role": "primary",
+      "sourceId": "pds-lola-20261217",
+      "sourcePath": "lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+      "storage": "external"
+    },
+    {
+      "sha256": "c04632eba6449af49e3108ed7c25b3b1c450600abd3690df4fc815853a1af476",
+      "bytes": 2073600,
+      "resolvedUrl": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.img",
+      "path": "LDEM_4.IMG",
+      "role": "payload",
+      "sourceId": "pds-lola-20261217",
+      "sourcePath": "lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.img",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "pds-lola-20261217",
+    "originalUrl": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://pds-geosciences.wustl.edu/lro/",
+    "attribution": "NASA PDS LRO Lunar Orbiter Laser Altimeter contributors, ldem_4.lbl",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "GDAL",
+        "version": "3.10.3",
+        "operation": "Published selection 53 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Save the LRO LOLA payload as LDEM_4.IMG to match the case-sensitive pointer. GDAL 3.10.3 PDS ReadAsArray(739,301,3,2) × GetScale() + GetOffset() yields planetary radius in metres."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "float64",
+          "selection": {
+            "x": 739,
+            "y": 301,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [1741128.5, 1741239.5, 1742604, 1741833.5, 1741768, 1742593]
+        }
+      ],
+      "processing": {
+        "values": "physical"
+      }
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2078707,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.pds3",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.pds3"
+    ],
+    "selectionReason": "Replay 1 published selection for ldem_4.lbl with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

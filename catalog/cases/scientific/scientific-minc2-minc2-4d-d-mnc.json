@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/minc2/minc2-4d-d-mnc",
+  "caseRevision": 2,
+  "title": "MINC2 / minc2-4d-d.mnc",
+  "description": "MINC2 (minc2-4d-d.mnc). Exercise the single file layout from nipy/nibabel.",
+  "domain": "scientific",
+  "format": {
+    "family": "minc2",
+    "extensions": ["mnc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.minc2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.minc2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "minc2-4d-d.mnc",
+    "requiredPaths": ["minc2-4d-d.mnc"]
+  },
+  "assets": [
+    {
+      "sha256": "2b7d409904761add8be89285b328859a295f031266ccc1de1b0d579f0cfd412b",
+      "bytes": 183809,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2-4d-d.mnc",
+      "path": "minc2-4d-d.mnc",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2-4d-d.mnc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2-4d-d.mnc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, minc2-4d-d.mnc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "time",
+              "length": 5
+            },
+            {
+              "id": "z",
+              "length": 16
+            },
+            {
+              "id": "y",
+              "length": 16
+            },
+            {
+              "id": "x",
+              "length": 16
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["time", "z"],
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 8
+              },
+              {
+                "axisId": "y",
+                "index": 8
+              }
+            ],
+            "x": 0,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "image",
+          "values": [0.0, 1.0, 2.0, 3.0, 4.0, 0.0, 1.0, 2.0, 3.0, 4.0, 0.0, 1.0, 2.0, 3.0, 4.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 183809,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.minc2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.minc2"
+    ],
+    "selectionReason": "Exercise minc2-4d-d.mnc in the nipy/nibabel minc2 series. Compare a 5 × 3 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

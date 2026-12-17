@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/imzml/example-continuous-imzml",
+  "caseRevision": 1,
+  "title": "imzML + IBD / Example_Continuous.imzML",
+  "description": "imzML + IBD (Example_Continuous.imzML). Compare float64 samples in a 3 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "imzml",
+    "extensions": ["imzml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.spectroscopy",
+      "format.imzml",
+      "layout.companion-set",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.imzml"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "Example_Continuous.imzML",
+    "requiredPaths": ["Example_Continuous.imzML", "Example_Continuous.ibd"]
+  },
+  "assets": [
+    {
+      "sha256": "04237b10d61db093d2c5529f380d676d400383e8cbe55b3fe0e09bb97ae2ea8e",
+      "bytes": 23898,
+      "resolvedUrl": "https://raw.githubusercontent.com/pyIMS/pyimzML/d84f61ee5a3242d72c594f5210c611383bd9764a/tests/data/Example_Continuous.imzML",
+      "path": "Example_Continuous.imzML",
+      "role": "primary",
+      "sourceId": "pyims-pyimzml-d84f61e",
+      "sourcePath": "pyIMS/pyimzML/d84f61ee5a3242d72c594f5210c611383bd9764a/tests/data/Example_Continuous.imzML",
+      "storage": "external"
+    },
+    {
+      "sha256": "e8f2fefb1a0b6947b9ad78c773d20c1381f7728e060010c8d2f174ac414ff099",
+      "bytes": 335976,
+      "resolvedUrl": "https://raw.githubusercontent.com/pyIMS/pyimzML/d84f61ee5a3242d72c594f5210c611383bd9764a/tests/data/Example_Continuous.ibd",
+      "path": "Example_Continuous.ibd",
+      "role": "payload",
+      "sourceId": "pyims-pyimzml-d84f61e",
+      "sourcePath": "pyIMS/pyimzML/d84f61ee5a3242d72c594f5210c611383bd9764a/tests/data/Example_Continuous.ibd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "pyims-pyimzml-d84f61e",
+    "originalUrl": "https://raw.githubusercontent.com/pyIMS/pyimzML/d84f61ee5a3242d72c594f5210c611383bd9764a/tests/data/Example_Continuous.imzML",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/pyIMS/pyimzML/tree/d84f61ee5a3242d72c594f5210c611383bd9764a",
+    "attribution": "pyIMS/pyimzML contributors, Example_Continuous.imzML",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Python",
+        "version": "3.12",
+        "operation": "Published selection 64 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "4c4245a06932a38268d8f60e87bfcd695b3074aef1f65ac6a1bbcee918baac8b",
+        "notes": "Python 3.12 ElementTree and struct.unpack_from. Sum little-endian float32 intensities at shared m/z indices 635 through 637 in XY raster order."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "float64",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 3
+          },
+          "reduction": {
+            "spectralAxis": "mz",
+            "from": 153,
+            "to": 153.1666717529297,
+            "reduction": "sum"
+          },
+          "sha256": "4c4245a06932a38268d8f60e87bfcd695b3074aef1f65ac6a1bbcee918baac8b"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 359874,
+      "maxFrames": 1,
+      "maxDecodedPixels": 9,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.spectroscopy",
+      "format.imzml",
+      "layout.companion-set",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.imzml"
+    ],
+    "selectionReason": "Replay 1 published selection for Example_Continuous.imzML with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

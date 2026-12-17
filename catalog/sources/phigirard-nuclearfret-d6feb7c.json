@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "phigirard-nuclearfret-d6feb7c",
+  "project": "phigirard/nuclearFRET",
+  "homepage": "https://github.com/phigirard/nuclearFRET",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "d6feb7c22f797d382fb8d2520496d4dc8998c54e",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/phigirard/nuclearFRET/tree/d6feb7c22f797d382fb8d2520496d4dc8998c54e"
+    ],
+    "licenseUrls": [
+      "https://github.com/phigirard/nuclearFRET/tree/d6feb7c22f797d382fb8d2520496d4dc8998c54e"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

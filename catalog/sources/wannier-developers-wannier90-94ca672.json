@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "wannier-developers-wannier90-94ca672",
+  "project": "wannier-developers/wannier90",
+  "homepage": "https://github.com/wannier-developers/wannier90",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "94ca672d92fe15833e64e4e066e5cb534b94abcf",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/wannier-developers/wannier90/tree/94ca672d92fe15833e64e4e066e5cb534b94abcf"
+    ],
+    "licenseUrls": [
+      "https://github.com/wannier-developers/wannier90/tree/94ca672d92fe15833e64e4e066e5cb534b94abcf"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

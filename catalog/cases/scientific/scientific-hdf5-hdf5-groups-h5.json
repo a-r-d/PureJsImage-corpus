@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hdf5/hdf5-groups-h5",
+  "caseRevision": 1,
+  "title": "HDF5 / groups.h5",
+  "description": "HDF5 (hdf5/groups.h5). Compare int32 samples in a 5 × 2 selection from axis1=10, axis0=2.",
+  "domain": "scientific",
+  "format": {
+    "family": "hdf5",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "groups.h5",
+    "requiredPaths": ["groups.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "6bea90ab7eef2b929c2d9cbb4b19ab07254e1510df24eee0e9d590bf728e493d",
+      "bytes": 9836,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/groups.h5",
+      "path": "groups.h5",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/groups.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/groups.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, hdf5/groups.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 10
+            },
+            {
+              "id": "axis0",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 2,
+            "y": 0,
+            "width": 5,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "int32",
+          "values": [3, 4, 5, 6, 7, 3, 4, 5, 6, 7],
+          "dataset": "/MyGroup/Group_A/dset2"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 9836,
+      "maxFrames": 1,
+      "maxDecodedPixels": 10,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ],
+    "selectionReason": "Check native values and dimensions for hdf5/groups.h5 with h5py.",
+    "priority": "high"
+  },
+  "notes": []
+}

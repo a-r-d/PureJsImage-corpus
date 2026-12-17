@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/edf/multiframe-edf",
+  "caseRevision": 1,
+  "title": "ESRF EDF / MultiFrame.edf",
+  "description": "ESRF EDF (MultiFrame.edf). Compare float32 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "edf",
+    "extensions": ["edf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.edf",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.edf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "MultiFrame.edf",
+    "requiredPaths": ["MultiFrame.edf"]
+  },
+  "assets": [
+    {
+      "sha256": "0d5acff8565b30b08d219b821b711c9f40f3441a2da65b6bfe85d37fca862a48",
+      "bytes": 8202240,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/MultiFrame.edf",
+      "path": "MultiFrame.edf",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/MultiFrame.edf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/MultiFrame.edf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, MultiFrame.edf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "FabIO",
+        "version": "reference-c155168",
+        "operation": "Published selection 5 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "FabIO also distributes the last frame as MultiFrame-Frame1.edf. NumPy 2.3.5 reads the separate file as little-endian float32 at byte 1024 with 1043 rows of 981 pixels."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "frame/1",
+          "sampleType": "float32",
+          "selection": {
+            "x": 113,
+            "y": 682,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [46376071168, 58580299776, 43935223808, 61021147136, 58580299776, 70784532480]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8202240,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.edf",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.edf"
+    ],
+    "selectionReason": "Replay 1 published selection for MultiFrame.edf with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

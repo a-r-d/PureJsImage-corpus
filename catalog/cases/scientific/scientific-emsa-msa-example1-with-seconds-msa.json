@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/emsa/msa-example1-with-seconds-msa",
+  "caseRevision": 2,
+  "title": "EMSA/MAS spectrum / example1_with_seconds.msa",
+  "description": "EMSA/MAS spectrum (msa/example1_with_seconds.msa). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "emsa",
+    "extensions": ["msa"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.emsa",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.emsa"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example1_with_seconds.msa",
+    "requiredPaths": ["example1_with_seconds.msa"]
+  },
+  "assets": [
+    {
+      "sha256": "c1ba322dddd20dbb73f87314b6b1c6eb7c830e9d1d264800bf9d3f94a2839702",
+      "bytes": 1067,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example1_with_seconds.msa",
+      "path": "example1_with_seconds.msa",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example1_with_seconds.msa",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example1_with_seconds.msa",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, msa/example1_with_seconds.msa",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "spectral",
+              "length": 21
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["spectral"],
+            "fixedIndices": [],
+            "x": 1,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            3996.0, 3932.0, 3923.0, 5602.0, 5288.0, 7234.0, 7809.0, 4710.0, 5015.0, 4366.0, 4524.0,
+            4832.0, 5474.0, 5718.0, 5034.0, 4651.0, 4613.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1067,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.emsa",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.emsa"
+    ],
+    "selectionReason": "Exercise msa/example1_with_seconds.msa in the RosettaSciIO test data emsa series. Compare 17 samples with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/velox-emd/emd-fei-example-dpc-titles-emd",
+  "caseRevision": 2,
+  "title": "FEI/Thermo Velox EMD / fei_example_dpc_titles.emd",
+  "description": "FEI/Thermo Velox EMD (emd/fei_example_dpc_titles.emd). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "velox-emd",
+    "extensions": ["emd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "fei_example_dpc_titles.emd",
+    "requiredPaths": ["fei_example_dpc_titles.emd"]
+  },
+  "assets": [
+    {
+      "sha256": "c06422c623e7a7b18ed8864c99d34590488b98fef85423ac33e1ea10bef66b2f",
+      "bytes": 739440,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_example_dpc_titles.emd",
+      "path": "fei_example_dpc_titles.emd",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_example_dpc_titles.emd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_example_dpc_titles.emd",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, emd/fei_example_dpc_titles.emd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            },
+            {
+              "id": "frame",
+              "length": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 0
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          },
+          "dataset": "15c7bc815fc74329b0dbe36f041c17ed",
+          "values": [-1170.0, -2038.0, -1072.0, -2208.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 739440,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ],
+    "selectionReason": "Exercise emd/fei_example_dpc_titles.emd in the RosettaSciIO test data velox-emd series. Compare a 2 × 2 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

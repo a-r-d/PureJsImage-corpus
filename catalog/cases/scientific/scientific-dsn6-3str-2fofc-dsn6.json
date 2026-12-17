@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dsn6/3str-2fofc-dsn6",
+  "caseRevision": 1,
+  "title": "DSN6 / BRIX / 3str-2fofc.dsn6",
+  "description": "DSN6 / BRIX (3str-2fofc.dsn6). Compare float64 samples in a 6 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "dsn6",
+    "extensions": ["dsn6"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.chemistry",
+      "format.dsn6",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.dsn6"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "3str-2fofc.dsn6",
+    "requiredPaths": ["3str-2fofc.dsn6"]
+  },
+  "assets": [
+    {
+      "sha256": "37c5b8ec4343a0fd9e5a2134d736a0a26bca683d7f434900ee739b159cb6dfb5",
+      "bytes": 946688,
+      "resolvedUrl": "https://raw.githubusercontent.com/nglviewer/ngl/0db88033650614103be761f151efc923b66e977e/data/3str-2fofc.dsn6",
+      "path": "3str-2fofc.dsn6",
+      "role": "primary",
+      "sourceId": "nglviewer-ngl-0db8803",
+      "sourcePath": "nglviewer/ngl/0db88033650614103be761f151efc923b66e977e/data/3str-2fofc.dsn6",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nglviewer-ngl-0db8803",
+    "originalUrl": "https://raw.githubusercontent.com/nglviewer/ngl/0db88033650614103be761f151efc923b66e977e/data/3str-2fofc.dsn6",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nglviewer/ngl/tree/0db88033650614103be761f151efc923b66e977e",
+    "attribution": "nglviewer/ngl contributors, 3str-2fofc.dsn6",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 0 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "cea69519067fc58b834e7e4b7e0e181bf102ed6ab8bc22fc59d3eb464b098e44",
+        "notes": "NumPy swapped 16-bit pairs and transposed the six block and within-block dimensions, then applied (byte - 34) / 44.07."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "field",
+          "sampleType": "float64",
+          "selection": {
+            "x": 79,
+            "y": 87,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 110
+              }
+            ],
+            "width": 6,
+            "height": 3
+          },
+          "sha256": "cea69519067fc58b834e7e4b7e0e181bf102ed6ab8bc22fc59d3eb464b098e44"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 946688,
+      "maxFrames": 1,
+      "maxDecodedPixels": 18,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.chemistry",
+      "format.dsn6",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.dsn6"
+    ],
+    "selectionReason": "Replay 1 published selection for 3str-2fofc.dsn6 with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

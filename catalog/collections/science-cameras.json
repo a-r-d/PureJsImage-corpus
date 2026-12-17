@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "science-cameras",
+  "title": "Scientific cameras and event streams",
+  "description": "Scientific cameras and event streams",
+  "intendedUse": "Scientific cameras and event streams",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "feature": "discipline.cameras"
+    }
+  ],
+  "exclusions": []
+}

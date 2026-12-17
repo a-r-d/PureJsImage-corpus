@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "mne-tools-mne-testing-data-5be5d24",
+  "project": "mne-tools/mne-testing-data",
+  "homepage": "https://github.com/mne-tools/mne-testing-data",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "5be5d24b7f0fdacd7a89866fdfdaf46a245f4081",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/mne-tools/mne-testing-data/tree/5be5d24b7f0fdacd7a89866fdfdaf46a245f4081"
+    ],
+    "licenseUrls": [
+      "https://github.com/mne-tools/mne-testing-data/tree/5be5d24b7f0fdacd7a89866fdfdaf46a245f4081"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

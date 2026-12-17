@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/npy/workflowtest-npy",
+  "caseRevision": 1,
+  "title": "NumPy NPY / workflowtest.npy",
+  "description": "NumPy NPY (workflowtest.npy). Compare float64 samples in a 5 × 3 selection from axis1=64, axis0=128.",
+  "domain": "scientific",
+  "format": {
+    "family": "npy",
+    "extensions": ["npy"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.npy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.npy"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "workflowtest.npy",
+    "requiredPaths": ["workflowtest.npy"]
+  },
+  "assets": [
+    {
+      "sha256": "66b5010e77352da37d7880f267bdb15d4aba1e7e48e6caed98f43a6fd9577967",
+      "bytes": 65664,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/workflowtest.npy",
+      "path": "workflowtest.npy",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/workflowtest.npy",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/workflowtest.npy",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, workflowtest.npy",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 64
+            },
+            {
+              "id": "axis0",
+              "length": 128
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 23,
+            "y": 53,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            0.43031324258840153, -0.3268229938924303, -0.2035986832184804, -0.4046970120647123,
+            -0.1804526564606418, 0.18918127402146045, -0.3497488220261241, 0.061252810862418405,
+            -0.004104757595341457, 0.3387723078100652, 0.2149355748797438, -0.23306183790134183,
+            -0.33393238520069146, 0.3820637253871767, 0.2953494442924851
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 65664,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.npy",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.npy"
+    ],
+    "selectionReason": "Check native values and dimensions for workflowtest.npy with numpy.",
+    "priority": "high"
+  },
+  "notes": []
+}

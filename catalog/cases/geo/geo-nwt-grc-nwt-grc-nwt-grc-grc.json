@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/nwt-grc/nwt-grc-nwt-grc-grc",
+  "caseRevision": 1,
+  "title": "Northwood classified grids / nwt_grc.grc",
+  "description": "Northwood classified grids (nwt_grc/nwt_grc.grc). Compare uint8 samples in a 5 × 3 selection from x=265, y=181.",
+  "domain": "geo",
+  "format": {
+    "family": "nwt-grc",
+    "extensions": ["grc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.nwt-grc",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "nwt_grc.grc",
+    "requiredPaths": ["nwt_grc.grc", "nwt_grc.tab"]
+  },
+  "assets": [
+    {
+      "sha256": "57689aa5f0c247509d1ba3828749fc1dd8de8e50cc5713c3bd94a45005b70c97",
+      "bytes": 49032,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nwt_grc/nwt_grc.grc",
+      "path": "nwt_grc.grc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nwt_grc/nwt_grc.grc",
+      "storage": "external"
+    },
+    {
+      "sha256": "d70a5c887264a809bb854a6b8d6785a790488901a39f34845a97f28939034bea",
+      "bytes": 631,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nwt_grc/nwt_grc.tab",
+      "path": "nwt_grc.tab",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nwt_grc/nwt_grc.tab",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nwt_grc/nwt_grc.grc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, nwt_grc/nwt_grc.grc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 265
+            },
+            {
+              "id": "y",
+              "length": 181
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 104,
+            "y": 76,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": 0.0,
+          "pixelToWorld": [
+            0.010000000000000002, 0.0, -121.55499999999999, 0.0, -0.010000000000000002, 47.625
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 49663,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.nwt-grc",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for nwt_grc/nwt_grc.grc with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/netcdf-byte-chunked-multiple-nc",
+  "caseRevision": 2,
+  "title": "netcdf-4 / byte_chunked_multiple.nc",
+  "description": "netcdf-4 (netcdf/byte_chunked_multiple.nc). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "byte_chunked_multiple.nc",
+    "requiredPaths": ["byte_chunked_multiple.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "496b171f5be0b3e0a2ac659278a074c61c6e964f6983757ef69b964e8aa8b751",
+      "bytes": 16447,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_chunked_multiple.nc",
+      "path": "byte_chunked_multiple.nc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_chunked_multiple.nc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_chunked_multiple.nc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, netcdf/byte_chunked_multiple.nc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "Band1",
+          "values": [123, 99, 107, 189, 173, 123, 115, 115, 90, 107, 123, 107, 148, 99, 115],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [60.0, 0, 440750.0, 0, 60.0, 3750150.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 16447,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise netcdf/byte_chunked_multiple.nc in the OSGeo/gdal netcdf-4 series. Compare a 5 × 3 window with netCDF4.",
+    "priority": "medium"
+  },
+  "notes": []
+}

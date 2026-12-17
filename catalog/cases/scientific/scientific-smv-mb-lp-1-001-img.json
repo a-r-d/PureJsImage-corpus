@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/smv/mb-lp-1-001-img",
+  "caseRevision": 1,
+  "title": "ADSC SMV / mb_LP_1_001.img",
+  "description": "ADSC SMV (mb_LP_1_001.img). Compare uint16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "smv",
+    "extensions": ["img"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.smv",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.smv"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "mb_LP_1_001.img",
+    "requiredPaths": ["mb_LP_1_001.img"]
+  },
+  "assets": [
+    {
+      "sha256": "d14cae27c7b1a815a437a50b772feee6027691b4adeed1f690b370c7bc86b7fe",
+      "bytes": 18874880,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/mb_LP_1_001.img",
+      "path": "mb_LP_1_001.img",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/mb_LP_1_001.img",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/mb_LP_1_001.img",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, mb_LP_1_001.img",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "FabIO",
+        "version": "reference-c155168",
+        "operation": "Published selection 6 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Compare the big-endian SMV exposure to the independent EDF file mb_LP_1_001.edf in the FabIO archive. NumPy 2.3.5 reads the EDF as 3072 × 3072 little-endian float32 at byte 1024."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 1785,
+            "y": 1201,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [212, 211, 225, 223, 224, 222]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 18874880,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.smv",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.smv"
+    ],
+    "selectionReason": "Replay 1 published selection for mb_LP_1_001.img with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

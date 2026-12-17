@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/grib2/grib-albers-equal-area-grb2",
+  "caseRevision": 2,
+  "title": "GRIB2 / albers_equal_area.grb2",
+  "description": "GRIB2 (grib/albers_equal_area.grb2). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "scientific",
+  "format": {
+    "family": "grib2",
+    "extensions": ["grb2"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.grib2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "albers_equal_area.grb2",
+    "requiredPaths": ["albers_equal_area.grb2"]
+  },
+  "assets": [
+    {
+      "sha256": "c008e6c7d73628e79d42abeffe3d57dd511aed9f1ed5017de8c0db51efec32fd",
+      "bytes": 869,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/albers_equal_area.grb2",
+      "path": "albers_equal_area.grb2",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/albers_equal_area.grb2",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/albers_equal_area.grb2",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, grib/albers_equal_area.grb2",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 26
+            },
+            {
+              "id": "y",
+              "length": 26
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 8,
+            "y": 9,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            123.0, 132.0, 115.0, 123.0, 123.0, 99.0, 140.0, 115.0, 107.0, 107.0, 99.0, 123.0, 132.0,
+            107.0, 148.0
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 869,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.grib2"
+    ],
+    "selectionReason": "Exercise grib/albers_equal_area.grb2 in the OSGeo/gdal grib2 series. Compare a 5 × 3 window with eccodes.",
+    "priority": "medium"
+  },
+  "notes": []
+}

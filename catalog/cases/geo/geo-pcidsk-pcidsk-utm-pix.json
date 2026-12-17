@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/pcidsk/pcidsk-utm-pix",
+  "caseRevision": 1,
+  "title": "PCI Geomatics raster segments and tiles / utm.pix",
+  "description": "PCI Geomatics raster segments and tiles (pcidsk/utm.pix). Compare uint8 samples in a 5 × 3 selection from x=500, y=7.",
+  "domain": "geo",
+  "format": {
+    "family": "pcidsk",
+    "extensions": ["pix"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.pcidsk",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "utm.pix",
+    "requiredPaths": ["utm.pix"]
+  },
+  "assets": [
+    {
+      "sha256": "1a2828657f43dff0a69308bb4f370701490257a4065f6ce30e000ec40e665a08",
+      "bytes": 181760,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/pcidsk/utm.pix",
+      "path": "utm.pix",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/pcidsk/utm.pix",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/pcidsk/utm.pix",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, pcidsk/utm.pix",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 500
+            },
+            {
+              "id": "y",
+              "length": 7
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 198,
+            "y": 1,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [165, 214, 214, 222, 165, 181, 165, 222, 214, 173, 189, 206, 140, 156, 156],
+          "pixelToWorld": [60, 0, 440720, 0, -60, 3751320]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 181760,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.pcidsk",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for pcidsk/utm.pix with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

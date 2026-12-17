@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/elid/phenom-elid2version2-elid",
+  "caseRevision": 2,
+  "title": "Phenom ELID electron microscopy data / Elid2Version2.elid",
+  "description": "Phenom ELID electron microscopy data (phenom/Elid2Version2.elid). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "elid",
+    "extensions": ["elid"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.elid",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Elid2Version2.elid",
+    "requiredPaths": ["Elid2Version2.elid"]
+  },
+  "assets": [
+    {
+      "sha256": "f9ac537363c3966317f77916c458aa584587cf7083d63ccf4d50673cd06ddd6f",
+      "bytes": 102475,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/phenom/Elid2Version2.elid",
+      "path": "Elid2Version2.elid",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/phenom/Elid2Version2.elid",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/phenom/Elid2Version2.elid",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, phenom/Elid2Version2.elid",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "energy",
+              "length": 2048,
+              "unit": "keV",
+              "step": 0.00988676802994421,
+              "origin": -0.03634370080990722
+            }
+          ],
+          "sampleType": "int64",
+          "selection": {
+            "displayAxes": ["energy"],
+            "fixedIndices": [],
+            "x": 812,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "dataset": "spectrum-1",
+          "values": [41, 31, 40, 35, 31, 46, 41, 32, 39, 20, 23, 17, 21, 21, 15, 12, 16]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 102475,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.elid",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise phenom/Elid2Version2.elid in the RosettaSciIO test data elid series. Compare 17 samples with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

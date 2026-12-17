@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/tutorials-synthetic-images-synchrotron-q-lobe-0700-150mhz-sm-fits",
+  "caseRevision": 1,
+  "title": "FITS / synchrotron_q_lobe_0700_150MHz_sm.fits",
+  "description": "FITS (tutorials/synthetic-images/synchrotron_q_lobe_0700_150MHz_sm.fits). Compare float64 samples in a 5 × 3 selection from x=1024, y=1452.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "synchrotron_q_lobe_0700_150MHz_sm.fits",
+    "requiredPaths": ["synchrotron_q_lobe_0700_150MHz_sm.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "24c590cb5688564db39f5d86b7f71946a362727a5dc6aa3ceb09ddc6093fed9e",
+      "bytes": 11903040,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/synthetic-images/synchrotron_q_lobe_0700_150MHz_sm.fits",
+      "path": "synchrotron_q_lobe_0700_150MHz_sm.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/synthetic-images/synchrotron_q_lobe_0700_150MHz_sm.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/synthetic-images/synchrotron_q_lobe_0700_150MHz_sm.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, tutorials/synthetic-images/synchrotron_q_lobe_0700_150MHz_sm.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024
+            },
+            {
+              "id": "y",
+              "length": 1452
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 407,
+            "y": 621,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            0.25704267282620225, 0.3299803714706359, 0.3299803714707671, 0.37735778965958966,
+            0.3773577896593347, 0.2324301810213402, 0.28512932382775075, 0.28512932382786355,
+            0.3243615560668588, 0.3243615560666392, 0.23243018102081084, 0.2851293238270817,
+            0.2851293238271945, 0.3243615560660951, 0.3243615560658755
+          ],
+          "dataset": "hdu-1"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 11903040,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for tutorials/synthetic-images/synchrotron_q_lobe_0700_150MHz_sm.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

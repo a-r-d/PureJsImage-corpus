@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/gaussian-cube/field-cube",
+  "caseRevision": 1,
+  "title": "Gaussian Cube / field.cube",
+  "description": "Gaussian Cube (field.cube). Compare float64 samples in a 3 × 2 selection from x=3, y=2, z=4.",
+  "domain": "scientific",
+  "format": {
+    "family": "gaussian-cube",
+    "extensions": ["cube"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.chemistry",
+      "format.gaussian-cube",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.gaussian-cube"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "field.cube",
+    "requiredPaths": ["field.cube"]
+  },
+  "assets": [
+    {
+      "sha256": "388e703996dbdefd4e5928d77b929e2364a322d3959f8f3cf766123f8cc550eb",
+      "bytes": 241,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/field.cube",
+      "path": "field.cube",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/field.cube",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/field.cube",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, field.cube",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            },
+            {
+              "id": "z",
+              "length": 4
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 2
+              }
+            ]
+          },
+          "sampleType": "float64",
+          "values": [-10, -2, 6, -6, 2, 10]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 241,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.chemistry",
+      "format.gaussian-cube",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.gaussian-cube"
+    ],
+    "selectionReason": "Check native values and dimensions for field.cube with numpy.",
+    "priority": "high"
+  },
+  "notes": []
+}

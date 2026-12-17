@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "nglviewer-ngl-0db8803",
+  "project": "nglviewer/ngl",
+  "homepage": "https://github.com/nglviewer/ngl",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "0db88033650614103be761f151efc923b66e977e",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/nglviewer/ngl/tree/0db88033650614103be761f151efc923b66e977e"
+    ],
+    "licenseUrls": [
+      "https://github.com/nglviewer/ngl/tree/0db88033650614103be761f151efc923b66e977e"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

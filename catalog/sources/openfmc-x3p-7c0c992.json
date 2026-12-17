@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openfmc-x3p-7c0c992",
+  "project": "OpenFMC/x3p",
+  "homepage": "https://github.com/OpenFMC/x3p",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "7c0c99210bba08504d15926064727d77207c5635",
+  "evidence": {
+    "sourceUrls": ["https://github.com/OpenFMC/x3p/tree/7c0c99210bba08504d15926064727d77207c5635"],
+    "licenseUrls": ["https://github.com/OpenFMC/x3p/tree/7c0c99210bba08504d15926064727d77207c5635"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

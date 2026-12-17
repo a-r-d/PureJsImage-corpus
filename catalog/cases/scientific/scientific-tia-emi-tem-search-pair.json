@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/tia-emi/tem-search-pair",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "TIA EMI plus SER companion set",
   "description": "TIA EMI plus SER companion set, pinned by SHA-256 and exact upstream revision where available.",
   "domain": "scientific",
@@ -19,6 +19,8 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.tia-emi"
     ]
   },
@@ -74,15 +76,46 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "uncertified",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 128
+            },
+            {
+              "id": "y",
+              "length": 128
+            }
+          ],
+          "sampleType": "int32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 49,
+            "y": 53,
+            "width": 5,
+            "height": 3
+          },
+          "values": [637, 767, 514, 1081, 703, 628, 721, 669, 930, 761, 619, 675, 824, 779, 820]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -104,9 +137,11 @@
       "image.color.unknown",
       "image.sample.unknown",
       "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.tia-emi"
     ],
-    "selectionReason": "Exercises the real tia-emi reader with independently hashed upstream bytes.",
+    "selectionReason": "Exercises the real tia-emi reader with independently hashed upstream bytes. Compare a 5 × 3 window with rosettasciio.",
     "priority": "high"
   },
   "notes": ["External because asset-level redistribution rights are not established."],

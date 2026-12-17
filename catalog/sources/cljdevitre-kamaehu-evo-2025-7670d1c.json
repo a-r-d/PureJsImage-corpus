@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "cljdevitre-kamaehu-evo-2025-7670d1c",
+  "project": "cljdevitre/Kamaehu_evo_2025",
+  "homepage": "https://github.com/cljdevitre/Kamaehu_evo_2025",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "7670d1cb18bff325fb60fcc6793e0581e34037e2",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/cljdevitre/Kamaehu_evo_2025/tree/7670d1cb18bff325fb60fcc6793e0581e34037e2"
+    ],
+    "licenseUrls": [
+      "https://github.com/cljdevitre/Kamaehu_evo_2025/tree/7670d1cb18bff325fb60fcc6793e0581e34037e2"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

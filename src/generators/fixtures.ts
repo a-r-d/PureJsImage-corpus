@@ -1,3 +1,4 @@
+import { volume, orientationMap } from './volumes.js';
 import { createHash } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
 import { strToU8, zipSync } from 'fflate';
@@ -552,6 +553,10 @@ export function generateFixture(
   parameters: Record<string, unknown>,
 ): GeneratedFile[] {
   switch (generator) {
+    case 'calibrated-volume':
+      return volume(parameters);
+    case 'orientation-map':
+      return orientationMap();
     case 'qoi-rgba':
       return [{ path: 'rgba-2x2.qoi', bytes: qoi() }];
     case 'radiance-rgbe':

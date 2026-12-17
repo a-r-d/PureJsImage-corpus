@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ncem-emd/emd-example-signal-emd",
+  "caseRevision": 2,
+  "title": "NCEM EMD 0.2 / example_signal.emd",
+  "description": "NCEM EMD 0.2 (emd/example_signal.emd). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "ncem-emd",
+    "extensions": ["emd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.ncem-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ncem-emd"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example_signal.emd",
+    "requiredPaths": ["example_signal.emd"]
+  },
+  "assets": [
+    {
+      "sha256": "4a020e8f7588ca0dd97e8e8bad549c33d48bbfb4e5cb8a4a00f58b70a3a04804",
+      "bytes": 17944,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/example_signal.emd",
+      "path": "example_signal.emd",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/example_signal.emd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/example_signal.emd",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, emd/example_signal.emd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "dim3",
+              "length": 3
+            },
+            {
+              "id": "dim2",
+              "length": 3
+            },
+            {
+              "id": "dim1",
+              "length": 3
+            }
+          ],
+          "sampleType": "int32",
+          "selection": {
+            "displayAxes": ["dim3", "dim2"],
+            "fixedIndices": [
+              {
+                "axisId": "dim1",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "dataset": "/signals/__unnamed__",
+          "values": [9, 10, 11, 12, 13, 14, 15, 16, 17]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 17944,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.ncem-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ncem-emd"
+    ],
+    "selectionReason": "Exercise emd/example_signal.emd in the RosettaSciIO test data ncem-emd series. Compare a 3 × 3 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

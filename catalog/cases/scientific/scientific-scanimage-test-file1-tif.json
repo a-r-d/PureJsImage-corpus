@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/scanimage/test-file1-tif",
+  "caseRevision": 1,
+  "title": "ScanImage TIFF / test_file1.tif",
+  "description": "ScanImage TIFF (test_file1.tif). Compare int16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "scanimage",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.scanimage",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.scanimage"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_file1.tif",
+    "requiredPaths": ["test_file1.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "6ef05606d88cf75c6b48c9d767ecdedcb119d357489badd331e91423d2e615b6",
+      "bytes": 4833790,
+      "resolvedUrl": "https://raw.githubusercontent.com/rhayman/ScanImageTiffIO/54fe8867ac1e49a3bf64ac025eae5b081760487d/tests/data/test_file1.tif",
+      "path": "test_file1.tif",
+      "role": "primary",
+      "sourceId": "rhayman-scanimagetiffio-54fe886",
+      "sourcePath": "rhayman/ScanImageTiffIO/54fe8867ac1e49a3bf64ac025eae5b081760487d/tests/data/test_file1.tif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rhayman-scanimagetiffio-54fe886",
+    "originalUrl": "https://raw.githubusercontent.com/rhayman/ScanImageTiffIO/54fe8867ac1e49a3bf64ac025eae5b081760487d/tests/data/test_file1.tif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/rhayman/ScanImageTiffIO/tree/54fe8867ac1e49a3bf64ac025eae5b081760487d",
+    "attribution": "rhayman/ScanImageTiffIO contributors, test_file1.tif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "libtiff",
+        "version": "4.7.0",
+        "operation": "Published selection 46 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff 4.7.0 TIFFReadScanline, signed rows 7 and 8 across the first strip boundary of page 8."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "int16",
+          "selection": {
+            "x": 1,
+            "y": 7,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 0
+              },
+              {
+                "axisId": "channel",
+                "index": 0
+              },
+              {
+                "axisId": "time",
+                "index": 8
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [261, -465, 277, -969, -970, -956]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4833790,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.scanimage",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.scanimage"
+    ],
+    "selectionReason": "Replay 1 published selection for test_file1.tif with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

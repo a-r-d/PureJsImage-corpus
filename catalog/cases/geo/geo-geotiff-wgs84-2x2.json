@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/geotiff/wgs84-2x2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "GeoTIFF WGS84 affine grid",
   "description": "GeoTIFF WGS84 affine grid, written by the transparent generator geotiff.",
   "domain": "geo",
@@ -21,6 +21,8 @@
       "image.color.gray",
       "image.sample.unsigned",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.geotiff"
     ]
   },
@@ -65,15 +67,47 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          },
+          "values": [0, 64, 128, 255],
+          "pixelToWorld": [0.5, 0.0, -120.0, 0.0, -0.5, 45.0]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -97,9 +131,11 @@
       "image.color.gray",
       "image.sample.unsigned",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.geotiff"
     ],
-    "selectionReason": "Provides a small independently written geotiff case for geotiff.",
+    "selectionReason": "Provides a small independently written geotiff case for geotiff. Compare a 2 × 2 window with rasterio.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

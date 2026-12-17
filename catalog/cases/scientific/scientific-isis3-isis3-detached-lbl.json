@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/isis3/isis3-detached-lbl",
+  "caseRevision": 1,
+  "title": "USGS ISIS3 / isis3_detached.lbl",
+  "description": "USGS ISIS3 (isis3_detached.lbl). Compare uint8 samples in a 4 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "isis3",
+    "extensions": ["lbl"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.isis3",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.isis3"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "isis3_detached.lbl",
+    "requiredPaths": ["isis3_detached.lbl", "isis3_detached.cub"]
+  },
+  "assets": [
+    {
+      "sha256": "5e31961ed5043af4422985f3e84684bc56b5425e8e7e69605705fd617a70176d",
+      "bytes": 1918,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_detached.lbl",
+      "path": "isis3_detached.lbl",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-abba0d2",
+      "sourcePath": "OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_detached.lbl",
+      "storage": "external"
+    },
+    {
+      "sha256": "464f5bb891e6f5bd6817ada403d04da3025a2a6e17376f50ced12730a52d6fe2",
+      "bytes": 9510,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_detached.cub",
+      "path": "isis3_detached.cub",
+      "role": "payload",
+      "sourceId": "osgeo-gdal-abba0d2",
+      "sourcePath": "OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_detached.cub",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-abba0d2",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_detached.lbl",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/abba0d25343dbd36a59d1d4749d37449486de122",
+    "attribution": "OSGeo/gdal contributors, isis3_detached.lbl",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "GDAL",
+        "version": "3.10.3",
+        "operation": "Published selection 58 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "GDAL 3.10.3 ISIS3 GetMaskBand().ReadAsArray(187,0,4,2) == 0. The special pixels in this unsigned byte crop have stored code zero, class 1."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "special",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 187,
+            "y": 0,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 4,
+            "height": 2
+          },
+          "values": [0, 1, 1, 1, 0, 1, 1, 1]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 11428,
+      "maxFrames": 1,
+      "maxDecodedPixels": 8,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.isis3",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.isis3"
+    ],
+    "selectionReason": "Replay 1 published selection for isis3_detached.lbl with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

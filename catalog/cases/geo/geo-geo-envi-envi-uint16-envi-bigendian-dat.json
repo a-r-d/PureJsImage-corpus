@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geo-envi/envi-uint16-envi-bigendian-dat",
+  "caseRevision": 1,
+  "title": "geo-envi / uint16_envi_bigendian.dat",
+  "description": "geo-envi (envi/uint16_envi_bigendian.dat). Compare uint16 samples in a 5 × 3 selection from x=20, y=20, channel=1.",
+  "domain": "geo",
+  "format": {
+    "family": "geo-envi",
+    "extensions": ["dat"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.geo-envi",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "uint16_envi_bigendian.dat",
+    "requiredPaths": ["uint16_envi_bigendian.dat", "uint16_envi_bigendian.hdr"]
+  },
+  "assets": [
+    {
+      "sha256": "81642289441081bbca0a8bcb8214a825bb44ec0b2279f079c7a2129cae507e8e",
+      "bytes": 800,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/uint16_envi_bigendian.dat",
+      "path": "uint16_envi_bigendian.dat",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/uint16_envi_bigendian.dat",
+      "storage": "external"
+    },
+    {
+      "sha256": "f25f2c82faa6253b1e299087b1cc078c6fefed76ce529f0d13e72c5c47d1f04c",
+      "bytes": 739,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/uint16_envi_bigendian.hdr",
+      "path": "uint16_envi_bigendian.hdr",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/uint16_envi_bigendian.hdr",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/uint16_envi_bigendian.dat",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, envi/uint16_envi_bigendian.dat",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            },
+            {
+              "id": "channel",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "uint16",
+          "values": [140, 123, 107, 115, 132, 115, 132, 132, 123, 123, 123, 107, 132, 107, 115],
+          "pixelToWorld": [60, 0, 440720, 0, -60, 3751320]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1539,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.geo-envi",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for envi/uint16_envi_bigendian.dat with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

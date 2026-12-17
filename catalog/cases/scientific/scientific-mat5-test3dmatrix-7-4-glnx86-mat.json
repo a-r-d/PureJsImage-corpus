@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mat5/test3dmatrix-7-4-glnx86-mat",
+  "caseRevision": 1,
+  "title": "MATLAB Level 5 / test3dmatrix_7.4_GLNX86.mat",
+  "description": "MATLAB Level 5 (test3dmatrix_7.4_GLNX86.mat). Compare float64 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "mat5",
+    "extensions": ["mat"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.mat5",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mat5"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test3dmatrix_7.4_GLNX86.mat",
+    "requiredPaths": ["test3dmatrix_7.4_GLNX86.mat"]
+  },
+  "assets": [
+    {
+      "sha256": "4bf49ddecc68ac377cb59e42c43e7f27cbd76df724b0b5b3854418e5bf362fd8",
+      "bytes": 213,
+      "resolvedUrl": "https://raw.githubusercontent.com/scipy/scipy/8c75ae75176236f233824e9a0483c26a69e6dfec/scipy/io/matlab/tests/data/test3dmatrix_7.4_GLNX86.mat",
+      "path": "test3dmatrix_7.4_GLNX86.mat",
+      "role": "primary",
+      "sourceId": "scipy-scipy-8c75ae7",
+      "sourcePath": "scipy/scipy/8c75ae75176236f233824e9a0483c26a69e6dfec/scipy/io/matlab/tests/data/test3dmatrix_7.4_GLNX86.mat",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "scipy-scipy-8c75ae7",
+    "originalUrl": "https://raw.githubusercontent.com/scipy/scipy/8c75ae75176236f233824e9a0483c26a69e6dfec/scipy/io/matlab/tests/data/test3dmatrix_7.4_GLNX86.mat",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/scipy/scipy/tree/8c75ae75176236f233824e9a0483c26a69e6dfec",
+    "attribution": "scipy/scipy contributors, test3dmatrix_7.4_GLNX86.mat",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SciPy",
+        "version": "1.17.0",
+        "operation": "Published selection 47 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "SciPy 1.17.0 loadmat(path, mat_dtype=True)['test3dmatrix'][:, :, 3] restores the double class of a zlib-compressed byte array."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "test3dmatrix",
+          "sampleType": "float64",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["column", "row"],
+            "fixedIndices": [
+              {
+                "axisId": "dim3",
+                "index": 3
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [19, 21, 23, 20, 22, 24]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 213,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.mat5",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mat5"
+    ],
+    "selectionReason": "Replay 1 published selection for test3dmatrix_7.4_GLNX86.mat with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

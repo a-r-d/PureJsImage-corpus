@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf/classic-int16",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Classic NetCDF int16 grid",
   "description": "Classic NetCDF int16 grid, written by the transparent generator classic-netcdf.",
   "domain": "geo",
@@ -19,6 +19,8 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.netcdf-cf"
     ]
   },
@@ -63,15 +65,47 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          },
+          "dataset": "elevation",
+          "values": [0, 1, -1, 32767, -32768, 42]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -93,9 +127,11 @@
       "image.color.gray",
       "image.sample.signed",
       "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.netcdf-cf"
     ],
-    "selectionReason": "Provides a small independently written netcdf-classic case for netcdf-cf.",
+    "selectionReason": "Provides a small independently written netcdf-classic case for netcdf-cf. Compare a 3 × 2 window with netCDF4.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

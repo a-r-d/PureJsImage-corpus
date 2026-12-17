@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/minc2/minc2-4d-mnc",
+  "caseRevision": 1,
+  "title": "MINC2 / minc2_4d.mnc",
+  "description": "MINC2 (minc2_4d.mnc). Compare float64 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "minc2",
+    "extensions": ["mnc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.minc2",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.minc2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "minc2_4d.mnc",
+    "requiredPaths": ["minc2_4d.mnc"]
+  },
+  "assets": [
+    {
+      "sha256": "a942420945d66e98a72fd0bc2e4a5bfd2b5cef6c5f9c9ad286def13a8a35e315",
+      "bytes": 27738,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2_4d.mnc",
+      "path": "minc2_4d.mnc",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2_4d.mnc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2_4d.mnc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, minc2_4d.mnc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NiBabel",
+        "version": "reference-c155168",
+        "operation": "Published selection 26 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Read the NiBabel fixture with libhdf5 H5LTread_dataset. In NumPy scale the stored uint8 voxels by the corresponding image-min and image-max tables along time and zspace, with valid range [0,255]. Select [:, 3:6, 7, 9] from the float64 result."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "scaled",
+          "sampleType": "float64",
+          "selection": {
+            "x": 3,
+            "y": 0,
+            "displayAxes": ["z", "time"],
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 9
+              },
+              {
+                "axisId": "y",
+                "index": 7
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            0.49434832756632063, 0.5253364090734334, 0.5537254901960784, 0.9886966551326413,
+            1.0506728181468667, 1.1074509803921568
+          ],
+          "tolerance": 1e-14
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 27738,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.minc2",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.minc2"
+    ],
+    "selectionReason": "Replay 1 published selection for minc2_4d.mnc with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

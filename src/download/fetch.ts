@@ -1,7 +1,10 @@
+import { spawn } from 'node:child_process';
+import { gunzipSync } from 'node:zlib';
+import { extractAllowedZip } from '../materialize/archive.js';
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream, type Dirent } from 'node:fs';
-import { mkdir, open, rename, rm, stat } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { mkdir, open, rename, rm, stat, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { Readable, Transform } from 'node:stream';
 import type { CaseAsset } from '../catalog/types.js';
@@ -38,7 +41,14 @@ async function acquireLock(path: string): Promise<() => Promise<void>> {
     try {
       const handle = await open(path, 'wx');
       await handle.writeFile(`${process.pid}\n`);
+      // Keep long downloads and retries from looking like an abandoned lock.
+      const heartbeat = setInterval(() => {
+        const now = new Date();
+        void handle.utimes(now, now).catch(() => {});
+      }, 60_000);
+      heartbeat.unref();
       return async () => {
+        clearInterval(heartbeat);
         await handle.close();
         await rm(path, { force: true });
       };
@@ -69,6 +79,7 @@ async function fetchOnce(
 ): Promise<void> {
   const response = await fetchImplementation(url, {
     redirect: 'follow',
+    headers: { 'Accept-Encoding': 'identity' },
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok || !response.body) throw new Error(`${response.status} ${response.statusText}`);
@@ -115,9 +126,94 @@ async function fetchOnce(
   }
 }
 
+function archiveLimit(kind: 'gzip' | 'zip' | 'bzip2'): number {
+  return kind === 'bzip2' ? 256 * 1024 * 1024 : 32 * 1024 * 1024;
+}
+
+// Large FabIO acquisitions use the system bzip2 command only during opt-in sync.
+async function decodeBzip2(source: string, path: string, limit: number): Promise<void> {
+  const child = spawn('bzip2', ['-dc'], { stdio: ['pipe', 'pipe', 'ignore'], timeout: 120000 });
+  const completed = new Promise<void>((resolve, reject) => {
+    child.once('error', reject);
+    child.once('close', (code) =>
+      code === 0 ? resolve() : reject(new Error('bzip2 extraction failed')),
+    );
+  });
+  let size = 0;
+  const counter = new Transform({
+    transform(chunk: Buffer, _encoding, callback) {
+      size += chunk.length;
+      if (size > limit) return callback(new Error('Unpacked file exceeds budget'));
+      callback(null, chunk);
+    },
+  });
+  try {
+    await Promise.all([
+      completed,
+      pipeline(createReadStream(source), child.stdin),
+      pipeline(child.stdout, counter, createWriteStream(path, { flags: 'wx' })),
+    ]);
+  } finally {
+    child.kill();
+  }
+}
+// The transport and the opened member have separate identities. Only hash-verified
+// archives can reach the extractor. Publish the member under its own cache lock.
+async function unpack(asset: CaseAsset, source: string, destination: string): Promise<void> {
+  const archive = asset.archive;
+  if (
+    !archive ||
+    archive.bytes > archiveLimit(archive.kind) ||
+    asset.bytes > archiveLimit(archive.kind)
+  )
+    throw new Error('Archive exceeds extraction budget');
+  const staging = await mkdtemp(`${destination}.tmp-`);
+  try {
+    let member: string;
+    if (archive.kind === 'zip') {
+      await extractAllowedZip(await readFile(source), staging, [archive.member], asset.bytes);
+      member = join(staging, archive.member);
+    } else {
+      member = join(staging, 'payload');
+      if (archive.kind === 'bzip2') await decodeBzip2(source, member, asset.bytes);
+      else
+        await writeFile(
+          member,
+          gunzipSync(await readFile(source), { maxOutputLength: asset.bytes }),
+        );
+    }
+    if (!(await validBlob(member, asset.sha256, asset.bytes)))
+      throw new Error('Unpacked checksum or size mismatch');
+    await rename(member, destination);
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+}
+
 export async function fetchAsset(asset: CaseAsset, options: DownloadOptions): Promise<string> {
   const destination = blobPath(asset.sha256, options.cacheRoot);
   if (await validBlob(destination, asset.sha256, asset.bytes)) return destination;
+  if (asset.archive) {
+    const { archive, ...transport } = asset;
+    if (
+      archive.sha256 === asset.sha256 ||
+      archive.bytes > archiveLimit(archive.kind) ||
+      asset.bytes > archiveLimit(archive.kind)
+    )
+      throw new Error('Invalid archive bounds or identity');
+    const source = await fetchAsset(
+      { ...transport, sha256: archive.sha256, bytes: archive.bytes },
+      options,
+    );
+    const release = await acquireLock(`${destination}.lock`);
+    try {
+      if (!(await validBlob(destination, asset.sha256, asset.bytes)))
+        await unpack(asset, source, destination);
+      return destination;
+    } finally {
+      await release();
+    }
+  }
   if (options.offline) throw new Error(`Offline cache miss for ${asset.sha256}`);
   const urls = [asset.resolvedUrl, ...(asset.mirrors ?? [])].filter(
     (candidate): candidate is string => candidate !== undefined,
@@ -139,7 +235,7 @@ export async function fetchAsset(asset: CaseAsset, options: DownloadOptions): Pr
             temporary,
             asset,
             Math.min(options.maximumBytes ?? asset.bytes, asset.bytes),
-            options.timeoutMs ?? 60_000,
+            options.timeoutMs ?? Math.min(7_200_000, 60_000 + Math.ceil(asset.bytes / 1024)),
             options.fetchImplementation ?? fetch,
           );
           await rename(temporary, destination);

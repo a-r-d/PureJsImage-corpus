@@ -34,6 +34,16 @@ geospatial rasters, directory-based formats, and deliberately broken inputs.
 It is not a photo collection. One test case might be a JPEG, an MHD file plus its RAW data, a Zarr
 directory, a whole-slide image downloaded on demand, or a two-byte mutation that must be rejected.
 
+Every scientific and geospatial dataset has at least one independent numerical
+selection. Use `numeric-smoke` for offline checks. A passing crop covers the
+requested samples and metadata. Other channels, time points and resolutions
+can still behave differently.
+
+Start with the [scientific coverage report and roadmap](docs/SCIENTIFIC.md),
+[oracle replay instructions](docs/ORACLES.md#replaying-the-independent-measurements)
+and [preservation plan](docs/PRESERVATION.md). The
+[download inventory](generated/preservation.json) counts each archive only once.
+
 ## What a test case contains
 
 A **case** is one thing a reader opens. It may use one file or a group of related files.
@@ -79,15 +89,39 @@ when exploring or preparing other collections:
 | `npm run corpus -- sync --case scientific/aperio-svs/cmu-small-region` | Download and verify one case. |
 | `npm run corpus -- serve --collection smoke --port 8787` | Serve cases locally with GET, HEAD, ETags, CORS, and byte ranges. |
 
+## Scientific collections
+
+| Collection | Purpose |
+| --- | --- |
+| `numeric-smoke` | Check 58 local datasets including NPY storage order, NRRD spacing, ENVI layouts, ND2 positions and EBSD phase columns. |
+| `extended-science` | Run all scientific and geospatial cases, including unsupported profiles. |
+| `oracle-replay` | Replay local Python measurements after sync. |
+| `published-regions` | Compare independently measured selections from the pinned scientific references. |
+| `science-benchmarks` | Read bounded regions in large datasets. |
+| `large-range` | Check the local server from a browser at `/range-check`. |
+
+Choose a discipline with `science-microscopy`, `science-diffraction`,
+`science-spectroscopy`, `science-surfaces`, `science-medical`, `science-astronomy`,
+`science-planetary`, `science-geo`, `science-weather`, `science-earth`,
+`science-chemistry`, `science-cameras` or `science-arrays`.
+
+Review privacy and storage requirements before syncing collections. The complete
+catalog needs over 9 GB of downloads plus space for extraction and materialization.
+The EIGER acquisition uses the system `bzip2` program during sync. Offline CI
+needs neither Python nor bzip2.
+
 ## Test PureJsImage
 
-Build the sibling `../PureJsImage` checkout, then run the whole catalog:
+Build the sibling `../PureJsImage` checkout and start with the offline numerical collection.
 
 ```sh
-npm run report:purejsimage
+npm run report:purejsimage -- --collection numeric-smoke --offline
 ```
 
-The command writes a readable report and a JSON report under `reports/purejsimage/`. Every case runs
+The command writes detailed Markdown and JSON plus a compact `.summary.json`
+under `reports/purejsimage/`. Keep detailed output local because it can include
+reader metadata. The compact report omits raw document metadata and messages.
+Every case runs
 in its own process with the limits recorded in the catalog. The report identifies the exact library
 build and hashes the built `dist/` directory.
 
@@ -100,9 +134,13 @@ build and hashes the built `dist/` directory.
 | `crash` | The isolated worker exited without a usable result. |
 | `unavailable` | A required file could not be found or did not match its recorded bytes. |
 
-Ordinary images decode every frame. Scientific datasets decode every plane. Geospatial datasets
-decode every non-spatial selection at full primary resolution. Ordinary decoded pixels are hashed
-directly in the documented canonical envelope; they are not re-encoded through another codec.
+Ordinary images decode every frame. Scientific and geospatial cases check
+windows or one-dimensional series. Cases that also require `full-decode` must
+read the available planes, series or primary grids within their limits. Tagged
+scientific cases select the named reader so a generic container cannot silently
+satisfy a specialist test. An untagged case may use a generic reader. Inspect
+the recorded implementation when interpreting a pass. Add `--jobs 4` to run
+up to four isolated workers. The default is one.
 
 ```sh
 npm run report:purejsimage -- --offline
@@ -111,8 +149,11 @@ npm run report:purejsimage -- --collection purejsimage-0-17-smoke --offline
 npm run report:purejsimage -- --case ordinary/qoi/rgba-2x2 --offline
 ```
 
-The full command returns a nonzero exit code when it finds failures, timeouts, crashes, or missing
-files, but it still finishes the remaining cases and writes both reports.
+The full command reports failures, timeouts, crashes and missing files with
+a nonzero exit code after writing the reports. The 0.17 smoke command above
+reports three ENVI transform failures on the pinned package. CI checks the
+[complete 0.17 baseline](expectations/purejsimage/README.md) including those
+discrepancies and all output digests.
 
 ## Format table
 

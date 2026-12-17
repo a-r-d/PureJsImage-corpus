@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ome-tiff/uint8-2x2",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "OME-TIFF uint8 image",
   "description": "OME-TIFF uint8 image, written by the transparent generator ome-tiff.",
   "domain": "scientific",
@@ -20,6 +20,8 @@
       "image.sample.unsigned",
       "layout.single-file",
       "metadata.ome-xml",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ome-tiff"
     ]
   },
@@ -64,15 +66,72 @@
     "notes": ["No human-derived medical data."]
   },
   "certification": {
-    "status": "generator-reviewed",
-    "evidence": []
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "tifffile",
+        "version": "2026.12.12",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "full-decode"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
-      "method": "structural"
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 2
+            },
+            {
+              "id": "channel",
+              "length": 1
+            },
+            {
+              "id": "z",
+              "length": 1
+            },
+            {
+              "id": "time",
+              "length": 1
+            }
+          ],
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              },
+              {
+                "axisId": "z",
+                "index": 0
+              },
+              {
+                "axisId": "channel",
+                "index": 0
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          },
+          "dataset": "image-0",
+          "values": [0, 64, 128, 255]
+        }
+      ]
     },
     "metadata": {},
     "resourceLimits": {
@@ -95,9 +154,11 @@
       "image.sample.unsigned",
       "layout.single-file",
       "metadata.ome-xml",
+      "oracle.region",
+      "oracle.replay",
       "purejsimage.reader.ome-tiff"
     ],
-    "selectionReason": "Provides a small independently written ome-tiff case for ome-tiff.",
+    "selectionReason": "Provides a small independently written ome-tiff case for ome-tiff. Compare a 2 × 2 window with tifffile.",
     "priority": "high"
   },
   "notes": ["The generator is independent of PureJsImage codec implementations."]

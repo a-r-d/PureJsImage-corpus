@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "science-astronomy",
+  "title": "Astronomy",
+  "description": "Astronomy",
+  "intendedUse": "Astronomy",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "feature": "discipline.astronomy"
+    }
+  ],
+  "exclusions": []
+}

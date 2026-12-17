@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pds-lola-20261217",
+  "project": "NASA PDS LRO Lunar Orbiter Laser Altimeter",
+  "homepage": "https://pds-geosciences.wustl.edu/lro/",
+  "sourceType": "http-index",
+  "trackingRef": "website",
+  "pinnedRevision": "snapshot-2026-12-17",
+  "evidence": {
+    "sourceUrls": ["https://pds-geosciences.wustl.edu/lro/"],
+    "licenseUrls": ["https://pds-geosciences.wustl.edu/lro/"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

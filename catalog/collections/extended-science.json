@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "extended-science",
+  "title": "Extended scientific compatibility",
+  "description": "Extended scientific compatibility",
+  "intendedUse": "Extended scientific compatibility",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "domain": "scientific"
+    },
+    {
+      "domain": "geo"
+    }
+  ],
+  "exclusions": []
+}

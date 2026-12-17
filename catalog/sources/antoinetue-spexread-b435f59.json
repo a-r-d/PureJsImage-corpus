@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "antoinetue-spexread-b435f59",
+  "project": "AntoineTUE/spexread",
+  "homepage": "https://github.com/AntoineTUE/spexread",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "b435f59bd23d89609eed1fb45b18f27d2de2507e",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/AntoineTUE/spexread/tree/b435f59bd23d89609eed1fb45b18f27d2de2507e"
+    ],
+    "licenseUrls": [
+      "https://github.com/AntoineTUE/spexread/tree/b435f59bd23d89609eed1fb45b18f27d2de2507e"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

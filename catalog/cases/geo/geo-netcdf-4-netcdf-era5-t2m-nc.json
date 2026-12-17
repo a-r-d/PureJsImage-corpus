@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/netcdf-era5-t2m-nc",
+  "caseRevision": 2,
+  "title": "netcdf-4 / era5_t2m.nc",
+  "description": "netcdf-4 (netcdf/era5_t2m.nc). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "era5_t2m.nc",
+    "requiredPaths": ["era5_t2m.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "e997d4885dd037498e93bc42055e1adc0b0d269b35d1fda9e608df28e76bc956",
+      "bytes": 22179,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/era5_t2m.nc",
+      "path": "era5_t2m.nc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/era5_t2m.nc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/era5_t2m.nc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, netcdf/era5_t2m.nc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            },
+            {
+              "id": "valid_time",
+              "length": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "valid_time",
+                "index": 0
+              }
+            ],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "t2m",
+          "values": [
+            277.72772216796875, 277.57733154296875, 277.42694091796875, 277.27655029296875,
+            277.15545654296875, 277.65936279296875, 277.60076904296875, 277.54217529296875,
+            277.48358154296875, 277.42498779296875, 277.84686279296875, 277.75897216796875,
+            277.67303466796875, 277.58514404296875, 277.51873779296875
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0, 10.0, 0, -0.25, 80.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 22179,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise netcdf/era5_t2m.nc in the OSGeo/gdal netcdf-4 series. Compare a 5 × 3 window with netCDF4.",
+    "priority": "medium"
+  },
+  "notes": []
+}

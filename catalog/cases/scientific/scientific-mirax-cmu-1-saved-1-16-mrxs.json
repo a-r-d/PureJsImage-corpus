@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mirax/cmu-1-saved-1-16-mrxs",
+  "caseRevision": 1,
+  "title": "MIRAX MRXS / CMU-1-Saved-1_16.mrxs",
+  "description": "MIRAX MRXS (CMU-1-Saved-1_16.mrxs). Compare uint8 samples in a 5 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "mirax",
+    "extensions": ["mrxs"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.microscopy",
+      "format.mirax",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mirax"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "CMU-1-Saved-1_16.mrxs",
+    "requiredPaths": [
+      "CMU-1-Saved-1_16.mrxs",
+      "CMU-1-Saved-1_16/Slidedat.ini",
+      "CMU-1-Saved-1_16/Index.dat",
+      "CMU-1-Saved-1_16/Data0000.dat",
+      "CMU-1-Saved-1_16/Data0017.dat",
+      "CMU-1-Saved-1_16/Data0016.dat",
+      "CMU-1-Saved-1_16/Data0001.dat",
+      "CMU-1-Saved-1_16/Data0007.dat",
+      "CMU-1-Saved-1_16/Data0004.dat",
+      "CMU-1-Saved-1_16/Data0018.dat",
+      "CMU-1-Saved-1_16/Data0009.dat",
+      "CMU-1-Saved-1_16/Data0011.dat",
+      "CMU-1-Saved-1_16/Data0015.dat",
+      "CMU-1-Saved-1_16/Data0010.dat",
+      "CMU-1-Saved-1_16/Data0014.dat",
+      "CMU-1-Saved-1_16/Data0012.dat",
+      "CMU-1-Saved-1_16/Data0008.dat",
+      "CMU-1-Saved-1_16/Data0005.dat",
+      "CMU-1-Saved-1_16/Data0003.dat",
+      "CMU-1-Saved-1_16/Data0002.dat",
+      "CMU-1-Saved-1_16/Data0013.dat",
+      "CMU-1-Saved-1_16/Data0006.dat"
+    ]
+  },
+  "assets": [
+    {
+      "path": "CMU-1-Saved-1_16.mrxs",
+      "bytes": 42241,
+      "sha256": "f5c96ff978fef7273f2f1971f265457aa1a4f277008a81d64a9769bc7a0b1f26",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16.mrxs"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Slidedat.ini",
+      "bytes": 10034,
+      "sha256": "9f9e494ae69d3ba43d71cef8bdf85f723c0517d7321115fdefa7a7ebef7a5daa",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Slidedat.ini"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Index.dat",
+      "bytes": 9825,
+      "sha256": "8e8c9857a70379e0355754abc040b6e9532797b768ffc8c085753e790d17fc17",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Index.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0000.dat",
+      "bytes": 3222476,
+      "sha256": "509f1acc1d69bdcbf5e7bd7f70661a31f8b261b39b25b66a8ec04cb4b9ce9d2f",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0000.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0017.dat",
+      "bytes": 193544,
+      "sha256": "3cc8ecabdde60615d50f2cbbb84355fde650c3c610d3dc20ba9a600a748fb934",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0017.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0016.dat",
+      "bytes": 62772,
+      "sha256": "4eed59a6422d1ba007a613c04473aa5a505cb645eb2f1b92e8b3284ab3e3d5ae",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0016.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0001.dat",
+      "bytes": 861685,
+      "sha256": "240c7a869a7d32e8feef3ac71e3e543f41a235b628fca12fa773210c963ef01a",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0001.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0007.dat",
+      "bytes": 1766,
+      "sha256": "4dbc691949d611888f5d9e3b7278b8d31665cd12a26ae55993d23e3a8751809f",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0007.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0004.dat",
+      "bytes": 29978,
+      "sha256": "54392031316c883c5a54938c3cbe46eaa29360fce19139a2702b49a25336a43e",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0004.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0018.dat",
+      "bytes": 687400,
+      "sha256": "b27b4c317e74fb23737afcd0827bf6af12b8ef4bc1d01138fd51c6176086c64e",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0018.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0009.dat",
+      "bytes": 56786,
+      "sha256": "9ab642c9b901dff694fc95917d289d88704793592c1e598544a6e3ae007a0ecc",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0009.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0011.dat",
+      "bytes": 725,
+      "sha256": "acac2d98c8c060cbf1259e8b01cfc165c7101a65544168953035c778bb51c657",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0011.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0015.dat",
+      "bytes": 6440,
+      "sha256": "2996842bad20d04acaf97dafca91a57c79ef0f5d83bb57aedc3b26ffaf336667",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0015.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0010.dat",
+      "bytes": 58420,
+      "sha256": "85a1b997c4a786fd23c62f4c543ba1f5b2ab31d630bd825eaa7a3b6cad6bdabf",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0010.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0014.dat",
+      "bytes": 588,
+      "sha256": "1300187fa344969fa726df5f8ce1fbb859dc0e95f9c51065817576d48630afbb",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0014.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0012.dat",
+      "bytes": 4233,
+      "sha256": "1872548a024375865355269a2f278ff203b952bb7f71bb61935a3ce29cee95b8",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0012.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0008.dat",
+      "bytes": 77021,
+      "sha256": "79cdde4319ad8ff9752cfb1ec114cead95b72e7f51e292ecb4879e314678d439",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0008.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0005.dat",
+      "bytes": 8580,
+      "sha256": "609ee9caab3dfe1192e7a60089b19bf99a0e60120d907f4d45bdcf6ccd1bcd6d",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0005.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0003.dat",
+      "bytes": 94214,
+      "sha256": "3bf2b6b27d6a565a1d0a5f094615d3518da212deb7ff9e0f25f1889a8a6308c1",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0003.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0002.dat",
+      "bytes": 256092,
+      "sha256": "ce2bc9ede960aea19cb49f040ff492659deae0d297ae393374d5db6efb5e749f",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0002.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0013.dat",
+      "bytes": 1060,
+      "sha256": "9f8c3d799fd8ff04d3a97c2de9ec27ff264954ea377aec3f503b95d7fe230296",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0013.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    },
+    {
+      "path": "CMU-1-Saved-1_16/Data0006.dat",
+      "bytes": 725,
+      "sha256": "2d84316a60c5cf507e628d3828fee1c0ae1e5b800752d73b71a177dcf6769a77",
+      "archive": {
+        "kind": "zip",
+        "sha256": "5bf66d612475e30bdc46e0f16e8e88558e02fb1fd3cb83bfd804366462b842bc",
+        "bytes": 3754715,
+        "member": "CMU-1-Saved-1_16/Data0006.dat"
+      },
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "role": "directory-object",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openslide-20261217",
+    "originalUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Mirax/CMU-1-Saved-1_16.zip",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/",
+    "attribution": "OpenSlide slide archive contributors, CMU-1-Saved-1_16.mrxs",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "OpenSlide",
+        "version": "4.0.1",
+        "operation": "Published selection 50 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "cee86681cdfe003ed15c24591597fc58d7a56c316b640f689c6b65dd5cc84e23",
+        "notes": "Unzip with directory names intact. OpenSlide 4.0.1 read_region((618, 6523), 0, (5, 3)).tobytes() includes two transparent columns and three columns from the first active field."
+      },
+      {
+        "implementation": "OpenSlide",
+        "version": "4.0.1",
+        "operation": "Published selection 51 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Unzip with directory names intact. OpenSlide 4.0.1 read_region((4651, 9842), 0, (5, 3)) crosses cameras 15371 and 15372 from two JPEGs containing 16 fields each. Allow two units of JPEG rounding."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 618,
+            "y": 6523,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 5,
+            "height": 3
+          },
+          "sha256": "cee86681cdfe003ed15c24591597fc58d7a56c316b640f689c6b65dd5cc84e23"
+        },
+        {
+          "dataset": "image",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 4651,
+            "y": 9842,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            117, 66, 125, 255, 223, 170, 226, 255, 234, 198, 236, 255, 247, 209, 250, 255, 213, 174,
+            219, 255, 89, 43, 105, 255, 108, 65, 118, 255, 101, 64, 108, 255, 195, 156, 203, 255,
+            237, 198, 245, 255, 123, 74, 139, 255, 110, 65, 122, 255, 91, 54, 108, 255, 87, 48, 103,
+            255, 151, 112, 165, 255
+          ],
+          "tolerance": 2
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 5686605,
+      "maxFrames": 2,
+      "maxDecodedPixels": 30,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.microscopy",
+      "format.mirax",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mirax"
+    ],
+    "selectionReason": "Replay 2 published selections for CMU-1-Saved-1_16.mrxs with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

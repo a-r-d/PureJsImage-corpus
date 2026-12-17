@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/zarr/v2-zarray",
+  "caseRevision": 1,
+  "title": "Zarr / .zarray",
+  "description": "Zarr (v2/.zarray). Compare int16 samples in a 3 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "zarr",
+    "extensions": ["zarr"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.zarr",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.zarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "v2/.zarray",
+    "requiredPaths": ["v2/.zarray", "v2/0.0.2", "v2/0.0.0", "v2/0.0.1"]
+  },
+  "assets": [
+    {
+      "sha256": "97b831e40dc8559439bb96a895e44e1b62cae85211b7b8d899b6f4c45e20c705",
+      "bytes": 353,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/.zarray",
+      "path": "v2/.zarray",
+      "role": "directory-object",
+      "sourceId": "google-neuroglancer-a92c5e7",
+      "sourcePath": "google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/.zarray",
+      "storage": "external"
+    },
+    {
+      "sha256": "a556c14749c2f69ab9d1080e6e3826a686aa519164c16f5eddc56b2eb7ab2604",
+      "bytes": 34,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/0.0.2",
+      "path": "v2/0.0.2",
+      "role": "directory-object",
+      "sourceId": "google-neuroglancer-a92c5e7",
+      "sourcePath": "google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/0.0.2",
+      "storage": "external"
+    },
+    {
+      "sha256": "3ec0d2ec115737911a82bc9e85e2881096ab912fdc779cbb7c7d25018af81dc0",
+      "bytes": 34,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/0.0.0",
+      "path": "v2/0.0.0",
+      "role": "directory-object",
+      "sourceId": "google-neuroglancer-a92c5e7",
+      "sourcePath": "google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/0.0.0",
+      "storage": "external"
+    },
+    {
+      "sha256": "ffa48f0e1c226b198c28e14e5b881c0c1ddb574a018e80e22753804897cb2956",
+      "bytes": 34,
+      "resolvedUrl": "https://raw.githubusercontent.com/google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/0.0.1",
+      "path": "v2/0.0.1",
+      "role": "directory-object",
+      "sourceId": "google-neuroglancer-a92c5e7",
+      "sourcePath": "google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/0.0.1",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "google-neuroglancer-a92c5e7",
+    "originalUrl": "https://raw.githubusercontent.com/google/neuroglancer/a92c5e7cdd98626341b3cc1b7ecd982b06c91739/testdata/datasource/zarr/zarr_v2/from_zarr-python/data.zarr/3d.chunked.mixed.i2.F/.zarray",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/google/neuroglancer/tree/a92c5e7cdd98626341b3cc1b7ecd982b06c91739",
+    "attribution": "google/neuroglancer contributors, v2/.zarray",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "python",
+        "version": "reference-c155168",
+        "operation": "Published selection 81 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Google Neuroglancer zarr-python v2 example. Decode chunk 0.0.2 with libblosc and reshape little-endian int16 to (3,3,1) in Fortran order with NumPy."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "array",
+          "sampleType": "int16",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["dim1", "dim0"],
+            "fixedIndices": [
+              {
+                "axisId": "dim2",
+                "index": 2
+              }
+            ],
+            "width": 3,
+            "height": 3
+          },
+          "values": [2, 5, 8, 11, 14, 17, 20, 23, 26]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 455,
+      "maxFrames": 1,
+      "maxDecodedPixels": 9,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.zarr",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.zarr"
+    ],
+    "selectionReason": "Replay 1 published selection for v2/.zarray with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

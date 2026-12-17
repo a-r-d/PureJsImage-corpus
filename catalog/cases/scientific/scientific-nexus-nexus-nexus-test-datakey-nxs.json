@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nexus/nexus-nexus-test-datakey-nxs",
+  "caseRevision": 2,
+  "title": "NeXus NXdata / nexus_test_datakey.nxs",
+  "description": "NeXus NXdata (nexus/nexus_test_datakey.nxs). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "nexus",
+    "extensions": ["nxs"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.nexus",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nexus"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "nexus_test_datakey.nxs",
+    "requiredPaths": ["nexus_test_datakey.nxs"]
+  },
+  "assets": [
+    {
+      "sha256": "7bdffd0acbae34bb4ad73629b8940f05d7ac043089967d9c497a40789dd3881e",
+      "bytes": 18160,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/nexus_test_datakey.nxs",
+      "path": "nexus_test_datakey.nxs",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/nexus_test_datakey.nxs",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/nexus_test_datakey.nxs",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, nexus/nexus_test_datakey.nxs",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis2",
+              "length": 4
+            },
+            {
+              "id": "axis1",
+              "length": 3
+            },
+            {
+              "id": "axis0",
+              "length": 2
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["axis2", "axis1"],
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 1
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          },
+          "dataset": "/entry1/testdata/nexustest_axistest1",
+          "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 18160,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.nexus",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nexus"
+    ],
+    "selectionReason": "Exercise nexus/nexus_test_datakey.nxs in the RosettaSciIO test data nexus series. Compare a 4 × 3 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

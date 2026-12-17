@@ -148,3 +148,5 @@ vite.config.ts.timestamp-*
 reports/purejsimage/*.json
 reports/purejsimage/*.md
 !reports/purejsimage/README.md
+
+__pycache__/

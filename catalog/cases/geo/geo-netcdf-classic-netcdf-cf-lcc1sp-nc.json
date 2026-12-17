@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-classic/netcdf-cf-lcc1sp-nc",
+  "caseRevision": 2,
+  "title": "netcdf-classic / cf_lcc1sp.nc",
+  "description": "netcdf-classic (netcdf/cf_lcc1sp.nc). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-classic",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.netcdf-classic",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "cf_lcc1sp.nc",
+    "requiredPaths": ["cf_lcc1sp.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "03f861465f433adf567d431743dceca7d60524a51307d2410985b1263de071fd",
+      "bytes": 3568,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/cf_lcc1sp.nc",
+      "path": "cf_lcc1sp.nc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/cf_lcc1sp.nc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/cf_lcc1sp.nc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, netcdf/cf_lcc1sp.nc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 11
+            },
+            {
+              "id": "y",
+              "length": 14
+            },
+            {
+              "id": "time1",
+              "length": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time1",
+                "index": 0
+              }
+            ],
+            "x": 2,
+            "y": 4,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "Total_cloud_cover",
+          "values": [
+            77.0, 77.0, 77.0, 76.0, 76.0, 78.0, 77.0, 77.0, 77.0, 77.0, 78.0, 78.0, 78.0, 77.0, 77.0
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [
+            5.079360839849869, 0, -1894.64634858395, 0, 5.079472167969925, 2606.11115018843
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3568,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.netcdf-classic",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise netcdf/cf_lcc1sp.nc in the OSGeo/gdal netcdf-classic series. Compare a 5 × 3 window with netCDF4.",
+    "priority": "medium"
+  },
+  "notes": []
+}

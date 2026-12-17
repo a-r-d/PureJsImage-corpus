@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/delmic/delmic-sparc-time-correlator-spot-h5",
+  "caseRevision": 2,
+  "title": "Delmic SPARC cathodoluminescence acquisitions / sparc-time-correlator-spot.h5",
+  "description": "Delmic SPARC cathodoluminescence acquisitions (delmic/sparc-time-correlator-spot.h5). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "delmic",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sparc-time-correlator-spot.h5",
+    "requiredPaths": ["sparc-time-correlator-spot.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "9df45dc7172b457131c3bd1623ef44f952b2e7495a33b4b56f8efeed28aa498e",
+      "bytes": 898822,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-time-correlator-spot.h5",
+      "path": "sparc-time-correlator-spot.h5",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-time-correlator-spot.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-time-correlator-spot.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, delmic/sparc-time-correlator-spot.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "time",
+              "length": 65536
+            }
+          ],
+          "sampleType": "uint32",
+          "selection": {
+            "displayAxes": ["time"],
+            "fixedIndices": [],
+            "x": 26207,
+            "y": 0,
+            "width": 17,
+            "height": 1
+          },
+          "values": [
+            32446, 8624, 24601, 30595, 14398, 17681, 9087, 14725, 14616, 928, 12572, 31353, 32577,
+            26988, 10478, 3426, 20076
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 898822,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise delmic/sparc-time-correlator-spot.h5 in the RosettaSciIO test data delmic series. Compare 17 samples with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

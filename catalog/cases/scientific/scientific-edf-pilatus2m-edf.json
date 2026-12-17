@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/edf/pilatus2m-edf",
+  "caseRevision": 1,
+  "title": "ESRF EDF / pilatus2M.edf",
+  "description": "ESRF EDF (pilatus2M.edf). Compare float32 samples in a 5 × 3 selection from x=1475, y=1679.",
+  "domain": "scientific",
+  "format": {
+    "family": "edf",
+    "extensions": ["edf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.edf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.edf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "pilatus2M.edf",
+    "requiredPaths": ["pilatus2M.edf"]
+  },
+  "assets": [
+    {
+      "sha256": "105dca571da6fc8834eff3745ee15790bbcbb8bd580737b2066c8c1bb84cb63e",
+      "bytes": 9906612,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/pilatus2M.edf",
+      "path": "pilatus2M.edf",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/pilatus2M.edf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/pilatus2M.edf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, pilatus2M.edf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "fabio",
+        "version": "2026.6.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1475
+            },
+            {
+              "id": "y",
+              "length": 1679
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 588,
+            "y": 718,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [122, 137, 106, 125, 110, 153, 133, 114, 126, 128, 117, 140, 143, 111, 123]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 9906612,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.edf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.edf"
+    ],
+    "selectionReason": "Check native values and dimensions for pilatus2M.edf with fabio.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nanoscope/old-bruker-004",
+  "caseRevision": 1,
+  "title": "Bruker NanoScope raw images / old_bruker.004",
+  "description": "Bruker NanoScope raw images (old_bruker.004). Compare int16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "nanoscope",
+    "extensions": ["004"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nanoscope",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nanoscope"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "old_bruker.004",
+    "requiredPaths": ["old_bruker.004"]
+  },
+  "assets": [
+    {
+      "sha256": "f6c4d5f7e6abfa64c2b793b5c450c3387a518f693c3afbed31570996f209b591",
+      "bytes": 172032,
+      "resolvedUrl": "https://raw.githubusercontent.com/AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/old_bruker.004",
+      "path": "old_bruker.004",
+      "role": "primary",
+      "sourceId": "afm-spm-topostats-1a298e4",
+      "sourcePath": "AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/old_bruker.004",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "afm-spm-topostats-1a298e4",
+    "originalUrl": "https://raw.githubusercontent.com/AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/old_bruker.004",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/AFM-SPM/TopoStats/tree/1a298e48bcfb7c06555652bef310fe030b584147",
+    "attribution": "AFM-SPM/TopoStats contributors, old_bruker.004",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 83 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 and od. A NanoScope 5.31 trace has 256 × 256 little-endian signed 16-bit words at byte 40960. Preserve the stored counts and row order."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "channel/0",
+          "sampleType": "int16",
+          "selection": {
+            "x": 239,
+            "y": 249,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [-1293, -1631, -1977, -1093, -1399, -1747]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 172032,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nanoscope",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nanoscope"
+    ],
+    "selectionReason": "Replay 1 published selection for old_bruker.004 with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

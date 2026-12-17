@@ -52,6 +52,8 @@ function hasExplicitDuplicateRelationship(
 function githubAssetIsPinned(value: string): boolean {
   const url = new URL(value);
   const parts = url.pathname.split('/').filter(Boolean);
+  if (url.hostname === 'media.githubusercontent.com')
+    return parts[0] === 'media' && /^[0-9a-f]{40}$/u.test(parts[3] ?? '');
   if (url.hostname === 'raw.githubusercontent.com') return /^[0-9a-f]{40}$/u.test(parts[2] ?? '');
   if (url.hostname === 'github.com' && (parts[2] === 'blob' || parts[2] === 'tree')) {
     return /^[0-9a-f]{40}$/u.test(parts[3] ?? '');
@@ -164,6 +166,99 @@ export async function validateSemantics(
       issues.push(issue(corpusCase.id, 'non-rejection case has an error contract'));
     }
     const certification = corpusCase.certification;
+    const comparison = corpusCase.expected.comparison;
+    if (comparison.method === 'regions') {
+      const limits = corpusCase.expected.resourceLimits;
+      if (
+        !['scientific', 'geo'].includes(corpusCase.domain) ||
+        corpusCase.expected.outcome !== 'success' ||
+        !corpusCase.expected.operations.includes('region-read') ||
+        !certification.evidence.some((entry) => entry.result === 'success')
+      )
+        issues.push(
+          issue(
+            corpusCase.id,
+            'region comparisons need a scientific or geo read and successful evidence',
+          ),
+        );
+      const mode = comparison.processing;
+      const family = corpusCase.format.family;
+      if (mode) {
+        const valid =
+          'values' in mode
+            ? mode.values === 'physical'
+              ? ['pds3', 'isis3'].includes(family)
+              : mode.values === 'fp'
+                ? family === 'par-rec'
+                : family === 'afni'
+            : 'timeGate' in mode
+              ? ['ptu', 'sdt'].includes(family) && mode.timeGate.fromNs < mode.timeGate.toNs
+              : 'massWindow' in mode
+                ? family === 'imzml' && mode.massWindow.from < mode.massWindow.to
+                : 'segment' in mode
+                  ? family === 'eiger'
+                  : family === 'dicom' && corpusCase.assets.length > 1;
+        if (!valid || corpusCase.domain !== 'scientific')
+          issues.push(issue(corpusCase.id, 'invalid processing for format'));
+      }
+      let pixels = 0;
+      for (const region of comparison.regions) {
+        const { width, height, displayAxes, fixedIndices, x, y } = region.selection;
+        if (
+          region.timeWindow &&
+          (family !== 'evt3' || region.timeWindow.fromUs > region.timeWindow.toUs)
+        )
+          issues.push(issue(corpusCase.id, 'invalid event time window'));
+        if (displayAxes.length === 1 && (height !== 1 || y !== 0 || region.reduction))
+          issues.push(issue(corpusCase.id, 'invalid one-dimensional series selection'));
+        const count = width * height;
+        if (region.validMask && (corpusCase.domain !== 'geo' || region.validMask.length !== count))
+          issues.push(issue(corpusCase.id, 'invalid geo mask'));
+        pixels += count;
+        const ids = [...displayAxes, ...fixedIndices.map((axis) => axis.axisId)];
+        if (new Set(ids).size !== ids.length)
+          issues.push(issue(corpusCase.id, 'repeated selection axis'));
+        if (region.axes) {
+          const sizes = new Map(region.axes.map((axis) => [axis.id, axis.length]));
+          if (
+            sizes.size !== region.axes.length ||
+            ids.length !== sizes.size ||
+            ids.some((id) => !sizes.has(id)) ||
+            fixedIndices.some((axis) => axis.index >= (sizes.get(axis.axisId) ?? 0)) ||
+            x + width > (sizes.get(displayAxes[0]) ?? 0) ||
+            (displayAxes.length === 2 && y + height > (sizes.get(displayAxes[1]) ?? 0))
+          )
+            issues.push(issue(corpusCase.id, 'selection outside declared axes'));
+        }
+        if (
+          'values' in region &&
+          (region.values.length % count !== 0 ||
+            region.values.some((v) => v === null && !region.sampleType.startsWith('float')))
+        )
+          issues.push(issue(corpusCase.id, 'invalid region sample count or NaN type'));
+        if (
+          'sha256' in region &&
+          !certification.evidence.some(
+            (e) => e.result === 'success' && e.canonicalOutputSha256 === region.sha256,
+          )
+        )
+          issues.push(issue(corpusCase.id, 'region digest lacks matching certification evidence'));
+        if (
+          corpusCase.domain === 'geo'
+            ? region.reduction ||
+              region.selection.resolutionLevel !== undefined ||
+              displayAxes.join(',') !== 'x,y'
+            : region.pixelToWorld
+        )
+          issues.push(issue(corpusCase.id, 'unsupported region operation for domain'));
+      }
+      if (
+        !Number.isSafeInteger(pixels) ||
+        pixels > limits.maxDecodedPixels ||
+        comparison.regions.length > limits.maxFrames
+      )
+        issues.push(issue(corpusCase.id, 'regions exceed case limits'));
+    }
     if (
       certification.status !== 'uncertified' &&
       certification.status !== 'generator-reviewed' &&
@@ -201,6 +296,15 @@ export async function validateSemantics(
         issues.push(
           issue(corpusCase.id, `asset ${asset.path} references unknown source ${asset.sourceId}`),
         );
+      if (
+        asset.archive &&
+        (asset.storage !== 'external' ||
+          Math.max(asset.archive.bytes, asset.bytes) >
+            (asset.archive.kind === 'bzip2' ? 268435456 : 33554432) ||
+          asset.archive.sha256 === asset.sha256 ||
+          (asset.archive.kind === 'zip' && !isSafeRelativePath(asset.archive.member)))
+      )
+        issues.push(issue(corpusCase.id, 'invalid or oversized archive member'));
       if (asset.storage === 'external' && !asset.resolvedUrl) {
         issues.push(issue(corpusCase.id, `external asset lacks resolvedUrl: ${asset.path}`));
       }
@@ -268,6 +372,10 @@ export async function validateSemantics(
     }
     for (const corpusCase of selectedCases) {
       for (const asset of corpusCase.assets) {
+        if (collection.networkPolicy === 'offline' && asset.storage === 'external')
+          issues.push(
+            issue(collection.id, `external asset in offline collection: ${corpusCase.id}`),
+          );
         if (asset.storage !== 'external' && !vendoredHashes.has(asset.sha256)) {
           vendoredHashes.add(asset.sha256);
           bytes += asset.bytes;

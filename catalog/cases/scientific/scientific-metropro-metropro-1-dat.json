@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/metropro/metropro-1-dat",
+  "caseRevision": 2,
+  "title": "Zygo MetroPro DAT / metropro-1.dat",
+  "description": "Zygo MetroPro DAT (metropro-1.dat). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "metropro",
+    "extensions": ["dat"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.metropro",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.metropro"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "metropro-1.dat",
+    "requiredPaths": ["metropro-1.dat"]
+  },
+  "assets": [
+    {
+      "sha256": "d7865bde99e4ce021ccd804ea15ae61dd0134cbba1b7ab4f72c6a90f9b6a0efb",
+      "bytes": 1844034,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/metropro-1.dat",
+      "path": "metropro-1.dat",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/metropro-1.dat",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/metropro-1.dat",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, metropro-1.dat",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "SurfaceTopography",
+        "version": "1.31.0",
+        "operation": "additional.py",
+        "result": "success",
+        "notes": "Default topography. Height unit m."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 640
+            },
+            {
+              "id": "y",
+              "length": 480
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 254,
+            "y": 204,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            5.07247203823339e-5, 5.072502479517432e-5, 5.07252161403883e-5, 5.072562492334544e-5,
+            5.07267034145515e-5, 5.072426811182813e-5, 5.072399848902662e-5, 5.072493782007706e-5,
+            5.072592933618586e-5, 5.072616416894847e-5, 5.0724242019298954e-5, 5.072432899439622e-5,
+            5.072517265283967e-5, 5.072517265283967e-5, 5.0725442275641186e-5
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1844034,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.metropro",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.metropro"
+    ],
+    "selectionReason": "Exercise metropro-1.dat in the ContactEngineering/SurfaceTopography metropro series. Compare a 5 × 3 window with SurfaceTopography.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nexus/nexus-saved-multi-signal-nxs",
+  "caseRevision": 2,
+  "title": "NeXus NXdata / saved_multi_signal.nxs",
+  "description": "NeXus NXdata (nexus/saved_multi_signal.nxs). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "nexus",
+    "extensions": ["nxs"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.nexus",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nexus"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "saved_multi_signal.nxs",
+    "requiredPaths": ["saved_multi_signal.nxs"]
+  },
+  "assets": [
+    {
+      "sha256": "537d0289dd08e8301465a1a00a11f7420b9b8b17a2126fdc64ce3aa56e34ac8b",
+      "bytes": 53640,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/saved_multi_signal.nxs",
+      "path": "saved_multi_signal.nxs",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/saved_multi_signal.nxs",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/saved_multi_signal.nxs",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, nexus/saved_multi_signal.nxs",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis3",
+              "length": 40
+            },
+            {
+              "id": "axis2",
+              "length": 40
+            },
+            {
+              "id": "axis1",
+              "length": 1
+            },
+            {
+              "id": "axis0",
+              "length": 15
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["axis3", "axis2"],
+            "fixedIndices": [
+              {
+                "axisId": "axis0",
+                "index": 7
+              },
+              {
+                "axisId": "axis1",
+                "index": 0
+              }
+            ],
+            "x": 14,
+            "y": 15,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "/entry1/rocks",
+          "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 53640,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.nexus",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nexus"
+    ],
+    "selectionReason": "Exercise nexus/saved_multi_signal.nxs in the RosettaSciIO test data nexus series. Compare a 5 × 3 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

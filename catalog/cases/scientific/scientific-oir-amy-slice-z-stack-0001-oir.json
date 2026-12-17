@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/oir/amy-slice-z-stack-0001-oir",
+  "caseRevision": 1,
+  "title": "Olympus OIR / amy slice z stack_0001.oir",
+  "description": "Olympus OIR (amy slice z stack_0001.oir). Compare uint16 samples in a 3 × 4 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "oir",
+    "extensions": ["oir"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.oir",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.oir"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "amy slice z stack_0001.oir",
+    "requiredPaths": ["amy slice z stack_0001.oir"]
+  },
+  "assets": [
+    {
+      "sha256": "2c530b25c188baec977147850cf4c71d70da0a9a45d949e44aeeba7d5aa1c94d",
+      "bytes": 25957525,
+      "resolvedUrl": "https://downloads.openmicroscopy.org/images/Olympus-OIR/etienne/amy%20slice%20z%20stack_0001.oir",
+      "path": "amy slice z stack_0001.oir",
+      "role": "primary",
+      "sourceId": "ome-images-20261217",
+      "sourcePath": "images/Olympus-OIR/etienne/amy slice z stack_0001.oir",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ome-images-20261217",
+    "originalUrl": "https://downloads.openmicroscopy.org/images/Olympus-OIR/etienne/amy%20slice%20z%20stack_0001.oir",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://downloads.openmicroscopy.org/images/",
+    "attribution": "OME Bio-Formats sample images contributors, amy slice z stack_0001.oir",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "libtiff",
+        "version": "reference-c155168",
+        "operation": "Published selection 2 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff scanlines from physical page 31 of the adjacent Bio-Formats .ome.tif export. TiffData identifies time 31 at Z 0, despite the file name."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 150,
+            "y": 235,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 0
+              },
+              {
+                "axisId": "z",
+                "index": 0
+              },
+              {
+                "axisId": "time",
+                "index": 31
+              }
+            ],
+            "width": 3,
+            "height": 4
+          },
+          "values": [15, 53, 52, 45, 37, 54, 34, 40, 40, 36, 40, 33]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 25957525,
+      "maxFrames": 1,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.oir",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.oir"
+    ],
+    "selectionReason": "Replay 1 published selection for amy slice z stack_0001.oir with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

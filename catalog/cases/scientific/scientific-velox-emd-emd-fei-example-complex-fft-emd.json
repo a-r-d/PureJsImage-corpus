@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/velox-emd/emd-fei-example-complex-fft-emd",
+  "caseRevision": 2,
+  "title": "FEI/Thermo Velox EMD / fei_example_complex_fft.emd",
+  "description": "FEI/Thermo Velox EMD (emd/fei_example_complex_fft.emd). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "velox-emd",
+    "extensions": ["emd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "fei_example_complex_fft.emd",
+    "requiredPaths": ["fei_example_complex_fft.emd"]
+  },
+  "assets": [
+    {
+      "sha256": "eec20bd422428dc498334143e2a721aa793e79f399bfe16c21cb8b0313ff0c07",
+      "bytes": 144240,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_example_complex_fft.emd",
+      "path": "fei_example_complex_fft.emd",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_example_complex_fft.emd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_example_complex_fft.emd",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, emd/fei_example_complex_fft.emd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 3
+            },
+            {
+              "id": "y",
+              "length": 4
+            },
+            {
+              "id": "frame",
+              "length": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 0
+              }
+            ],
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          },
+          "dataset": "127c4de271cd4bbe93cf30a3ba2a9989",
+          "values": [
+            1075972736.0, -2.0, 4416991.0, 5043133.0, -3661529.5, -2775066.0, -6432275.0,
+            -3521356.5, 3843952.0, 6317418.0, -1210374.375, 2766943.0, 916342.0, -8037859.0,
+            -3544622.25, -2628890.0, 356399.5625, -1509323.25
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 144240,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ],
+    "selectionReason": "Exercise emd/fei_example_complex_fft.emd in the RosettaSciIO test data velox-emd series. Compare a 3 × 3 window with h5py.",
+    "priority": "medium"
+  },
+  "notes": []
+}

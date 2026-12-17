@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fit2d/fit2d-f2d",
+  "caseRevision": 1,
+  "title": "Fit2D diffraction arrays / fit2d.f2d",
+  "description": "Fit2D diffraction arrays (fit2d.f2d). Compare float32 samples in a 5 × 3 selection from x=25, y=28.",
+  "domain": "scientific",
+  "format": {
+    "family": "fit2d",
+    "extensions": ["f2d"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.fit2d",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "fit2d.f2d",
+    "requiredPaths": ["fit2d.f2d"]
+  },
+  "assets": [
+    {
+      "sha256": "d7cd7b8d667075e6d7750d1616b83d4a20ce626833792dcc51efe20bcb81cc04",
+      "bytes": 14848,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/fit2d.f2d",
+      "path": "fit2d.f2d",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/fit2d.f2d",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/fit2d.f2d",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, fit2d.f2d",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "fabio",
+        "version": "2026.6.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 25
+            },
+            {
+              "id": "y",
+              "length": 28
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 8,
+            "y": 10,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [652, 632, 708, 737, 740, 690, 658, 664, 775, 737, 618, 629, 687, 717, 733]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 14848,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.fit2d",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for fit2d.f2d with fabio.",
+    "priority": "high"
+  },
+  "notes": []
+}

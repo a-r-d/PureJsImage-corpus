@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/vti/channels-vti",
+  "caseRevision": 1,
+  "title": "VTK XML ImageData / channels.vti",
+  "description": "VTK XML ImageData (channels.vti). Compare int64 samples in a 4 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "vti",
+    "extensions": ["vti"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.vti",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.vti"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "channels.vti",
+    "requiredPaths": ["channels.vti"]
+  },
+  "assets": [
+    {
+      "sha256": "21b7873cc9b555286565c59a84c65c1bbf8b3b7e6332027e82d81bf51268f41d",
+      "bytes": 522284,
+      "resolvedUrl": "https://raw.githubusercontent.com/pyvista/pyvista/025023c40f7be4cec4dc47882ee467525d127a66/pyvista/examples/channels.vti",
+      "path": "channels.vti",
+      "role": "primary",
+      "sourceId": "pyvista-pyvista-025023c",
+      "sourcePath": "pyvista/pyvista/025023c40f7be4cec4dc47882ee467525d127a66/pyvista/examples/channels.vti",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "pyvista-pyvista-025023c",
+    "originalUrl": "https://raw.githubusercontent.com/pyvista/pyvista/025023c40f7be4cec4dc47882ee467525d127a66/pyvista/examples/channels.vti",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/pyvista/pyvista/tree/025023c40f7be4cec4dc47882ee467525d127a66",
+    "attribution": "pyvista/pyvista contributors, channels.vti",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "VTK",
+        "version": "9.3.1",
+        "operation": "Published selection 49 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "f00f7942fc42de42772ad42465b9cc7ff95ace5beffeab59b3aed7f2aaa83591",
+        "notes": "VTK 9.3.1 vtkXMLImageDataReader. Reshape the cell scalars to (100, 250, 250) in C order and hash [50, 121:123, 208:212] as big-endian int64. Both rows contain 2,1,1,1."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "cell/facies",
+          "sampleType": "int64",
+          "selection": {
+            "x": 208,
+            "y": 121,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 50
+              }
+            ],
+            "width": 4,
+            "height": 2
+          },
+          "sha256": "f00f7942fc42de42772ad42465b9cc7ff95ace5beffeab59b3aed7f2aaa83591"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 522284,
+      "maxFrames": 1,
+      "maxDecodedPixels": 8,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.vti",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.vti"
+    ],
+    "selectionReason": "Replay 1 published selection for channels.vti with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

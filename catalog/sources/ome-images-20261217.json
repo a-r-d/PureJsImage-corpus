@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ome-images-20261217",
+  "project": "OME Bio-Formats sample images",
+  "homepage": "https://downloads.openmicroscopy.org/images/",
+  "sourceType": "http-index",
+  "trackingRef": "website",
+  "pinnedRevision": "snapshot-2026-12-17",
+  "evidence": {
+    "sourceUrls": ["https://downloads.openmicroscopy.org/images/"],
+    "licenseUrls": ["https://downloads.openmicroscopy.org/images/"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

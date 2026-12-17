@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/asdf/zlib-asdf",
+  "caseRevision": 2,
+  "title": "ASDF / zlib.asdf",
+  "description": "ASDF (zlib.asdf). Exercise the single file layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "asdf",
+    "extensions": ["asdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.asdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.asdf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "zlib.asdf",
+    "requiredPaths": ["zlib.asdf"]
+  },
+  "assets": [
+    {
+      "sha256": "736fe8aaad3f95588b5a16b3dab6a26f43d5325c1054a08b98e7c1e862c90de4",
+      "bytes": 1222,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/zlib.asdf",
+      "path": "zlib.asdf",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/zlib.asdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/zlib.asdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, zlib.asdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "asdf",
+        "version": "6.0.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 19
+            },
+            {
+              "id": "y",
+              "length": 12
+            }
+          ],
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 5,
+            "y": 3,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "arr",
+          "values": [62, 63, 64, 65, 66, 81, 82, 83, 84, 85, 100, 101, 102, 103, 104]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1222,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.asdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.asdf"
+    ],
+    "selectionReason": "Exercise zlib.asdf in the a-r-d/PureJsImage asdf series. Compare a 5 × 3 window with asdf.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/panta-rhei/pantarhei-panta-rhei-sample-legacy-prz",
+  "caseRevision": 2,
+  "title": "Panta Rhei electron microscopy archives / panta_rhei_sample_legacy.prz",
+  "description": "Panta Rhei electron microscopy archives (pantarhei/panta_rhei_sample_legacy.prz). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "panta-rhei",
+    "extensions": ["prz"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.panta-rhei",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "panta_rhei_sample_legacy.prz",
+    "requiredPaths": ["panta_rhei_sample_legacy.prz"]
+  },
+  "assets": [
+    {
+      "sha256": "5c3a4b3fa791cb0d7e6178e49c88d373fcbad5e8f72bbf5baa994d2be9973cb5",
+      "bytes": 3080,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/pantarhei/panta_rhei_sample_legacy.prz",
+      "path": "panta_rhei_sample_legacy.prz",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/pantarhei/panta_rhei_sample_legacy.prz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/pantarhei/panta_rhei_sample_legacy.prz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, pantarhei/panta_rhei_sample_legacy.prz",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 16
+            },
+            {
+              "id": "axis0",
+              "length": 16
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "fixedIndices": [],
+            "x": 4,
+            "y": 5,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            39139, 39573, 38908, 38335, 38036, 38877, 38322, 37975, 38232, 38804, 37997, 38704,
+            39599, 40144, 40239
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3080,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.panta-rhei",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise pantarhei/panta_rhei_sample_legacy.prz in the RosettaSciIO test data panta-rhei series. Compare a 5 × 3 window with numpy.",
+    "priority": "medium"
+  },
+  "notes": []
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/imzml/image-centroid-imzml",
+  "caseRevision": 1,
+  "title": "imzML + IBD / image-centroid.imzML",
+  "description": "imzML + IBD (image-centroid.imzML). Compare float64 samples in a 4 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "imzml",
+    "extensions": ["imzml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "companion-files",
+      "discipline.spectroscopy",
+      "format.imzml",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.imzml"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "image-centroid.imzML",
+    "requiredPaths": ["image-centroid.imzML", "image-centroid.ibd"]
+  },
+  "assets": [
+    {
+      "sha256": "e3992ca9db13e3fd042792cd6ffe5cbc438097c06bf9ea18841e514cac96f269",
+      "bytes": 31272927,
+      "resolvedUrl": "https://raw.githubusercontent.com/mzmine/mzmine3/142ebc3957fc615e9c55b8c9b422fddbceb768ce/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML",
+      "path": "image-centroid.imzML",
+      "role": "primary",
+      "sourceId": "mzmine-mzmine3-142ebc3",
+      "sourcePath": "mzmine/mzmine3/142ebc3957fc615e9c55b8c9b422fddbceb768ce/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML",
+      "storage": "external"
+    },
+    {
+      "sha256": "b6de7222d779ee452c7d052eb95552c79e4bcd49d302123064dc0ac28a604f43",
+      "bytes": 31568128,
+      "resolvedUrl": "https://raw.githubusercontent.com/mzmine/mzmine3/142ebc3957fc615e9c55b8c9b422fddbceb768ce/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.ibd",
+      "path": "image-centroid.ibd",
+      "role": "payload",
+      "sourceId": "mzmine-mzmine3-142ebc3",
+      "sourcePath": "mzmine/mzmine3/142ebc3957fc615e9c55b8c9b422fddbceb768ce/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.ibd",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "mzmine-mzmine3-142ebc3",
+    "originalUrl": "https://raw.githubusercontent.com/mzmine/mzmine3/142ebc3957fc615e9c55b8c9b422fddbceb768ce/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/mzmine/mzmine3/tree/142ebc3957fc615e9c55b8c9b422fddbceb768ce",
+    "attribution": "mzmine/mzmine3 contributors, image-centroid.imzML",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Python",
+        "version": "3.12",
+        "operation": "Published selection 65 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Python 3.12 ElementTree and struct.unpack_from. Pair float64 masses with float32 intensities per processed spectrum and sum the inclusive 500 to 505 m/z range around its maximum."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "ion-sum-500-505",
+          "sampleType": "float64",
+          "selection": {
+            "x": 42,
+            "y": 14,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 4,
+            "height": 2
+          },
+          "values": [0, 398.8847122192383, 19.59604263305664, 0, 13.519917488098145, 0, 0, 0]
+        }
+      ],
+      "processing": {
+        "massWindow": {
+          "from": 500,
+          "to": 505,
+          "reduction": "sum"
+        }
+      }
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 62841055,
+      "maxFrames": 1,
+      "maxDecodedPixels": 8,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "companion-files",
+      "discipline.spectroscopy",
+      "format.imzml",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.imzml"
+    ],
+    "selectionReason": "Replay 1 published selection for image-centroid.imzML with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

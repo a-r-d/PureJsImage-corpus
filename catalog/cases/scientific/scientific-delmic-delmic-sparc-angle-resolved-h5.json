@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/delmic/delmic-sparc-angle-resolved-h5",
+  "caseRevision": 2,
+  "title": "Delmic SPARC cathodoluminescence acquisitions / sparc-angle-resolved.h5",
+  "description": "Delmic SPARC cathodoluminescence acquisitions (delmic/sparc-angle-resolved.h5). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "delmic",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sparc-angle-resolved.h5",
+    "requiredPaths": ["sparc-angle-resolved.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "d271c32dc8a2689161c50d1c447a43ba696cdf330b6e49b23c4a40fc87f3f38c",
+      "bytes": 904335,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-angle-resolved.h5",
+      "path": "sparc-angle-resolved.h5",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-angle-resolved.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/delmic/sparc-angle-resolved.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, delmic/sparc-angle-resolved.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "angle-a",
+              "length": 256
+            },
+            {
+              "id": "angle-b",
+              "length": 256
+            },
+            {
+              "id": "x",
+              "length": 2
+            },
+            {
+              "id": "y",
+              "length": 3
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["angle-a", "angle-b"],
+            "fixedIndices": [
+              {
+                "axisId": "y",
+                "index": 1
+              },
+              {
+                "axisId": "x",
+                "index": 1
+              }
+            ],
+            "x": 100,
+            "y": 108,
+            "width": 5,
+            "height": 3
+          },
+          "values": [737, 804, 763, 810, 767, 828, 828, 797, 800, 731, 727, 855, 789, 761, 718]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 904335,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.delmic",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Exercise delmic/sparc-angle-resolved.h5 in the RosettaSciIO test data delmic series. Compare a 5 × 3 window with rosettasciio.",
+    "priority": "medium"
+  },
+  "notes": []
+}

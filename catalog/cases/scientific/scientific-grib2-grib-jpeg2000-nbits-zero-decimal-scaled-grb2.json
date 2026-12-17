@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/grib2/grib-jpeg2000-nbits-zero-decimal-scaled-grb2",
+  "caseRevision": 2,
+  "title": "GRIB2 / jpeg2000_nbits_zero_decimal_scaled.grb2",
+  "description": "GRIB2 (grib/jpeg2000_nbits_zero_decimal_scaled.grb2). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "scientific",
+  "format": {
+    "family": "grib2",
+    "extensions": ["grb2"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.grib2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "jpeg2000_nbits_zero_decimal_scaled.grb2",
+    "requiredPaths": ["jpeg2000_nbits_zero_decimal_scaled.grb2"]
+  },
+  "assets": [
+    {
+      "sha256": "54f1951efb8b544b5735e1b92817896151ffdb0517ebf5ec358f1259686bdadc",
+      "bytes": 186,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/jpeg2000_nbits_zero_decimal_scaled.grb2",
+      "path": "jpeg2000_nbits_zero_decimal_scaled.grb2",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/jpeg2000_nbits_zero_decimal_scaled.grb2",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/jpeg2000_nbits_zero_decimal_scaled.grb2",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, grib/jpeg2000_nbits_zero_decimal_scaled.grb2",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "additional.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "longitude",
+              "length": 1
+            },
+            {
+              "id": "latitude",
+              "length": 1
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "values": [25.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 186,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.grib2"
+    ],
+    "selectionReason": "Exercise grib/jpeg2000_nbits_zero_decimal_scaled.grb2 in the OSGeo/gdal grib2 series. Compare a 1 × 1 window with eccodes.",
+    "priority": "medium"
+  },
+  "notes": []
+}

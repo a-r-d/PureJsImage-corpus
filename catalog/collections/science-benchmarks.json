@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "science-benchmarks",
+  "title": "Independent large-file regions",
+  "description": "Independent large-file regions",
+  "intendedUse": "Independent large-file regions",
+  "networkPolicy": "required",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [
+    "scientific/czi/plate1-blue-a-02-scene-1-p2-e1-01-czi",
+    "scientific/dv/u2os-aurb-aura-001-r3d-dv",
+    "scientific/eiger/200hz-0-1dpf-1-master-h5",
+    "scientific/fits/tutorials-fits-cubes-reduced-tan-c14-fits",
+    "scientific/imzml/image-centroid-imzml",
+    "scientific/lif/project007-lif",
+    "scientific/mrc/mrc-4dstemscan-mrc",
+    "scientific/ndpi/hamamatsu-1",
+    "scientific/oir/intervals-1202-interval-30sec-sequence-frame-z-stack-oir",
+    "scientific/philips-tiff/philips-1-tiff",
+    "scientific/philips-tiff/philips-4-tiff",
+    "scientific/ptu/flim-testdata-lif-ptu",
+    "scientific/scn/leica-1-scn",
+    "scientific/sentinel1/grdm-safe-manifest-safe",
+    "scientific/ventana/ventana-1-bif"
+  ],
+  "selectors": [],
+  "exclusions": []
+}

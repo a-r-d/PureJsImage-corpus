@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/par-rec/phantom-varscale-par",
+  "caseRevision": 1,
+  "title": "Philips PAR + REC / phantom_varscale.PAR",
+  "description": "Philips PAR + REC (phantom_varscale.PAR). Compare float64 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "par-rec",
+    "extensions": ["par"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.par-rec",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.par-rec"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "phantom_varscale.PAR",
+    "requiredPaths": ["phantom_varscale.PAR", "phantom_varscale.REC"]
+  },
+  "assets": [
+    {
+      "sha256": "feedb5ed454ceb83b79454004e7059fec43c3be1f16b85a8e7cb8f4cc89a2384",
+      "bytes": 13368,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_varscale.PAR",
+      "path": "phantom_varscale.PAR",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_varscale.PAR",
+      "storage": "external"
+    },
+    {
+      "sha256": "6a27cb6d719ed93f5ce2df947c6f8dbfaba5d458cfc7fc985099dbe5424b2aac",
+      "bytes": 221184,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_varscale.REC",
+      "path": "phantom_varscale.REC",
+      "role": "payload",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_varscale.REC",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_varscale.PAR",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, phantom_varscale.PAR",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NiBabel",
+        "version": "5.3.2",
+        "operation": "Published selection 32 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NiBabel 5.3.2 parrec.load(\"phantom_varscale.PAR\", scaling=\"fp\").get_fdata()[23:26,17:19,4,2].T on an oblique EPI acquisition with different intercepts and slopes per slice."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "volume",
+          "sampleType": "float64",
+          "selection": {
+            "x": 23,
+            "y": 17,
+            "displayAxes": ["voxel-x", "voxel-y"],
+            "fixedIndices": [
+              {
+                "axisId": "voxel-z",
+                "index": 4
+              },
+              {
+                "axisId": "dynamic",
+                "index": 2
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            67.89551515351707, 814.8795670440093, 67.89551515351707, -181.09916880998034,
+            -181.09916880998034, 316.8901991170145
+          ],
+          "tolerance": 1e-9
+        }
+      ],
+      "processing": {
+        "values": "fp"
+      }
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 234552,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.par-rec",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.par-rec"
+    ],
+    "selectionReason": "Replay 1 published selection for phantom_varscale.PAR with measured input identities.",
+    "priority": "high"
+  },
+  "relationships": [
+    {
+      "caseId": "scientific/par-rec/phantom-epi-asc-clear-2-1-par",
+      "type": "equivalent-encoding"
+    }
+  ],
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

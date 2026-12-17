@@ -82,6 +82,14 @@ export function evaluateResult(
       );
     }
   }
+  if (corpusCase.expected.comparison.method === 'regions') {
+    if (
+      !worker.regionFailures ||
+      worker.metadata.regions !== corpusCase.expected.comparison.regions.length
+    )
+      failures.push('Missing region results');
+    else failures.push(...worker.regionFailures);
+  }
   if (corpusCase.expected.comparison.method === 'exact') {
     if (worker.canonical !== corpusCase.expected.comparison.canonical) {
       failures.push(
@@ -212,4 +220,44 @@ export function renderPureJsImageReport(report: PureJsImageCorpusReport): string
     '',
   );
   return lines.join('\n');
+}
+
+// Share case-level measurements without copying document metadata, file paths,
+// reader error strings, or other potentially sensitive source content.
+export function compatibilitySnapshot(report: PureJsImageCorpusReport, cases: CorpusCase[]) {
+  const byId = new Map(cases.map((c) => [c.id, c]));
+  const { results, ...header } = report;
+  const methods = [...new Set(cases.map((c) => c.expected.comparison.method))].sort();
+  const byComparison = Object.fromEntries(
+    methods.map((method) => {
+      const subset = results.filter(
+        (r) => byId.get(r.caseId)?.expected.comparison.method === method,
+      );
+      const { durationMs: _, ...counts } = summarizeResults(subset, 0);
+      return [method, counts];
+    }),
+  );
+  return {
+    ...header,
+    runtime: { node: process.version, platform: process.platform, arch: process.arch },
+    byComparison,
+    results: results.map((r) => {
+      const c = byId.get(r.caseId);
+      if (!c) throw new Error('Missing case for compatibility result');
+      const worker = r.worker;
+      return {
+        caseId: c.id,
+        caseRevision: c.caseRevision,
+        format: r.format,
+        comparison: c.expected.comparison.method,
+        verdict: r.verdict,
+        operation: worker?.operation,
+        implementation: worker?.kind === 'success' ? worker.implementation : undefined,
+        code: worker?.kind === 'error' ? worker.error.code : r.error?.code,
+        discrepancies: r.expectationFailures?.length,
+        durationMs: r.durationMs,
+        peakRssKiB: worker?.peakRssKiB,
+      };
+    }),
+  };
 }

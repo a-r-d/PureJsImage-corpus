@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "published-regions",
+  "title": "Published independent reference selections",
+  "description": "Published independent reference selections",
+  "intendedUse": "Published independent reference selections",
+  "networkPolicy": "required",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "feature": "oracle.published"
+    }
+  ],
+  "exclusions": []
+}

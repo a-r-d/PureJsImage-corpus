@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hdf5/hdf5-fake-nisar-l2-epsg-code-h5",
+  "caseRevision": 1,
+  "title": "HDF5 / fake_NISAR_L2_epsg_code.h5",
+  "description": "HDF5 (hdf5/fake_NISAR_L2_epsg_code.h5). Compare uint8 samples in a 4 × 3 selection from axis1=4, axis0=5.",
+  "domain": "scientific",
+  "format": {
+    "family": "hdf5",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "fake_NISAR_L2_epsg_code.h5",
+    "requiredPaths": ["fake_NISAR_L2_epsg_code.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "a1f475b3165868334cb433afb5b6f05cf7b2edb12521a7b6e31e3d71d6cdeeee",
+      "bytes": 8284,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/fake_NISAR_L2_epsg_code.h5",
+      "path": "fake_NISAR_L2_epsg_code.h5",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/fake_NISAR_L2_epsg_code.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/fake_NISAR_L2_epsg_code.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, hdf5/fake_NISAR_L2_epsg_code.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 4
+            },
+            {
+              "id": "axis0",
+              "length": 5
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "dataset": "/some_group/test"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8284,
+      "maxFrames": 1,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.hdf5"
+    ],
+    "selectionReason": "Check native values and dimensions for hdf5/fake_NISAR_L2_epsg_code.h5 with h5py.",
+    "priority": "high"
+  },
+  "notes": []
+}

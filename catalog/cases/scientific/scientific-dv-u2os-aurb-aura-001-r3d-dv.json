@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dv/u2os-aurb-aura-001-r3d-dv",
+  "caseRevision": 1,
+  "title": "DeltaVision DV / U2OS_AurB_AurA_001_R3D.dv",
+  "description": "DeltaVision DV (U2OS_AurB_AurA_001_R3D.dv). Compare uint16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "dv",
+    "extensions": ["dv"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.dv",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.dv"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "U2OS_AurB_AurA_001_R3D.dv",
+    "requiredPaths": ["U2OS_AurB_AurA_001_R3D.dv"]
+  },
+  "assets": [
+    {
+      "sha256": "085c346d31c1cee6579111f0a4a538d0ea78185fcd9c00b7b63cf87e7c9cad5e",
+      "bytes": 41957376,
+      "resolvedUrl": "https://downloads.openmicroscopy.org/images/DV/U2OS/U2OS_AurB_AurA_001_R3D.dv",
+      "path": "U2OS_AurB_AurA_001_R3D.dv",
+      "role": "primary",
+      "sourceId": "ome-images-20261217",
+      "sourcePath": "images/DV/U2OS/U2OS_AurB_AurA_001_R3D.dv",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ome-images-20261217",
+    "originalUrl": "https://downloads.openmicroscopy.org/images/DV/U2OS/U2OS_AurB_AurA_001_R3D.dv",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://downloads.openmicroscopy.org/images/",
+    "attribution": "OME Bio-Formats sample images contributors, U2OS_AurB_AurA_001_R3D.dv",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 75 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy little-endian uint16 from byte 14336 in T,W,Z,Y,X order. The Resolve3D .dv.log confirms image 34 is the second wavelength at Z index 13."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 253,
+            "y": 258,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 13
+              },
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [126, 125, 117, 119, 131, 124]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 41957376,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.dv",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.dv"
+    ],
+    "selectionReason": "Replay 1 published selection for U2OS_AurB_AurA_001_R3D.dv with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

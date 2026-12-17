@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "neuromorphicsystems-faery-084894b",
+  "project": "neuromorphicsystems/faery",
+  "homepage": "https://github.com/neuromorphicsystems/faery",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "084894bf85a6390a1ca6394e34c9ba9ef6c8317d",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/neuromorphicsystems/faery/tree/084894bf85a6390a1ca6394e34c9ba9ef6c8317d"
+    ],
+    "licenseUrls": [
+      "https://github.com/neuromorphicsystems/faery/tree/084894bf85a6390a1ca6394e34c9ba9ef6c8317d"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}
