@@ -1,0 +1,50 @@
+test/regions.test.ts
+  s_6f7488375f7bf5::t_089c873f40c573 199-200,230,234-235
+  s_6f7488375f7bf5::t_330761cb1ff604 201-229,231,233
+  s_6f7488375f7bf5::t_ab5e0ea7d9f0bd 232
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-test-stackbuilder-imagestack-dm3.json
+  s_6f7488375f7bf5::t_330761cb1ff604 4,98,144-146
+docs/SCIENTIFIC.md
+  s_6f7488375f7bf5::t_7dd3bc8d0c60c8 37,103,112-113,115,120-125,131-132,134-136,191-195
+expectations/purejsimage/c155168-stage-coordinates.json
+  s_6f7488375f7bf5::t_7dd3bc8d0c60c8 1-7577
+generated/coverage.json
+  s_6f7488375f7bf5::t_330761cb1ff604 28
+src/purejsimage/regions.ts
+  s_6f7488375f7bf5::t_330761cb1ff604 172-174
+  s_6f7488375f7bf5::t_089c873f40c573 171,175
+oracles/regions.py
+  s_6f7488375f7bf5::t_089c873f40c573 35-93,121-129,302-311
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-streamline-wdf.json
+  s_6f7488375f7bf5::t_330761cb1ff604 4,82-86,90-94,116-119,146-148
+schemas/case.schema.json
+  s_6f7488375f7bf5::t_089c873f40c573 794,802-807
+expectations/purejsimage/README.md
+  s_6f7488375f7bf5::t_7dd3bc8d0c60c8 14-18
+src/catalog/types.ts
+  s_6f7488375f7bf5::t_330761cb1ff604 82-89
+generated/cases.jsonl
+  s_6f7488375f7bf5::t_330761cb1ff604 279,663
+docs/ORACLES.md
+  s_6f7488375f7bf5::t_fcaf3f718d1f9e 130-139
+generated/catalog.json
+  s_6f7488375f7bf5::t_6d35d66801006c 45089,45194,45252-45254,106640,106729-106733,106737-106741,106766-106780,106807-106809
+oracles/test_regions.py
+  s_6f7488375f7bf5::t_392f1a76fd478f 7,11,48-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1b0974ca1ef3dbff4c47ced6fb2e8c1fba71026d",
+  "prompts": {},
+  "sessions": {
+    "s_6f7488375f7bf5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283cf-32f2-7363-8b55-bf15e288432e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
