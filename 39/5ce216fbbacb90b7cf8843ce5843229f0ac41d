@@ -1,0 +1,100 @@
+oracles/regions.py
+  s_6f7488375f7bf5::t_f1b888fe46d8a0 221-225,352,355,358
+  s_6f7488375f7bf5::t_9158fe280916ab 214-216
+generated/cases.jsonl
+  s_6f7488375f7bf5::t_cd48017c1aac8e 20,32
+  s_6f7488375f7bf5::t_3b43d5b7d95672 75,568
+generated/coverage.json
+  s_6f7488375f7bf5::t_3b43d5b7d95672 11-12,28
+README.template.md
+  s_6f7488375f7bf5::t_8f14fa98599d0b 153-158
+docs/ORACLES.md
+  s_6f7488375f7bf5::t_8f14fa98599d0b 41-44,85-105
+  s_6f7488375f7bf5::t_fdaae4ecf915c9 106
+catalog/cases/geo/geo-netcdf-classic-netcdf-extra-dim-unlimited-nc.json
+  s_6f7488375f7bf5::t_a5ca88d496b0f3 4,15,81-83,85,88-90,92,135,143-145
+  s_6f7488375f7bf5::t_3b43d5b7d95672 84,91,101
+expectations/purejsimage/c155168-geo-compatibility.json
+  s_6f7488375f7bf5::t_d5c8e813fe7f37 1-7575
+expectations/purejsimage/56e42a9-geo-compatibility.json
+  s_6f7488375f7bf5::t_d5c8e813fe7f37 1-7564
+oracles/containers.py
+  s_6f7488375f7bf5::t_f1b888fe46d8a0 71,111-113
+  s_6f7488375f7bf5::t_9158fe280916ab 97,103,105-107,114-121,129-145
+expectations/purejsimage/README.md
+  s_6f7488375f7bf5::t_1547949cb1e32a 14-19,22
+assets/vendored/sha256/50/507be3f184c3fe4337492ec5ab91bd570dabdf40d36cafbbb46b64d67d3ba039
+  s_6f7488375f7bf5::t_9158fe280916ab 1-47
+schemas/case.schema.json
+  s_6f7488375f7bf5::t_c4c59a7def471b 794
+  s_6f7488375f7bf5::t_3b43d5b7d95672 795-800,810
+assets/vendored/sha256/a2/a24c83b1437c867d28aa9c6737ab1e3ce505b4603e8348e82bb975a7926985c2
+  s_6f7488375f7bf5::t_9158fe280916ab 1-38
+README.md
+  s_6f7488375f7bf5::t_3b43d5b7d95672 307,365
+  s_6f7488375f7bf5::t_8f14fa98599d0b 153-158
+test/geo-worker.test.ts
+  s_6f7488375f7bf5::t_c5fd30603bdc37 1-2,4-5,16-126
+  s_6f7488375f7bf5::t_e82202b6f4e6ea 3,6-15
+src/validation/semantic.ts
+  s_6f7488375f7bf5::t_c5fd30603bdc37 170-172
+  s_6f7488375f7bf5::t_3b43d5b7d95672 225-233,264-268
+  s_6f7488375f7bf5::t_c4c59a7def471b 234,263,269-270
+src/purejsimage/worker.ts
+  s_6f7488375f7bf5::t_e82202b6f4e6ea 606-614,746
+  s_6f7488375f7bf5::t_3b43d5b7d95672 616-619,623,749,752,797-802,843
+  s_6f7488375f7bf5::t_c4c59a7def471b 620-622,624-627,745,779-781,791-792,795,805,807,815
+  s_6f7488375f7bf5::t_c5fd30603bdc37 615,768,782-790,867-880,882-888,890
+catalog/cases/scientific/scientific-ome-zarr-int16-2x3.json
+  s_6f7488375f7bf5::t_3b43d5b7d95672 31
+  s_6f7488375f7bf5::t_9158fe280916ab 4-6,40-41,45-55,141,163,166-168
+  s_6f7488375f7bf5::t_a5ca88d496b0f3 110-114,118-122
+recipes/generated/scientific-ome-zarr-int16-2x3.json
+  s_6f7488375f7bf5::t_9158fe280916ab 6
+catalog/cases/geo/geo-esri-ascii-grid-aaigrid-nodata-int-asc.json
+  s_6f7488375f7bf5::t_c5fd30603bdc37 6
+  s_6f7488375f7bf5::t_3b43d5b7d95672 99-100
+  s_6f7488375f7bf5::t_a5ca88d496b0f3 4,97-98,101,145-147
+catalog/taxonomy/features.json
+  s_6f7488375f7bf5::t_c4c59a7def471b 223
+src/catalog/types.ts
+  s_6f7488375f7bf5::t_c4c59a7def471b 85-86
+src/generators/fixtures.ts
+  s_6f7488375f7bf5::t_9158fe280916ab 356,363,369,371,374
+  s_6f7488375f7bf5::t_3b43d5b7d95672 353,364-368,370,372-373,375-378,380-382
+src/purejsimage/regions.ts
+  s_6f7488375f7bf5::t_c4c59a7def471b 176-177,183-184
+  s_6f7488375f7bf5::t_3b43d5b7d95672 178-182
+src/generators/bootstrap.ts
+  s_6f7488375f7bf5::t_9158fe280916ab 912
+generated/checksums.sha256
+  s_6f7488375f7bf5::t_3b43d5b7d95672 34,65
+oracles/additional.py
+  s_6f7488375f7bf5::t_f1b888fe46d8a0 12,22,93-94
+catalog/cases/geo/geo-geotiff-byte-gcp-tif.json
+  s_6f7488375f7bf5::t_c5fd30603bdc37 6
+  s_6f7488375f7bf5::t_a5ca88d496b0f3 4,15,115,123-125
+docs/SCIENTIFIC.md
+  s_6f7488375f7bf5::t_455315038e9ec7 35-38,41,136-137,179,230-237
+  s_6f7488375f7bf5::t_1547949cb1e32a 107-135
+  s_6f7488375f7bf5::t_d88fa369a8da77 181-184,194
+  s_6f7488375f7bf5::t_1a10154c983f56 180
+generated/catalog.json
+  s_6f7488375f7bf5::t_c6d112c5a4dad8 5524,5526,5631,5699-5701,7673,7675,7688,7814,7822-7824,14716,14731,14805-14813,14816-14824,14834-14835,14876,14884-14886,91845-91847,91879-91880,91891-91892,91896-91906,91967-91971,91975-91979,92008,92030,92034,111515
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "395ce216fbbacb90b7cf8843ce5843229f0ac41d",
+  "prompts": {},
+  "sessions": {
+    "s_6f7488375f7bf5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283cf-32f2-7363-8b55-bf15e288432e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
