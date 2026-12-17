@@ -1,0 +1,21 @@
+src/purejsimage/worker.ts
+  s_ed89003ae1de69::t_f0c7671432b24b 5-6,364,384-396
+test/regions.test.ts
+  s_ed89003ae1de69::t_76919f3b0dedb2 2,4,8-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99a2387a031266f69f7416bb57d15d326d830fca",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
