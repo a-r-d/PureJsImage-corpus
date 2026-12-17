@@ -1,9 +1,9 @@
-import { record, callable, numberValue, stringValue, arrayValue } from './guards.js';
-import { runRegions } from './regions.js';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { CorpusCase, Domain } from '../catalog/types.js';
+import { arrayValue, callable, numberValue, record, stringValue } from './guards.js';
+import { runRegions } from './regions.js';
 import type {
   PureJsImageAdapter,
   PureJsImageWorkerRequest,
@@ -361,7 +361,7 @@ function cartesianIndices(
   return selections;
 }
 
-function planeRequests(
+export function planeRequests(
   descriptorValue: unknown,
   maxFrames: number,
   maxDecodedPixels: number,
@@ -381,12 +381,19 @@ function planeRequests(
   if (planeReads.kind === 'none') return undefined;
   let displayAxes: readonly [string, string] | undefined;
   if (planeReads.kind === 'ordered-axis-pairs') {
-    const first = arrayValue(planeReads.pairs, 'scientific axis pairs')[0];
-    if (Array.isArray(first) && first.length === 2) {
-      displayAxes = [
-        stringValue(first[0], 'horizontal scientific axis'),
-        stringValue(first[1], 'vertical scientific axis'),
-      ];
+    // Preserve the reader's preferred plane when it fits. For spectrum
+    // images, a supported energy by X section can cover the same samples
+    // with many fewer frames than one XY plane per energy bin.
+    for (const pair of arrayValue(planeReads.pairs, 'scientific axis pairs')) {
+      if (!Array.isArray(pair) || pair.length !== 2)
+        throw new Error('Invalid scientific axis pair');
+      const x = stringValue(pair[0], 'horizontal scientific axis');
+      const y = stringValue(pair[1], 'vertical scientific axis');
+      if (x === y || !axes.some((a) => a.id === x) || !axes.some((a) => a.id === y))
+        throw new Error('Invalid scientific axis pair');
+      displayAxes = [x, y];
+      const frames = axes.reduce((n, a) => (a.id === x || a.id === y ? n : n * a.length), 1);
+      if (frames <= maxFrames) break;
     }
   }
   if (displayAxes === undefined) {
