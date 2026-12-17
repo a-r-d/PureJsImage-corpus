@@ -1,0 +1,748 @@
+catalog/cases/geo/geo-bag-bag-test-vr-bag.json
+  s_6f7488375f7bf5::t_5450c8845d7520 119
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,120
+oracles/selection.py
+  s_6f7488375f7bf5::t_fc21892c602258 1-35,51-83
+  s_6f7488375f7bf5::t_b1ddf4663a354c 36-50
+catalog/cases/geo/geo-bag-bag-southern-hemi-false-northing-bag.json
+  s_6f7488375f7bf5::t_5450c8845d7520 122
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,123
+src/purejsimage/cli.ts
+  s_6f7488375f7bf5::t_302eb747b4f3b6 3,18,45,52,84-87,89
+  s_6f7488375f7bf5::t_c7fc9ed2c896f4 48-51
+oracles/test_regions.py
+  s_6f7488375f7bf5::t_a87a20d72a42c5 1-62
+expectations/purejsimage/0.17-smoke.json
+  s_6f7488375f7bf5::t_302eb747b4f3b6 1-283
+catalog/cases/geo/geo-dted-dted-n43-wgs72-dt0.json
+  s_6f7488375f7bf5::t_5450c8845d7520 118
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,119-120
+src/validation/semantic.ts
+  s_6f7488375f7bf5::t_43c5956d690a59 212-213,229
+catalog/cases/geo/geo-netcdf-4-netcdf-era5-t2m-nc.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 15-19,61-69,74,76-117,129-132
+  s_6f7488375f7bf5::t_694e8debd805b7 4,12-14,133-137,140
+catalog/cases/geo/geo-srtm-hgt-n00e000-1201.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 108-126
+  s_6f7488375f7bf5::t_8b1995ab5adedb 4,18,24-25,70-78,83,85-107,127-129,147,153-154,157
+README.template.md
+  s_6f7488375f7bf5::t_5450c8845d7520 96
+  s_6f7488375f7bf5::t_df64a29b6bcf46 37-41,137-139,152-156
+catalog/cases/geo/geo-dted-dted-n43-sparse-cols-dt0.json
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,122-123
+  s_6f7488375f7bf5::t_5450c8845d7520 121
+generated/coverage.json
+  s_6f7488375f7bf5::t_9aa879ec7b2931 24-27,32,51-52,56,60-63,66-69,72,74-80,87,90-93,95,99,101,104-106,108-109,111,113,116-117,119-122,128-129,134-135,139,141-145,148-150,152,155-162,165,167-169,171,177-180,182-183,189-190,193,196,199,205-206,209-212,214,216-217,219-221,223-224,428-430
+  s_6f7488375f7bf5::t_5450c8845d7520 28
+  s_6f7488375f7bf5::t_b93a89dd1dad51 29-30
+src/purejsimage/worker.ts
+  s_6f7488375f7bf5::t_faddb3fe861ab2 599-600,732-735,737-765,771-774,776,782-783,789,793,795,810-811
+  s_6f7488375f7bf5::t_43c5956d690a59 440,442,790-791,794,801
+  s_6f7488375f7bf5::t_1f60f37b3c987f 441,736,777,792
+docs/SCIENTIFIC.md
+  s_6f7488375f7bf5::t_5450c8845d7520 4,19-21,35-56,103,112-115,117-136,154,158,163-164,188-189,193-195,200,202-205
+catalog/cases/geo/geo-netcdf-4-netcdf-byte-chunked-multiple-nc.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 15-19,61-69,74,76-103,115-118
+  s_6f7488375f7bf5::t_3ffe864e27266b 4,12-14,119-123,126
+catalog/cases/geo/geo-netcdf-classic-netcdf-cf-geog-nc.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 15-19,61-69,74,76-105,117-120
+  s_6f7488375f7bf5::t_572333d12031d5 4,12-14,121-125,128
+catalog/cases/geo/geo-netcdf-cf-latlon-int16.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 18,25-26,71-79,84,86-113,131
+  s_6f7488375f7bf5::t_51e7c691c88529 4,138-139,142
+catalog/cases/geo/geo-netcdf-4-netcdf-byte-chunked-not-multiple-nc.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 15-19,61-69,74,76-103,115-118
+  s_6f7488375f7bf5::t_8450c6d11fd890 4,12-14,119-123,126
+.github/workflows/ci.yml
+  s_6f7488375f7bf5::t_302eb747b4f3b6 58
+src/purejsimage/regions.ts
+  s_6f7488375f7bf5::t_43c5956d690a59 59-61,85-88,92-96,102,315-324,326-327,330
+  s_6f7488375f7bf5::t_faddb3fe861ab2 213
+  s_6f7488375f7bf5::t_d024a24b7e78b0 200,216-218
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 211
+  s_6f7488375f7bf5::t_d98901a27602cd 199,201-202,214-215,233
+  s_6f7488375f7bf5::t_3515d918617f94 325
+catalog/cases/geo/geo-netcdf-classic-netcdf-cf-lcc1sp-nc.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 15-19,61-69,74,76-116,128-131
+  s_6f7488375f7bf5::t_6cca8b084fb60d 4,12-14,132-136,139
+src/purejsimage/smoke.ts
+  s_6f7488375f7bf5::t_302eb747b4f3b6 1-16
+test/purejsimage-report.test.ts
+  s_6f7488375f7bf5::t_c7fc9ed2c896f4 1,119
+catalog/cases/geo/geo-bag-bag-true-n-nominal-bag.json
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,122
+  s_6f7488375f7bf5::t_5450c8845d7520 121
+catalog/cases/geo/geo-netcdf-classic-netcdf-cf-lcc2sp-nc.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 15-19,61-69,74,76-116,128-131
+  s_6f7488375f7bf5::t_1ae2cbe2509a3a 4,12-14,132-136,139
+schemas/case.schema.json
+  s_6f7488375f7bf5::t_d98901a27602cd 806,970
+  s_6f7488375f7bf5::t_43c5956d690a59 845
+README.md
+  s_6f7488375f7bf5::t_5450c8845d7520 37-41,96,137-139,152-156
+catalog/cases/scientific/scientific-jpk-jpk-1-jpk.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 99-105
+  s_6f7488375f7bf5::t_7ec7e667aa7e88 4,16-17,61-70,75,77-98,106-109,125-126,129,132
+catalog/collections/purejsimage-0-17-smoke.json
+  s_6f7488375f7bf5::t_302eb747b4f3b6 5
+catalog/cases/geo/geo-netcdf-classic-netcdf-float-valid-range-nc.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 15-19,61-69,74,76-106,118-121
+  s_6f7488375f7bf5::t_0ef12ee70c1834 4,12-14,122-126,129
+catalog/cases/scientific/scientific-gsf-float32-3x2.json
+  s_6f7488375f7bf5::t_5450c8845d7520 14,23-24,69-77,82,84-112,126
+  s_6f7488375f7bf5::t_6f718076da1029 4,135-136,139
+oracles/regions.py
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 165-168
+  s_6f7488375f7bf5::t_f64eaad6477f54 270-280,282,295
+catalog/collections/science-benchmarks.json
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 10
+generated/coverage.md
+  s_6f7488375f7bf5::t_9aa879ec7b2931 27-28,35,42-45,48-51,54,56-62,69,72-75,77,81,83,86-88,90-91,93,95,98-99,101-104,110-111,116-117,121,123-127,130-132,134,137-144,147,149-151,153,159-162,164-165,171-172,175,178,181,187-188,191-194,196,198-199,201-203,206,425-427
+oracles/additional.py
+  s_6f7488375f7bf5::t_5dcf9f7ca87585 1-8,10-15,17-74,80-93,95,98-100
+  s_6f7488375f7bf5::t_d98901a27602cd 16
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 9,75-79
+  s_6f7488375f7bf5::t_8ba4708e022165 94,96-97
+docs/ORACLES.md
+  s_6f7488375f7bf5::t_5450c8845d7520 109
+  s_6f7488375f7bf5::t_df64a29b6bcf46 59-63,69-74,112,137-184
+catalog/cases/geo/geo-esri-ascii-grid-tiny.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 107-109
+  s_6f7488375f7bf5::t_58973d2f2f0526 4,23-24,69-77,82,84-106,110-111,134-135,138
+catalog/cases/scientific/scientific-minc2-minc2-4d-d-mnc.json
+  s_6f7488375f7bf5::t_5450c8845d7520 82-118
+  s_6f7488375f7bf5::t_9553d2c29a7a9e 4,16-17,63-71,76,78-81,119-120,136-137,140,143
+catalog/cases/geo/geo-geotiff-byte-point-tif.json
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,100
+  s_6f7488375f7bf5::t_5450c8845d7520 99
+expectations/purejsimage/c155168-numerical.json
+  s_6f7488375f7bf5::t_5450c8845d7520 1-7579
+catalog/cases/geo/geo-geozarr-int16-2x3.json
+  s_6f7488375f7bf5::t_d024a24b7e78b0 118-120
+  s_6f7488375f7bf5::t_a6e1c41768f0d4 4,25-26,81-89,94,96-117,121-122,147-148,151
+catalog/cases/geo/geo-usgsdem-usgsdem-record-1025-ending-with-linefeed-dem.json
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,120
+  s_6f7488375f7bf5::t_5450c8845d7520 119
+oracles/signals.py
+  s_6f7488375f7bf5::t_d024a24b7e78b0 68,77
+  s_6f7488375f7bf5::t_d98901a27602cd 65,70-76,78-84
+  s_6f7488375f7bf5::t_fc21892c602258 1-5,7-31,34-37,41-57,59-64,66-67,69,91-96,98-99,115-120
+  s_6f7488375f7bf5::t_8fa7f699272fde 6
+  s_6f7488375f7bf5::t_4d91c5db7e6fe1 32-33,38-40,58,85-90,97,100-114
+expectations/purejsimage/README.md
+  s_6f7488375f7bf5::t_5450c8845d7520 12-44
+generated/cases.jsonl
+  s_6f7488375f7bf5::t_5450c8845d7520 1-4,9-10,34,65,105-106,391,468,503
+  s_6f7488375f7bf5::t_9aa879ec7b2931 13-15,39-40,47,68-69,71,75,77-78,80-81,83,107,188-196,199,201-202,204-211,213,215-233,237,239-250,252-253,255-256,261,263,273,275,280-281,286,288-290,301,303-305,327,329-344,360,370-371,375,377-384,386-388,393,396-400,402,412-425,430-438,442-445,454,456-458,461-462,465-467,471,473,477,484-487,490-502,505-507,510-515,521-522,533,554,566-573,575-577,584-585,587-588,592-593,597-605,613-633,640,646,649-651,654-659,662,664-675,679-682
+  s_6f7488375f7bf5::t_c225e7dedc68c9 24,48,66-67,70,72-74,76,79,101,203,236,251,254,385,439,481-483
+test/regions.test.ts
+  s_6f7488375f7bf5::t_c7fc9ed2c896f4 82-88,92,97,103-106,113,154-211
+catalog/cases/geo/geo-leveller-leveller-ter6test-ter.json
+  s_6f7488375f7bf5::t_5450c8845d7520 104
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,105
+catalog/cases/geo/geo-terragen-terragen-float32-ter.json
+  s_6f7488375f7bf5::t_5450c8845d7520 101
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,102
+catalog/cases/geo/geo-bag-bag-test-offset-ne-corner-bag.json
+  s_6f7488375f7bf5::t_5450c8845d7520 119
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 4,120
+src/catalog/types.ts
+  s_6f7488375f7bf5::t_43c5956d690a59 88
+  s_6f7488375f7bf5::t_d98901a27602cd 83
+oracles/containers.py
+  s_6f7488375f7bf5::t_e00bc69348e7a8 1-34,41-53,57-92,110-143,155-174
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 35-40
+  s_6f7488375f7bf5::t_076fe085404683 54-56
+  s_6f7488375f7bf5::t_d98901a27602cd 93-109,144-154
+test/schema-semantic.test.ts
+  s_6f7488375f7bf5::t_c7fc9ed2c896f4 303-323
+oracles/microscopy.py
+  s_6f7488375f7bf5::t_076fe085404683 1-93,102,114-117,125-176,178-196
+  s_6f7488375f7bf5::t_4b0f5fa9f79eff 94-101,103-113,118-124
+  s_6f7488375f7bf5::t_5dcf9f7ca87585 177,197
+catalog/cases/scientific/scientific-nd2-positions-nd2.json
+  s_6f7488375f7bf5::t_5450c8845d7520 13,17-18,62-70,75,77-130,143
+  s_6f7488375f7bf5::t_05085da656b806 4,147-148,151,154
+.gitignore
+  s_6f7488375f7bf5::t_a2e76de92e58b2 151-152
+catalog/cases/geo/geo-envi-bil-int16.json
+  s_6f7488375f7bf5::t_26da2a0970cf65 4,19,26-27,82-90,95,97-131,150,157-158,161
+catalog/cases/geo/geo-envi-bip-int16.json
+  s_6f7488375f7bf5::t_be88d3a03b304b 4,19,26-27,82-90,95,97-131,150,157-158,161
+catalog/cases/geo/geo-envi-bsq-int16.json
+  s_6f7488375f7bf5::t_4ee7981171a2ed 4,19,26-27,82-90,95,97-131,150,157-158,161
+catalog/cases/geo/geo-geotiff-cfloat32-tif.json
+  s_6f7488375f7bf5::t_36af54bb5e5dcf 4,12-19,61-69,74,76-105,117-125,128
+catalog/cases/geo/geo-geotiff-cint16-tif.json
+  s_6f7488375f7bf5::t_0ccfe7f20a2a6e 4,12-19,61-69,74,76-105,117-125,128
+catalog/cases/geo/geo-geotiff-wgs84-2x2.json
+  s_6f7488375f7bf5::t_91278239a13bf3 4,24-25,70-78,83,85-110,134-135,138
+catalog/cases/geo/geo-netcdf-4-netcdf-cf-dimsindiff-4326-nc.json
+  s_6f7488375f7bf5::t_152f96e5be22a0 4,12-18,60-68,73,75-103,115-122,125
+catalog/cases/geo/geo-netcdf-4-netcdf-cf-nasa-4326-nc.json
+  s_6f7488375f7bf5::t_8faa9f53e2741c 4,12-18,60-68,73,75-103,115-122,125
+catalog/cases/geo/geo-netcdf-classic-int16.json
+  s_6f7488375f7bf5::t_e6ed48c28baca7 4,22-23,68-76,81,83-108,130-131,134
+catalog/cases/geo/geo-netcdf-classic-netcdf-byte-with-neg-fillvalue-and-unsigned-hint-nc.json
+  s_6f7488375f7bf5::t_a50bf2798856b5 4,12-18,60-68,73,75-100,112-119,122
+catalog/cases/geo/geo-netcdf-classic-netcdf-extra-dim-unlimited-nc.json
+  s_6f7488375f7bf5::t_ff2baded0b2996 4,12-18,60-68,73,75-113,125-132,135
+catalog/cases/geo/geo-netcdf-classic-netcdf-foo-5dimensional-nc.json
+  s_6f7488375f7bf5::t_1b469076368b04 4,12-18,60-68,73,75-125,137-144,147
+catalog/cases/geo/geo-netcdf-classic-netcdf-geos-rad-nc.json
+  s_6f7488375f7bf5::t_4dc1a6b4882411 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/geo/geo-netcdf-netcdf4-grouped.json
+  s_6f7488375f7bf5::t_26718f293c52f2 4,21-22,67-75,80,82-107,128-129,132
+catalog/cases/geo/geo-nitf-nitf-sar-sicd-ntf.json
+  s_6f7488375f7bf5::t_7e7960479a8cd0 4,12-18,60-68,73,75-107,119-126,129
+catalog/cases/geo/geo-world-file-png-affine.json
+  s_6f7488375f7bf5::t_480bdb844f6b20 4,23-24,79-87,92,94-119,142-143,146
+catalog/cases/scientific/scientific-al3d-al3d-1-al3d.json
+  s_6f7488375f7bf5::t_c6695fdec5c905 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-aperio-svs-cmu-small-region.json
+  s_6f7488375f7bf5::t_587b7b42757c6b 4,21-22,67-75,80,82-111,132-133,136
+catalog/cases/scientific/scientific-arina-test-00-master-h5.json
+  s_6f7488375f7bf5::t_bf85eccc01a488 4,16-18,71-79,84,86-127,143-145,147,150
+catalog/cases/scientific/scientific-asdf-bzp2-asdf.json
+  s_6f7488375f7bf5::t_68e82e96f1a616 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-asdf-external-asdf.json
+  s_6f7488375f7bf5::t_a1da4dc9e89641 4,17-18,72-80,85,87-112,129-130,133,136
+catalog/cases/scientific/scientific-asdf-lz4-asdf.json
+  s_6f7488375f7bf5::t_56215cb05e9222 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-asdf-observations-asdf.json
+  s_6f7488375f7bf5::t_ba404b43dae161 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-asdf-views-asdf.json
+  s_6f7488375f7bf5::t_4a73e69fb6dd1e 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-asdf-zlib-asdf.json
+  s_6f7488375f7bf5::t_9c4d1a1278f2cc 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-bcf-bruker-16x16-12bit-packed-8bit-bcf.json
+  s_6f7488375f7bf5::t_7d13e24fef4c5d 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-bcf-bruker-bcf-edx-ebsd-bcf.json
+  s_6f7488375f7bf5::t_16c988b2432aef 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-bcf-bruker-bcf-v2-50x50px-bcf.json
+  s_6f7488375f7bf5::t_8f386fd13c59f4 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-bcf-bruker-hitachi-tm3030plus-bcf.json
+  s_6f7488375f7bf5::t_97f3b253288212 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-bcf-bruker-over16bit-bcf.json
+  s_6f7488375f7bf5::t_d2f4807922ffc2 4,16-17,61-69,74,76-102,118-119,122,125
+catalog/cases/scientific/scientific-bcf-bruker-p45-the-default-job-bcf.json
+  s_6f7488375f7bf5::t_1050d8784b1ed1 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-bcf-bruker-test-tem-bcf.json
+  s_6f7488375f7bf5::t_3392ac69aa9352 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-bcrf-bcrf-1-bcrf.json
+  s_6f7488375f7bf5::t_73b87168ff9e6e 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-bdv-labels-bdv-h5.json
+  s_6f7488375f7bf5::t_7a58607e59990f 4,16-17,61-70,75,77-111,127-128,131,134
+catalog/cases/scientific/scientific-bdv-scaled-bdv-h5.json
+  s_6f7488375f7bf5::t_97533b7f315645 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-blockfile-blockfile-test2-blo.json
+  s_6f7488375f7bf5::t_47d4200361e451 4,13,17-18,62-70,75,77-130,143,147-148,151,154
+catalog/cases/scientific/scientific-blockfile-test1.json
+  s_6f7488375f7bf5::t_f6181fc6519b5f 4,14,22-23,68-76,81,83-136,150,158-159,162
+catalog/cases/scientific/scientific-cbf-uint8-3x2.json
+  s_6f7488375f7bf5::t_f7a1ac01740128 4,22-23,68-76,81,83-107,129-130,133
+catalog/cases/scientific/scientific-czi-cell-division-zstd.json
+  s_6f7488375f7bf5::t_a204d76f8af4db 4,16-17,61-69,74,76-117,133-134,137,140
+catalog/cases/scientific/scientific-czi-mosaic-czi.json
+  s_6f7488375f7bf5::t_8254fe1b59650f 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-czi-plate1-blue-a-02-scene-1-p2-e1-01-czi.json
+  s_6f7488375f7bf5::t_70a610ace5fe87 4,17-18,62-70,75,77-118,135-136,139,142
+catalog/cases/scientific/scientific-datx-datx-1-datx.json
+  s_6f7488375f7bf5::t_47937b0b396e3a 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-datx-datx-2-datx.json
+  s_6f7488375f7bf5::t_92db18be34c5fa 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-delmic-delmic-sparc-angle-resolved-h5.json
+  s_6f7488375f7bf5::t_7b7dff168682c5 4,12-18,60-68,73,75-116,128-135,138
+catalog/cases/scientific/scientific-delmic-delmic-sparc-angle-resolved-pol-spot-h5.json
+  s_6f7488375f7bf5::t_90e985cba2f945 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-delmic-delmic-sparc-angle-resolved-spot-h5.json
+  s_6f7488375f7bf5::t_5df3c9c96d6029 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-delmic-delmic-sparc-e-k-h5.json
+  s_6f7488375f7bf5::t_ae9b72d8170017 4,12-18,60-68,73,75-116,128-135,138
+catalog/cases/scientific/scientific-delmic-delmic-sparc-e-k-spot-h5.json
+  s_6f7488375f7bf5::t_8ff31adf88618a 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-delmic-delmic-sparc-hyperspectral-h5.json
+  s_6f7488375f7bf5::t_7900a3225b019e 4,12-18,60-68,73,75-108,120-127,130
+catalog/cases/scientific/scientific-delmic-delmic-sparc-hyperspectral-spot-h5.json
+  s_6f7488375f7bf5::t_fda3cd7d8106ae 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-delmic-delmic-sparc-intensity-drift-h5.json
+  s_6f7488375f7bf5::t_1ef3850ac2fb1c 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/scientific/scientific-delmic-delmic-sparc-intensity-h5.json
+  s_6f7488375f7bf5::t_80e52fce7d4cbf 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-delmic-delmic-sparc-streak-camera-h5.json
+  s_6f7488375f7bf5::t_eadebbfc1c96ae 4,12-18,60-68,73,75-118,130-137,140
+catalog/cases/scientific/scientific-delmic-delmic-sparc-streak-camera-spot-h5.json
+  s_6f7488375f7bf5::t_57af505eec393b 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-delmic-delmic-sparc-time-correlator-h5.json
+  s_6f7488375f7bf5::t_a8ce7f742b796b 4,12-18,60-68,73,75-108,120-127,130
+catalog/cases/scientific/scientific-delmic-delmic-sparc-time-correlator-spot-h5.json
+  s_6f7488375f7bf5::t_fc5cb8ca3ee83e 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-delmic-delmic-test-hyperspectral-h5.json
+  s_6f7488375f7bf5::t_481245abf18036 4,12-18,60-68,73,75-108,120-127,130
+catalog/cases/scientific/scientific-dicom-obxxxx1a.json
+  s_6f7488375f7bf5::t_58552251e4e880 4,21-22,67-75,80,82-106,127-128,131
+catalog/cases/scientific/scientific-dicom-slice-a-dcm.json
+  s_6f7488375f7bf5::t_0822b48caf6278 4,17-18,84-92,97,99-123,140-141,144,147
+catalog/cases/scientific/scientific-dicom-tiled-slide-dcm.json
+  s_6f7488375f7bf5::t_fd8d0a8c27b217 4,16-17,63-71,76,78-124,140-141,144,147
+catalog/cases/scientific/scientific-digital-micrograph-dm3-test1.json
+  s_6f7488375f7bf5::t_2c8ac0792fedcb 4,21-22,67-75,80,82-103,124-125,128
+catalog/cases/scientific/scientific-digital-micrograph-dm4-test1.json
+  s_6f7488375f7bf5::t_423ca35b98da86 4,21-22,67-75,80,82-103,124-125,128
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-profile-pro.json
+  s_6f7488375f7bf5::t_89e582d0bebddc 4,13,17-18,62-70,75,77-106,119,123-124,127,130
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-rgb-sur.json
+  s_6f7488375f7bf5::t_ad8d55b7d42f4f 4,13,17-18,62-70,75,77-116,129,133-134,137,140
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-rgbsurface-sur.json
+  s_6f7488375f7bf5::t_b90ab817b3e6d7 4,13,17-18,62-70,75,77-119,132,136-137,140,143
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-spectra-pro.json
+  s_6f7488375f7bf5::t_9e9585bbd7769e 4,13,17-18,62-70,75,77-110,123,127-128,131,134
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-spectral-map-compressed-sur.json
+  s_6f7488375f7bf5::t_d0b6535ce6f0c5 4,13,17-18,62-70,75,77-121,134,138-139,142,145
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-spectral-map-sur.json
+  s_6f7488375f7bf5::t_0383a5dd5a2690 4,13,17-18,62-70,75,77-121,134,138-139,142,145
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-spectrum-compressed-pro.json
+  s_6f7488375f7bf5::t_fab04316857d07 4,13,17-18,62-70,75,77-106,119,123-124,127,130
+catalog/cases/scientific/scientific-digital-surf-digitalsurf-test-spectrum-pro.json
+  s_6f7488375f7bf5::t_79e5d5bf0e1b27 4,13,17-18,62-70,75,77-106,119,123-124,127,130
+catalog/cases/scientific/scientific-digital-surf-sur-2-sur.json
+  s_6f7488375f7bf5::t_8851bc8408fdf0 4,13,17-18,62-70,75,77-113,126,130-131,134,137
+catalog/cases/scientific/scientific-digital-surf-sur-3-sur.json
+  s_6f7488375f7bf5::t_e3f671691bdef0 4,13,17-18,62-70,75,77-123,136,140-141,144,147
+catalog/cases/scientific/scientific-digital-surf-sur-4-sur.json
+  s_6f7488375f7bf5::t_0d557dfd0e8cb5 4,13,17-18,62-70,75,77-118,131,135-136,139,142
+catalog/cases/scientific/scientific-digital-surf-test-surface.json
+  s_6f7488375f7bf5::t_a29a78567c5359 4,14,22-23,68-76,81,83-118,132,140-141,144
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-1d-test-eds-spectrum-dm3.json
+  s_6f7488375f7bf5::t_d8c479103a3cfc 4,13,17-18,62-70,75,77-103,116,120-121,124,127
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-1d-test-eels-spectrum-dm3.json
+  s_6f7488375f7bf5::t_72cb0fbef5d1e1 4,13,17-18,62-70,75,77-106,119,123-124,127,130
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-2d-multi-signal-dm3.json
+  s_6f7488375f7bf5::t_37a3ced779b12d 4,13,17-18,62-70,75,77-110,123,127-128,131,134
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-2d-test-14-dm3.json
+  s_6f7488375f7bf5::t_1b419c3c5b6a3d 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-2d-test-23-dm3.json
+  s_6f7488375f7bf5::t_b86a7b9d18ece8 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-3d-test-14-dm3.json
+  s_6f7488375f7bf5::t_e6005abbcdd265 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-dm3-digitalmicrograph-3d-test-23-dm3.json
+  s_6f7488375f7bf5::t_1096e16e327eae 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-1d-test-monarccl-spectrum-ccd-dm4.json
+  s_6f7488375f7bf5::t_baa3cd98f367bb 4,13,17-18,62-70,75,77-104,117,121-122,125,128
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-1d-test-monarccl-spectrum-pmt-dm4.json
+  s_6f7488375f7bf5::t_035e15e90d0b03 4,13,17-18,62-70,75,77-105,118,122-123,126,129
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-2d-test-14-dm4.json
+  s_6f7488375f7bf5::t_747987477fa78f 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-2d-test-23-dm4.json
+  s_6f7488375f7bf5::t_5767b3e3becee5 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-2d-test-27-dm4.json
+  s_6f7488375f7bf5::t_6ee90244dba1f5 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-2d-test-28-dm4.json
+  s_6f7488375f7bf5::t_57bd4e7b5c66f3 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-3d-test-14-dm4.json
+  s_6f7488375f7bf5::t_1c634b6f8a401a 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-3d-test-23-dm4.json
+  s_6f7488375f7bf5::t_68c9e7433f9e4e 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-3d-test-27-dm4.json
+  s_6f7488375f7bf5::t_22c2af8cd9a97d 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-dm4-digitalmicrograph-3d-test-28-dm4.json
+  s_6f7488375f7bf5::t_1216bd2088bcdb 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-eer-falcon-eer.json
+  s_6f7488375f7bf5::t_c0ecd1703a6549 4,16-17,61-69,74,76-109,125-126,129,132
+catalog/cases/scientific/scientific-elid-phenom-elid2version0-elid.json
+  s_6f7488375f7bf5::t_4f4cba9c077256 4,12-19,61-69,74,76-100,112-120,123
+catalog/cases/scientific/scientific-elid-phenom-elid2version1-elid.json
+  s_6f7488375f7bf5::t_7d729a59a7150a 4,12-19,61-69,74,76-100,112-120,123
+catalog/cases/scientific/scientific-elid-phenom-elid2version2-elid.json
+  s_6f7488375f7bf5::t_4fbf7272710d24 4,12-19,61-69,74,76-100,112-120,123
+catalog/cases/scientific/scientific-elid-phenom-elid2version3-elid.json
+  s_6f7488375f7bf5::t_15493cee4ca402 4,12-19,61-69,74,76-100,112-120,123
+catalog/cases/scientific/scientific-elid-phenom-elid2version4-elid.json
+  s_6f7488375f7bf5::t_79ff382a8d2580 4,12-19,61-69,74,76-100,112-120,123
+catalog/cases/scientific/scientific-empad-scan-empad-xml.json
+  s_6f7488375f7bf5::t_c3f958b99de546 4,17-18,72-80,85,87-131,148-149,152,155
+catalog/cases/scientific/scientific-emsa-example1.json
+  s_6f7488375f7bf5::t_a4372b0e6eb222 4,21-22,67-75,80,82-105,126-127,130
+catalog/cases/scientific/scientific-emsa-msa-example1-with-seconds-msa.json
+  s_6f7488375f7bf5::t_a20d8b1c97d6e7 4,16-17,61-69,74,76-99,115-116,119,122
+catalog/cases/scientific/scientific-emsa-msa-example2-msa.json
+  s_6f7488375f7bf5::t_f40ecad33a51c8 4,13,17-18,62-70,75,77-103,116,120-121,124,127
+catalog/cases/scientific/scientific-emsa-msa-example2-ncolumns5-msa.json
+  s_6f7488375f7bf5::t_1bb241fb0d62b5 4,13,17-18,62-70,75,77-103,116,120-121,124,127
+catalog/cases/scientific/scientific-emsa-msa-iso-22029-2022-compliance-msa.json
+  s_6f7488375f7bf5::t_ff6199b425b68e 4,16-17,61-69,74,76-99,115-116,119,122
+catalog/cases/scientific/scientific-emsa-msa-iso-22029-2022-compliance-scientific-notation-msa.json
+  s_6f7488375f7bf5::t_fbd20abf59bb47 4,16-17,61-69,74,76-99,115-116,119,122
+catalog/cases/scientific/scientific-emsa-msa-iso-22029-2022-compliance-title-multiple-line-msa.json
+  s_6f7488375f7bf5::t_f8c14f7c633357 4,16-17,61-69,74,76-99,115-116,119,122
+catalog/cases/scientific/scientific-emsa-msa-iso-22029-2022-compliance-xy-ncolumns2-msa.json
+  s_6f7488375f7bf5::t_d2ea583bb15069 4,16-17,61-69,74,76-99,115-116,119,122
+catalog/cases/scientific/scientific-emsa-msa-minimum-metadata-msa.json
+  s_6f7488375f7bf5::t_dc34c333b1dd07 4,16-17,61-69,74,76-96,112-113,116,119
+catalog/cases/scientific/scientific-envi-bsq-int16.json
+  s_6f7488375f7bf5::t_8ba423fab42e7a 4,24-25,80-88,93,95-128,152-153,156
+catalog/cases/scientific/scientific-fits-int16-3x2.json
+  s_6f7488375f7bf5::t_5538268b654c0d 4,22-23,68-76,81,83-108,130-131,134
+catalog/cases/scientific/scientific-frt-frt-1-frt.json
+  s_6f7488375f7bf5::t_4f7a51b8356a80 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-frt-frt-2-frt.json
+  s_6f7488375f7bf5::t_612ebdd09871b1 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-grib1-grib-sample-quikscat-grb.json
+  s_6f7488375f7bf5::t_cebb0f0481d3e3 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-grib2-grib-albers-equal-area-grb2.json
+  s_6f7488375f7bf5::t_6f2f46e49a2301 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-grib2-grib-cmc-rdwps-lake-erie-icec-sfc-0-latlon0-05x0-05-2017111800-p000-grib2.json
+  s_6f7488375f7bf5::t_4baeb6b6be8886 4,16-17,61-69,74,76-100,116-117,120,123
+catalog/cases/scientific/scientific-grib2-grib-gfs-t06z-pgrb2-1p0-grib2.json
+  s_6f7488375f7bf5::t_9756d500488f26 4,16-17,61-69,74,76-104,120-121,124,127
+catalog/cases/scientific/scientific-grib2-grib-ieee754-double-grb2.json
+  s_6f7488375f7bf5::t_f3fb5a4c619f31 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-grib2-grib-ieee754-single-grb2.json
+  s_6f7488375f7bf5::t_ace2e1d164d05d 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-grib2-grib-jpeg2000-nbits-zero-decimal-scaled-grb2.json
+  s_6f7488375f7bf5::t_36999967d6a4c8 4,16-17,61-69,74,76-100,116-117,120,123
+catalog/cases/scientific/scientific-grib2-grib-lambert-conformal-conic-grb2.json
+  s_6f7488375f7bf5::t_f43203791f818f 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-grib2-grib-mercator-2sp-grb2.json
+  s_6f7488375f7bf5::t_f050664b26dd96 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-grib2-grib-mrms-echotop-18-00-50-20161015-133230-grib2.json
+  s_6f7488375f7bf5::t_701bdc1f16b24d 4,16-17,61-69,74,76-102,118-119,122,125
+catalog/cases/scientific/scientific-grib2-grib-one-value-and-nodata-points-grb2.json
+  s_6f7488375f7bf5::t_75d9906bd63d86 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-grib2-grib-png-nbits-zero-decimal-scaled-grb2.json
+  s_6f7488375f7bf5::t_d72ea99b7a1093 4,16-17,61-69,74,76-100,116-117,120,123
+catalog/cases/scientific/scientific-grib2-grib-polar-stereographic-grb2.json
+  s_6f7488375f7bf5::t_784b3a9fe911f8 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-gwy-gwy-2-gwy.json
+  s_6f7488375f7bf5::t_8c42a6e8cebf3b 4,16-17,61-70,75,77-107,123-124,127,130
+catalog/cases/scientific/scientific-hamamatsu-img-hamamatsu-focus-mode-img.json
+  s_6f7488375f7bf5::t_d50d15b8f9398f 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-hamamatsu-img-hamamatsu-operate-mode-img.json
+  s_6f7488375f7bf5::t_9f246d761033ee 4,12-18,60-68,73,75-101,113-120,123
+catalog/cases/scientific/scientific-hamamatsu-img-hamamatsu-photon-counting-img.json
+  s_6f7488375f7bf5::t_a153a050c3cfbb 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-hamamatsu-img-hamamatsu-shading-file-img.json
+  s_6f7488375f7bf5::t_882bb3c0bf0a7f 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/scientific/scientific-hamamatsu-img-hamamatsu-xaxis-other-img.json
+  s_6f7488375f7bf5::t_7362004ccde4bd 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-hdf5-hdf5-complex-h5.json
+  s_6f7488375f7bf5::t_ec77069c43a5f6 4,16-17,61-69,74,76-104,120-121,124,127
+catalog/cases/scientific/scientific-hspy-hspy-example1-v1-0-hdf5.json
+  s_6f7488375f7bf5::t_c8f944e90c9fd6 4,16-17,61-69,74,76-100,116-117,120,123
+catalog/cases/scientific/scientific-hspy-hspy-example1-v1-1-hdf5.json
+  s_6f7488375f7bf5::t_2dec506a6562a4 4,16-17,61-69,74,76-100,116-117,120,123
+catalog/cases/scientific/scientific-hspy-hspy-example1-v1-2-hdf5.json
+  s_6f7488375f7bf5::t_c49e60d3009596 4,16-17,61-69,74,76-100,116-117,120,123
+catalog/cases/scientific/scientific-hspy-hspy-example2-v2-2-hspy.json
+  s_6f7488375f7bf5::t_8ba599781bea6f 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-hspy-hspy-example2-v3-1-hspy.json
+  s_6f7488375f7bf5::t_2020ce45c06f3c 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-hspy-hspy-none-metadata-hdf5.json
+  s_6f7488375f7bf5::t_945ae9431d5068 4,16-17,61-69,74,76-97,113-114,117,120
+catalog/cases/scientific/scientific-hspy-hspy-test-rgba16-hdf5.json
+  s_6f7488375f7bf5::t_9d2c1a7619576e 4,16-17,61-69,74,76-116,132-133,136,139
+catalog/cases/scientific/scientific-hspy-hspy-with-lists-etc-hdf5.json
+  s_6f7488375f7bf5::t_a652fba6b31903 4,16-17,61-69,74,76-97,113-114,117,120
+catalog/cases/scientific/scientific-igor-binary-wave-10x10-one-channel-without-name-ibw.json
+  s_6f7488375f7bf5::t_9b15f51e4019d2 4,16-17,61-69,74,76-112,128-129,132,135
+catalog/cases/scientific/scientific-igor-binary-wave-ibw-1-ibw.json
+  s_6f7488375f7bf5::t_ddb4ccc0b857f2 4,16-17,61-69,74,76-114,130-131,134,137
+catalog/cases/scientific/scientific-igor-binary-wave-sample-0-ibw.json
+  s_6f7488375f7bf5::t_2fcf29798e2202 4,16-17,61-69,74,76-114,130-131,134,137
+catalog/cases/scientific/scientific-igor-binary-wave-spot-1-1000nm-ibw.json
+  s_6f7488375f7bf5::t_c90cb512a5f144 4,16-17,61-69,74,76-114,130-131,134,137
+catalog/cases/scientific/scientific-igor-binary-wave-win-version5-ibw.json
+  s_6f7488375f7bf5::t_31b220ac6db273 4,16-17,61-69,74,76-96,112-113,116,119
+catalog/cases/scientific/scientific-ims-pyramid-ims.json
+  s_6f7488375f7bf5::t_be47b5e148a50e 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-linescan-xml.json
+  s_6f7488375f7bf5::t_d2d8a121a4ae1d 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-map-x2-y2-rotated-xml.json
+  s_6f7488375f7bf5::t_28b1d810f319b0 4,12-18,60-68,73,75-110,122-129,132
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-map-x3-y2-xml.json
+  s_6f7488375f7bf5::t_29768dbec3dc77 4,12-18,60-68,73,75-111,123-130,133
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-spec-3s-abs-cm-1-xml.json
+  s_6f7488375f7bf5::t_8c5145bab5d852 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-spec-3s-cm-1-xml.json
+  s_6f7488375f7bf5::t_eeda21f6e07348 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-spec-3s-counts-xml.json
+  s_6f7488375f7bf5::t_caccbe1d58743c 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-spec-3s-ev-xml.json
+  s_6f7488375f7bf5::t_270e0ff4fa19f7 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-spec-range-xml.json
+  s_6f7488375f7bf5::t_e2429e932a0b75 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-jobin-yvon-jobinyvon-jobinyvon-test-spec-xml.json
+  s_6f7488375f7bf5::t_3ba798632443a1 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-lext-lext-1-lext.json
+  s_6f7488375f7bf5::t_8db8123a35ca9f 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-lext-lext-2-lext.json
+  s_6f7488375f7bf5::t_c6f0161156c6e0 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-lif-channels-lif.json
+  s_6f7488375f7bf5::t_fe3f7a8b219b9e 4,13,17-18,62-70,75,77-128,141,145-146,149,152
+catalog/cases/scientific/scientific-lif-pr2729-frameordercombinedscantypes-lif.json
+  s_6f7488375f7bf5::t_b7dedafbe4665e 4,13,17-18,62-70,75,77-147,160,164-165,168,171
+catalog/cases/scientific/scientific-mat-matrix-mat.json
+  s_6f7488375f7bf5::t_23becd2f2aa7ca 4,12-19,61-69,74,76-101,113-121,124
+catalog/cases/scientific/scientific-mdt-mdt-1-mdt.json
+  s_6f7488375f7bf5::t_fd21607e29c5a5 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-meta-image-int16-3x2.json
+  s_6f7488375f7bf5::t_a6f209382c83aa 4,23-24,79-87,92,94-118,141-142,145
+catalog/cases/scientific/scientific-metropro-metropro-1-dat.json
+  s_6f7488375f7bf5::t_6df3bf28039787 4,16-17,61-70,75,77-106,122-123,126,129
+catalog/cases/scientific/scientific-mgh-test-mgz.json
+  s_6f7488375f7bf5::t_bd35c6112d1605 4,12-19,63-71,76,78-123,139-140,143,146
+catalog/cases/scientific/scientific-mi-mi-1-mi.json
+  s_6f7488375f7bf5::t_926f8b4ed07ced 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-minc1-minc1-1-scale-mnc.json
+  s_6f7488375f7bf5::t_b20b5570f22695 4,12-18,62-70,75,77-111,123-130,133
+catalog/cases/scientific/scientific-minc1-minc1-4d-mnc.json
+  s_6f7488375f7bf5::t_bc13476ea2e98c 4,12-18,62-70,75,77-119,131-138,141
+catalog/cases/scientific/scientific-minc2-minc2-1-scale-mnc.json
+  s_6f7488375f7bf5::t_6fd2a698536fbc 4,16-17,63-71,76,78-112,128-129,132,135
+catalog/cases/scientific/scientific-mirax-scan-mrxs.json
+  s_6f7488375f7bf5::t_4bbd8605d6b73a 4,17-18,99-107,112,114-144,161-162,165,168
+catalog/cases/scientific/scientific-mrc-int16-3x2.json
+  s_6f7488375f7bf5::t_2c21ccefa6276b 4,23-24,69-77,82,84-117,140-141,144
+catalog/cases/scientific/scientific-mrc-rosetta-int16.json
+  s_6f7488375f7bf5::t_0034121c53d56c 4,21-22,67-75,80,82-117,138-139,142
+catalog/cases/scientific/scientific-nanonis-sxm-a151216-123306-02602-sxm.json
+  s_6f7488375f7bf5::t_94343dc6a6284a 4,16-17,61-70,75,77-108,124-125,128,131
+catalog/cases/scientific/scientific-nanonis-sxm-au-mica-2023-y-a-dipamy-195-sxm.json
+  s_6f7488375f7bf5::t_8c364880c80be8 4,16-17,61-70,75,77-108,124-125,128,131
+catalog/cases/scientific/scientific-nanonis-sxm-float32-3x2.json
+  s_6f7488375f7bf5::t_6cc2445ad7cddd 4,22-23,68-77,82,84-108,130-131,134
+catalog/cases/scientific/scientific-nanoscope-di-1-di.json
+  s_6f7488375f7bf5::t_b3eb941a7ce1d5 4,16-17,61-70,75,77-106,122-123,126,129
+catalog/cases/scientific/scientific-nanoscope-di-2-di.json
+  s_6f7488375f7bf5::t_945ef0b0f950d3 4,16-17,61-70,75,77-106,122-123,126,129
+catalog/cases/scientific/scientific-nanoscope-di-4-di.json
+  s_6f7488375f7bf5::t_ad75d3bb61bb5b 4,16-17,61-70,75,77-106,122-123,126,129
+catalog/cases/scientific/scientific-nanoscope-di-7-di.json
+  s_6f7488375f7bf5::t_dddadb998237c8 4,16-17,61-70,75,77-106,122-123,126,129
+catalog/cases/scientific/scientific-ncem-emd-emd-example-axis-len-1-emd.json
+  s_6f7488375f7bf5::t_139c021a0f0ce6 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-ncem-emd-emd-example-bytes-string-metadata-emd.json
+  s_6f7488375f7bf5::t_04591cfefaf390 4,16-17,61-69,74,76-97,113-114,117,120
+catalog/cases/scientific/scientific-ncem-emd-emd-example-metadata-emd.json
+  s_6f7488375f7bf5::t_2158f35f36ed69 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-ncem-emd-emd-example-signal-emd.json
+  s_6f7488375f7bf5::t_8bb22064c99217 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-ncem-emd-emd-example-spectrum-emd.json
+  s_6f7488375f7bf5::t_c7d4fb8d796125 4,16-17,61-69,74,76-97,113-114,117,120
+catalog/cases/scientific/scientific-ncem-emd-emd-si100-1x1x3-zstart6-7875-emd.json
+  s_6f7488375f7bf5::t_d2954851af7e25 4,16-17,61-69,74,76-116,132-133,136,139
+catalog/cases/scientific/scientific-ncem-emd-emd-si100-2d-3d-dpc-potential-2slices-emd.json
+  s_6f7488375f7bf5::t_c7632857fa0d42 4,16-17,61-69,74,76-113,129-130,133,136
+catalog/cases/scientific/scientific-ncem-emd-emd-si100-2x1x1-3d-emd.json
+  s_6f7488375f7bf5::t_dd21f81090dfcf 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-ncem-emd-emd-si100-3d-emd.json
+  s_6f7488375f7bf5::t_ad01a76bbaca74 4,16-17,61-69,74,76-113,129-130,133,136
+catalog/cases/scientific/scientific-ncem-emd-emd-si100-4d-emd.json
+  s_6f7488375f7bf5::t_19238337a384c0 4,16-17,61-69,74,76-123,139-140,143,146
+catalog/cases/scientific/scientific-ncem-emd-si100.json
+  s_6f7488375f7bf5::t_fca487d3ab8cad 4,21-22,67-75,80,82-122,143-144,147
+catalog/cases/scientific/scientific-nd2-bf007-nd2.json
+  s_6f7488375f7bf5::t_cb560cbb5c8644 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-nd2-meoh-high-fluo-003-nd2.json
+  s_6f7488375f7bf5::t_fa533220a44ffa 4,16-17,61-69,74,76-109,125-126,129,132
+catalog/cases/scientific/scientific-ndpi-indexed-ndpi.json
+  s_6f7488375f7bf5::t_fc10d9ab432432 4,16-17,63-71,76,78-107,123-124,127,130
+catalog/cases/scientific/scientific-netcdf-4-climate-nc.json
+  s_6f7488375f7bf5::t_bbf9416c4d730f 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-netcdf-4-packed-nc.json
+  s_6f7488375f7bf5::t_04a8728b66918b 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-nexus-nexus-nexus-dls-example-no-axes-nxs.json
+  s_6f7488375f7bf5::t_63cde68df24aa8 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-nexus-nexus-nexus-dls-example-nxs.json
+  s_6f7488375f7bf5::t_caa942bf6ca8fa 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-nexus-nexus-nexus-test-datakey-nxs.json
+  s_6f7488375f7bf5::t_af3d16a3e3bca0 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-nexus-nexus-nxdata-tagged-as-string-nxs.json
+  s_6f7488375f7bf5::t_170332c5b2404a 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-nexus-nexus-saved-multi-signal-nxs.json
+  s_6f7488375f7bf5::t_fbcb38f0da419c 4,16-17,61-69,74,76-118,134-135,138,141
+catalog/cases/scientific/scientific-nexus-nexus-simple-signal-nxs.json
+  s_6f7488375f7bf5::t_f0d6802e66ca3c 4,16-17,61-69,74,76-118,134-135,138,141
+catalog/cases/scientific/scientific-nifti-nifti-1-int16.json
+  s_6f7488375f7bf5::t_438779fd25dd91 4,23-24,69-77,82,84-108,131-132,135
+catalog/cases/scientific/scientific-nifti-nifti-2-int16.json
+  s_6f7488375f7bf5::t_413cefb04b53e4 4,23-24,69-77,82,84-108,131-132,135
+catalog/cases/scientific/scientific-npy-int16-2x3.json
+  s_6f7488375f7bf5::t_90d3df67099920 4,22-23,68-76,81,83-107,129-130,133
+catalog/cases/scientific/scientific-nrrd-int16-3x2.json
+  s_6f7488375f7bf5::t_60489bd4eb01c2 4,22-23,68-76,81,83-107,129-130,133
+catalog/cases/scientific/scientific-ome-tiff-a-ome-tif.json
+  s_6f7488375f7bf5::t_bc2b74c23b2cf3 4,17-18,72-80,85,87-137,154-155,158,161
+catalog/cases/scientific/scientific-ome-tiff-uint8-2x2.json
+  s_6f7488375f7bf5::t_2c6b455fedd5e7 4,23-24,69-77,82,84-134,157-158,161
+catalog/cases/scientific/scientific-ome-zarr-int16-2x3.json
+  s_6f7488375f7bf5::t_08d2a20fb295a1 4,23-24,79-87,92,94-118,141-142,145
+catalog/cases/scientific/scientific-ome-zarr-scene06-ozx.json
+  s_6f7488375f7bf5::t_3e0b382fe33d15 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-opd-opd-1-opd.json
+  s_6f7488375f7bf5::t_6c0d4f44e04da1 4,12-18,60-69,74,76-106,118-125,128
+catalog/cases/scientific/scientific-opd-opd-2-opd.json
+  s_6f7488375f7bf5::t_bd07c23e656ade 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-opdx-opdx-1-opdx.json
+  s_6f7488375f7bf5::t_51f1c903418522 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-opdx-opdx-3-opdx.json
+  s_6f7488375f7bf5::t_ed7fb608639222 4,12-18,60-69,74,76-103,115-122,125
+catalog/cases/scientific/scientific-panta-rhei-pantarhei-panta-rhei-sample-legacy-prz.json
+  s_6f7488375f7bf5::t_b6d0ee565ef167 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/scientific/scientific-panta-rhei-pantarhei-panta-rhei-sample-prz.json
+  s_6f7488375f7bf5::t_7ff3b4bb76b958 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/scientific/scientific-par-rec-phantom-epi-asc-clear-2-1-par.json
+  s_6f7488375f7bf5::t_bc3db588346426 4,17-18,74-82,87,89-130,147-148,151,154
+catalog/cases/scientific/scientific-plu-plu-1-plu.json
+  s_6f7488375f7bf5::t_d4cdeaeba60d22 4,12-18,60-69,74,76-104,116-123,126
+catalog/cases/scientific/scientific-plux-plux-1-plux.json
+  s_6f7488375f7bf5::t_56377a41450945 4,12-18,60-69,74,76-105,117-124,127
+catalog/cases/scientific/scientific-rpl-rosetta-float32.json
+  s_6f7488375f7bf5::t_c6c1370c1cd3bd 4,22-23,79-87,92,94-114,136-137,140
+catalog/cases/scientific/scientific-rpl-uint16-3x2.json
+  s_6f7488375f7bf5::t_45c8180892fda0 4,23-24,79-87,92,94-118,141-142,145
+catalog/cases/scientific/scientific-sdf-sdf-1-sdf.json
+  s_6f7488375f7bf5::t_fa176005176334 4,12-18,60-69,74,76-103,115-122,125
+catalog/cases/scientific/scientific-sdf-sdf-2-sdf.json
+  s_6f7488375f7bf5::t_1f5a18caf5900a 4,12-18,60-69,74,76-103,115-122,125
+catalog/cases/scientific/scientific-semper-semper-example-image-2d-unf.json
+  s_6f7488375f7bf5::t_96d30b81d82479 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-semper-semper-example-image-byte-unf.json
+  s_6f7488375f7bf5::t_d47ca7419060a0 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-semper-semper-example-image-complex-unf.json
+  s_6f7488375f7bf5::t_3003a1a8b7f16b 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/scientific/scientific-semper-semper-example-image-int16-unf.json
+  s_6f7488375f7bf5::t_317d26f540f6f3 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-semper-semper-example-image-int32-unf.json
+  s_6f7488375f7bf5::t_9fe2d50e84e842 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-semper-semper-example-no-label-unf.json
+  s_6f7488375f7bf5::t_bb29d169684948 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-semper-semper-example-signal-3d-unf.json
+  s_6f7488375f7bf5::t_304e778b77ca2d 4,12-18,60-68,73,75-108,120-127,130
+catalog/cases/scientific/scientific-semper-semper-example-spectrum-1d-unf.json
+  s_6f7488375f7bf5::t_a78cdc3a7b5aee 4,12-18,60-68,73,75-95,107-114,117
+catalog/cases/scientific/scientific-semper-semper-example-with-title-unf.json
+  s_6f7488375f7bf5::t_6bdffb6ac0af87 4,12-18,60-68,73,75-99,111-118,121
+catalog/cases/scientific/scientific-spx-bruker-bruker-m6-jetstream-file-example-spx.json
+  s_6f7488375f7bf5::t_a9260a5f4c5366 4,12-18,60-68,73,75-97,109-116,119
+catalog/cases/scientific/scientific-spx-bruker-bruker-nano-spx.json
+  s_6f7488375f7bf5::t_2666ed471f7f87 4,12-18,60-68,73,75-95,107-114,117
+catalog/cases/scientific/scientific-tia-emi-tem-search-pair.json
+  s_6f7488375f7bf5::t_3a4d9c0d24e2aa 4,22-23,79-87,92,94-118,140-141,144
+catalog/cases/scientific/scientific-tia-ser-tem-search.json
+  s_6f7488375f7bf5::t_30c623e3919b18 4,21-22,67-75,80,82-106,127-128,131
+catalog/cases/scientific/scientific-trivista-trivista-linescan-tvf.json
+  s_6f7488375f7bf5::t_2ebbde21eb0d0d 4,12-18,60-68,73,75-102,114-121,124
+catalog/cases/scientific/scientific-trivista-trivista-map-tvf.json
+  s_6f7488375f7bf5::t_30803221cee114 4,12-18,60-68,73,75-111,123-130,133
+catalog/cases/scientific/scientific-trivista-trivista-spec-1s-1acc-1frame-average-tvf.json
+  s_6f7488375f7bf5::t_942af54c614509 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-trivista-trivista-spec-3s-1acc-2frames-average-tvf.json
+  s_6f7488375f7bf5::t_913341fa681902 4,12-18,60-68,73,75-101,113-120,123
+catalog/cases/scientific/scientific-trivista-trivista-spec-3s-2acc-1frame-average-tvf.json
+  s_6f7488375f7bf5::t_318eb8c6a41115 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-trivista-trivista-spec-3s-2acc-1frame-no-average-tvf.json
+  s_6f7488375f7bf5::t_12a293261a2179 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-trivista-trivista-spec-multiple-spectrometers-tvf.json
+  s_6f7488375f7bf5::t_3a8f8929de46a9 4,12-18,60-68,73,75-98,110-117,120
+catalog/cases/scientific/scientific-trivista-trivista-spec-step-and-glue-tvf.json
+  s_6f7488375f7bf5::t_4cae3ceff792cc 4,12-18,60-68,73,75-101,113-120,123
+catalog/cases/scientific/scientific-trivista-trivista-spec-timeseries-2x1s-delta3s-tvf.json
+  s_6f7488375f7bf5::t_0073016a3b463e 4,12-18,60-68,73,75-101,113-120,123
+catalog/cases/scientific/scientific-tvips-tvips-test-tvips-2233-000-tvips.json
+  s_6f7488375f7bf5::t_c1108c12fbda2d 4,12-18,60-68,73,75-108,120-127,130
+catalog/cases/scientific/scientific-tvips-tvips-test-tvips-2345-000-tvips.json
+  s_6f7488375f7bf5::t_797f7d74852c59 4,12-18,60-68,73,75-108,120-127,130
+catalog/cases/scientific/scientific-velox-emd-emd-fei-example-complex-fft-emd.json
+  s_6f7488375f7bf5::t_186c1a3d3f20b4 4,16-17,61-69,74,76-114,130-131,134,137
+catalog/cases/scientific/scientific-velox-emd-emd-fei-example-dpc-titles-emd.json
+  s_6f7488375f7bf5::t_12b46911eceb6e 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-velox-emd-emd-fei-example-tem-stack-emd.json
+  s_6f7488375f7bf5::t_05b38055575787 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-velox-emd-emd-fftcomplexeven-emd.json
+  s_6f7488375f7bf5::t_31941979c886ba 4,16-17,61-69,74,76-117,133-134,137,140
+catalog/cases/scientific/scientific-velox-emd-emd-fftcomplexodd-emd.json
+  s_6f7488375f7bf5::t_17716c4e426761 4,16-17,61-69,74,76-117,133-134,137,140
+catalog/cases/scientific/scientific-velox-emd-version11-archive.json
+  s_6f7488375f7bf5::t_4d5e3371b061e5 4,21-22,67-75,80,82-121,142-143,146
+catalog/cases/scientific/scientific-vicar-vicar-vicar-cfloat32-vic.json
+  s_6f7488375f7bf5::t_3da2d49ecc6d5b 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-vicar-vicar-vicar-vax-cfloat32-vic.json
+  s_6f7488375f7bf5::t_e64458a122b5c3 4,16-17,61-69,74,76-103,119-120,123,126
+catalog/cases/scientific/scientific-vk-vk3-1-vk3.json
+  s_6f7488375f7bf5::t_90724561661846 4,12-18,60-69,74,76-103,115-122,125
+catalog/cases/scientific/scientific-vk-vk4-1-vk4.json
+  s_6f7488375f7bf5::t_726f69f3b42bcb 4,12-18,60-69,74,76-104,116-123,126
+catalog/cases/scientific/scientific-vk-vk6-1-vk6.json
+  s_6f7488375f7bf5::t_d99576f96e565a 4,12-18,60-69,74,76-103,115-122,125
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-exptime1-acc1-wdf.json
+  s_6f7488375f7bf5::t_1a3e9add84b45d 4,16-17,61-69,74,76-102,118-119,122,125
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-exptime1-acc2-wdf.json
+  s_6f7488375f7bf5::t_4bf03d1ad03eae 4,16-17,61-69,74,76-102,118-119,122,125
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-exptime10-acc1-wdf.json
+  s_6f7488375f7bf5::t_fa31ca10bfa648 4,16-17,61-69,74,76-102,118-119,122,125
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-focustrack-invariant-wdf.json
+  s_6f7488375f7bf5::t_4253df8a7ad43d 4,16-17,61-69,74,76-105,121-122,125,128
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-focustrack-wdf.json
+  s_6f7488375f7bf5::t_72ec613cb533ae 4,16-17,61-69,74,76-104,120-121,124,127
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-linescan-wdf.json
+  s_6f7488375f7bf5::t_ae03545e3cf472 4,16-17,61-69,74,76-105,121-122,125,128
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-spectrum-wdf.json
+  s_6f7488375f7bf5::t_31b3290316403b 4,16-17,61-69,74,76-102,118-119,122,125
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-timeseries-wdf.json
+  s_6f7488375f7bf5::t_2cf2bdaded1d24 4,16-17,61-69,74,76-105,121-122,125,128
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-zscan-wdf.json
+  s_6f7488375f7bf5::t_34986b144b5d73 4,16-17,61-69,74,76-104,120-121,124,127
+catalog/cases/scientific/scientific-x3p-float32-3x2.json
+  s_6f7488375f7bf5::t_8ea1386c5e2ec1 4,14,23-24,69-77,82,84-114,128,137-138,141
+catalog/cases/scientific/scientific-x3p-iso5436-sample1-bin-x3p.json
+  s_6f7488375f7bf5::t_eabbd03f17c70c 4,13,17-18,62-70,75,77-120,133,137-138,141,144
+catalog/cases/scientific/scientific-x3p-iso5436-sample4-bin-x3p.json
+  s_6f7488375f7bf5::t_45101114c628ac 4,13,17-18,62-70,75,77-120,133,137-138,141,144
+catalog/cases/scientific/scientific-x3p-x3p-1-x3p.json
+  s_6f7488375f7bf5::t_4c5dff64e7d2bc 4,13,17-18,62-70,75,77-113,126,130-131,134,137
+catalog/cases/scientific/scientific-x3p-x3p-2-x3p.json
+  s_6f7488375f7bf5::t_73836fd392c4fc 4,13,17-18,62-70,75,77-113,126,130-131,134,137
+catalog/cases/scientific/scientific-x3p-x3p-3-x3p.json
+  s_6f7488375f7bf5::t_ce34468ad5fdde 4,13,17-18,62-70,75,77-113,126,130-131,134,137
+catalog/cases/scientific/scientific-xisf-float32-rgb-lz4-xisf.json
+  s_6f7488375f7bf5::t_83c26f2dbce75f 4,16-17,61-69,74,76-106,122-123,126,129
+catalog/cases/scientific/scientific-xisf-float64-rgb-zstd-xisf.json
+  s_6f7488375f7bf5::t_8052e063ca6ce5 4,16-17,61-69,74,76-106,122-123,126,129
+catalog/cases/scientific/scientific-xisf-uint16-rgb-zlib-xisf.json
+  s_6f7488375f7bf5::t_70bb256331639b 4,16-17,61-69,74,76-104,120-121,124,127
+catalog/cases/scientific/scientific-xisf-uint32-rgb-lz4hc-xisf.json
+  s_6f7488375f7bf5::t_5e8a630aa23919 4,16-17,61-69,74,76-104,120-121,124,127
+catalog/cases/scientific/scientific-zspy-zspy-signal1d-10x10-zipstore-zspy.json
+  s_6f7488375f7bf5::t_feed5689dffbe6 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-zspy-zspy-signal1d-10x100-model-zspy.json
+  s_6f7488375f7bf5::t_fbc3570c8a2cc1 4,16-17,61-69,74,76-101,117-118,121,124
+catalog/cases/scientific/scientific-zspy-zspy-signal2d-20x10x10-ragged-markers-unicode-zspy.json
+  s_6f7488375f7bf5::t_3344e3742ae90c 4,16-17,61-69,74,76-110,126-127,130,133
+catalog/cases/scientific/scientific-zspy-zspy-signal2d-20x10x10-ragged-markers-zspy.json
+  s_6f7488375f7bf5::t_8aa2a2714d07d0 4,16-17,61-69,74,76-112,128-129,132,135
+catalog/collections/numeric-smoke.json
+  s_6f7488375f7bf5::t_3fe70611409fd9 10-20,22-29,38,55,63-67
+generated/catalog.json
+  s_6f7488375f7bf5::t_d3f46464e28878 2101,2247,2250-2252,2282,2428,2431-2433,2463,2609,2612-2614,2644,2790,2793-2795,3481,3627,3630-3632,3662,3808,3811-3813,4199,4220,4227-4228,4288-4296,4303-4304,4307-4358,4377,4384-4385,4388,4398,4419,4426-4427,4487-4495,4502-4503,4506-4557,4576,4583-4584,4587,4597,4618,4625-4626,4686-4694,4701-4702,4705-4756,4775,4782-4783,4786,6225,6248-6249,6298-6306,6313-6314,6317-6368,6391-6392,6395,7985,8113,8116-8118,8786,8801-8804,8851-8859,8866-8867,8870-8936,8951-8954,8956,8959,8964,8979-8982,9034-9035,9044,9061,9067,9071,9075,9077,9079,9081,9083,9085,9087,9089,9091,9093,9095,9097,9099,9101-9103,9120-9121,9134-9135,9141,9143-9144,9165,9167,9172-9175,9178,9184,9191-9353,10114,10138-10139,10188-10196,10203-10204,10207-10247,10271-10272,10275,10285,10312-10313,10373-10381,10388-10389,10392-10435,10460-10461,10464,13079,13207,13210-13212,13242,13257-13260,13307-13315,13322-13323,13326-13379,13394-13397,13399,13402,13407,13422-13425,13472-13480,13487-13488,13491-13544,13559-13562,13564,13567,13572,13587-13589,13636-13644,13651-13652,13655-13699,13714-13716,13718,13721,13726,13741-13743,13790-13798,13805-13806,13809-13853,13868-13870,13872,13875,13880,13895-13898,13945-13953,13960-13961,13964-14026,14041-14044,14046,14049,14054,14069-14071,14118-14126,14133-14134,14137-14170,14185-14187,14189,14192,14197,14212-14215,14262-14270,14277-14278,14281-14334,14349-14352,14354,14357,14362,14377-14380,14427-14435,14442-14443,14446-14508,14523-14526,14528,14531,14536,14551-14554,14601-14609,14616-14617,14620-14682,14697-14700,14702,14705,14710,14725-14727,14774-14782,14789-14790,14793-14840,14855-14857,14859,14862,14867,14882-14885,14932-14940,14947-14948,14951-14998,15013-15016,15018,15021,15026,15041-15043,15090-15098,15105-15106,15109-15167,15182-15184,15186,15189,15194,15209-15211,15258-15266,15273-15274,15277-15321,15336-15338,15340,15343,15348,15366,15373-15374,15423-15431,15438-15439,15442-15486,15504,15511-15512,15515,15525,15547-15548,15597-15605,15612-15613,15616-15651,15673-15674,15677,15687,15708-15709,15758-15766,15773-15774,15777-15810,15831-15832,15835,16007,16022-16024,16071-16079,16086-16087,16090-16148,16163-16165,16167,16170,19007,19025,19031-19032,19081-19089,19096-19097,19100-19170,19188,19194-19195,19198,19748,19876,19879-19881,19911,20057,20060-20062,20092,20117-20118,20178-20186,20193-20194,20197-20237,20260-20261,20264,29969,29984-29986,30033-30042,30049-30050,30053-30096,30111-30113,30115,30118,30123,30144-30145,30194-30202,30209-30210,30213-30287,30308-30309,30312,30322,30338-30340,30398-30406,30413-30414,30417-30477,30493-30495,30497,30500,30505,30521-30522,30570-30578,30585-30586,30589-30633,30649-30650,30653,30656,30661,30678-30679,30738-30746,30753-30754,30757-30801,30818-30819,30822,30825,30830,30846-30847,30895-30903,30910-30911,30914-30958,30974-30975,30978,30981,30986,31002-31003,31051-31059,31066-31067,31070-31105,31121-31122,31125,31128,31133,31149-31150,31198-31206,31213-31214,31217-31261,31277-31278,31281,31284,31289,31305-31306,31354-31362,31369-31370,31373-31417,31433-31434,31437,31440,32250,32266-32267,32315-32323,32330-32331,32334-32377,32393-32394,32397,32400,32568,32584-32585,32633-32641,32648-32649,32652-32695,32711-32712,32715,32718,32723,32739-32740,32788-32796,32803-32804,32807-32850,32866-32867,32870,32873,32878,32894-32895,32943-32951,32958-32959,32962-33005,33021-33022,33025,33028,33033,33049-33050,33098-33106,33113-33114,33117-33157,33173-33174,33177,33180,33185,33201-33202,33250-33258,33265-33266,33269-33312,33328-33329,33332,33335,33340,33356-33357,33405-33413,33420-33421,33424-33467,33483-33484,33487,33490,33495,33510-33512,33559-33568,33575-33576,33579-33622,33637-33639,33641,33644,33649,33665-33666,33714-33723,33730-33731,33734-33771,33787-33788,33791,33794,33799,33815-33816,33864-33872,33879-33880,33883-33936,33952-33953,33956,33959,33964,33977,33981-33982,34030-34038,34045-34046,34049-34121,34134,34138-34139,34142,34145,34150,34164,34172-34173,34222-34230,34237-34238,34241-34313,34327,34335-34336,34339,34503,34525-34526,34575-34583,34590-34591,34594-34628,34650-34651,34654,34807,34823-34824,34872-34880,34887-34888,34891-34951,34967-34968,34971,34974,34979,34995-34996,35044-35052,35059-35060,35063-35096,35112-35113,35116,35119,35124,35141-35142,35190-35198,35205-35206,35209-35269,35286-35287,35290,35293,35298,35313-35315,35362-35371,35378-35379,35382-35425,35440-35442,35444,35447,35452,35467-35469,35516-35525,35532-35533,35536-35579,35594-35596,35598,35601,35606,35621-35623,35670-35678,35685-35686,35689-35749,35764-35766,35768,35771,35776,35791-35793,35840-35848,35855-35856,35859-35902,35917-35919,35921,35924,35929,35944-35946,35993-36001,36008-36009,36012-36055,36070-36072,36074,36077,36082,36097-36099,36146-36154,36161-36162,36165-36225,36240-36242,36244,36247,36252,36267-36269,36316-36324,36331-36332,36335-36378,36393-36395,36397,36400,36405,36420-36422,36469-36477,36484-36485,36488-36535,36550-36552,36554,36557,36562,36577-36579,36626-36634,36641-36642,36645-36685,36700-36702,36704,36707,36712,36727-36729,36776-36784,36791-36792,36795-36838,36853-36855,36857,36860,36865,36880-36882,36929-36937,36944-36945,36948-36980,36995-36997,36999,37002,37007,37022-37024,37071-37079,37086-37087,37090-37150,37165-37167,37169,37172,37177,37192-37194,37241-37249,37256-37257,37260-37303,37318-37320,37322,37325,37330,37345-37347,37394-37402,37409-37410,37413-37460,37475-37477,37479,37482,37487,37502-37504,37551-37559,37566-37567,37570-37610,37625-37627,37629,37632,37637,37652-37654,37701-37709,37716-37717,37720-37772,37787-37789,37791,37794,38195,38216-38217,38266-38274,38281-38282,38285-38328,38349-38350,38353,38363,38380-38381,38451-38459,38466-38467,38470-38504,38521-38522,38525,38528,38666,38682-38683,38731-38739,38746-38747,38750-38841,38857-38858,38861,38864,38869,38890-38891,38940-38948,38955-38956,38959-38985,39006-39007,39010,39020,39041-39042,39091-39099,39106-39107,39110-39136,39157-39158,39161,39171,39184,39188-39189,39237-39245,39252-39253,39256-39299,39312,39316-39317,39320,39323,39328,39341,39345-39346,39394-39402,39409-39410,39413-39471,39484,39488-39489,39492,39495,39500,39513,39517-39518,39566-39574,39581-39582,39585-39643,39656,39660-39661,39664,39667,39672,39685,39689-39690,39738-39746,39753-39754,39757-39806,39819,39823-39824,39827,39830,39835,39848,39852-39853,39901-39909,39916-39917,39920-39981,39994,39998-39999,40002,40005,40010,40023,40027-40028,40076-40084,40091-40092,40095-40156,40169,40173-40174,40177,40180,40185,40198,40202-40203,40251-40259,40266-40267,40270-40313,40326,40330-40331,40334,40337,40342,40355,40359-40360,40408-40416,40423-40424,40427-40470,40483,40487-40488,40491,40494,40499,40512,40516-40517,40565-40573,40580-40581,40584-40633,40646,40650-40651,40654,40657,40662,40675,40679-40680,40728-40736,40743-40744,40747-40796,40809,40813-40814,40817,40820,40825,40838,40842-40843,40891-40899,40906-40907,40910-40968,40981,40985-40986,40989,40992,40997,41011,41019-41020,41069-41077,41084-41085,41088-41137,41151,41159-41160,41163,41173,41186,41190-41191,41239-41247,41254-41255,41258-41302,41315,41319-41320,41323,41326,41331,41344,41348-41349,41397-41405,41412-41413,41416-41460,41473,41477-41478,41481,41484,41489,41502,41506-41507,41555-41563,41570-41571,41574-41624,41637,41641-41642,41645,41648,42253,42269-42270,42318-42326,42333-42334,42337-42370,42386-42387,42390,42393,42548,42564-42565,42613-42621,42628-42629,42632-42677,42693-42694,42697,42700,44125,44141-44142,44190-44198,44205-44206,44209-44251,44267-44268,44271,44274,44440,44456-44457,44505-44513,44520-44521,44524-44578,44594-44595,44598,44601,45258,45271,45275-45276,45324-45332,45339-45340,45343-45387,45400,45404-45405,45408,45411,45416,45429,45433-45434,45482-45490,45497-45498,45501-45538,45551,45555-45556,45559,45562,46167,46183-46184,46232-46240,46247-46248,46251-46284,46300-46301,46304,46307,46462,46478-46479,46527-46535,46542-46543,46546-46591,46607-46608,46611,46614,46619,46635-46636,46684-46692,46699-46700,46703-46740,46756-46757,46760,46763,46768,46784-46785,46833-46841,46848-46849,46852-46889,46905-46906,46909,46912,48496,48512-48513,48561-48569,48576-48577,48580-48622,48638-48639,48642,48645,48811,48827-48828,48876-48884,48891-48892,48895-48949,48965-48966,48969,48972,48977,48993-48994,49042-49050,49057-49058,49061-49107,49123-49124,49127,49130,49135,49151-49152,49200-49208,49215-49216,49219-49265,49281-49282,49285,49288,52579,52595-52596,52644-52652,52659-52660,52663-52715,52731-52732,52735,52738,52924,52937,52940-52942,52989-52997,53004-53005,53008-53052,53065,53068-53070,53072,53075,53080,53093,53096-53098,53145-53153,53160-53161,53164-53208,53221,53224-53226,53228,53231,53236,53249,53252-53254,53301-53309,53316-53317,53320-53364,53377,53380-53382,53384,53387,53392,53405,53408-53410,53457-53465,53472-53473,53476-53520,53533,53536-53538,53540,53543,53548,53561,53564-53566,53613-53621,53628-53629,53632-53676,53689,53692-53694,53696,53699,53704,53721-53722,53781-53789,53796-53797,53800-53860,53877-53878,53881,53884,53889,53910-53911,53960-53968,53975-53976,53979-54019,54040-54041,54044,54054,54070-54071,54119-54127,54134-54135,54138-54178,54194-54195,54198,54201,54206,54219,54223-54224,54272-54280,54287-54288,54291-54334,54347,54351-54352,54355,54358,54363,54376,54380-54381,54429-54437,54444-54445,54448-54491,54504,54508-54509,54512,54515,54520,54536-54537,54585-54593,54600-54601,54604-54644,54660-54661,54664,54667,54672,54688-54689,54737-54745,54752-54753,54756-54796,54812-54813,54816,54819,54824,54840-54841,54889-54897,54904-54905,54908-54948,54964-54965,54968,54971,54976,54992-54993,55041-55049,55056-55057,55060-55100,55116-55117,55120,55123,55128,55144-55145,55193-55201,55208-55209,55212-55237,55253-55254,55257,55260,55265,55291-55292,55352-55360,55367-55368,55371-55414,55438-55439,55442,57793,57815-57816,57865-57873,57880-57881,57884-57919,57941-57942,57945,59364,59379-59381,59428-59437,59444-59445,59448-59491,59506-59508,59510,59513,59518,59533-59535,59582-59591,59598-59599,59602-59645,59660-59662,59664,59667,60141,60156-60158,60205-60213,60220-60221,60224-60267,60282-60284,60286,60289,60439,60455-60456,60504-60512,60519-60520,60523-60566,60582-60583,60586,60589,60594,60610-60611,60659-60667,60674-60675,60678-60721,60737-60738,60741,60744,60749,60765-60766,60814-60822,60829-60830,60833-60876,60892-60893,60896,60899,60904,60920-60921,60969-60977,60984-60985,60988-61031,61047-61048,61051,61054,61059,61075-61076,61124-61132,61139-61140,61143-61186,61202-61203,61206,61209,61214,61230-61231,61279-61287,61294-61295,61298-61327,61343-61344,61347,61350,61355,61371-61372,61420-61428,61435-61436,61439-61482,61498-61499,61502,61505,61510,61526-61527,61575-61583,61590-61591,61594-61637,61653-61654,61657,61660,61665,61681-61682,61730-61738,61745-61746,61749-61792,61808-61809,61812,61815,61820,61836-61837,61885-61893,61900-61901,61904-61947,61963-61964,61967,61970,61975,61991-61992,62040-62048,62055-62056,62059-62088,62104-62105,62108,62111,62116,62132-62133,62181-62189,62196-62197,62200-62243,62259-62260,62263,62266,62557,62571,62580-62581,62630-62638,62645-62646,62649-62687,62701,62710-62711,62714,62899,62915-62916,62964-62973,62980-62981,62984-63027,63043-63044,63047,63050,63338,63353-63355,63402-63410,63417-63418,63421-63464,63479-63481,63483,63486,63491,63506-63508,63555-63563,63570-63571,63574-63617,63632-63634,63636,63639,63644,63659-63661,63708-63716,63723-63724,63727-63770,63785-63787,63789,63792,63797,63812-63814,63861-63869,63876-63877,63880-63923,63938-63940,63942,63945,63950,63965-63967,64014-64022,64029-64030,64033-64076,64091-64093,64095,64098,64267,64283-64284,64332-64340,64347-64348,64351-64410,64426-64427,64430,64433,65798,65814-65815,65863-65871,65878-65879,65882-65923,65939-65940,65943,65946,65951,65967-65968,66016-66024,66031-66032,66035-66076,66092-66093,66096,66099,66104,66120-66121,66169-66177,66184-66185,66188-66229,66245-66246,66249,66252,66257,66273-66274,66322-66330,66337-66338,66341-66385,66401-66402,66405,66408,66413,66429-66430,66478-66486,66493-66494,66497-66541,66557-66558,66561,66564,66569,66585-66586,66634-66642,66649-66650,66653-66678,66694-66695,66698,66701,66706,66722-66723,66770-66780,66786-66787,66790-66888,66904-66905,66908,66911,66916,66932-66933,66981-66989,66996-66997,67000-67034,67050-67051,67054,67057,67062,67078-67079,67127-67135,67142-67143,67146-67198,67214-67215,67218,67221,67226,67242-67243,67291-67299,67306-67307,67310-67362,67378-67379,67382,67385,67390,67406-67407,67455-67463,67470-67471,67474-67526,67542-67543,67546,67549,67554,67570-67571,67619-67627,67634-67635,67638-67690,67706-67707,67710,67713,67718,67734-67735,67783-67791,67798-67799,67802-67830,67846-67847,67850,67853,67858,67874-67875,67923-67931,67938-67939,67942-67989,68005-68006,68009,68012,68633,68648-68650,68697-68705,68712-68713,68716-68759,68774-68776,68778,68781,68786,68801-68803,68850-68858,68865-68866,68869-68921,68936-68938,68940,68943,68948,68963-68965,69012-69020,69027-69028,69031-69083,69098-69100,69102,69105,69110,69125-69127,69174-69182,69189-69190,69193-69233,69248-69250,69252,69255,69260,69275-69277,69324-69332,69339-69340,69343-69383,69398-69400,69402,69405,69410,69425-69427,69474-69482,69489-69490,69493-69533,69548-69550,69552,69555,69560,69575-69577,69624-69632,69639-69640,69643-69683,69698-69700,69702,69705,69710,69725-69727,69774-69782,69789-69790,69793-69833,69848-69850,69852,69855,69860,69875-69877,69924-69932,69939-69940,69943-69983,69998-70000,70002,70005,70010,70026-70027,70075-70084,70091-70092,70095-70140,70156-70157,70160,70163,70489,70504-70506,70553-70562,70569-70570,70573-70616,70631-70633,70635,70638,70643,70658-70660,70707-70716,70723-70724,70727-70770,70785-70787,70789,70792,70797,70810,70814-70815,70863-70871,70878-70879,70882-70943,70956,70960-70961,70964,70967,70972,70985,70989-70990,71038-71046,71053-71054,71057-71146,71159,71163-71164,71167,71170,72459,72475-72476,72524-72532,72539-72540,72543-72578,72594-72595,72598,72601,72750,72765-72767,72814-72823,72830-72831,72834-72877,72892-72894,72896,72899,72904,72928-72929,72989-72997,73004-73005,73008-73042,73065-73066,73069,73079,73095-73096,73144-73153,73160-73161,73164-73207,73223-73224,73227,73230,73575,73591-73592,73640-73648,73655-73656,73659-73713,73729-73730,73733,73736,73741,73756-73758,73805-73814,73821-73822,73825-73868,73883-73885,73887,73890,74244,74259-74261,74308-74316,74323-74324,74327-74380,74395-74397,74399,74402,74407,74422-74424,74471-74479,74486-74487,74490-74551,74566-74568,74570,74573,74578,74594-74595,74643-74651,74658-74659,74662-74715,74731-74732,74735,74738,74743,74759-74760,74808-74816,74823-74824,74827-74888,74904-74905,74908,74911,75648,75665-75666,75747-75755,75762-75763,75766-75855,75872-75873,75876,75879,76036,76059-76060,76109-76117,76124-76125,76128-76171,76194-76195,76198,76699,76720-76721,76770-76778,76785-76786,76789-76841,76862-76863,76866,77403,77419-77420,77468-77477,77484-77485,77488-77532,77548-77549,77552,77555,77560,77576-77577,77625-77634,77641-77642,77645-77689,77705-77706,77709,77712,77717,77739-77740,77789-77798,77805-77806,77809-77843,77865-77866,77869,77879,77895-77896,77944-77953,77960-77961,77964-78007,78023-78024,78027,78030,78035,78051-78052,78100-78109,78116-78117,78120-78163,78179-78180,78183,78186,78191,78207-78208,78256-78265,78272-78273,78276-78319,78335-78336,78339,78342,78347,78363-78364,78412-78421,78428-78429,78432-78475,78491-78492,78495,78498,78781,78797-78798,78846-78854,78861-78862,78865-78908,78924-78925,78928,78931,78936,78952-78953,79001-79009,79016-79017,79020-79054,79070-79071,79074,79077,79082,79098-79099,79147-79155,79162-79163,79166-79204,79220-79221,79224,79227,79232,79248-79249,79297-79305,79312-79313,79316-79363,79379-79380,79383,79386,79391,79407-79408,79456-79464,79471-79472,79475-79502,79518-79519,79522,79525,79530,79546-79547,79595-79603,79610-79611,79614-79667,79683-79684,79687,79690,79695,79711-79712,79760-79768,79775-79776,79779-79823,79839-79840,79843,79846,79851,79867-79868,79916-79924,79931-79932,79935-79979,79995-79996,79999,80002,80007,80023-80024,80072-80080,80087-80088,80091-80144,80160-80161,80164,80167,80172,80188-80189,80236-80246,80252-80253,80256-80317,80333-80334,80337,80340,80345,80366-80367,80416-80424,80431-80432,80435-80488,80509-80510,80513,80523,80539-80540,80588-80596,80603-80604,80607-80650,80666-80667,80670,80673,80678,80694-80695,80743-80751,80758-80759,80762-80814,80830-80831,80834,80837,80842,80855,80859-80860,80908-80916,80923-80924,80927-80990,81003,81007-81008,81011,81014,81171,81187-81188,81236-81244,81251-81252,81255-81329,81345-81346,81349,81352,81357,81373-81374,81422-81430,81437-81438,81441-81482,81498-81499,81502,81505,81510,81526-81527,81575-81583,81590-81591,81594-81641,81657-81658,81661,81664,82042,82058-82059,82107-82115,82122-82123,82126-82179,82195-82196,82199,82202,82207,82223-82224,82272-82280,82287-82288,82291-82344,82360-82361,82364,82367,82372,82388-82389,82437-82445,82452-82453,82456-82506,82522-82523,82526,82529,82534,82550-82551,82599-82607,82614-82615,82618-82653,82669-82670,82673,82676,82681,82697-82698,82746-82754,82761-82762,82765-82826,82842-82843,82846,82849,82854,82870-82871,82919-82927,82934-82935,82938-82999,83015-83016,83019,83022,83894,83917-83918,83967-84137,84145-84146,84149-84183,84206-84207,84210,85865,85887-85888,85937-85945,85952-85953,85956-85990,86012-86013,86016,89410,89432-89433,89482-89490,89497-89498,89501-89535,89557-89558,89561,91450,91467-91468,91527-91535,91542-91543,91546-91604,91621-91622,91625,91628,91633,91656-91657,91706-91714,91721-91722,91725-91783,91806-91807,91810,91820,91845-91846,91906-91914,91921-91922,91925-91959,91982-91983,91986,91996,92012-92013,92061-92069,92076-92077,92080-92113,92129-92130,92133,92136,92141,92156-92158,92205-92214,92221-92222,92225-92268,92283-92285,92287,92290,92295,92310-92312,92359-92368,92375-92376,92379-92422,92437-92439,92441,92444,92449,92464-92466,92513-92522,92529-92530,92533-92576,92591-92593,92595,92598,92603,92618-92620,92667-92676,92683-92684,92687-92727,92742-92744,92746,92749,92892,92907-92909,92956-92964,92971-92972,92975-93018,93033-93035,93037,93040,93045,93060-93062,93109-93117,93124-93125,93128-93171,93186-93188,93190,93193,93198,93215-93216,93275-93283,93290-93291,93294-93354,93371-93372,93375,93378,94339,94354-94356,94403-94412,94419-94420,94423-94466,94481-94483,94485,94488,94493,94508-94510,94557-94566,94573-94574,94577-94620,94635-94637,94639,94642,94796,94819-94820,94881-94889,94896-94897,94900-94926,94948-94949,94952,94962,94986-94987,95047-95055,95062-95063,95066-95100,95123-95124,95127,95588,95603-95605,95652-95661,95668-95669,95672-95715,95730-95732,95734,95737,95742,95757-95759,95806-95815,95822-95823,95826-95869,95884-95886,95888,95891,96331,96346-96348,96395-96403,96410-96411,96414-96454,96469-96471,96473,96476,96481,96496-96498,96545-96553,96560-96561,96564-96607,96622-96624,96626,96629,96634,96649-96651,96698-96706,96713-96714,96717-96769,96784-96786,96788,96791,96796,96811-96813,96860-96868,96875-96876,96879-96919,96934-96936,96938,96941,96946,96961-96963,97010-97018,97025-97026,97029-97069,97084-97086,97088,97091,97096,97111-97113,97160-97168,97175-97176,97179-97219,97234-97236,97238,97241,97246,97261-97263,97310-97318,97325-97326,97329-97375,97390-97392,97394,97397,97402,97417-97419,97466-97474,97481-97482,97485-97518,97533-97535,97537,97540,97545,97560-97562,97609-97617,97624-97625,97628-97668,97683-97685,97687,97690,98761,98776-98778,98825-98833,98840-98841,98844-98884,98899-98901,98903,98906,98911,98926-98928,98975-98983,98990-98991,98994-99034,99049-99051,99053,99056,99061,99084-99085,99146-99154,99161-99162,99165-99208,99230-99231,99234,99250,99271-99272,99321-99329,99336-99337,99340-99383,99404-99405,99408,99418,99433-99435,99482-99490,99497-99498,99501-99544,99559-99561,99563,99566,99571,99586-99588,99635-99643,99650-99651,99654-99706,99721-99723,99725,99728,99733,99748-99750,99797-99805,99812-99813,99816-99856,99871-99873,99875,99878,99883,99898-99900,99947-99955,99962-99963,99966-100004,100019-100021,100023,100026,100031,100046-100048,100095-100103,100110-100111,100114-100154,100169-100171,100173,100176,100181,100196-100198,100245-100253,100260-100261,100264-100304,100319-100321,100323,100326,100331,100346-100348,100395-100403,100410-100411,100414-100454,100469-100471,100473,100476,100481,100496-100498,100545-100553,100560-100561,100564-100604,100619-100621,100623,100626,100631,100646-100648,100695-100703,100710-100711,100714-100752,100767-100769,100771,100774,100779,100794-100796,100843-100851,100858-100859,100862-100908,100923-100925,100927,100930,100935,100950-100952,100999-101007,101014-101015,101018-101070,101085-101087,101089,101092,101097,101113-101114,101162-101170,101177-101178,101181-101237,101253-101254,101257,101260,101265,101281-101282,101330-101338,101345-101346,101349-101391,101407-101408,101411,101414,101419,101435-101436,101484-101492,101499-101500,101503-101550,101566-101567,101570,101573,101578,101594-101595,101643-101651,101658-101659,101662-101730,101746-101747,101750,101753,101758,101774-101775,101823-101831,101838-101839,101842-101910,101926-101927,101930,101933,101938,101959-101960,102009-102017,102024-102025,102028-102081,102102-102103,102106,102760-103051,103072,103087,103094-103097,103118,103120,103125-103128,103131,103137,103144,103165-103166,103175,103192,103198,103202,103206,103208,103210,103212,103214,103216,103218,103220,103222,103224,103226-103228,103247-103248,103251,103254,104032,104048-104049,104097-104105,104112-104113,104116-104168,104184-104185,104188,104191,104498,104513-104515,104562-104571,104578-104579,104582-104625,104640-104642,104644,104647,104652,104667-104669,104716-104725,104732-104733,104736-104779,104794-104796,104798,104801,104806,104821-104823,104870-104879,104886-104887,104890-104933,104948-104950,104952,104955,105244,105260-105261,105309-105317,105324-105325,105328-105368,105384-105385,105388,105391,105396,105412-105413,105461-105469,105476-105477,105480-105520,105536-105537,105540,105543,105548,105564-105565,105613-105621,105628-105629,105632-105672,105688-105689,105692,105695,105700,105716-105717,105765-105773,105780-105781,105784-105827,105843-105844,105847,105850,105855,105871-105872,105920-105928,105935-105936,105939-105982,105998-105999,106002,106005,106010,106026-106027,106075-106083,106090-106091,106094-106137,106153-106154,106157,106160,106487,106503-106504,106552-106560,106567-106568,106571-106611,106627-106628,106631,106634,106803,106819-106820,106868-106876,106883-106884,106887-106930,106946-106947,106950,106953,106958,106974-106975,107023-107031,107038-107039,107042-107085,107101-107102,107105,107108,107113,107127,107136-107137,107186-107194,107201-107202,107205-107245,107259,107268-107269,107272,107282,107295,107299-107300,107348-107356,107363-107364,107367-107413,107426,107430-107431,107434,107437,107442,107455,107459-107460,107508-107516,107523-107524,107527-107573,107586,107590-107591,107594,107597,107602,107615,107619-107620,107668-107676,107683-107684,107687-107736,107749,107753-107754,107757,107760,107765,107778,107782-107783,107831-107839,107846-107847,107850-107899,107912,107916-107917,107920,107923,107928,107941,107945-107946,107994-108002,108009-108010,108013-108062,108075,108079-108080,108083,108086,108091,108107-108108,108156-108164,108171-108172,108175-108248,108264-108265,108268,108271,108276,108292-108293,108341-108349,108356-108357,108360-108433,108449-108450,108453,108456,108461,108477-108478,108526-108534,108541-108542,108545-108618,108634-108635,108638,108641,108646,108662-108663,108711-108719,108726-108727,108730-108803,108819-108820,108823,108826,109319,109335-109336,109384-109392,109399-109400,109403-109447,109463-109464,109467,109470,109475,109491-109492,109540-109548,109555-109556,109559-109603,109619-109620,109623,109626,109631,109647-109648,109696-109704,109711-109712,109715-109768,109784-109785,109788,109791,109796,109812-109813,109861-109869,109876-109877,109880-109933,109949-109950,109953,109956,110700-110710,110712-110719,110728,110745,110753-110757,110814,110909
+oracles/environment.txt
+  s_6f7488375f7bf5::t_8309bae15a6ed7 2-6,10,12-14,17-18,20,22-25,28,31,36-37,39-42,45-46,49-51,54,56-59,63,68-72,81-82,84,86-88,92,94-97,99
+src/reporting/index.ts
+  s_6f7488375f7bf5::t_e0893906008e98 248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc689abdbf6a90a6aa4fe7b54f798561aebad4d0",
+  "prompts": {},
+  "sessions": {
+    "s_6f7488375f7bf5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283cf-32f2-7363-8b55-bf15e288432e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
