@@ -32,6 +32,65 @@ def stack(data, ids, **extra):
     return crop(data[tuple(indices)], ids, data.shape[::-1], indices[::-1], **extra)
 
 
+def column_major_wdf(path, data):
+    """Recover stage positions for complete, increasing, column-major Raman scans."""
+    # RosettaSciIO 0.16.0 reshapes the acquisition stream in C order regardless
+    # of WMAP. Check every spectrum against the independent ORGN and DATA blocks
+    # before placing it on the physical grid.
+    height, width, bands = data.shape
+    n = width * height
+    if path.stat().st_size > 16 * 1024**2:
+        raise ValueError("WDF exceeds the reference recipe limit")
+    raw = path.read_bytes()
+    blocks = {}
+    offset = 0
+    while offset < len(raw):
+        name, _, size = struct.unpack_from("<4sIQ", raw, offset)
+        if size < 16 or offset + size > len(raw):
+            raise ValueError("Invalid WDF block")
+        if name in (b"ORGN", b"DATA", b"XLST"):
+            if name in blocks:
+                raise ValueError("Ambiguous WDF block")
+            blocks[name] = memoryview(raw)[offset + 16:offset + size]
+        offset += size
+    spectra = np.frombuffer(blocks[b"DATA"], dtype="<f4").reshape(n, bands)
+    shifts = np.frombuffer(blocks[b"XLST"], dtype="<f4", offset=8)
+    if len(shifts) != bands or not np.all(np.diff(shifts) > 0):
+        raise ValueError("Expected increasing Raman shifts")
+    if not np.array_equal(spectra, data.reshape(n, bands)):
+        raise ValueError("WDF DATA disagrees with RosettaSciIO spectrum order")
+    origins = blocks[b"ORGN"]
+    count, = struct.unpack_from("<I", origins)
+    if len(origins) != 4 + count * (24 + 8 * n):
+        raise ValueError("Unexpected WDF origin layout")
+    stage = {}
+    for i in range(count):
+        start = 4 + i * (24 + 8 * n)
+        kind, unit = struct.unpack_from("<II", origins, start)
+        kind &= 0x7fffffff
+        if kind in (3, 4):
+            if unit != 5 or kind in stage:
+                raise ValueError("Ambiguous WDF stage coordinates")
+            stage[kind] = np.frombuffer(origins, dtype="<f8", count=n, offset=start + 24)
+    grid = np.empty_like(data)
+    calibration = []
+    indices = []
+    for positions, length in ((stage[3], width), (stage[4], height)):
+        levels, index = np.unique(positions, return_inverse=True)
+        if len(levels) != length or length < 2 or not np.all(np.isfinite(levels)):
+            raise ValueError("Unexpected number of WDF stage positions")
+        step = (levels[-1] - levels[0]) / (length - 1)
+        if not np.allclose(np.diff(levels), step, atol=1e-9, rtol=0):
+            raise ValueError("Nonuniform WDF stage spacing")
+        calibration.append(dict(origin=float(levels[0]), step=float(step), unit="µm", coordinateType="linear"))
+        indices.append(index)
+    x, y = indices
+    if not np.array_equal(x * height + y, np.arange(n)):
+        raise ValueError("WDF stage records disagree with column-major WMAP")
+    grid[y, x] = spectra
+    return grid, calibration
+
+
 def measure(path, family, domain):
     if family == "astro-zarr":
         import zarr
@@ -59,8 +118,15 @@ def measure(path, family, domain):
             return "numpy", stack(data, ids[::-1], dataset=key)
     if family == "wdf":
         from rsciio.renishaw import file_reader
-        data = file_reader(str(path))[0]["data"]
-        return "rosettasciio", stack(np.moveaxis(data, -1, 0), ["x", "y", "shift"], dataset="image")
+        image = file_reader(str(path))[0]
+        data = image["data"]
+        stage_axes = []
+        if image["original_metadata"]["WMAP_0"]["flag"] == "column_major":
+            data, stage_axes = column_major_wdf(path, data)
+        region = stack(np.moveaxis(data, -1, 0), ["x", "y", "shift"], dataset="image")
+        for axis, calibration in zip(region["axes"], stage_axes):
+            axis.update(calibration)
+        return "rosettasciio", region
     if family == "bcf":
         from rsciio.bruker import file_reader
         signal = next(s for s in file_reader(str(path)) if s["data"].ndim == 3)
@@ -233,7 +299,16 @@ def measure(path, family, domain):
         elif ids == ["x", "y", "Wavelength"]:
             ids = ["dimension-0", "dimension-1", "dimension-2"]
         reg = stack(data, ids, dataset="image-1")
-        for axis, a in zip(reg["axes"], axes, strict=True):
+        image_data = image["original_metadata"]["ImageList"]["TagGroup0"]["ImageData"]
+        dimension_tags = image_data["Calibrations"]["Dimension"]
+        for i, (axis, a) in enumerate(zip(reg["axes"], axes, strict=True)):
+            # StackBuilder may omit calibration for the slice index. The default
+            # offset and step returned by RosettaSciIO are not physical evidence.
+            if f"TagGroup{i}" not in dimension_tags:
+                if a.get("units") or a["offset"] != 0 or a["scale"] != 1:
+                    raise ValueError("Missing DM calibration tags for a calibrated axis")
+                axis["coordinateType"] = "index"
+                continue
             axis.update(origin=float(a["offset"]), step=float(a["scale"]))
             if a.get("units"):
                 axis["unit"] = a["units"]

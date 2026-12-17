@@ -34,7 +34,7 @@ The 17,355 added Git fixture bytes are deterministic CC0 examples. The other
 
 The [oracle instructions](ORACLES.md) separate 529 locally replayed cases from
 75 published-reference cases. Across 166 families there are 617 selections,
-including 52 one-dimensional series, 97 selections with linear calibration,
+including 52 one-dimensional series, 98 selections with linear calibration,
 86 affine transforms, 33 validity masks and five spectral reductions. Ten masks
 contain invalid pixels. The local script recreates the independent expectation.
 The compatibility worker measures a consumer against it.
@@ -100,7 +100,7 @@ document metadata.
 
 ## Pinned compatibility results
 
-[The machine-readable observation](../expectations/purejsimage/c155168-numerical.json)
+[The machine-readable observation](../expectations/purejsimage/c155168-stage-coordinates.json)
 records the clean [PureJsImage main revision](https://github.com/a-r-d/PureJsImage/commit/c155168a0dd82e3e5ed0d14ee1d215b45450a589),
 the complete build hash, worker RSS, elapsed times, operations, error codes and
 actual reader IDs on success. The run used Node 26.15.0 on Linux x64, four
@@ -109,25 +109,31 @@ input. The rows below overlap.
 
 | Selection | Cases | Pass | Failed contract | Unsupported |
 | --- | ---: | ---: | ---: | ---: |
-| All | 682 | 421 | 64 | 197 |
-| Scientific and geospatial | 604 | 345 | 62 | 197 |
+| All | 682 | 423 | 62 | 197 |
+| Scientific and geospatial | 604 | 347 | 60 | 197 |
 | New numerical comparisons | 293 | 118 | 45 | 130 |
-| Local oracle replay cases | 529 | 270 | 62 | 197 |
+| Local oracle replay cases | 529 | 272 | 60 | 197 |
 | Published references | 75 | 75 | 0 | 0 |
 | One-dimensional series | 52 | 9 | 16 | 27 |
 | Structural and rejection contracts | 78 | 76 | 2 | 0 |
+
+The [previous numerical run](../expectations/purejsimage/c155168-numerical.json)
+had 421 passes and 64 failures. The only verdict changes on this same build
+are the [two revised references](ORACLES.md). The Renishaw StreamLine crop
+now follows stage coordinates. The StackBuilder DM3 checks an uncalibrated
+slice index. Both cases retain their original input bytes.
 
 Compared with the [earlier run](../expectations/purejsimage/c155168.json)
 of the same build, 18 prior passes now fail. Thirteen DigitalMicrograph files
 expose a thumbnail without the requested scientific image. Three ENVI layouts
 differ by half a pixel from Rasterio. Two BLO diffraction arrays differ in
 row order. For `scientific/blockfile/blockfile-test2-blo`, RosettaSciIO gives
-25 at (0, 0) with scan X and Y both 1. The reader returns 21. Check detector
-orientation before treating this as corruption.
+25 at (0, 0) with scan X and Y both 1. The pinned reader returns 21. The stored detector
+rows agree with RosettaSciIO.
 
-Two prior failures now pass. Point registration resolves the GeoTIFF origin
-and the harness now exercises HyperSpy's series reader when it accepts any
-axis. The library revision is unchanged. In the new batch, 195 cases carry a
+Four earlier failures now pass. Two come from the reference corrections
+above. Point registration resolves the GeoTIFF origin and the harness now
+exercises HyperSpy's series reader when it accepts any axis. The library revision is unchanged. In the new batch, 195 cases carry a
 reader tag, with 113 passes, 30 failed contracts and 52 unsupported cases.
 Across the whole catalog, 99 distinct scientific reader IDs passed at least
 one case. BLO has no passing case. PNG, JPEG, WebP, BMP and JP2 ran through
@@ -182,13 +188,11 @@ cross-origin remote servers and other engines require separate runs.
 
 ## Priorities
 
-1. **Resolve numerical differences.** In the Renishaw StreamLine WDF, the
-   5 × 3 selection at (16, 19), shift 197 starts at 583.4625854492188 in
-   RosettaSciIO and 1606.1759033203125 in the consumer. Verify scan order with
-   a second reader or vendor export. Check the BLO row direction and the
-   ENVI pixel convention on the eight rasters with affine differences. Investigate the missing DM3
-   Z calibration, integer ASCII grid promotion and FITS BLANK handling. Record
-   separate raw and physical profiles when their units or types differ.
+1. **Resolve numerical differences.** Check integer ASCII grid promotion,
+   FITS BLANK handling and compressed ENVI inputs. Keep separate raw and
+   physical profiles where their units or types differ. For the pinned
+   build, compare BLO detector rows with stored bytes and the ENVI
+   pixel convention with Rasterio on all eight affected rasters.
 2. **Separate recognition from interpretation.** Fourteen Delmic files hit
    HDF5 dataspace errors. Four HyperSpy contracts failed and another
    case was unsupported. Separate scientific images from previews in DM3

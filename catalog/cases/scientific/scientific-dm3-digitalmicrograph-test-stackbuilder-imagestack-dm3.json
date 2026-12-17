@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/dm3/digitalmicrograph-test-stackbuilder-imagestack-dm3",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Gatan DigitalMicrograph / test_stackbuilder_imagestack.dm3",
   "description": "Gatan DigitalMicrograph (digitalmicrograph/test_stackbuilder_imagestack.dm3). Compare uint32 samples in a 5 × 2 selection from x=16, y=2, z=3.",
   "domain": "scientific",
@@ -95,8 +95,7 @@
             {
               "id": "z",
               "length": 3,
-              "origin": 0,
-              "step": 1
+              "coordinateType": "index"
             }
           ],
           "selection": {
@@ -142,5 +141,7 @@
     "selectionReason": "Check native values and dimensions for digitalmicrograph/test_stackbuilder_imagestack.dm3 with rosettasciio.",
     "priority": "high"
   },
-  "notes": []
+  "notes": [
+    "The DigitalMicrograph Dimension tags calibrate X and Y only. Z is a slice index. RosettaSciIO supplies a default zero offset and unit step for the missing calibration."
+  ]
 }

@@ -791,6 +791,7 @@
                 "type": "string",
                 "minLength": 1
               },
+              "coordinateType": { "enum": ["index", "linear"] },
               "origin": {
                 "type": "number"
               },
@@ -798,7 +799,12 @@
                 "type": "number"
               }
             },
-            "required": ["id", "length"]
+            "required": ["id", "length"],
+            "if": {
+              "properties": { "coordinateType": { "const": "index" } },
+              "required": ["coordinateType"]
+            },
+            "then": { "not": { "anyOf": [{ "required": ["origin"] }, { "required": ["step"] }] } }
           },
           "minItems": 1,
           "maxItems": 32

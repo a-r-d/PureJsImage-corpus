@@ -79,7 +79,14 @@ export type Processing =
 export type Region = {
   timeWindow?: { fromUs: number; toUs: number };
   dataset?: string;
-  axes?: Array<{ id: string; length: number; unit?: string; origin?: number; step?: number }>;
+  axes?: Array<{
+    id: string;
+    length: number;
+    coordinateType?: 'index' | 'linear';
+    unit?: string;
+    origin?: number;
+    step?: number;
+  }>;
   pixelRegistration?: 'pixel-is-point' | 'pixel-is-area';
   pixelToWorld?: number[];
   noData?: number | null;

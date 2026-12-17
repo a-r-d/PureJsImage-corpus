@@ -127,6 +127,16 @@ the NIfTI slope and intercept. The MIB hot pixel uses RosettaSciIO's detector
 orientation. The BCF test sums energy channels in the inclusive 1.747 to
 1.758 keV interval with a float64 accumulator.
 
+Two revision 2 cases use the instrument metadata to interpret RosettaSciIO 0.16.0 results.
+
+- The Renishaw StreamLine file declares a column-major map in WMAP. The recipe compares
+  every spectrum with the native DATA block and maps it using the X and Y stage coordinates
+  in ORGN. At X index 16, Y index 19 and Raman index 197 the native value is
+  1606.1759033203125. Flattening the displayed array in row order selects a different spectrum.
+- The StackBuilder DM3 contains calibration tags for X and Y. Its third dimension is a slice
+  index. The recipe checks `coordinateType` so a reader cannot substitute a physical Z scale
+  for an uncalibrated axis. The same ten native samples and both XY calibrations still apply.
+
 The separate `published-regions` collection transcribes 87 independently
 measured selections on 75 datasets from the
 [pinned reference catalog](https://github.com/a-r-d/PureJsImage/blob/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/reference-catalog.ts).

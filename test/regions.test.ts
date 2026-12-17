@@ -196,6 +196,43 @@ it('assembles an offset spectrum across chunks and requires both requested opera
   await expect(assembleRegion(series, blocks(first), 1, true)).rejects.toThrow('series extent');
 });
 
+it('requires explicit index coordinates when calibration is absent', async () => {
+  const c = (await loadCatalog()).cases.find((item) => item.format.family === 'emsa');
+  if (!c) throw new Error('Missing series fixture');
+  c.expected.comparison = {
+    method: 'regions',
+    regions: [
+      {
+        ...region,
+        selection: { ...selection, displayAxes: ['z'], y: 0 },
+        axes: [{ id: 'z', length: 6, coordinateType: 'index' }],
+      },
+    ],
+  };
+  const read = async (type: string) =>
+    runRegions(
+      c,
+      {
+        datasets: [{ id: 'index' }],
+        openDataset: () => ({
+          descriptor: {
+            sampleType: 'uint16',
+            axes: [{ id: 'z', length: 6, coordinates: { type } }],
+            components: [{}],
+          },
+          readSeries: () =>
+            blocks({ start: 3, length: 2, format: block.format, data: Uint8Array.of(1, 2, 3, 4) }),
+        }),
+      },
+      'scientific',
+      'test',
+    );
+  expect((await read('index')).regionFailures).toEqual([]);
+  expect((await read('linear')).regionFailures).toEqual([
+    'index region 0 z.coordinateType expected index, received linear',
+  ]);
+});
+
 it('compares large integers using the complete big-endian word', () => {
   const data = new Uint8Array(8);
   const view = new DataView(data.buffer);

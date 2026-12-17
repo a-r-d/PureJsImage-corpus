@@ -168,6 +168,11 @@ function compareAxes(region: Region, axes: Fields[], failures: string[]) {
       continue;
     }
     const coordinates = axis.coordinates ? record(axis.coordinates, 'coordinates') : {};
+    if (expected.coordinateType !== undefined && coordinates.type !== expected.coordinateType) {
+      failures.push(
+        `${expected.id}.coordinateType expected ${expected.coordinateType}, received ${String(coordinates.type)}`,
+      );
+    }
     for (const key of ['length', 'unit', 'origin', 'step'] as const) {
       const want = expected[key];
       const value = key === 'step' || key === 'origin' ? coordinates[key] : axis[key];

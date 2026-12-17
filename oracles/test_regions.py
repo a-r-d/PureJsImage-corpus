@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 import struct
 import unittest
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from regions import verify
+from regions import column_major_wdf, verify
 from selection import samples
 
 
@@ -43,6 +44,30 @@ class IndependentMeasurements(unittest.TestCase):
         r = samples(np.array(words, dtype="<u8"), ["labels"])
         self.assertNotIn("values", r)
         self.assertEqual(r["sha256"], hashlib.sha256(struct.pack(">QQ", *words)).hexdigest())
+
+    def test_wdf_uses_stage_positions_and_checks_the_native_stream(self):
+        def block(name, payload):
+            return struct.pack("<4sIQ", name, 0, 16 + len(payload)) + payload
+
+        def origin(kind, values):
+            return struct.pack("<II16x6d", kind, 5, *values)
+
+        stream = np.arange(12, dtype="<f4").reshape(3, 2, 2)
+        y = origin(4, [20, 21, 22, 20, 21, 22])
+        x = origin(3, [10, 10, 10, 12, 12, 12])
+        data = block(b"DATA", stream.tobytes()) + block(b"XLST", struct.pack("<IIff", 1, 1, 10, 11))
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "map.wdf"
+            path.write_bytes(data + block(b"ORGN", struct.pack("<I", 2) + x + y))
+            grid, axes = column_major_wdf(path, stream)
+            self.assertEqual(grid[:, :, 1].tolist(), [[1, 7], [3, 9], [5, 11]])
+            self.assertEqual([a["step"] for a in axes], [2, 1])
+            with self.assertRaisesRegex(ValueError, "DATA"):
+                column_major_wdf(path, stream[::-1])
+            x = origin(3, [10, 12, 10, 12, 10, 12])
+            path.write_bytes(data + block(b"ORGN", struct.pack("<I", 2) + x + y))
+            with self.assertRaisesRegex(ValueError, "stage records"):
+                column_major_wdf(path, stream)
 
     def test_replay_rejects_drift(self):
         case_id = "scientific/gsf/float32-3x2"

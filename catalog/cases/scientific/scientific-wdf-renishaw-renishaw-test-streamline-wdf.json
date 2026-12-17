@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Renishaw WiRE WDF / renishaw_test_streamline.wdf",
   "description": "Renishaw WiRE WDF (renishaw/renishaw_test_streamline.wdf). Compare float32 samples in a 5 × 3 selection from x=45, y=49, shift=394.",
   "domain": "scientific",
@@ -79,11 +79,19 @@
           "axes": [
             {
               "id": "x",
-              "length": 45
+              "length": 45,
+              "origin": -8100.3,
+              "step": 2.5999999999999917,
+              "unit": "µm",
+              "coordinateType": "linear"
             },
             {
               "id": "y",
-              "length": 49
+              "length": 49,
+              "origin": -1201.3,
+              "step": 2.599999999999999,
+              "unit": "µm",
+              "coordinateType": "linear"
             },
             {
               "id": "shift",
@@ -105,10 +113,10 @@
           },
           "sampleType": "float32",
           "values": [
-            583.4625854492188, 608.6004028320312, 621.8308715820312, 652.2608642578125,
-            664.1682739257812, 481.5881652832031, 504.07989501953125, 505.4029541015625,
-            546.4172973632812, 574.2012329101562, 527.8947143554688, 518.6334228515625,
-            498.7877197265625, 501.4338073730469, 505.4029541015625
+            1606.1759033203125, 1760.9720458984375, 1704.0811767578125, 1401.10400390625,
+            1034.6207275390625, 1442.118408203125, 1582.361083984375, 1554.5771484375,
+            1313.7830810546875, 1005.5137329101562, 1235.723388671875, 1340.243896484375,
+            1366.704833984375, 1144.433349609375, 1009.4828491210938
           ],
           "dataset": "image"
         }
@@ -135,5 +143,7 @@
     "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_streamline.wdf with rosettasciio.",
     "priority": "high"
   },
-  "notes": []
+  "notes": [
+    "WMAP declares column-major acquisition. The replay checks all DATA spectra against RosettaSciIO and assigns each spectrum to its X and Y stage coordinates from ORGN."
+  ]
 }
