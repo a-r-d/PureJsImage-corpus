@@ -82,7 +82,8 @@ export type Region = {
   axes?: Array<{
     id: string;
     length: number;
-    coordinateType?: 'index' | 'linear';
+    coordinateType?: 'index' | 'linear' | 'lookup';
+    lookup?: number[];
     unit?: string;
     origin?: number;
     step?: number;

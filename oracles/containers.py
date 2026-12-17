@@ -68,7 +68,7 @@ def hierarchy(path, family):
     return "h5py", result
 
 
-def netcdf(path, family):
+def netcdf(path, family, *, pixel_space=False):
     from netCDF4 import Dataset
     with Dataset(path, "r") as root:
         def variables(group):
@@ -94,18 +94,31 @@ def netcdf(path, family):
         # Uniform CF coordinate vectors locate the sample nodes. Never infer
         # a global affine from just the endpoints of a nonuniform vector.
         xy = []
+        vectors = []
         for dim in reversed(dimensions[-2:]):
             coord = v.group().variables.get(dim)
             if coord is None or coord.dimensions != (dim,) or coord.size < 2:
                 break
             vector = coord[:].astype(float)
-            if np.ma.is_masked(vector) or not np.allclose(np.diff(vector), vector[1]-vector[0],
-                                                          atol=1e-12, rtol=1e-10):
+            if np.ma.is_masked(vector) or not np.isfinite(vector).all():
                 break
-            xy.append((float(vector[0]), float(vector[1]-vector[0])))
+            vectors.append((dim, vector, getattr(coord, "units", None)))
+            if np.allclose(np.diff(vector), vector[1]-vector[0], atol=1e-12, rtol=1e-10):
+                xy.append((float(vector[0]), float(vector[1]-vector[0])))
         if len(xy) == 2:
             (x, dx), (y, dy) = xy
             region.update(pixelRegistration="pixel-is-point", pixelToWorld=[dx, 0, x, 0, dy, y])
+        elif pixel_space:
+            if len(vectors) != 2 or any(len(v) > 4096 for _, v, _ in vectors):
+                raise ValueError("Pixel-space CF checks require two bounded coordinate vectors")
+            # Preserve the native coordinate names and every sample location.
+            region = samples(data, dimensions, dataset=key)
+            for axis, (dim, vector, unit) in zip(region["axes"][:2], vectors, strict=True):
+                if axis["id"] != dim:
+                    raise ValueError("Unexpected CF coordinate order")
+                axis.update(coordinateType="lookup", lookup=vector.tolist())
+                if unit:
+                    axis["unit"] = unit
         return "netCDF4", region
 
 
@@ -113,8 +126,23 @@ def zarr_store(path, family):
     import zarr
     from zarr.storage import ZipStore
     if path.name == "zarr.json":
-        data = zarr.open_array(str(path.parent), mode="r")[:]
-        return "zarr", samples(data, ["y", "x"])
+        group = zarr.open_group(str(path.parent), mode="r")
+        ome = group.attrs["ome"]
+        image, = ome["multiscales"]
+        level, = image["datasets"]
+        array = group[level["path"]]
+        names = [axis["name"] for axis in image["axes"]]
+        if (ome["version"] != "0.5" or list(array.metadata.dimension_names) != names
+                or names != ["y", "x"] or any(a["type"] != "space" for a in image["axes"])):
+            raise ValueError("Inconsistent NGFF 0.5 spatial axes")
+        scale, translation = level["coordinateTransformations"]
+        if scale["type"] != "scale" or translation["type"] != "translation":
+            raise ValueError("Expected scale followed by translation")
+        region = samples(array[:], names)
+        for axis, meta, step, origin in zip(reversed(region["axes"]), image["axes"],
+                                          scale["scale"], translation["translation"], strict=True):
+            axis.update(unit=meta["unit"], step=step, origin=origin, coordinateType="linear")
+        return "zarr", region
     with ZipStore(path, mode="r") as store:
         if family == "zspy":
             array = zarr.open_array(store=store, path="Experiments/__unnamed__/data", mode="r")

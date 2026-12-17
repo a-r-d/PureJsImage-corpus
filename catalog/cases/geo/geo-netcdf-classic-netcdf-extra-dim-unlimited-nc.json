@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf-classic/netcdf-extra-dim-unlimited-nc",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "netcdf-classic / extra_dim_unlimited.nc",
   "description": "netcdf-classic (netcdf/extra_dim_unlimited.nc). Exercise the single file layout from OSGeo/gdal.",
   "domain": "geo",
@@ -12,6 +12,7 @@
     "features": [
       "discipline.geo",
       "format.netcdf-classic",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -77,12 +78,18 @@
         {
           "axes": [
             {
-              "id": "x",
-              "length": 3
+              "id": "longitude",
+              "length": 3,
+              "coordinateType": "lookup",
+              "lookup": [-84.9375, -84.8125, -84.0],
+              "unit": "degrees_east"
             },
             {
-              "id": "y",
-              "length": 3
+              "id": "latitude",
+              "length": 3,
+              "coordinateType": "lookup",
+              "lookup": [33.0625, 33.1875, 33.3125],
+              "unit": "degrees_north"
             },
             {
               "id": "time",
@@ -91,7 +98,7 @@
           ],
           "sampleType": "float32",
           "selection": {
-            "displayAxes": ["x", "y"],
+            "displayAxes": ["longitude", "latitude"],
             "fixedIndices": [
               {
                 "axisId": "time",
@@ -125,6 +132,7 @@
     "features": [
       "discipline.geo",
       "format.netcdf-classic",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -132,5 +140,7 @@
     "selectionReason": "Exercise netcdf/extra_dim_unlimited.nc in the OSGeo/gdal netcdf-classic series. Compare a 3 × 3 window with netCDF4.",
     "priority": "medium"
   },
-  "notes": []
+  "notes": [
+    "Read both unlimited records in file order. Verify longitude and latitude by lookup because the longitude increments are unequal."
+  ]
 }

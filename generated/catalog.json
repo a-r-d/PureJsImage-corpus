@@ -5521,9 +5521,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/esri-ascii-grid/aaigrid-nodata-int-asc",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "esri-ascii-grid / nodata_int.asc",
-      "description": "esri-ascii-grid (aaigrid/nodata_int.asc). Compare int32 samples in a 5 × 3 selection from x=5, y=5.",
+      "description": "Read integer tokens from aaigrid/nodata_int.asc as Float64 and check the upper 5 × 3 window, mask, nodata and map transform.",
       "domain": "geo",
       "format": {
         "family": "esri-ascii-grid",
@@ -5628,7 +5628,7 @@
                 "height": 3,
                 "fixedIndices": []
               },
-              "sampleType": "int32",
+              "sampleType": "float64",
               "values": [
                 107,
                 123,
@@ -5696,7 +5696,9 @@
         "selectionReason": "Check native values and dimensions for aaigrid/nodata_int.asc with rasterio.",
         "priority": "high"
       },
-      "notes": []
+      "notes": [
+        "Use the same Rasterio AAIGRID_DATATYPE=Float64 setting for every ASCII Grid. Integer tokens are preserved exactly in this window."
+      ]
     },
     {
       "schemaVersion": 1,
@@ -7668,9 +7670,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/geotiff/byte-gcp-tif",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "geotiff / byte_gcp.tif",
-      "description": "geotiff (byte_gcp.tif). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+      "description": "Read a 5 × 3 window at (6, 7) in the 20 × 20 byte_gcp.tif image with ground control points.",
       "domain": "geo",
       "format": {
         "family": "geotiff",
@@ -7683,6 +7685,7 @@
         "features": [
           "discipline.geo",
           "format.geotiff",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -7808,6 +7811,7 @@
         "features": [
           "discipline.geo",
           "format.geotiff",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -7815,7 +7819,9 @@
         "selectionReason": "Check native values and dimensions for byte_gcp.tif with rasterio.",
         "priority": "high"
       },
-      "notes": []
+      "notes": [
+        "Two ground control points do not establish an affine transform. Read the stored samples in pixel space."
+      ]
     },
     {
       "schemaVersion": 1,
@@ -14707,7 +14713,7 @@
     {
       "schemaVersion": 1,
       "id": "geo/netcdf-classic/netcdf-extra-dim-unlimited-nc",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "netcdf-classic / extra_dim_unlimited.nc",
       "description": "netcdf-classic (netcdf/extra_dim_unlimited.nc). Exercise the single file layout from OSGeo/gdal.",
       "domain": "geo",
@@ -14722,6 +14728,7 @@
         "features": [
           "discipline.geo",
           "format.netcdf-classic",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -14795,12 +14802,26 @@
             {
               "axes": [
                 {
-                  "id": "x",
-                  "length": 3
+                  "id": "longitude",
+                  "length": 3,
+                  "coordinateType": "lookup",
+                  "lookup": [
+                    -84.9375,
+                    -84.8125,
+                    -84
+                  ],
+                  "unit": "degrees_east"
                 },
                 {
-                  "id": "y",
-                  "length": 3
+                  "id": "latitude",
+                  "length": 3,
+                  "coordinateType": "lookup",
+                  "lookup": [
+                    33.0625,
+                    33.1875,
+                    33.3125
+                  ],
+                  "unit": "degrees_north"
                 },
                 {
                   "id": "time",
@@ -14810,8 +14831,8 @@
               "sampleType": "float32",
               "selection": {
                 "displayAxes": [
-                  "x",
-                  "y"
+                  "longitude",
+                  "latitude"
                 ],
                 "fixedIndices": [
                   {
@@ -14852,6 +14873,7 @@
         "features": [
           "discipline.geo",
           "format.netcdf-classic",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -14859,7 +14881,9 @@
         "selectionReason": "Exercise netcdf/extra_dim_unlimited.nc in the OSGeo/gdal netcdf-classic series. Compare a 3 × 3 window with netCDF4.",
         "priority": "medium"
       },
-      "notes": []
+      "notes": [
+        "Read both unlimited records in file order. Verify longitude and latitude by lookup because the longitude increments are unequal."
+      ]
     },
     {
       "schemaVersion": 1,
@@ -91818,9 +91842,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/ome-zarr/int16-2x3",
-      "caseRevision": 2,
-      "title": "OME-Zarr v3 directory array",
-      "description": "OME-Zarr v3 directory array, written by the transparent generator ome-zarr.",
+      "caseRevision": 3,
+      "title": "OME-Zarr NGFF 0.5 image on Zarr v3",
+      "description": "A calibrated two-row image with an NGFF 0.5 group, one child array and one signed little-endian chunk.",
       "domain": "scientific",
       "format": {
         "family": "ome-zarr",
@@ -91852,7 +91876,8 @@
         "kind": "directory-tree",
         "entrypoint": "zarr.json",
         "requiredPaths": [
-          "c/0/0",
+          "0/c/0/0",
+          "0/zarr.json",
           "zarr.json"
         ]
       },
@@ -91863,12 +91888,22 @@
           "storage": "generated",
           "sourceId": "purejsimage-corpus-generated",
           "sourcePath": "recipes/generated/scientific-ome-zarr-int16-2x3.json",
-          "bytes": 672,
-          "sha256": "d7bf065ebf85872bdf68a592bb7fd0af6eb9594abb3cc0def755042cedf022db",
+          "bytes": 968,
+          "sha256": "507be3f184c3fe4337492ec5ab91bd570dabdf40d36cafbbb46b64d67d3ba039",
           "mediaType": "application/json"
         },
         {
-          "path": "c/0/0",
+          "path": "0/zarr.json",
+          "role": "directory-object",
+          "storage": "generated",
+          "sourceId": "purejsimage-corpus-generated",
+          "sourcePath": "recipes/generated/scientific-ome-zarr-int16-2x3.json",
+          "bytes": 533,
+          "sha256": "a24c83b1437c867d28aa9c6737ab1e3ce505b4603e8348e82bb975a7926985c2",
+          "mediaType": "application/json"
+        },
+        {
+          "path": "0/c/0/0",
           "role": "directory-object",
           "storage": "generated",
           "sourceId": "purejsimage-corpus-generated",
@@ -91929,11 +91964,19 @@
               "axes": [
                 {
                   "id": "x",
-                  "length": 3
+                  "length": 3,
+                  "unit": "micrometer",
+                  "step": 0.25,
+                  "origin": -3,
+                  "coordinateType": "linear"
                 },
                 {
                   "id": "y",
-                  "length": 2
+                  "length": 2,
+                  "unit": "micrometer",
+                  "step": 0.5,
+                  "origin": 7,
+                  "coordinateType": "linear"
                 }
               ],
               "sampleType": "int16",
@@ -91962,7 +92005,7 @@
         "metadata": {},
         "resourceLimits": {
           "timeoutMs": 5000,
-          "maxInputBytes": 684,
+          "maxInputBytes": 1513,
           "maxDecodedPixels": 100000000,
           "maxFrames": 1000,
           "maxHeapMiB": 512
@@ -91984,11 +92027,11 @@
           "oracle.replay",
           "purejsimage.reader.ome-zarr"
         ],
-        "selectionReason": "Provides a small independently written ome-zarr case for ome-zarr. Compare a 3 × 2 window with zarr.",
+        "selectionReason": "Check NGFF 0.5 discovery, asymmetric pixel spacing, translation and all six signed values with Zarr.",
         "priority": "high"
       },
       "notes": [
-        "The generator is independent of PureJsImage codec implementations."
+        "NGFF 0.5 on Zarr v3. See https://ngff.openmicroscopy.org/0.5/ for image group and array metadata."
       ]
     },
     {
@@ -111469,6 +111512,7 @@
       "geo.crs",
       "geo.filename-location",
       "geo.nodata",
+      "geo.pixel-space",
       "image.bit-depth.1",
       "image.bit-depth.16",
       "image.bit-depth.32",

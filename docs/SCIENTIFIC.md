@@ -32,9 +32,13 @@ numerical gaps by family. Storage counts each SHA-256 once per category.
 The 17,355 added Git fixture bytes are deterministic CC0 examples. The other
 532 new cases use external data. No new third-party file is stored in Git.
 
+The later [NGFF fixture revision](ORACLES.md#scientific-regions) adds 829 bytes
+of generated metadata. Git now holds 93 distinct fixture objects totaling
+2,919,668 bytes. Case counts, families and external storage are unchanged.
+
 The [oracle instructions](ORACLES.md) separate 529 locally replayed cases from
 75 published-reference cases. Across 166 families there are 617 selections,
-including 52 one-dimensional series, 98 selections with linear calibration,
+including 52 one-dimensional series, 99 selections with linear calibration,
 86 affine transforms, 33 validity masks and five spectral reductions. Ten masks
 contain invalid pixels. The local script recreates the independent expectation.
 The compatibility worker measures a consumer against it.
@@ -100,6 +104,37 @@ document metadata.
 
 ## Pinned compatibility results
 
+### Matched runs for [PureJsImage PR 98](https://github.com/a-r-d/PureJsImage/pull/98)
+
+Both runs use the same 682 case revisions, two workers and Node 26.15.0 on
+Linux x64. Each case runs in a fresh process. Both builds came from clean
+checkouts. The JSON reports include the build hashes, operations, verdicts,
+elapsed times and peak worker RSS.
+
+| Build | Pass | Failed contract | Unsupported | Report |
+| --- | ---: | ---: | ---: | --- |
+| [Main c155168a](https://github.com/a-r-d/PureJsImage/commit/c155168a0dd82e3e5ed0d14ee1d215b45450a589) | 425 | 60 | 197 | [Main JSON](../expectations/purejsimage/c155168-geo-compatibility.json) |
+| [PR 56e42a92](https://github.com/a-r-d/PureJsImage/commit/56e42a92a92e45e114f4e82d3ac6d3872d89c3e6) | 485 | 0 | 197 | [PR JSON](../expectations/purejsimage/56e42a9-geo-compatibility.json) |
+
+All 425 passes on main still pass. The same 197 cases remain unsupported.
+Neither run had crashes, timeouts or unavailable inputs. The PR passes
+368 scientific and 39 geo comparisons, including all 14 Delmic cases.
+Of these 407 comparisons, 163 also require a full decode. All 63 ordinary
+images and 15 rejection cases pass. Under competing CPU load, a separate
+four-worker run timed out on three HEIC and two NeXus cases. The two-worker
+runs used the same per-case limits.
+
+The previous PR build had six failures on the earlier catalog. Four
+[revised cases](ORACLES.md#scientific-regions) retain independent region checks.
+The ASCII Grid recipe now uses one precision for all inputs and the generated
+OME-Zarr example has a versioned group and calibrated axes. Both pass on
+the main build too. GeoTIFF control points and uneven NetCDF coordinates
+now have explicit pixel-space tests. Neither implies support for a warp.
+The other two cases still require `INVALID_INPUT` at probe time. The harness
+now calls the tagged GeoZarr or SRTM reader and checks its own error.
+
+### Historical main run on [corpus 1b0974c](https://github.com/PureJsImage/PureJsImage-corpus/tree/1b0974ca1ef3dbff4c47ced6fb2e8c1fba71026d)
+
 [The machine-readable observation](../expectations/purejsimage/c155168-stage-coordinates.json)
 records the clean [PureJsImage main revision](https://github.com/a-r-d/PureJsImage/commit/c155168a0dd82e3e5ed0d14ee1d215b45450a589),
 the complete build hash, worker RSS, elapsed times, operations, error codes and
@@ -141,8 +176,12 @@ the ordinary codec adapter. A failed contract can reflect an unsupported
 variant, a convention, the harness or incorrect samples. All verdicts are
 included in the table.
 
-For reproduction, build a clean checkout of the cited revision with its locked
-dependencies and `npm run build`. From this repository run the commands below.
+### Reproducing a run
+
+Check out the matching corpus revision. Build the cited library revision
+in a clean checkout with its locked dependencies and `npm run build`.
+From the corpus repository, run the commands below. The historical run
+used four workers. The matched comparison uses two.
 Full materialization can use more than 20 GB during staging. Keep sensitive
 metadata and detailed reports local. The full compatibility command exits
 nonzero for mismatches. `--allow-failures` retains every recorded verdict and
@@ -152,7 +191,7 @@ still exits nonzero for crashes, timeouts and unavailable files.
 npm run corpus -- sync --collection extended-science
 npm run corpus -- sync --collection ordinary-conformance
 npm run corpus -- sync --collection negative
-npm run report:purejsimage -- --library ../PureJsImage --offline --jobs 4 --output .cache/pinned
+npm run report:purejsimage -- --library ../PureJsImage --offline --jobs 2 --output .cache/pinned
 ```
 
 ## Large-file and browser checks
@@ -188,19 +227,14 @@ cross-origin remote servers and other engines require separate runs.
 
 ## Priorities
 
-1. **Resolve numerical differences.** Check integer ASCII grid promotion,
-   FITS BLANK handling and compressed ENVI inputs. Keep separate raw and
-   physical profiles where their units or types differ. For the pinned
-   build, compare BLO detector rows with stored bytes and the ENVI
-   pixel convention with Rasterio on all eight affected rasters.
-2. **Separate recognition from interpretation.** Fourteen Delmic files hit
-   HDF5 dataspace errors. Four HyperSpy contracts failed and another
-   case was unsupported. Separate scientific images from previews in DM3
-   and DM4. Review NCEM groups and OME-Zarr store
-   versions before claiming container support. The unsupported set includes
-   12 GRIB2 cases and nine each in Jobin Yvon, SEMPER, TriVista and WDF.
-   Keep the two negative geo recognition failures and the BCF frame-limit
-   failure visible. Add bounded band or spectral checks before raising limits.
+1. **Expand unsupported coverage.** Start with 12 GRIB2 cases and nine
+   each in Jobin Yvon, SEMPER, TriVista and WDF. Break down the remaining
+   cases by reader and storage variant, including six NCEM EMD and five
+   NetCDF4 files. Keep the existing numerical checks when adding support.
+2. **Extend spatial checks.** Verify ground control points independently.
+   Add nonuniform grids with known sample locations, masked data and
+   nonconstant values across time. Test world-coordinate operations only
+   when an independent reference defines the transform or interpolation.
 3. **Deepen the evidence.** Add second implementations for point and area
    transforms, masks, quantitative microscopy and patient-space ordering.
    Prioritize nonconstant acquisitions for the flat selections, additional

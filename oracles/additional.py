@@ -9,7 +9,7 @@ import microscopy
 from selection import calibration, indexed, samples
 
 
-def measure(path, family, domain):
+def measure(path, family, domain, *, pixel_space=False):
     if family in signals.PLUGINS:
         return signals.signal_region(path, family)
     if family in signals.SURFACES:
@@ -19,7 +19,7 @@ def measure(path, family, domain):
     if family == "igor-binary-wave":
         return signals.igor(path)
     if family in ("netcdf-classic", "netcdf-cf", "minc1") or (domain == "geo" and family == "netcdf-4"):
-        return containers.netcdf(path, family)
+        return containers.netcdf(path, family, pixel_space=pixel_space)
     if domain == "geo" or family in ("envi", "vicar"):
         return containers.geo(path, family)
     if family in ("grib1", "grib2"):
@@ -90,8 +90,8 @@ def measure(path, family, domain):
     return microscopy.measure(path, family)
 
 
-def reference(path, family, domain):
-    package, region, *notes = measure(path, family, domain)
+def reference(path, family, domain, *, pixel_space=False):
+    package, region, *notes = measure(path, family, domain, pixel_space=pixel_space)
     evidence = dict(implementation=package, version=version(package), operation="additional.py", result="success")
     if notes:
         evidence["notes"], = notes

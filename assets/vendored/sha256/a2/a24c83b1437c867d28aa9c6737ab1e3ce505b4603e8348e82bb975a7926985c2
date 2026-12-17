@@ -30,19 +30,9 @@
       }
     }
   ],
-  "attributes": {
-    "multiscales": [
-      {
-        "axes": [
-          "y",
-          "x"
-        ],
-        "datasets": [
-          {
-            "path": "."
-          }
-        ]
-      }
-    ]
-  }
+  "dimension_names": [
+    "y",
+    "x"
+  ],
+  "attributes": {}
 }

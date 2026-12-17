@@ -3,7 +3,7 @@
   "id": "generated/scientific-ome-zarr-int16-2x3",
   "kind": "generated",
   "caseId": "scientific/ome-zarr/int16-2x3",
-  "description": "Deterministically generate OME-Zarr v3 directory array.",
+  "description": "Deterministically generate OME-Zarr NGFF 0.5 image on Zarr v3.",
   "generator": "ome-zarr",
   "parameters": {}
 }

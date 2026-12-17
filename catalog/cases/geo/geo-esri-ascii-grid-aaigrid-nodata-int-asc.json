@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "geo/esri-ascii-grid/aaigrid-nodata-int-asc",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "esri-ascii-grid / nodata_int.asc",
-  "description": "esri-ascii-grid (aaigrid/nodata_int.asc). Compare int32 samples in a 5 × 3 selection from x=5, y=5.",
+  "description": "Read integer tokens from aaigrid/nodata_int.asc as Float64 and check the upper 5 × 3 window, mask, nodata and map transform.",
   "domain": "geo",
   "format": {
     "family": "esri-ascii-grid",
@@ -94,8 +94,11 @@
             "height": 3,
             "fixedIndices": []
           },
-          "sampleType": "int32",
-          "values": [107, 123, 132, 115, 132, 115, 132, 107, 123, 148, 115, 132, 140, 132, 123],
+          "sampleType": "float64",
+          "values": [
+            107.0, 123.0, 132.0, 115.0, 132.0, 115.0, 132.0, 107.0, 123.0, 148.0, 115.0, 132.0,
+            140.0, 132.0, 123.0
+          ],
           "validMask": [
             true,
             true,
@@ -139,5 +142,7 @@
     "selectionReason": "Check native values and dimensions for aaigrid/nodata_int.asc with rasterio.",
     "priority": "high"
   },
-  "notes": []
+  "notes": [
+    "Use the same Rasterio AAIGRID_DATATYPE=Float64 setting for every ASCII Grid. Integer tokens are preserved exactly in this window."
+  ]
 }

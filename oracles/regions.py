@@ -211,11 +211,18 @@ def measure(path, family, domain):
             # Read the samples, mask and no-data sentinel at the same precision.
             window = Window(x, y, w, h)
             band = 1 + sum(indices)
-            if ds.driver == "AAIGrid" and ds.dtypes[0].startswith("float"):
+            # Text grids have no declared storage type. Use the same lossless
+            # binary64 interpretation for integer and decimal spellings.
+            if ds.driver == "AAIGrid":
                 with rasterio.Env(AAIGRID_DATATYPE="Float64"), rasterio.open(path) as precise:
                     data = precise.read(band, window=window)
                     nodata = precise.nodata
                     valid = precise.read_masks(band, window=window) != 0
+                if ds.dtypes[0].startswith("int") and (
+                        not np.array_equal(data, ds.read(band, window=window))
+                        or nodata != ds.nodata
+                        or not np.array_equal(valid, ds.read_masks(band, window=window) != 0)):
+                    raise ValueError("Float64 changed integer ASCII Grid samples or validity")
             else:
                 data = ds.read(band, window=window)
                 nodata = ds.nodata
@@ -342,11 +349,13 @@ def verify(case, root):
         with path.open("rb") as stream:
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
+    options = {}
     if any(e["operation"] == "additional.py" for e in case["certification"]["evidence"]):
         from additional import reference as measure_case
+        options["pixel_space"] = "geo.pixel-space" in case["coverage"]["features"]
     else:
         measure_case = reference
-    result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
+    result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
     # JSON.stringify can spell a large float as an integer literal (e.g. a
     # float32 netCDF fill value near 1e20). Compare the same binary64 numbers.

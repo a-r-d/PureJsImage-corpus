@@ -603,7 +603,28 @@ async function runScientific(request: PureJsImageWorkerRequest): Promise<PureJsI
   }
 }
 
-async function selectGeoReader(readers: Reader[], context: unknown): Promise<Reader> {
+export function negativeGeoReaderId(c: CorpusCase): string | undefined {
+  if (c.domain !== 'negative') return undefined;
+  const prefix = 'purejsimage.reader.';
+  const tag = c.coverage.features.find((f) => f.startsWith(prefix))?.slice(prefix.length);
+  if (!tag) return undefined;
+  // The catalog names this profile after the image and its companion file.
+  return `purejsimage/geo/${tag === 'image-world-file' ? 'world-file' : tag}`;
+}
+
+export async function selectGeoReader(
+  readers: Reader[],
+  context: unknown,
+  readerId?: string,
+): Promise<Reader> {
+  // A named rejection tests that reader's own probe. Never substitute an
+  // exception from a different format or treat zero confidence as recognition.
+  if (readerId) {
+    const reader = readers.find((r) => r.descriptor.id === readerId);
+    if (!reader || !((await reader.probe(context)).confidence > 0))
+      throw new Error(`UNSUPPORTED_FORMAT: No match for ${readerId}`);
+    return reader;
+  }
   const results: Array<{ reader: Reader; confidence: number }> = [];
   for (const reader of readers) {
     try {
@@ -721,12 +742,14 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
         open: callable(item.open, 'geo reader open') as Reader['open'],
       };
     });
+    const c = request.corpusCase;
+    const readerId = negativeGeoReaderId(c);
     const context = await callable(node.createScientificPathContext, 'createScientificPathContext')(
       entrypoint(request),
-      { id: request.corpusCase.id },
+      { id: c.id, ...(readerId ? { readerId } : {}) },
     );
     operation = 'probe';
-    const reader = await selectGeoReader(readers, context);
+    const reader = await selectGeoReader(readers, context, readerId);
     operation = 'open';
     const document = record(await reader.open(context), 'geo document');
     return await readDocument(
@@ -742,7 +765,7 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
 
 // A numerical region adds a check to cases that also require a full decode.
 // Keep the full output digest separate from the small selection.
-async function readDocument(
+export async function readDocument(
   request: PureJsImageWorkerRequest,
   document: UnknownRecord,
   adapter: 'geo' | 'scientific',
@@ -753,16 +776,35 @@ async function readDocument(
   const c = request.corpusCase;
   let operation = 'metadata+region-read';
   try {
+    // Non-affine cases explicitly request the geo reader's native pixel arrays.
+    // Never fall back from a failed grid read or skip a world-space assertion.
+    const pixelSpace = adapter === 'geo' && c.coverage.features.includes('geo.pixel-space');
+    const comparison = c.expected.comparison;
+    if (
+      pixelSpace &&
+      (comparison.method !== 'regions' ||
+        comparison.regions.some(
+          (r) => r.pixelToWorld || r.validMask || r.noData !== undefined || r.pixelRegistration,
+        ))
+    )
+      throw new Error('Pixel-space reads cannot verify Geo grid assertions');
+    const source = pixelSpace ? record(document.pixelSpace, 'geo pixel-space arrays') : document;
+    const readAdapter = pixelSpace ? 'scientific' : adapter;
     const numerical =
       c.expected.comparison.method === 'regions'
-        ? await runRegions(c, document, adapter, implementation, scientific, readers)
+        ? await runRegions(c, source, readAdapter, implementation, scientific, readers)
         : undefined;
-    if (numerical && !c.expected.operations.includes('full-decode')) return numerical;
+    if (numerical && !c.expected.operations.includes('full-decode'))
+      return {
+        ...numerical,
+        adapter,
+        metadata: { ...numerical.metadata, ...(pixelSpace ? { pixelSpace: true } : {}) },
+      };
 
     operation = numerical ? 'metadata+region-read+full-decode' : 'metadata+full-decode';
-    const summaries = arrayValue(document.datasets, 'dataset summaries');
+    const summaries = arrayValue(source.datasets, 'dataset summaries');
     const { maxFrames, maxDecodedPixels } = c.expected.resourceLimits;
-    const decode = adapter === 'geo' ? decodeGeoDataset : decodeScientificDataset;
+    const decode = readAdapter === 'geo' ? decodeGeoDataset : decodeScientificDataset;
     const hash = createHash('sha256');
     let outputBytes = 0;
     let decodedDatasets = 0;
@@ -770,7 +812,7 @@ async function readDocument(
     let decodedPixels = 0;
     for (const value of summaries.slice(0, maxFrames)) {
       const id = stringValue(record(value, 'dataset summary').id, 'dataset id');
-      const dataset = await callable(document.openDataset, 'open dataset').call(document, id);
+      const dataset = await callable(source.openDataset, 'open dataset').call(source, id);
       const sample = await decode(
         dataset,
         maxFrames - decodedFrames,
@@ -798,6 +840,7 @@ async function readDocument(
       metadata: {
         format: jsonSafe(document.format),
         datasetCount: summaries.length,
+        ...(pixelSpace ? { pixelSpace: true } : {}),
         ...(numerical ? { regions: numerical.metadata.regions } : {}),
         decodedDatasets,
         decodedFrames,
@@ -821,26 +864,28 @@ export async function runWorker(
   return runGeo(request);
 }
 
-const encoded = process.argv[2];
-if (!encoded) throw new Error('PureJsImage worker request is missing');
-const request = parseWorkerRequest(
-  JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as unknown,
-);
-const output = await runWorker(request);
-output.peakRssKiB = process.resourceUsage().maxRSS;
-if (process.send) {
-  await new Promise<void>((resolveSend, rejectSend) => {
-    process.send?.(output, (error) => {
-      if (error) rejectSend(error);
-      else resolveSend();
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const encoded = process.argv[2];
+  if (!encoded) throw new Error('PureJsImage worker request is missing');
+  const request = parseWorkerRequest(
+    JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as unknown,
+  );
+  const output = await runWorker(request);
+  output.peakRssKiB = process.resourceUsage().maxRSS;
+  if (process.send) {
+    await new Promise<void>((resolveSend, rejectSend) => {
+      process.send?.(output, (error) => {
+        if (error) rejectSend(error);
+        else resolveSend();
+      });
     });
-  });
-  process.disconnect?.();
-} else {
-  await new Promise<void>((resolveWrite, rejectWrite) => {
-    process.stdout.write(`${JSON.stringify(output)}\n`, (error) => {
-      if (error) rejectWrite(error);
-      else resolveWrite();
+    process.disconnect?.();
+  } else {
+    await new Promise<void>((resolveWrite, rejectWrite) => {
+      process.stdout.write(`${JSON.stringify(output)}\n`, (error) => {
+        if (error) rejectWrite(error);
+        else resolveWrite();
+      });
     });
-  });
+  }
 }

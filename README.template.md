@@ -150,6 +150,12 @@ satisfy a specialist test. An untagged case may use a generic reader. Inspect
 the recorded implementation when interpreting a pass. Add `--jobs 4` to run
 up to four isolated workers. The default is one.
 
+The [compatibility report](docs/SCIENTIFIC.md#pinned-compatibility-results)
+links each run to its library revision. Cases marked `geo.pixel-space` check
+native arrays without assuming an affine grid. See the
+[comparison rules](docs/ORACLES.md#scientific-regions) for coordinate vectors,
+no-data checks and masks.
+
 ```sh
 npm run report:purejsimage -- --offline
 npm run report:purejsimage -- --collection smoke --offline

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "scientific/ome-zarr/int16-2x3",
-  "caseRevision": 2,
-  "title": "OME-Zarr v3 directory array",
-  "description": "OME-Zarr v3 directory array, written by the transparent generator ome-zarr.",
+  "caseRevision": 3,
+  "title": "OME-Zarr NGFF 0.5 image on Zarr v3",
+  "description": "A calibrated two-row image with an NGFF 0.5 group, one child array and one signed little-endian chunk.",
   "domain": "scientific",
   "format": {
     "family": "ome-zarr",
@@ -28,7 +28,7 @@
   "layout": {
     "kind": "directory-tree",
     "entrypoint": "zarr.json",
-    "requiredPaths": ["c/0/0", "zarr.json"]
+    "requiredPaths": ["0/c/0/0", "0/zarr.json", "zarr.json"]
   },
   "assets": [
     {
@@ -37,12 +37,22 @@
       "storage": "generated",
       "sourceId": "purejsimage-corpus-generated",
       "sourcePath": "recipes/generated/scientific-ome-zarr-int16-2x3.json",
-      "bytes": 672,
-      "sha256": "d7bf065ebf85872bdf68a592bb7fd0af6eb9594abb3cc0def755042cedf022db",
+      "bytes": 968,
+      "sha256": "507be3f184c3fe4337492ec5ab91bd570dabdf40d36cafbbb46b64d67d3ba039",
       "mediaType": "application/json"
     },
     {
-      "path": "c/0/0",
+      "path": "0/zarr.json",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/generated/scientific-ome-zarr-int16-2x3.json",
+      "bytes": 533,
+      "sha256": "a24c83b1437c867d28aa9c6737ab1e3ce505b4603e8348e82bb975a7926985c2",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "0/c/0/0",
       "role": "directory-object",
       "storage": "generated",
       "sourceId": "purejsimage-corpus-generated",
@@ -97,11 +107,19 @@
           "axes": [
             {
               "id": "x",
-              "length": 3
+              "length": 3,
+              "unit": "micrometer",
+              "step": 0.25,
+              "origin": -3,
+              "coordinateType": "linear"
             },
             {
               "id": "y",
-              "length": 2
+              "length": 2,
+              "unit": "micrometer",
+              "step": 0.5,
+              "origin": 7,
+              "coordinateType": "linear"
             }
           ],
           "sampleType": "int16",
@@ -120,7 +138,7 @@
     "metadata": {},
     "resourceLimits": {
       "timeoutMs": 5000,
-      "maxInputBytes": 684,
+      "maxInputBytes": 1513,
       "maxDecodedPixels": 100000000,
       "maxFrames": 1000,
       "maxHeapMiB": 512
@@ -142,8 +160,10 @@
       "oracle.replay",
       "purejsimage.reader.ome-zarr"
     ],
-    "selectionReason": "Provides a small independently written ome-zarr case for ome-zarr. Compare a 3 × 2 window with zarr.",
+    "selectionReason": "Check NGFF 0.5 discovery, asymmetric pixel spacing, translation and all six signed values with Zarr.",
     "priority": "high"
   },
-  "notes": ["The generator is independent of PureJsImage codec implementations."]
+  "notes": [
+    "NGFF 0.5 on Zarr v3. See https://ngff.openmicroscopy.org/0.5/ for image group and array metadata."
+  ]
 }

@@ -11,10 +11,15 @@ are intentional.
 
 ## Full compatibility runs
 
-The [current observation](c155168-stage-coordinates.json), [numerical run](c155168-numerical.json)
+The [main run](c155168-geo-compatibility.json) and
+[PR 98 run](56e42a9-geo-compatibility.json) use the same 682 case revisions.
+The [scientific report](../../docs/SCIENTIFIC.md#pinned-compatibility-results)
+compares their results and explains the four revisions since the previous run.
+
+The [earlier stage-coordinate run](c155168-stage-coordinates.json), [numerical run](c155168-numerical.json)
 and [earlier observation](c155168.json) use the same PureJsImage revision and distribution.
 The numerical run added 293 comparisons and corrected the point-grid convention.
-The current observation repeats the run after reviewing the StreamLine stage order
+The stage-coordinate run repeats the comparison after reviewing the StreamLine stage order
 and the StackBuilder slice index. All snapshots preserve every failure. Check the case revision when comparing
 them. The [scientific report](../../docs/SCIENTIFIC.md) documents the inputs,
 changes and limits. For a new observation, run the harness with

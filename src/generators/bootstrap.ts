@@ -909,7 +909,7 @@ const generatedSeeds: GeneratedSeed[] = [
     domain: 'scientific',
     family: 'ome-zarr',
     generator: 'ome-zarr',
-    title: 'OME-Zarr v3 directory array',
+    title: 'OME-Zarr NGFF 0.5 image on Zarr v3',
     layout: 'directory-tree',
     entrypoint: 'zarr.json',
     features: [

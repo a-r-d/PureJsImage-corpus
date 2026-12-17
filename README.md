@@ -150,6 +150,12 @@ satisfy a specialist test. An untagged case may use a generic reader. Inspect
 the recorded implementation when interpreting a pass. Add `--jobs 4` to run
 up to four isolated workers. The default is one.
 
+The [compatibility report](docs/SCIENTIFIC.md#pinned-compatibility-results)
+links each run to its library revision. Cases marked `geo.pixel-space` check
+native arrays without assuming an affine grid. See the
+[comparison rules](docs/ORACLES.md#scientific-regions) for coordinate vectors,
+no-data checks and masks.
+
 ```sh
 npm run report:purejsimage -- --offline
 npm run report:purejsimage -- --collection smoke --offline
@@ -298,7 +304,7 @@ generated; external files are checksum-checked downloads.
 | **`odim-h5`** | ODIM_H5 radar. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`oir`** | Olympus OIR. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`ome-tiff`** | OME-XML microscopy metadata embedded in TIFF. | 2 | 3 | 1 | 2 | scientific | companion-set, single-file |
-| **`ome-zarr`** | OME-NGFF multiscale microscopy stored as Zarr trees. | 2 | 3 | 2 | 1 | scientific | directory-tree, single-file |
+| **`ome-zarr`** | OME-NGFF multiscale microscopy stored as Zarr trees. | 2 | 4 | 3 | 1 | scientific | directory-tree, single-file |
 | **`opd`** | Wyko optical profiler maps. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`opdx`** | Dektak OPDx profilometry. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`opendx`** | OpenDX. | 1 | 1 | 0 | 1 | scientific | single-file |
@@ -356,7 +362,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 185 formats** | Logical files, including shared references | **682** | **822** | **97** | **725** | — | — |
+| **Total: 185 formats** | Logical files, including shared references | **682** | **823** | **98** | **725** | — | — |
 
 ## Use the catalog in another tool
 

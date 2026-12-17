@@ -220,6 +220,7 @@
     "geo.crs",
     "geo.filename-location",
     "geo.nodata",
+    "geo.pixel-space",
     "image.bit-depth.1",
     "image.bit-depth.16",
     "image.bit-depth.32",

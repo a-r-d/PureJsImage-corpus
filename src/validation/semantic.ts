@@ -167,6 +167,9 @@ export async function validateSemantics(
     }
     const certification = corpusCase.certification;
     const comparison = corpusCase.expected.comparison;
+    const pixelSpace = corpusCase.coverage.features.includes('geo.pixel-space');
+    if (pixelSpace && (comparison.method !== 'regions' || corpusCase.domain !== 'geo'))
+      issues.push(issue(corpusCase.id, 'pixel space requires a geo region comparison'));
     if (comparison.method === 'regions') {
       const limits = corpusCase.expected.resourceLimits;
       if (
@@ -219,6 +222,16 @@ export async function validateSemantics(
         if (new Set(ids).size !== ids.length)
           issues.push(issue(corpusCase.id, 'repeated selection axis'));
         if (region.axes) {
+          for (const axis of region.axes) {
+            if (
+              axis.coordinateType === 'lookup'
+                ? axis.lookup?.length !== axis.length
+                : axis.lookup !== undefined
+            )
+              issues.push(
+                issue(corpusCase.id, 'lookup coordinates must match the axis type and length'),
+              );
+          }
           const sizes = new Map(region.axes.map((axis) => [axis.id, axis.length]));
           if (
             sizes.size !== region.axes.length ||
@@ -247,8 +260,14 @@ export async function validateSemantics(
           corpusCase.domain === 'geo'
             ? region.reduction ||
               region.selection.resolutionLevel !== undefined ||
-              displayAxes.join(',') !== 'x,y'
-            : region.pixelToWorld
+              (pixelSpace
+                ? displayAxes.length !== 2 ||
+                  !region.axes ||
+                  region.pixelToWorld ||
+                  region.validMask ||
+                  region.noData !== undefined
+                : displayAxes.join(',') !== 'x,y')
+            : region.pixelToWorld || pixelSpace
         )
           issues.push(issue(corpusCase.id, 'unsupported region operation for domain'));
       }

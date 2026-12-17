@@ -173,6 +173,15 @@ function compareAxes(region: Region, axes: Fields[], failures: string[]) {
         `${expected.id}.coordinateType expected ${expected.coordinateType}, received ${String(coordinates.type)}`,
       );
     }
+    if (expected.lookup) {
+      const actual = coordinates.values;
+      if (
+        !Array.isArray(actual) ||
+        actual.length !== expected.lookup.length ||
+        expected.lookup.some((v, i) => v !== actual[i])
+      )
+        failures.push(`${expected.id} coordinate lookup mismatch`);
+    }
     for (const key of ['length', 'unit', 'origin', 'step'] as const) {
       const want = expected[key];
       const value = key === 'step' || key === 'origin' ? coordinates[key] : axis[key];

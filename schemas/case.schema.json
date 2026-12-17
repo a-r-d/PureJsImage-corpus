@@ -791,7 +791,13 @@
                 "type": "string",
                 "minLength": 1
               },
-              "coordinateType": { "enum": ["index", "linear"] },
+              "coordinateType": { "enum": ["index", "linear", "lookup"] },
+              "lookup": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 1,
+                "maxItems": 4096
+              },
               "origin": {
                 "type": "number"
               },
@@ -801,7 +807,7 @@
             },
             "required": ["id", "length"],
             "if": {
-              "properties": { "coordinateType": { "const": "index" } },
+              "properties": { "coordinateType": { "enum": ["index", "lookup"] } },
               "required": ["coordinateType"]
             },
             "then": { "not": { "anyOf": [{ "required": ["origin"] }, { "required": ["step"] }] } }

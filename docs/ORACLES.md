@@ -38,6 +38,10 @@ separately from array bytes.
 Expected rejections are contracts, not any-error passes. They record the operation, allowed error
 codes, whether the format must have been recognized, and stable message fragments. An unsupported
 format only satisfies a rejection when the case explicitly permits non-recognition.
+For a negative geo case tagged with a reader, the worker calls only that reader's
+probe and preserves its error code. A missing reader or zero confidence cannot
+satisfy an `INVALID_INPUT` contract. Automatic discovery still tries other
+readers when an unrelated probe fails.
 
 ## `metadata-json-v1`
 
@@ -77,6 +81,28 @@ A geo `validMask` is row-major with true for valid pixels. Compare both the
 no-data marker and the validity inferred from the returned samples with
 Rasterio's mask. This checks scalar no-data behavior. Separate bitmap masks
 and alpha semantics need their own profiles.
+
+Use `geo.pixel-space` only for an explicit comparison of native arrays without
+an affine grid. The worker reads the geo document's `pixelSpace` arrays and
+fails if they are missing. It never substitutes a pixel read for a failed
+world-coordinate check. This profile requires named axes and excludes
+registration, transforms, no-data and mask assertions. The GCP-only GeoTIFF
+checks the stored pixels without fitting a warp. The irregular NetCDF case
+also checks both coordinate vectors against netCDF4. Set `coordinateType`
+to `lookup` and record every coordinate in `lookup` in storage order, up to
+4,096 numbers per axis. The length and each value must match exactly.
+
+ASCII Grid stores text. For a consistent sample type, the Rasterio recipe
+sets GDAL's `AAIGRID_DATATYPE` to `Float64` for both integer and decimal
+tokens. When GDAL defaults to an integer type, replay also compares the
+samples, no-data value and validity mask with that default read.
+
+The generated [OME-NGFF 0.5](https://ngff.openmicroscopy.org/0.5/) image
+uses a Zarr v3 group with the array at level `0`. The Python recipe uses
+Zarr to open the group, follows the multiscale path and checks the array's
+dimension names against the image axes. It reads all six signed samples
+and checks scale and translation. X starts at −3 µm with a 0.25 µm step.
+Y starts at 7 µm with a 0.5 µm step.
 
 For a numeric selection, record the returned sample type and tightly packed
 row-major values, interleaved by component. Use JSON null for an expected NaN.

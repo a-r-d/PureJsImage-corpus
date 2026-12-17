@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "geo/geotiff/byte-gcp-tif",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "geotiff / byte_gcp.tif",
-  "description": "geotiff (byte_gcp.tif). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+  "description": "Read a 5 × 3 window at (6, 7) in the 20 × 20 byte_gcp.tif image with ground control points.",
   "domain": "geo",
   "format": {
     "family": "geotiff",
@@ -12,6 +12,7 @@
     "features": [
       "discipline.geo",
       "format.geotiff",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -111,6 +112,7 @@
     "features": [
       "discipline.geo",
       "format.geotiff",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -118,5 +120,7 @@
     "selectionReason": "Check native values and dimensions for byte_gcp.tif with rasterio.",
     "priority": "high"
   },
-  "notes": []
+  "notes": [
+    "Two ground control points do not establish an affine transform. Read the stored samples in pixel space."
+  ]
 }

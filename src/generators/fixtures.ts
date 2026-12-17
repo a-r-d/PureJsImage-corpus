@@ -350,18 +350,36 @@ function zarr(geo: boolean): GeneratedFile[] {
     chunk_key_encoding: { name: 'default', configuration: { separator: '/' } },
     fill_value: 0,
     codecs: [{ name: 'bytes', configuration: { endian: 'little' } }],
+    ...(geo ? {} : { dimension_names: ['y', 'x'] }),
     attributes: geo
       ? { _ARRAY_DIMENSIONS: ['y', 'x'], crs: 'EPSG:4326', transform: [10, 0.5, 0, 20, 0, -0.5] }
-      : { multiscales: [{ axes: ['y', 'x'], datasets: [{ path: '.' }] }] },
+      : {},
   };
   const data = new Uint8Array(12);
   const view = new DataView(data.buffer);
   [geo ? 7 : 8, 1, -1, 32767, -32768, 42].forEach((value, index) => {
     view.setInt16(index * 2, value, true);
   });
+  const json = (node: object) => text(`${JSON.stringify(node, null, 2)}\n`);
+  if (geo)
+    return [
+      { path: 'zarr.json', bytes: json(metadata) },
+      { path: 'c/0/0', bytes: data },
+    ];
+  // NGFF 0.5 describes the image on a group, with one child array per level.
+  const axes = ['y', 'x'].map((name) => ({ name, type: 'space', unit: 'micrometer' }));
+  const coordinateTransformations = [
+    { type: 'scale', scale: [0.5, 0.25] },
+    { type: 'translation', translation: [7, -3] },
+  ];
+  const ome = {
+    version: '0.5',
+    multiscales: [{ name: 'image', axes, datasets: [{ path: '0', coordinateTransformations }] }],
+  };
   return [
-    { path: 'zarr.json', bytes: text(`${JSON.stringify(metadata, null, 2)}\n`) },
-    { path: 'c/0/0', bytes: data },
+    { path: 'zarr.json', bytes: json({ zarr_format: 3, node_type: 'group', attributes: { ome } }) },
+    { path: '0/zarr.json', bytes: json(metadata) },
+    { path: '0/c/0/0', bytes: data },
   ];
 }
 
