@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/edf/i01f0001-edf",
+  "caseRevision": 1,
+  "title": "ESRF EDF / i01f0001.edf",
+  "description": "ESRF EDF (i01f0001.edf). Compare float64 samples in a 5 × 3 selection from x=625, y=576.",
+  "domain": "scientific",
+  "format": {
+    "family": "edf",
+    "extensions": ["edf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.edf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.edf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "i01f0001.edf",
+    "requiredPaths": ["i01f0001.edf"]
+  },
+  "assets": [
+    {
+      "sha256": "e243b02120f602736e6d9d1c70cee3a231fc86c7008453e970dbefafa5fda6c8",
+      "bytes": 2882048,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/i01f0001.edf",
+      "path": "i01f0001.edf",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/i01f0001.edf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/i01f0001.edf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, i01f0001.edf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "fabio",
+        "version": "2026.6.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 625
+            },
+            {
+              "id": "y",
+              "length": 576
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 248,
+            "y": 245,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [196, 200, 201, 205, 197, 198, 201, 197, 203, 200, 194, 212, 215, 203, 196]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2882048,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.edf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.edf"
+    ],
+    "selectionReason": "Check native values and dimensions for i01f0001.edf with fabio.",
+    "priority": "high"
+  },
+  "notes": []
+}

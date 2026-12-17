@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/x3p/iso5436-sample4-bin-x3p",
+  "caseRevision": 1,
+  "title": "X3P surface exchange / ISO5436-sample4_bin.x3p",
+  "description": "X3P surface exchange (ISO5436-sample4_bin.x3p). Exercise the single file layout from OpenFMC/x3p.",
+  "domain": "scientific",
+  "format": {
+    "family": "x3p",
+    "extensions": ["x3p"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.x3p",
+      "layout.single-file",
+      "purejsimage.reader.x3p"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "ISO5436-sample4_bin.x3p",
+    "requiredPaths": ["ISO5436-sample4_bin.x3p"]
+  },
+  "assets": [
+    {
+      "sha256": "96d3e4cf618b0cf075937a64f3b1fcc7be63dc1fa8b619b245be459ed703b3f2",
+      "bytes": 2797,
+      "resolvedUrl": "https://raw.githubusercontent.com/OpenFMC/x3p/7c0c99210bba08504d15926064727d77207c5635/src/ISO5436_2_XML_Demo/samplefiles/ISO5436-sample4_bin.x3p",
+      "path": "ISO5436-sample4_bin.x3p",
+      "role": "primary",
+      "sourceId": "openfmc-x3p-7c0c992",
+      "sourcePath": "OpenFMC/x3p/7c0c99210bba08504d15926064727d77207c5635/src/ISO5436_2_XML_Demo/samplefiles/ISO5436-sample4_bin.x3p",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openfmc-x3p-7c0c992",
+    "originalUrl": "https://raw.githubusercontent.com/OpenFMC/x3p/7c0c99210bba08504d15926064727d77207c5635/src/ISO5436_2_XML_Demo/samplefiles/ISO5436-sample4_bin.x3p",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OpenFMC/x3p/tree/7c0c99210bba08504d15926064727d77207c5635",
+    "attribution": "OpenFMC/x3p contributors, ISO5436-sample4_bin.x3p",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2797,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.x3p",
+      "layout.single-file",
+      "purejsimage.reader.x3p"
+    ],
+    "selectionReason": "Exercise ISO5436-sample4_bin.x3p in the OpenFMC/x3p x3p series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

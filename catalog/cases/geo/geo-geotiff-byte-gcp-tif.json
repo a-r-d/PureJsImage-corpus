@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geotiff/byte-gcp-tif",
+  "caseRevision": 1,
+  "title": "geotiff / byte_gcp.tif",
+  "description": "geotiff (byte_gcp.tif). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+  "domain": "geo",
+  "format": {
+    "family": "geotiff",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "byte_gcp.tif",
+    "requiredPaths": ["byte_gcp.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "75afa5fa32c5619a19376eb973a18b078b050e188c65438e0488d163d3b17cd9",
+      "bytes": 778,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/byte_gcp.tif",
+      "path": "byte_gcp.tif",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/byte_gcp.tif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gcore/data/byte_gcp.tif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, byte_gcp.tif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [140, 123, 107, 115, 132, 115, 132, 132, 123, 123, 123, 107, 132, 107, 115]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 778,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for byte_gcp.tif with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

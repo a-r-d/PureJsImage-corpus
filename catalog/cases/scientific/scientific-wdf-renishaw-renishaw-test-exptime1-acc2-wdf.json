@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/wdf/renishaw-renishaw-test-exptime1-acc2-wdf",
+  "caseRevision": 1,
+  "title": "Renishaw WiRE WDF / renishaw_test_exptime1_acc2.wdf",
+  "description": "Renishaw WiRE WDF (renishaw/renishaw_test_exptime1_acc2.wdf). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "wdf",
+    "extensions": ["wdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "purejsimage.reader.wdf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "renishaw_test_exptime1_acc2.wdf",
+    "requiredPaths": ["renishaw_test_exptime1_acc2.wdf"]
+  },
+  "assets": [
+    {
+      "sha256": "7fb5fb09a079d1af672d3d37c5cbf3d950a6d0783791505c6f42d7d104790711",
+      "bytes": 261046,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_exptime1_acc2.wdf",
+      "path": "renishaw_test_exptime1_acc2.wdf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_exptime1_acc2.wdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_exptime1_acc2.wdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, renishaw/renishaw_test_exptime1_acc2.wdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 261046,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "purejsimage.reader.wdf"
+    ],
+    "selectionReason": "Exercise renishaw/renishaw_test_exptime1_acc2.wdf in the RosettaSciIO test data wdf series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

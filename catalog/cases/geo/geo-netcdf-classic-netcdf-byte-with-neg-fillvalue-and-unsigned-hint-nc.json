@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-classic/netcdf-byte-with-neg-fillvalue-and-unsigned-hint-nc",
+  "caseRevision": 1,
+  "title": "netcdf-classic / byte_with_neg_fillvalue_and_unsigned_hint.nc",
+  "description": "netcdf-classic (netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-classic",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "byte_with_neg_fillvalue_and_unsigned_hint.nc",
+    "requiredPaths": ["byte_with_neg_fillvalue_and_unsigned_hint.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "a42ebc0a1d836b4aae9fb3bd41aabc65f6a40df7ccbd5bc2e0cf0f8791be6f14",
+      "bytes": 160,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc",
+      "path": "byte_with_neg_fillvalue_and_unsigned_hint.nc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 160,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"],
+    "selectionReason": "Exercise netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc in the OSGeo/gdal netcdf-classic series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

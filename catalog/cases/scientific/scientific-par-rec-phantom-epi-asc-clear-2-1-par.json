@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/par-rec/phantom-epi-asc-clear-2-1-par",
+  "caseRevision": 1,
+  "title": "Philips PAR + REC / phantom_EPI_asc_CLEAR_2_1.PAR",
+  "description": "Philips PAR + REC (phantom_EPI_asc_CLEAR_2_1.PAR). Exercise the companion set layout from nipy/nibabel.",
+  "domain": "scientific",
+  "format": {
+    "family": "par-rec",
+    "extensions": ["par"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.par-rec",
+      "layout.companion-set",
+      "purejsimage.reader.par-rec"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "phantom_EPI_asc_CLEAR_2_1.PAR",
+    "requiredPaths": ["phantom_EPI_asc_CLEAR_2_1.PAR", "phantom_EPI_asc_CLEAR_2_1.REC"]
+  },
+  "assets": [
+    {
+      "sha256": "f71ea4fc3dc7a22ef1cf1965c03d7750ca917c4c25cacabbc8c3fb65472d73f8",
+      "bytes": 13368,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.PAR",
+      "path": "phantom_EPI_asc_CLEAR_2_1.PAR",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.PAR",
+      "storage": "external"
+    },
+    {
+      "sha256": "6a27cb6d719ed93f5ce2df947c6f8dbfaba5d458cfc7fc985099dbe5424b2aac",
+      "bytes": 221184,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.REC",
+      "path": "phantom_EPI_asc_CLEAR_2_1.REC",
+      "role": "payload",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.REC",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/phantom_EPI_asc_CLEAR_2_1.PAR",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, phantom_EPI_asc_CLEAR_2_1.PAR",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 234552,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.par-rec",
+      "layout.companion-set",
+      "purejsimage.reader.par-rec"
+    ],
+    "selectionReason": "Exercise phantom_EPI_asc_CLEAR_2_1.PAR in the nipy/nibabel par-rec series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

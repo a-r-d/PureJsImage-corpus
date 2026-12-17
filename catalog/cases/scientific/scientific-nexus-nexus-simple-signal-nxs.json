@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nexus/nexus-simple-signal-nxs",
+  "caseRevision": 1,
+  "title": "NeXus NXdata / simple_signal.nxs",
+  "description": "NeXus NXdata (nexus/simple_signal.nxs). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "nexus",
+    "extensions": ["nxs"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.nexus",
+      "layout.single-file",
+      "purejsimage.reader.nexus"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "simple_signal.nxs",
+    "requiredPaths": ["simple_signal.nxs"]
+  },
+  "assets": [
+    {
+      "sha256": "03805df5c32e483489dca2ec0b526fc795ef180080a0e343ac0227da2d0fd807",
+      "bytes": 29944,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/simple_signal.nxs",
+      "path": "simple_signal.nxs",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/simple_signal.nxs",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/nexus/simple_signal.nxs",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, nexus/simple_signal.nxs",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 29944,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.nexus",
+      "layout.single-file",
+      "purejsimage.reader.nexus"
+    ],
+    "selectionReason": "Exercise nexus/simple_signal.nxs in the RosettaSciIO test data nexus series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

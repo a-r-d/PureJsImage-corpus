@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "zeiss-microscopy-oad-425157f",
+  "project": "zeiss-microscopy/OAD",
+  "homepage": "https://github.com/zeiss-microscopy/OAD",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "425157f60a68ef756a44fd950e3bfb16811309ab",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/zeiss-microscopy/OAD/tree/425157f60a68ef756a44fd950e3bfb16811309ab"
+    ],
+    "licenseUrls": [
+      "https://github.com/zeiss-microscopy/OAD/tree/425157f60a68ef756a44fd950e3bfb16811309ab"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

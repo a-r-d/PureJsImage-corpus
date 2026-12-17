@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/gwy/samples-gwy",
+  "caseRevision": 1,
+  "title": "Gwyddion GWY / samples.gwy",
+  "description": "Gwyddion GWY (samples.gwy). Compare float64 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "gwy",
+    "extensions": ["gwy"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.gwy",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.gwy"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "samples.gwy",
+    "requiredPaths": ["samples.gwy"]
+  },
+  "assets": [
+    {
+      "sha256": "eb23c79ba471c91c6edb263c73d6d40a87075d9d144900338423ab5db040cf3a",
+      "bytes": 4720871,
+      "resolvedUrl": "https://gwyddion.net/download/data-samples/2/samples.gwy",
+      "path": "samples.gwy",
+      "role": "primary",
+      "sourceId": "gwyddion-20261217",
+      "sourcePath": "download/data-samples/2/samples.gwy",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "gwyddion-20261217",
+    "originalUrl": "https://gwyddion.net/download/data-samples/2/samples.gwy",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://gwyddion.net/download/data-samples/",
+    "attribution": "Gwyddion sample images contributors, samples.gwy",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5.",
+        "operation": "Published selection 86 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5. Read 300 × 300 little-endian float64 values at byte 210 in the separate chip.gwy from Gwyddion sample set 1. Every value also matches the chip.gsf export after rounding to float32."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "field/1",
+          "sampleType": "float64",
+          "selection": {
+            "x": 81,
+            "y": 63,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            0.00001590732, 0.000015909380000000003, 0.000015912264, 0.000015908968000000002,
+            0.000015917208000000003, 0.000015929156
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4720871,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.gwy",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.gwy"
+    ],
+    "selectionReason": "Replay 1 published selection for samples.gwy with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/trivista/trivista-spec-step-and-glue-tvf",
+  "caseRevision": 1,
+  "title": "TriVista spectroscopy and line scans / spec_step_and_glue.tvf",
+  "description": "TriVista spectroscopy and line scans (trivista/spec_step_and_glue.tvf). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "trivista",
+    "extensions": ["tvf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "spec_step_and_glue.tvf",
+    "requiredPaths": ["spec_step_and_glue.tvf"]
+  },
+  "assets": [
+    {
+      "sha256": "d19cb12997e0094c501e876b2c5c6e10465d6df5760326227a1b71be12e8fcbf",
+      "bytes": 1269787,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/trivista/spec_step_and_glue.tvf",
+      "path": "spec_step_and_glue.tvf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/trivista/spec_step_and_glue.tvf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/trivista/spec_step_and_glue.tvf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, trivista/spec_step_and_glue.tvf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1269787,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.spectroscopy", "format.trivista", "layout.single-file"],
+    "selectionReason": "Exercise trivista/spec_step_and_glue.tvf in the RosettaSciIO test data trivista series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

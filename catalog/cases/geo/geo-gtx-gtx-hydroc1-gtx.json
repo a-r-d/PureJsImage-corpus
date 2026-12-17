@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/gtx/gtx-hydroc1-gtx",
+  "caseRevision": 1,
+  "title": "NOAA vertical datum shift grids / hydroc1.gtx",
+  "description": "NOAA vertical datum shift grids (gtx/hydroc1.gtx). Compare float32 samples in a 5 × 3 selection from x=21, y=11.",
+  "domain": "geo",
+  "format": {
+    "family": "gtx",
+    "extensions": ["gtx"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.gtx",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "hydroc1.gtx",
+    "requiredPaths": ["hydroc1.gtx"]
+  },
+  "assets": [
+    {
+      "sha256": "c296d58383a1dbfa77aac9c219b1ba060b9009598f734b1b29ece563d1c39d92",
+      "bytes": 964,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gtx/hydroc1.gtx",
+      "path": "hydroc1.gtx",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gtx/hydroc1.gtx",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/gtx/hydroc1.gtx",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, gtx/hydroc1.gtx",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 21
+            },
+            {
+              "id": "y",
+              "length": 11
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 3,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            -88.88880157470703, -88.88880157470703, 0.0012600000482052565, 0.0007699999841861427,
+            0.00022000000171829015, -88.88880157470703, 0.0007600000244565308,
+            0.0004900000058114529, -9.999999747378752e-6, -0.0005499999970197678,
+            -88.88880157470703, -7.000000186963007e-5, -0.00019999999494757503,
+            -0.0007600000244565308, -0.0013299999991431832
+          ],
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -88.8888,
+          "pixelToWorld": [0.05, 0.0, 276.725, 0.0, -0.05, 42.775]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 964,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.gtx",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for gtx/hydroc1.gtx with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

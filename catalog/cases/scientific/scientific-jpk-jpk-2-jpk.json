@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/jpk/jpk-2-jpk",
+  "caseRevision": 1,
+  "title": "JPK image TIFF / jpk-2.jpk",
+  "description": "JPK image TIFF (jpk-2.jpk). Compare int32 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "jpk",
+    "extensions": ["jpk"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.jpk",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.jpk"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "jpk-2.jpk",
+    "requiredPaths": ["jpk-2.jpk"]
+  },
+  "assets": [
+    {
+      "sha256": "001e8ec9e3d0e84657d2db4b4627eb8c2cf8177a2399f252cc831465257b6a54",
+      "bytes": 12616412,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/jpk-2.jpk",
+      "path": "jpk-2.jpk",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/jpk-2.jpk",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/jpk-2.jpk",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, jpk-2.jpk",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Pillow",
+        "version": "13.0.0",
+        "operation": "Published selection 39 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Pillow 13.0.0 decodes TIFF page 1 as signed integers. NumPy 2.3.5 independently reads 512 × 512 big-endian int32 samples at byte 18416."
+      },
+      {
+        "implementation": "Pillow",
+        "version": "reference-c155168",
+        "operation": "Published selection 40 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Apply the selected calibrated JPK slot to the Pillow counts with scale -2.627635840938342e-15 and offset 5.642804998686182e-6 m. The whole image RMS agrees with the SurfaceTopography reference of 6.877323e-7 m."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "raw/1",
+          "sampleType": "int32",
+          "selection": {
+            "x": 505,
+            "y": 506,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [-134720515, -136399435, -137288998, -137150938, -138665335, -139813388]
+        },
+        {
+          "dataset": "channel/1",
+          "sampleType": "float64",
+          "selection": {
+            "x": 505,
+            "y": 506,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            0.0000059968014524098535, 0.000006001213042775922, 0.000006003550490397495,
+            0.0000060031877189932945, 0.000006007167002827905, 0.000006010183668038001
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 12616412,
+      "maxFrames": 2,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.jpk",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.jpk"
+    ],
+    "selectionReason": "Replay 2 published selections for jpk-2.jpk with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

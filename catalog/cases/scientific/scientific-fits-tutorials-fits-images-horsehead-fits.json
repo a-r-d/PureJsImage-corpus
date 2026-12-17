@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/tutorials-fits-images-horsehead-fits",
+  "caseRevision": 1,
+  "title": "FITS / HorseHead.fits",
+  "description": "FITS (tutorials/FITS-images/HorseHead.fits). Compare int16 samples in a 5 × 3 selection from x=891, y=893.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "HorseHead.fits",
+    "requiredPaths": ["HorseHead.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "c4bcc0bccbadf1488e4e361c0d8f04255dc344ff401fd4827139b3354eafe863",
+      "bytes": 1650240,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-images/HorseHead.fits",
+      "path": "HorseHead.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-images/HorseHead.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-images/HorseHead.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, tutorials/FITS-images/HorseHead.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 891
+            },
+            {
+              "id": "y",
+              "length": 893
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 354,
+            "y": 381,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [
+            8939, 8730, 8730, 8310, 7751, 9498, 9009, 9568, 9708, 8590, 8241, 8171, 8730, 9568, 9289
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1650240,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for tutorials/FITS-images/HorseHead.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

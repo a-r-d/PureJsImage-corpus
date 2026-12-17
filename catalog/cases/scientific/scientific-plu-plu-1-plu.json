@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/plu/plu-1-plu",
+  "caseRevision": 1,
+  "title": "Sensofar PLU optical surface measurements / plu-1.plu",
+  "description": "Sensofar PLU optical surface measurements (plu-1.plu). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "plu",
+    "extensions": ["plu"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.surfaces", "format.plu", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "plu-1.plu",
+    "requiredPaths": ["plu-1.plu"]
+  },
+  "assets": [
+    {
+      "sha256": "8ed6026dee4fc1d65c78e0bd9e1b9a760926bf18a3ce8e3dc5960478558cfab0",
+      "bytes": 3230225,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/plu-1.plu",
+      "path": "plu-1.plu",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/plu-1.plu",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/plu-1.plu",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, plu-1.plu",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3230225,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.surfaces", "format.plu", "layout.single-file"],
+    "selectionReason": "Exercise plu-1.plu in the ContactEngineering/SurfaceTopography plu series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

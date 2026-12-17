@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/empad/scan-empad-xml",
+  "caseRevision": 1,
+  "title": "EMPAD XML + RAW / scan.empad.xml",
+  "description": "EMPAD XML + RAW (scan.empad.xml). Exercise the companion set layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "empad",
+    "extensions": ["xml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.microscopy",
+      "format.empad",
+      "layout.companion-set",
+      "purejsimage.reader.empad"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "scan.empad.xml",
+    "requiredPaths": ["scan.empad.xml", "scan_x3_y2.raw"]
+  },
+  "assets": [
+    {
+      "sha256": "737b4ebef4367f42c73c2f182e190274e387a95a7f498200bb2066300bf15845",
+      "bytes": 485,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scan.empad.xml",
+      "path": "scan.empad.xml",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scan.empad.xml",
+      "storage": "external"
+    },
+    {
+      "sha256": "bd3fd2803c7df5a074c9624b2a554500deee50fc40b0316417007b4b6f158f43",
+      "bytes": 399360,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scan_x3_y2.raw",
+      "path": "scan_x3_y2.raw",
+      "role": "payload",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scan_x3_y2.raw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scan.empad.xml",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, scan.empad.xml",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 399845,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.microscopy",
+      "format.empad",
+      "layout.companion-set",
+      "purejsimage.reader.empad"
+    ],
+    "selectionReason": "Exercise scan.empad.xml in the a-r-d/PureJsImage empad series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

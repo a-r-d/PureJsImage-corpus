@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "fujiisoup-sif-parser-8362a48",
+  "project": "fujiisoup/sif_parser",
+  "homepage": "https://github.com/fujiisoup/sif_parser",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "8362a4844d7521c8cbd889ff80694332281ed1d8",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/fujiisoup/sif_parser/tree/8362a4844d7521c8cbd889ff80694332281ed1d8"
+    ],
+    "licenseUrls": [
+      "https://github.com/fujiisoup/sif_parser/tree/8362a4844d7521c8cbd889ff80694332281ed1d8"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

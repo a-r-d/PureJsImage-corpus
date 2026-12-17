@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/opdx/opdx-1-opdx",
+  "caseRevision": 1,
+  "title": "Dektak OPDx profilometry / opdx-1.opdx",
+  "description": "Dektak OPDx profilometry (opdx-1.opdx). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "opdx",
+    "extensions": ["opdx"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.surfaces", "format.opdx", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "opdx-1.opdx",
+    "requiredPaths": ["opdx-1.opdx"]
+  },
+  "assets": [
+    {
+      "sha256": "d0e550624c85d034ead530d92ce08f2fafc9e92611624111568ff1aae016481e",
+      "bytes": 9835216,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opdx-1.opdx",
+      "path": "opdx-1.opdx",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opdx-1.opdx",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/opdx-1.opdx",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, opdx-1.opdx",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 9835216,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.surfaces", "format.opdx", "layout.single-file"],
+    "selectionReason": "Exercise opdx-1.opdx in the ContactEngineering/SurfaceTopography opdx series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

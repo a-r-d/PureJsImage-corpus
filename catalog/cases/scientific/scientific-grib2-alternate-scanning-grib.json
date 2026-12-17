@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/grib2/alternate-scanning-grib",
+  "caseRevision": 1,
+  "title": "GRIB2 / alternate-scanning.grib",
+  "description": "GRIB2 (alternate-scanning.grib). Compare float64 samples in a 4 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "grib2",
+    "extensions": ["grib"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.grib2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "alternate-scanning.grib",
+    "requiredPaths": ["alternate-scanning.grib"]
+  },
+  "assets": [
+    {
+      "sha256": "448c77b8fd070fa508337a28b5e5cb0878343fe2422de9c0cb4e409aa556e3a4",
+      "bytes": 50040,
+      "resolvedUrl": "https://raw.githubusercontent.com/ecmwf/cfgrib/86cf6c29c4239b347162c900c3141df3d7557902/tests/sample-data/alternate-scanning.grib",
+      "path": "alternate-scanning.grib",
+      "role": "primary",
+      "sourceId": "ecmwf-cfgrib-86cf6c2",
+      "sourcePath": "ecmwf/cfgrib/86cf6c29c4239b347162c900c3141df3d7557902/tests/sample-data/alternate-scanning.grib",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ecmwf-cfgrib-86cf6c2",
+    "originalUrl": "https://raw.githubusercontent.com/ecmwf/cfgrib/86cf6c29c4239b347162c900c3141df3d7557902/tests/sample-data/alternate-scanning.grib",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ecmwf/cfgrib/tree/86cf6c29c4239b347162c900c3141df3d7557902",
+    "attribution": "ecmwf/cfgrib contributors, alternate-scanning.grib",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "ecCodes",
+        "version": "2.41",
+        "operation": "Published selection 92 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Use ecCodes 2.41 grib_set -s swapScanningAlternativeRows=1 to put the 2 m temperature field in regular row order. With grib_get_data -F %.17g select the first four longitudes in each of the first three rows."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "field/0",
+          "sampleType": "float64",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "width": 4,
+            "height": 3
+          },
+          "values": [
+            289.282958984375, 289.282958984375, 289.532958984375, 289.282958984375,
+            289.282958984375, 289.282958984375, 289.282958984375, 289.282958984375,
+            289.032958984375, 289.032958984375, 289.032958984375, 289.032958984375
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 50040,
+      "maxFrames": 1,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.grib2"
+    ],
+    "selectionReason": "Replay 1 published selection for alternate-scanning.grib with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

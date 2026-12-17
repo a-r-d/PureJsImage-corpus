@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/opendx/freq-dx",
+  "caseRevision": 1,
+  "title": "OpenDX / freq.dx",
+  "description": "OpenDX (freq.dx). Compare float64 samples in a 7 × 5 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "opendx",
+    "extensions": ["dx"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.chemistry",
+      "format.opendx",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.opendx"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "freq.dx",
+    "requiredPaths": ["freq.dx"]
+  },
+  "assets": [
+    {
+      "sha256": "e88580125619d836b4bf06be6e2c2a79868f46db3e16cf74700e5b5c655068cc",
+      "bytes": 3372351,
+      "resolvedUrl": "https://raw.githubusercontent.com/MDAnalysis/GridDataFormats/313fde264cba425bf682aa71a2273fd9a9a45bcc/examples/extractISOPdb/mdpout_freq_grid.dx",
+      "path": "freq.dx",
+      "role": "primary",
+      "sourceId": "mdanalysis-griddataformats-313fde2",
+      "sourcePath": "MDAnalysis/GridDataFormats/313fde264cba425bf682aa71a2273fd9a9a45bcc/examples/extractISOPdb/mdpout_freq_grid.dx",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "mdanalysis-griddataformats-313fde2",
+    "originalUrl": "https://raw.githubusercontent.com/MDAnalysis/GridDataFormats/313fde264cba425bf682aa71a2273fd9a9a45bcc/examples/extractISOPdb/mdpout_freq_grid.dx",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/MDAnalysis/GridDataFormats/tree/313fde264cba425bf682aa71a2273fd9a9a45bcc",
+    "attribution": "MDAnalysis/GridDataFormats contributors, freq.dx",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 21 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "6a9d7bbab5637e84cd147f520dd3a4686843d4ff34c3c4c3e881990189a71e49",
+        "notes": "Save mdpout_freq_grid.dx as freq.dx. NumPy reshaped the MDpocket values as (78,75,91) in X,Y,Z order, then transposed to Z,Y,X."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "field",
+          "sampleType": "float64",
+          "selection": {
+            "x": 37,
+            "y": 30,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 47
+              }
+            ],
+            "width": 7,
+            "height": 5
+          },
+          "sha256": "6a9d7bbab5637e84cd147f520dd3a4686843d4ff34c3c4c3e881990189a71e49"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3372351,
+      "maxFrames": 1,
+      "maxDecodedPixels": 35,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.chemistry",
+      "format.opendx",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.opendx"
+    ],
+    "selectionReason": "Replay 1 published selection for freq.dx with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pyvista-pyvista-025023c",
+  "project": "pyvista/pyvista",
+  "homepage": "https://github.com/pyvista/pyvista",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "025023c40f7be4cec4dc47882ee467525d127a66",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/pyvista/pyvista/tree/025023c40f7be4cec4dc47882ee467525d127a66"
+    ],
+    "licenseUrls": [
+      "https://github.com/pyvista/pyvista/tree/025023c40f7be4cec4dc47882ee467525d127a66"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pyxem-kikuchipy-4794377",
+  "project": "pyxem/kikuchipy",
+  "homepage": "https://github.com/pyxem/kikuchipy",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "4794377ff1a902145b568ef035e902eebe78dd0a",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/pyxem/kikuchipy/tree/4794377ff1a902145b568ef035e902eebe78dd0a"
+    ],
+    "licenseUrls": [
+      "https://github.com/pyxem/kikuchipy/tree/4794377ff1a902145b568ef035e902eebe78dd0a"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

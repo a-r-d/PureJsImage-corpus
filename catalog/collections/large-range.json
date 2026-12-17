@@ -1,12 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "large-range",
-  "title": "HTTP Range execution backlog",
-  "description": "HTTP Range execution backlog cases.",
-  "intendedUse": "HTTP Range execution backlog",
-  "networkPolicy": "optional",
+  "title": "Large files for browser byte ranges",
+  "description": "Use the range probe against the local server after explicit sync. Includes privacy-pending external slides.",
+  "intendedUse": "Large files for browser byte ranges",
+  "networkPolicy": "required",
   "maximumVendoredBytes": 26214400,
   "caseIds": [],
-  "selectors": [],
+  "selectors": [
+    {
+      "feature": "benchmark.large"
+    }
+  ],
   "exclusions": []
 }

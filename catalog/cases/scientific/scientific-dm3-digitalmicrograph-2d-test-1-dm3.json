@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dm3/digitalmicrograph-2d-test-1-dm3",
+  "caseRevision": 1,
+  "title": "Gatan DigitalMicrograph / test-1.dm3",
+  "description": "Gatan DigitalMicrograph (digitalmicrograph/2D/test-1.dm3). Compare int16 samples in a 2 × 2 selection from x=2, y=2.",
+  "domain": "scientific",
+  "format": {
+    "family": "dm3",
+    "extensions": ["dm3"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test-1.dm3",
+    "requiredPaths": ["test-1.dm3"]
+  },
+  "assets": [
+    {
+      "sha256": "19832d1fc253c0d4b48f3fbbf5761c1057244d79f621e9d7bd91b819c0df5115",
+      "bytes": 24512,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test-1.dm3",
+      "path": "test-1.dm3",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test-1.dm3",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test-1.dm3",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalmicrograph/2D/test-1.dm3",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2,
+              "origin": 0,
+              "step": 1
+            },
+            {
+              "id": "y",
+              "length": 2,
+              "origin": 0,
+              "step": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [1, 2, 3, 4],
+          "dataset": "image-1"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 24512,
+      "maxFrames": 1,
+      "maxDecodedPixels": 4,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ],
+    "selectionReason": "Check native values and dimensions for digitalmicrograph/2D/test-1.dm3 with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

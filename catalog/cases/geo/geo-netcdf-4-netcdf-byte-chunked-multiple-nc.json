@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/netcdf-byte-chunked-multiple-nc",
+  "caseRevision": 1,
+  "title": "netcdf-4 / byte_chunked_multiple.nc",
+  "description": "netcdf-4 (netcdf/byte_chunked_multiple.nc). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.geo", "format.netcdf-4", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "byte_chunked_multiple.nc",
+    "requiredPaths": ["byte_chunked_multiple.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "496b171f5be0b3e0a2ac659278a074c61c6e964f6983757ef69b964e8aa8b751",
+      "bytes": 16447,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_chunked_multiple.nc",
+      "path": "byte_chunked_multiple.nc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_chunked_multiple.nc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/byte_chunked_multiple.nc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, netcdf/byte_chunked_multiple.nc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 16447,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.geo", "format.netcdf-4", "layout.single-file"],
+    "selectionReason": "Exercise netcdf/byte_chunked_multiple.nc in the OSGeo/gdal netcdf-4 series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

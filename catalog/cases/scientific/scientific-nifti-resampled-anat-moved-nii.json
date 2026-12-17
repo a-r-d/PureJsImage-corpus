@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nifti/resampled-anat-moved-nii",
+  "caseRevision": 1,
+  "title": "NIfTI-1/2 / resampled_anat_moved.nii",
+  "description": "NIfTI-1/2 (resampled_anat_moved.nii). Compare float32 samples in a 5 × 3 selection from x=17, y=21, z=3.",
+  "domain": "scientific",
+  "format": {
+    "family": "nifti",
+    "extensions": ["nii"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "resampled_anat_moved.nii",
+    "requiredPaths": ["resampled_anat_moved.nii"]
+  },
+  "assets": [
+    {
+      "sha256": "1840a0022a316e2acacab3e18e716a15a140f2057ff88b7770a0ab3f9dd31cc3",
+      "bytes": 4636,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/resampled_anat_moved.nii",
+      "path": "resampled_anat_moved.nii",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/resampled_anat_moved.nii",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/resampled_anat_moved.nii",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, resampled_anat_moved.nii",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 17,
+              "unit": "mm",
+              "step": -4,
+              "origin": 32
+            },
+            {
+              "id": "y",
+              "length": 21,
+              "unit": "mm",
+              "step": 4,
+              "origin": -40
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "unit": "mm",
+              "step": 8,
+              "origin": 0
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 4,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            9893.251953125, 8736.955078125, 7922.69580078125, 9807.4677734375, 10330.642578125,
+            9852.685546875, 9635.54296875, 8523.4013671875, 8127.0810546875, 10539.4580078125,
+            9818.1845703125, 9594.5791015625, 9112.408203125, 8067.35888671875, 10038.533203125
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4636,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ],
+    "selectionReason": "Check native values and dimensions for resampled_anat_moved.nii with nibabel.",
+    "priority": "high"
+  },
+  "notes": []
+}

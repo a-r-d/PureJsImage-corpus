@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pyims-pyimzml-d84f61e",
+  "project": "pyIMS/pyimzML",
+  "homepage": "https://github.com/pyIMS/pyimzML",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "d84f61ee5a3242d72c594f5210c611383bd9764a",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/pyIMS/pyimzML/tree/d84f61ee5a3242d72c594f5210c611383bd9764a"
+    ],
+    "licenseUrls": [
+      "https://github.com/pyIMS/pyimzML/tree/d84f61ee5a3242d72c594f5210c611383bd9764a"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

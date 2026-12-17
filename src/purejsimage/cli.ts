@@ -12,6 +12,7 @@ interface CliOptions {
   collection?: string;
   case?: string;
   offline?: boolean;
+  jobs: string;
   allowFailures?: boolean;
 }
 
@@ -34,6 +35,7 @@ program
   .option('--collection <id>', 'run one collection instead of the complete corpus')
   .option('--case <case-id>', 'run one case instead of the complete corpus')
   .option('--offline', 'require every external asset to exist in the local cache')
+  .option('--jobs <count>', 'isolated cases in flight (1 to 4)', '1')
   .option(
     '--allow-failures',
     'exit successfully for library failures while still failing on timeout, crash, or unavailable data',
@@ -59,6 +61,7 @@ program
       libraryPath: resolve(options.library),
       cases,
       offline: options.offline ?? false,
+      jobs: Number(options.jobs),
       outputBase,
       selection,
       onProgress: (completed, total, result) => {

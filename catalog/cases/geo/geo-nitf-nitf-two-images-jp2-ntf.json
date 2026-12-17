@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/nitf/nitf-two-images-jp2-ntf",
+  "caseRevision": 1,
+  "title": "National Imagery Transmission Format images / two_images_jp2.ntf",
+  "description": "National Imagery Transmission Format images (nitf/two_images_jp2.ntf). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+  "domain": "geo",
+  "format": {
+    "family": "nitf",
+    "extensions": ["ntf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.nitf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "two_images_jp2.ntf",
+    "requiredPaths": ["two_images_jp2.ntf"]
+  },
+  "assets": [
+    {
+      "sha256": "e36dea5c480533914e1ddd5f02e03f1085634b6754fe9d7f4885e09faffcc746",
+      "bytes": 2243,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/two_images_jp2.ntf",
+      "path": "two_images_jp2.ntf",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/two_images_jp2.ntf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/two_images_jp2.ntf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, nitf/two_images_jp2.ntf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2243,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.nitf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for nitf/two_images_jp2.ntf with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

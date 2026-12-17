@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/pds4/nafc0002-0667129561-000rasln0010052aut-04096-0a02i3j02-xml",
+  "caseRevision": 1,
+  "title": "NASA PDS4 / NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+  "description": "NASA PDS4 (NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml). Compare int16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "pds4",
+    "extensions": ["xml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.pds4",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.pds4"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+    "requiredPaths": [
+      "NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+      "NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.IMG"
+    ]
+  },
+  "assets": [
+    {
+      "sha256": "3f071c0cb842e8b5c836d9692e6ebeda818ecb5bb95447dc71619f193f310742",
+      "bytes": 71089,
+      "resolvedUrl": "https://pds-imaging.jpl.nasa.gov/data/mars2020/mars2020_navcam_ops_calibrated/data/sol/00002/ids/rdr/ncam/NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+      "path": "NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+      "role": "primary",
+      "sourceId": "pds-imaging-20261217",
+      "sourcePath": "data/mars2020/mars2020_navcam_ops_calibrated/data/sol/00002/ids/rdr/ncam/NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+      "storage": "external"
+    },
+    {
+      "sha256": "62e1d1e92b96497c7acbd7f6cea462907d1a5f6d1b7fd5e769082badb4ad2c9f",
+      "bytes": 7416320,
+      "resolvedUrl": "https://pds-imaging.jpl.nasa.gov/data/mars2020/mars2020_navcam_ops_calibrated/data/sol/00002/ids/rdr/ncam/NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.IMG",
+      "path": "NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.IMG",
+      "role": "payload",
+      "sourceId": "pds-imaging-20261217",
+      "sourcePath": "data/mars2020/mars2020_navcam_ops_calibrated/data/sol/00002/ids/rdr/ncam/NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.IMG",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "pds-imaging-20261217",
+    "originalUrl": "https://pds-imaging.jpl.nasa.gov/data/mars2020/mars2020_navcam_ops_calibrated/data/sol/00002/ids/rdr/ncam/NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://pds-imaging.jpl.nasa.gov/data/mars2020/",
+    "attribution": "NASA PDS Mars 2020 Navcam contributors, NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "GDAL",
+        "version": "3.10.3",
+        "operation": "Published selection 27 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "GDAL 3.10.3 PDS4 driver on Perseverance Navcam Sol 2. gdal_translate -of XYZ -b 2 -srcwin 3 401 3 2 NAFC*.xml /vsistdout/ includes two missing pixels with stored code zero."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "nafc0002_0667129561_000rasln0010052aut_04096_0a02i3j",
+          "sampleType": "int16",
+          "selection": {
+            "x": 3,
+            "y": 401,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "band",
+                "index": 1
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [0, 2172, 2062, 0, 2137, 2014]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 7487409,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.pds4",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.pds4"
+    ],
+    "selectionReason": "Replay 1 published selection for NAFC0002_0667129561_000RASLN0010052AUT_04096_0A02I3J02.xml with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

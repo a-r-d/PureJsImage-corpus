@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/grib2/scanning-mode-with-bitmap-grib2",
+  "caseRevision": 1,
+  "title": "GRIB2 / scanning_mode_with_bitmap.grib2",
+  "description": "GRIB2 (scanning_mode_with_bitmap.grib2). Compare float64 samples in a 2 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "grib2",
+    "extensions": ["grib2"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.grib2",
+      "samples.nan"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "scanning_mode_with_bitmap.grib2",
+    "requiredPaths": ["scanning_mode_with_bitmap.grib2"]
+  },
+  "assets": [
+    {
+      "sha256": "dd0aeba3ae963120fbe09ef989f76db3c3a52dacb7e7e09169349ec28fd0745c",
+      "bytes": 190,
+      "resolvedUrl": "https://raw.githubusercontent.com/jswhit/pygrib/e097167c8ee8ed98c84efa55352e29015f849cf8/sampledata/scanning_mode_with_bitmap.grib2",
+      "path": "scanning_mode_with_bitmap.grib2",
+      "role": "primary",
+      "sourceId": "jswhit-pygrib-e097167",
+      "sourcePath": "jswhit/pygrib/e097167c8ee8ed98c84efa55352e29015f849cf8/sampledata/scanning_mode_with_bitmap.grib2",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "jswhit-pygrib-e097167",
+    "originalUrl": "https://raw.githubusercontent.com/jswhit/pygrib/e097167c8ee8ed98c84efa55352e29015f849cf8/sampledata/scanning_mode_with_bitmap.grib2",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/jswhit/pygrib/tree/e097167c8ee8ed98c84efa55352e29015f849cf8",
+    "attribution": "jswhit/pygrib contributors, scanning_mode_with_bitmap.grib2",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "ecCodes",
+        "version": "2.41",
+        "operation": "Published selection 94 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Run ecCodes 2.41 grib_get_data -m NaN on the pygrib column-major bitmap fixture. Arrange the six samples by ascending latitude then longitude."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "field/0",
+          "sampleType": "float64",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["longitude", "latitude"],
+            "fixedIndices": [],
+            "width": 2,
+            "height": 3
+          },
+          "values": [null, 3, 1, 4, 2, 5]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 190,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.grib2",
+      "samples.nan"
+    ],
+    "selectionReason": "Replay 1 published selection for scanning_mode_with_bitmap.grib2 with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/emsa/msa-example2-msa",
+  "caseRevision": 1,
+  "title": "EMSA/MAS spectrum / example2.msa",
+  "description": "EMSA/MAS spectrum (msa/example2.msa). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "emsa",
+    "extensions": ["msa"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.emsa",
+      "layout.single-file",
+      "purejsimage.reader.emsa"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example2.msa",
+    "requiredPaths": ["example2.msa"]
+  },
+  "assets": [
+    {
+      "sha256": "567e1779cc5dbb8d29b307e6da3a7da94fbc240db733b344be288eae4341fb23",
+      "bytes": 1664,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example2.msa",
+      "path": "example2.msa",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example2.msa",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example2.msa",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, msa/example2.msa",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1664,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.emsa",
+      "layout.single-file",
+      "purejsimage.reader.emsa"
+    ],
+    "selectionReason": "Exercise msa/example2.msa in the RosettaSciIO test data emsa series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

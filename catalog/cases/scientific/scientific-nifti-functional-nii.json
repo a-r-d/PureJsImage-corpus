@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nifti/functional-nii",
+  "caseRevision": 1,
+  "title": "NIfTI-1/2 / functional.nii",
+  "description": "NIfTI-1/2 (functional.nii). Compare float64 samples in a 5 × 3 selection from x=17, y=21, z=3, time=20.",
+  "domain": "scientific",
+  "format": {
+    "family": "nifti",
+    "extensions": ["nii"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "functional.nii",
+    "requiredPaths": ["functional.nii"]
+  },
+  "assets": [
+    {
+      "sha256": "0591d9f8c21f1a0af46567c47f96307ae8faf6b70771a881f4cc477502af7b26",
+      "bytes": 43192,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/functional.nii",
+      "path": "functional.nii",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/functional.nii",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/functional.nii",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, functional.nii",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 17,
+              "unit": "mm",
+              "step": -4.0,
+              "origin": 32.0
+            },
+            {
+              "id": "y",
+              "length": 21,
+              "unit": "mm",
+              "step": 4.0,
+              "origin": -40.0
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "unit": "mm",
+              "step": 8.0,
+              "origin": 0.0
+            },
+            {
+              "id": "time",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 4,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              },
+              {
+                "axisId": "time",
+                "index": 10
+              }
+            ]
+          },
+          "sampleType": "float64",
+          "values": [
+            3590.8316076397896, 3889.5940172076225, 4106.238237977028, 3805.590654194355,
+            3666.0877622962, 3801.8957127332687, 3838.2418715953827, 4057.676150202751,
+            3894.344656229019, 3749.035427749157, 3666.0877622962, 4013.7892944812775,
+            4074.7935320734978, 3658.170030593872, 3621.7484647631645
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 43192,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ],
+    "selectionReason": "Check native values and dimensions for functional.nii with nibabel.",
+    "priority": "high"
+  },
+  "notes": []
+}

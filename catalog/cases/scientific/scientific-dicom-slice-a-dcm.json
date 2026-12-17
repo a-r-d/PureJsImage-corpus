@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dicom/slice-a-dcm",
+  "caseRevision": 1,
+  "title": "DICOM Part 10 Image / slice-a.dcm",
+  "description": "DICOM Part 10 Image (slice-a.dcm). Exercise the companion set layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "dicom",
+    "extensions": ["dcm"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.dicom",
+      "layout.companion-set",
+      "purejsimage.reader.dicom"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "slice-a.dcm",
+    "requiredPaths": ["slice-a.dcm", "slice-b.dcm", "slice-c.dcm"]
+  },
+  "assets": [
+    {
+      "sha256": "af905fcdb42de43a386ac519b7bf627accfbca398d536519eb81abf3ea117554",
+      "bytes": 750,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/slice-a.dcm",
+      "path": "slice-a.dcm",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/slice-a.dcm",
+      "storage": "external"
+    },
+    {
+      "sha256": "898c05b901873c577d43e6458a93eaaeacb12d05574dd903dc632a5df5341592",
+      "bytes": 742,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/slice-b.dcm",
+      "path": "slice-b.dcm",
+      "role": "payload",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/slice-b.dcm",
+      "storage": "external"
+    },
+    {
+      "sha256": "b6c04f4fd5c2a4e5194d17d02042517a3f057a28c73541302fa10e18cff6b0ef",
+      "bytes": 748,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/slice-c.dcm",
+      "path": "slice-c.dcm",
+      "role": "payload",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/slice-c.dcm",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/slice-a.dcm",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, slice-a.dcm",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Synthetic test object from the scientific container fixtures. No local redistribution."
+    ]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2240,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.dicom",
+      "layout.companion-set",
+      "purejsimage.reader.dicom"
+    ],
+    "selectionReason": "Exercise slice-a.dcm in the a-r-d/PureJsImage dicom series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

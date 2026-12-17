@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ndpi/hamamatsu-1",
+  "caseRevision": 1,
+  "title": "Hamamatsu NDPI / hamamatsu-1",
+  "description": "Hamamatsu NDPI (hamamatsu-1). Compare uint8 samples in a 3 × 1 selection from x=188160, y=101376.",
+  "domain": "scientific",
+  "format": {
+    "family": "ndpi",
+    "extensions": ["ndpi"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.ndpi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ndpi"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Hamamatsu-1.ndpi",
+    "requiredPaths": ["Hamamatsu-1.ndpi"]
+  },
+  "assets": [
+    {
+      "bytes": 6901027524,
+      "sha256": "6a2afb9332fbf88415a24e9dd898150acfedf87ca0991920183e6cbc8f19b2fa",
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Hamamatsu/Hamamatsu-1.ndpi",
+      "path": "Hamamatsu-1.ndpi",
+      "role": "primary",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Hamamatsu/Hamamatsu-1.ndpi",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openslide-20261217",
+    "originalUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Hamamatsu/Hamamatsu-1.ndpi",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "CC0 1.0 Universal",
+    "spdx": "CC0-1.0",
+    "evidenceUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Hamamatsu/",
+    "attribution": "Maki Sakuma, National Center For Global Health and Medicine, DOI: 10.5061/dryad.6m905qfzx",
+    "redistribution": "allowed"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "openslide-python",
+        "version": "1.4.7",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 188160
+            },
+            {
+              "id": "y",
+              "length": 101376
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 3841,
+            "y": 101370,
+            "width": 3,
+            "height": 1,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [223, 226, 231, 227, 228, 233, 231, 230, 236],
+          "tolerance": 2
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 6901027524,
+      "maxFrames": 1,
+      "maxDecodedPixels": 3,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.ndpi",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ndpi"
+    ],
+    "selectionReason": "Check native values and dimensions for hamamatsu-1 with openslide-python.",
+    "priority": "high"
+  },
+  "notes": []
+}

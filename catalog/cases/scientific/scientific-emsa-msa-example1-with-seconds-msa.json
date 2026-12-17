@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/emsa/msa-example1-with-seconds-msa",
+  "caseRevision": 1,
+  "title": "EMSA/MAS spectrum / example1_with_seconds.msa",
+  "description": "EMSA/MAS spectrum (msa/example1_with_seconds.msa). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "emsa",
+    "extensions": ["msa"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.emsa",
+      "layout.single-file",
+      "purejsimage.reader.emsa"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example1_with_seconds.msa",
+    "requiredPaths": ["example1_with_seconds.msa"]
+  },
+  "assets": [
+    {
+      "sha256": "c1ba322dddd20dbb73f87314b6b1c6eb7c830e9d1d264800bf9d3f94a2839702",
+      "bytes": 1067,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example1_with_seconds.msa",
+      "path": "example1_with_seconds.msa",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example1_with_seconds.msa",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/msa/example1_with_seconds.msa",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, msa/example1_with_seconds.msa",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1067,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.emsa",
+      "layout.single-file",
+      "purejsimage.reader.emsa"
+    ],
+    "selectionReason": "Exercise msa/example1_with_seconds.msa in the RosettaSciIO test data emsa series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

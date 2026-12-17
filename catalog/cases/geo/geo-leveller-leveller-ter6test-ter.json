@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/leveller/leveller-ter6test-ter",
+  "caseRevision": 1,
+  "title": "Leveller terrain surfaces / ter6test.ter",
+  "description": "Leveller terrain surfaces (leveller/ter6test.ter). Compare float32 samples in a 5 × 3 selection from x=64, y=96.",
+  "domain": "geo",
+  "format": {
+    "family": "leveller",
+    "extensions": ["ter"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.leveller",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "ter6test.ter",
+    "requiredPaths": ["ter6test.ter"]
+  },
+  "assets": [
+    {
+      "sha256": "2fa83cea882bf93240a30f9291f12c7646cf97b6d42c35b5523335ff5e262114",
+      "bytes": 28470,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/leveller/ter6test.ter",
+      "path": "ter6test.ter",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/leveller/ter6test.ter",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/leveller/ter6test.ter",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, leveller/ter6test.ter",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 64
+            },
+            {
+              "id": "y",
+              "length": 96
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 23,
+            "y": 39,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            6.129975318908691, 5.5722432136535645, 5.125429630279541, 4.737718105316162,
+            4.466253280639648, 5.985818386077881, 5.443350791931152, 5.055991172790527,
+            4.846395969390869, 4.763106346130371, 6.001688003540039, 5.579721450805664,
+            5.15726375579834, 5.002549171447754, 4.932422637939453
+          ],
+          "pixelToWorld": [10, 0, -315, 0, 10, -475]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 28470,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.leveller",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for leveller/ter6test.ter with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

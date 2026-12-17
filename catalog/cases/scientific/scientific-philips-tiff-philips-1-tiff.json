@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/philips-tiff/philips-1-tiff",
+  "caseRevision": 1,
+  "title": "Philips TIFF / Philips-1.tiff",
+  "description": "Philips TIFF (Philips-1.tiff). Compare uint8 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "philips-tiff",
+    "extensions": ["tiff"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.philips-tiff",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.philips-tiff"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Philips-1.tiff",
+    "requiredPaths": ["Philips-1.tiff"]
+  },
+  "assets": [
+    {
+      "sha256": "f606e8ef726a42840a2e0d33d3ffcd1afe9ea52ff98ef0880502958c2a07fe3c",
+      "bytes": 326607275,
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Philips-TIFF/Philips-1.tiff",
+      "path": "Philips-1.tiff",
+      "role": "primary",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Philips-TIFF/Philips-1.tiff",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openslide-20261217",
+    "originalUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Philips-TIFF/Philips-1.tiff",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/",
+    "attribution": "OpenSlide slide archive contributors, Philips-1.tiff",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "libtiff",
+        "version": "reference-c155168",
+        "operation": "Published selection 72 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff, IFD 2, JPEGCOLORMODE_RGB with alpha 255 for stored pixels"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "pyramid",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 5119,
+            "y": 4095,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "resolutionLevel": 2,
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            92, 39, 147, 255, 161, 107, 195, 255, 198, 139, 223, 255, 59, 10, 125, 255, 199, 144,
+            209, 255, 234, 181, 253, 255
+          ],
+          "tolerance": 2
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 326607275,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.philips-tiff",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.philips-tiff"
+    ],
+    "selectionReason": "Replay 1 published selection for Philips-1.tiff with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

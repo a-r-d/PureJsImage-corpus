@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/eiger/200hz-0-1dpf-1-master-h5",
+  "caseRevision": 1,
+  "title": "EIGER NXmx / 200Hz_0.1dpf_1_master.h5",
+  "description": "EIGER NXmx (200Hz_0.1dpf_1_master.h5). Compare uint16 samples in a 5 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "eiger",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "companion-files",
+      "discipline.microscopy",
+      "format.eiger",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.eiger"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "200Hz_0.1dpf_1_master.h5",
+    "requiredPaths": ["200Hz_0.1dpf_1_master.h5", "200Hz_0.1dpf_1_data_000001.h5"]
+  },
+  "assets": [
+    {
+      "bytes": 207577146,
+      "sha256": "e4d809dbbe939b7811f099643af63f515f2e68a01475e6b97a8e005cccd027ac",
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/200Hz_0.1dpf_1_master.h5.bz2",
+      "archive": {
+        "kind": "bzip2",
+        "sha256": "78e38f76f79b3173de2b1ea02ce77842a95981220ab0c8b0f7fdb267d8261665",
+        "bytes": 53633359
+      },
+      "path": "200Hz_0.1dpf_1_master.h5",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/200Hz_0.1dpf_1_master.h5.bz2",
+      "storage": "external"
+    },
+    {
+      "bytes": 110984060,
+      "sha256": "e20248fa54a882a3e3226df8cb63c08381211bb0b726b40a43a06e9835f8ace6",
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/200Hz_0.1dpf_1_data_000001.h5.bz2",
+      "archive": {
+        "kind": "bzip2",
+        "sha256": "d2810c8e2a8970b1e0da69bfb2053c41ef5f4794c31e6f01abf23a3dc46f366f",
+        "bytes": 81868605
+      },
+      "path": "200Hz_0.1dpf_1_data_000001.h5",
+      "role": "payload",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/200Hz_0.1dpf_1_data_000001.h5.bz2",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/200Hz_0.1dpf_1_master.h5.bz2",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, 200Hz_0.1dpf_1_master.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "FabIO",
+        "version": "reference-c155168",
+        "operation": "Published selection 22 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Decompress both FabIO files with bzip2 before hashing. Read frame 49 with libhdf5 H5Dread_chunk. Decode each block with liblz4 and transpose 16 bit planes with NumPy unpackbits and packbits in little bit order. Select [1550:1553, 1510:1515] from the uint16 frame."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "data_000001",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 1510,
+            "y": 1550,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 49
+              }
+            ],
+            "width": 5,
+            "height": 3
+          },
+          "values": [0, 0, 1, 2, 0, 2, 0, 1, 0, 0, 0, 2, 1, 0, 0]
+        }
+      ],
+      "processing": {
+        "segment": 1
+      }
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 318561206,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "companion-files",
+      "discipline.microscopy",
+      "format.eiger",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.eiger"
+    ],
+    "selectionReason": "Replay 1 published selection for 200Hz_0.1dpf_1_master.h5 with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

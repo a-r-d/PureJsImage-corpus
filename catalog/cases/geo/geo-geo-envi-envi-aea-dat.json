@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geo-envi/envi-aea-dat",
+  "caseRevision": 1,
+  "title": "geo-envi / aea.dat",
+  "description": "geo-envi (envi/aea.dat). Compare uint8 samples in a 5 × 3 selection from x=434, y=3, channel=1.",
+  "domain": "geo",
+  "format": {
+    "family": "geo-envi",
+    "extensions": ["dat"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.geo-envi",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "aea.dat",
+    "requiredPaths": ["aea.dat", "aea.hdr"]
+  },
+  "assets": [
+    {
+      "sha256": "4a2286fd455dac6b27c352c6181bd6c2e281d9b9b9af5ff6564ffdf89b0aee74",
+      "bytes": 1302,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/aea.dat",
+      "path": "aea.dat",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/aea.dat",
+      "storage": "external"
+    },
+    {
+      "sha256": "63068d3af7f9a3c0c0ed0fcfc0a00039101c5067dfb50afec60163794cb4a76e",
+      "bytes": 492,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/aea.hdr",
+      "path": "aea.hdr",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/aea.hdr",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/aea.dat",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, envi/aea.dat",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 434
+            },
+            {
+              "id": "y",
+              "length": 3
+            },
+            {
+              "id": "channel",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 171,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "uint8",
+          "values": [132, 173, 115, 99, 115, 115, 140, 140, 115, 140, 165, 99, 123, 99, 123],
+          "pixelToWorld": [28.5, 0, -936408.178, 0, -28.5, 2423902.344]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1794,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.geo-envi",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for envi/aea.dat with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

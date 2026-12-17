@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mirax/scan-mrxs",
+  "caseRevision": 1,
+  "title": "MIRAX MRXS / scan.mrxs",
+  "description": "MIRAX MRXS (scan.mrxs). Exercise the directory tree layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "mirax",
+    "extensions": ["mrxs"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.microscopy",
+      "format.mirax",
+      "layout.directory-tree",
+      "purejsimage.reader.mirax"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "mirax-example/scan.mrxs",
+    "requiredPaths": [
+      "mirax-example/scan.mrxs",
+      "mirax-example/scan/Index.dat",
+      "mirax-example/scan/Data0000.dat",
+      "mirax-example/scan/Slidedat.ini"
+    ]
+  },
+  "assets": [
+    {
+      "sha256": "80f357f61beb9cdbd8c9f416fcaabb175f17d1ea24e40e9794dd9b8d2d7e552f",
+      "bytes": 631,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan.mrxs",
+      "path": "mirax-example/scan.mrxs",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan.mrxs",
+      "storage": "external"
+    },
+    {
+      "sha256": "1923ad5a1c48816f7243aad09ac3f0c63879e7b434ea830575d37519cfb090b8",
+      "bytes": 164,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan/Index.dat",
+      "path": "mirax-example/scan/Index.dat",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan/Index.dat",
+      "storage": "external"
+    },
+    {
+      "sha256": "4f2ea20c4b12be33b8b7226557794386e188dca99efd10bcb25d4cd41fc84e65",
+      "bytes": 1585,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan/Data0000.dat",
+      "path": "mirax-example/scan/Data0000.dat",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan/Data0000.dat",
+      "storage": "external"
+    },
+    {
+      "sha256": "f0f588e9532ea3fef7cfaaeda4fd96ed5b40e7418b8ba1af8027e875106ba8be",
+      "bytes": 824,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan/Slidedat.ini",
+      "path": "mirax-example/scan/Slidedat.ini",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan/Slidedat.ini",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/mirax-example/scan.mrxs",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, scan.mrxs",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Synthetic test object from the scientific container fixtures. No local redistribution."
+    ]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3204,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.microscopy",
+      "format.mirax",
+      "layout.directory-tree",
+      "purejsimage.reader.mirax"
+    ],
+    "selectionReason": "Exercise scan.mrxs in the a-r-d/PureJsImage mirax series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

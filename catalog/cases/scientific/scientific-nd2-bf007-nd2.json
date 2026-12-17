@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nd2/bf007-nd2",
+  "caseRevision": 1,
+  "title": "Nikon ND2 / BF007.nd2",
+  "description": "Nikon ND2 (BF007.nd2). Exercise the single file layout from OME Bio-Formats sample images.",
+  "domain": "scientific",
+  "format": {
+    "family": "nd2",
+    "extensions": ["nd2"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.nd2",
+      "layout.single-file",
+      "purejsimage.reader.nd2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "BF007.nd2",
+    "requiredPaths": ["BF007.nd2"]
+  },
+  "assets": [
+    {
+      "sha256": "e3f449796ac2ce82d5734a607d8899a3ec5a9a575161a3eded2e22eedc1dce92",
+      "bytes": 270336,
+      "resolvedUrl": "https://downloads.openmicroscopy.org/images/ND2/maxime/BF007.nd2",
+      "path": "BF007.nd2",
+      "role": "primary",
+      "sourceId": "ome-images-20261217",
+      "sourcePath": "images/ND2/maxime/BF007.nd2",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ome-images-20261217",
+    "originalUrl": "https://downloads.openmicroscopy.org/images/ND2/maxime/BF007.nd2",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://downloads.openmicroscopy.org/images/",
+    "attribution": "OME Bio-Formats sample images contributors, BF007.nd2",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 270336,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.nd2",
+      "layout.single-file",
+      "purejsimage.reader.nd2"
+    ],
+    "selectionReason": "Exercise BF007.nd2 in the OME Bio-Formats sample images nd2 series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

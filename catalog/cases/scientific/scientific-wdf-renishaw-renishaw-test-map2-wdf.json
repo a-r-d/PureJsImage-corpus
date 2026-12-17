@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/wdf/renishaw-renishaw-test-map2-wdf",
+  "caseRevision": 1,
+  "title": "Renishaw WiRE WDF / renishaw_test_map2.wdf",
+  "description": "Renishaw WiRE WDF (renishaw/renishaw_test_map2.wdf). Compare float32 samples in a 5 × 3 selection from x=20, y=20, shift=1015.",
+  "domain": "scientific",
+  "format": {
+    "family": "wdf",
+    "extensions": ["wdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "renishaw_test_map2.wdf",
+    "requiredPaths": ["renishaw_test_map2.wdf"]
+  },
+  "assets": [
+    {
+      "sha256": "72484b2337b9e95676d01b1a6a744a7a82db72af1c58c72ce5b55f07546e49c6",
+      "bytes": 2072786,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_map2.wdf",
+      "path": "renishaw_test_map2.wdf",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_map2.wdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/renishaw/renishaw_test_map2.wdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, renishaw/renishaw_test_map2.wdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            },
+            {
+              "id": "shift",
+              "length": 1015
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "shift",
+                "index": 507
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            8.112425804138184, 11.589179992675781, 10.04395580291748, 8.112425804138184,
+            9.271344184875488, 9.271344184875488, 8.498732566833496, 8.498732566833496,
+            10.04395580291748, 8.885038375854492, 9.271344184875488, 7.7261199951171875,
+            5.794589996337891, 8.885038375854492, 9.657649993896484
+          ],
+          "dataset": "image"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2072786,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.wdf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.wdf"
+    ],
+    "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_map2.wdf with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/tutorials-fits-cubes-reduced-tan-c14-fits",
+  "caseRevision": 1,
+  "title": "FITS / reduced_TAN_C14.fits",
+  "description": "FITS (tutorials/FITS-cubes/reduced_TAN_C14.fits). Compare float32 samples in a 5 × 3 selection from x=150, y=150, axis-3=450.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "calibration.linear",
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "reduced_TAN_C14.fits",
+    "requiredPaths": ["reduced_TAN_C14.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "010d3ef026fa9c363f1b7c5cb4fe13b91587128f40066af57eac2ec6fbf946a7",
+      "bytes": 40507200,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-cubes/reduced_TAN_C14.fits",
+      "path": "reduced_TAN_C14.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-cubes/reduced_TAN_C14.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-cubes/reduced_TAN_C14.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, tutorials/FITS-cubes/reduced_TAN_C14.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 150
+            },
+            {
+              "id": "y",
+              "length": 150
+            },
+            {
+              "id": "axis-3",
+              "length": 450,
+              "step": 2670.899035984071,
+              "origin": -598824.5341419885,
+              "unit": "m/s"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 58,
+            "y": 63,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "axis-3",
+                "index": 225
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            12.317258834838867, 12.252363204956055, 13.44793701171875, 15.282792091369629,
+            16.51173973083496, 12.304356575012207, 12.164347648620605, 13.200946807861328,
+            14.346597671508789, 15.36800479888916, 12.755759239196777, 12.810819625854492,
+            13.853004455566406, 14.983601570129395, 16.194759368896484
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 40507200,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "calibration.linear",
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for tutorials/FITS-cubes/reduced_TAN_C14.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

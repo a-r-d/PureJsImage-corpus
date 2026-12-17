@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pyvista-vtk-data-5a3de12",
+  "project": "pyvista/vtk-data",
+  "homepage": "https://github.com/pyvista/vtk-data",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/pyvista/vtk-data/tree/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3"
+    ],
+    "licenseUrls": [
+      "https://github.com/pyvista/vtk-data/tree/5a3de12d34c24aa5dd5e5db1cbc2defebc0d4da3"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

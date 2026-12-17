@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/nitf/nitf-sar-sicd-ntf",
+  "caseRevision": 1,
+  "title": "National Imagery Transmission Format images / sar_sicd.ntf",
+  "description": "National Imagery Transmission Format images (nitf/sar_sicd.ntf). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "nitf",
+    "extensions": ["ntf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.geo", "format.nitf", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sar_sicd.ntf",
+    "requiredPaths": ["sar_sicd.ntf"]
+  },
+  "assets": [
+    {
+      "sha256": "e3db831f01df2b0e408f21c424a6d228802f6ca7e355ce15b9368d947f5b7727",
+      "bytes": 7955,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/sar_sicd.ntf",
+      "path": "sar_sicd.ntf",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/sar_sicd.ntf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/nitf/sar_sicd.ntf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, nitf/sar_sicd.ntf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 7955,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.geo", "format.nitf", "layout.single-file"],
+    "selectionReason": "Exercise nitf/sar_sicd.ntf in the OSGeo/gdal nitf series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

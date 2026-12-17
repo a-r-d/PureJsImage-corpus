@@ -16,6 +16,7 @@ export async function extractAllowedZip(
   maximumExtractedBytes: number,
 ): Promise<void> {
   const allowed = new Set(allowedMembers);
+  const started = new Set<string>();
   for (const member of allowed) validateArchiveMember(member);
   const files = new Map<string, Uint8Array>();
   let total = 0;
@@ -28,6 +29,12 @@ export async function extractAllowedZip(
       return;
     }
     if (!allowed.has(file.name)) return;
+    if (started.has(file.name)) {
+      failure = new Error('Duplicate archive member');
+      file.terminate();
+      return;
+    }
+    started.add(file.name);
     if (file.originalSize !== undefined && total + file.originalSize > maximumExtractedBytes) {
       failure = new Error('Archive extraction exceeds configured limit');
       file.terminate();

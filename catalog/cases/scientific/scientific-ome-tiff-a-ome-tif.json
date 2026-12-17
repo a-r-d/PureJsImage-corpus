@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ome-tiff/a-ome-tif",
+  "caseRevision": 1,
+  "title": "OME-TIFF / a.ome.tif",
+  "description": "OME-TIFF (a.ome.tif). Exercise the companion set layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "ome-tiff",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.microscopy",
+      "format.ome-tiff",
+      "layout.companion-set",
+      "purejsimage.reader.ome-tiff"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "a.ome.tif",
+    "requiredPaths": ["a.ome.tif", "b.ome.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "a4e8d0b759a2e417fd43a4f3b63f5ebc5c0544c5518b2a78379c101ea4455973",
+      "bytes": 753,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/a.ome.tif",
+      "path": "a.ome.tif",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/a.ome.tif",
+      "storage": "external"
+    },
+    {
+      "sha256": "5653aa61eca544109110001dc6aecfa5f30784dc80bd2fdc791469efd69132ff",
+      "bytes": 753,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/b.ome.tif",
+      "path": "b.ome.tif",
+      "role": "payload",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/b.ome.tif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/a.ome.tif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, a.ome.tif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1506,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.microscopy",
+      "format.ome-tiff",
+      "layout.companion-set",
+      "purejsimage.reader.ome-tiff"
+    ],
+    "selectionReason": "Exercise a.ome.tif in the a-r-d/PureJsImage ome-tiff series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "equinor-segyio-4b914ff",
+  "project": "equinor/segyio",
+  "homepage": "https://github.com/equinor/segyio",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "4b914fffeb11905953ab5ad9c989152dd2e1ee6f",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/equinor/segyio/tree/4b914fffeb11905953ab5ad9c989152dd2e1ee6f"
+    ],
+    "licenseUrls": [
+      "https://github.com/equinor/segyio/tree/4b914fffeb11905953ab5ad9c989152dd2e1ee6f"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

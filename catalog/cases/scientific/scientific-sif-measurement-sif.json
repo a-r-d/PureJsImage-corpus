@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/sif/measurement-sif",
+  "caseRevision": 1,
+  "title": "Andor SIF / measurement.sif",
+  "description": "Andor SIF (measurement.sif). Compare float64 samples in a 1 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "sif",
+    "extensions": ["sif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.cameras",
+      "format.sif",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sif"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "measurement.sif",
+    "requiredPaths": ["measurement.sif"]
+  },
+  "assets": [
+    {
+      "sha256": "306c02d2f31b6017fa95b8ce451ce2c7c2726635484b5cda364f513369938e93",
+      "bytes": 88340,
+      "resolvedUrl": "https://raw.githubusercontent.com/fujiisoup/sif_parser/8362a4844d7521c8cbd889ff80694332281ed1d8/testings/issue33/measurement.sif",
+      "path": "measurement.sif",
+      "role": "primary",
+      "sourceId": "fujiisoup-sif-parser-8362a48",
+      "sourcePath": "fujiisoup/sif_parser/8362a4844d7521c8cbd889ff80694332281ed1d8/testings/issue33/measurement.sif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "fujiisoup-sif-parser-8362a48",
+    "originalUrl": "https://raw.githubusercontent.com/fujiisoup/sif_parser/8362a4844d7521c8cbd889ff80694332281ed1d8/testings/issue33/measurement.sif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/fujiisoup/sif_parser/tree/8362a4844d7521c8cbd889ff80694332281ed1d8",
+    "attribution": "fujiisoup/sif_parser contributors, measurement.sif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 10 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 evaluates the stored wavelength polynomial on detector positions 1 through 1024. Sum zero-based indices 406 through 409 in the last three of 20 little-endian float32 spectra at byte 3146."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "float64",
+          "selection": {
+            "x": 0,
+            "y": 17,
+            "displayAxes": ["y", "frame"],
+            "fixedIndices": [],
+            "width": 1,
+            "height": 3
+          },
+          "reduction": {
+            "spectralAxis": "x",
+            "from": 555,
+            "to": 555.2,
+            "reduction": "sum"
+          },
+          "values": [3502, 3645, 3573]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 88340,
+      "maxFrames": 1,
+      "maxDecodedPixels": 3,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.cameras",
+      "format.sif",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sif"
+    ],
+    "selectionReason": "Replay 1 published selection for measurement.sif with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

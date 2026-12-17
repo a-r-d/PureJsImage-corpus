@@ -11,3 +11,25 @@
 8. Report the coverage delta and vendored-byte delta in the change description.
 
 Do not add redundant bytes solely to increase counts. Relate intentional shared blobs explicitly.
+
+## Scientific acquisitions
+
+Pick the smallest complete logical acquisition that exercises the intended
+operation. Record the exact entrypoint and every required companion. For a
+segmented detector acquisition, specify the selected segment and its limits.
+For a directory store, list the metadata and every required chunk. Store explicit
+URLs for each object. Check the downloaded bytes independently before admission.
+
+An external file extracted during sync has two identities. Put the opened
+file's size and SHA-256 on the asset and the upstream transport's size, SHA-256
+and kind in `asset.archive`. The resolved URL and all mirrors serve the transport.
+For ZIP add `member` with its exact safe relative path. Gzip and bzip2 select
+one stream. Bound both input and output to 32 MiB for ZIP or gzip and 256 MiB
+for bzip2. Keep compressed files intact when the reader opens them directly.
+See the [preservation policy](PRESERVATION.md) before considering any mirror.
+
+For numerical cases follow [the region contract](ORACLES.md). Record the
+independent version, selection, axes, sample representation, processing mode
+and tolerance. Add cases with a replayable local measurement to `oracle-replay`
+through the taxonomy. Keep personally identifying content out of case descriptions,
+sample selections, reports and commits. Use local fixtures for offline tests.

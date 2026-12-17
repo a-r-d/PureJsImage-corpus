@@ -1,3 +1,5 @@
+import { record, callable, numberValue, stringValue, arrayValue } from './guards.js';
+import { runRegions } from './regions.js';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -19,32 +21,6 @@ interface Reader {
   descriptor: ReaderDescriptor;
   probe(context: unknown): Promise<{ confidence: number; reason?: string }>;
   open(context: unknown): Promise<unknown>;
-}
-
-function record(value: unknown, label: string): UnknownRecord {
-  if (value === null || typeof value !== 'object') throw new Error(`${label} is not an object`);
-  return value as UnknownRecord;
-}
-
-function callable(value: unknown, label: string): (...args: unknown[]) => unknown {
-  if (typeof value !== 'function') throw new Error(`${label} is not callable`);
-  return value as (...args: unknown[]) => unknown;
-}
-
-function numberValue(value: unknown, label: string): number {
-  if (typeof value !== 'number' || !Number.isFinite(value))
-    throw new Error(`${label} is not numeric`);
-  return value;
-}
-
-function stringValue(value: unknown, label: string): string {
-  if (typeof value !== 'string' || value.length === 0) throw new Error(`${label} is not text`);
-  return value;
-}
-
-function arrayValue(value: unknown, label: string): unknown[] {
-  if (!Array.isArray(value)) throw new Error(`${label} is not an array`);
-  return value;
 }
 
 function isDomain(value: unknown): value is Domain {
@@ -455,6 +431,44 @@ async function decodeScientificDataset(
   pixels: number;
 }> {
   const dataset = record(datasetValue, 'scientific dataset');
+  const descriptor = record(dataset.descriptor, 'descriptor');
+  const axes = arrayValue(descriptor.axes, 'axes');
+  const capabilities = record(descriptor.capabilities, 'capabilities');
+  if (
+    axes.length === 1 &&
+    capabilities.seriesReads &&
+    record(capabilities.seriesReads, 'series reads').kind === 'axes'
+  ) {
+    const axis = record(axes[0], 'series axis');
+    const length = numberValue(axis.length, 'series length');
+    if (maxFrames < 1 || length > maxDecodedPixels)
+      throw new Error('LIMIT_EXCEEDED: Series exceeds case limits');
+    const blocks = await callable(dataset.readSeries, 'readSeries').call(dataset, {
+      axisId: axis.id,
+      fixedIndices: [],
+      start: 0,
+      length,
+    });
+    if (!blocks || typeof blocks !== 'object' || !(Symbol.asyncIterator in blocks))
+      throw new Error('Expected series blocks');
+    const hash = createHash('sha256');
+    let bytes = 0,
+      start = 0;
+    for await (const value of blocks as AsyncIterable<unknown>) {
+      const block = record(value, 'series block');
+      try {
+        if (block.start !== start) throw new Error('Noncontiguous series');
+        const data = bytesOf(block.data, 'series data');
+        start += numberValue(block.length, 'series block length');
+        bytes += data.length;
+        hash.update(data);
+      } finally {
+        if (typeof block.release === 'function') block.release();
+      }
+    }
+    if (start !== length || bytes === 0) throw new Error('Missing series samples');
+    return { bytes, sha256: hash.digest('hex'), frames: 1, pixels: length, operation: 'series' };
+  }
   const requests = planeRequests(dataset.descriptor, maxFrames, maxDecodedPixels);
   if (requests === undefined) {
     return { bytes: 0, operation: 'metadata-only', frames: 0, pixels: 0 };
@@ -501,17 +515,68 @@ async function runScientific(request: PureJsImageWorkerRequest): Promise<PureJsI
     ]);
     const scientific = record(scientificValue, 'scientific module');
     const node = record(nodeValue, 'scientific Node module');
-    const readers = readersFromModule(readersValue);
+    const module = record(readersValue, 'reader module');
+    const comparison = request.corpusCase.expected.comparison;
+    const processing =
+      comparison.method !== 'regions'
+        ? undefined
+        : request.corpusCase.format.family === 'astro-zarr'
+          ? { arrayPath: comparison.regions[0]?.dataset }
+          : comparison.processing;
+    let candidates: Reader[];
+    if (processing) {
+      const factories = new Map([
+        ['astro-zarr', 'createAstroZarrReader'],
+        ['afni', 'createAfniReader'],
+        ['par-rec', 'createParRecReader'],
+        ['pds3', 'createPds3Reader'],
+        ['isis3', 'createIsis3Reader'],
+        ['imzml', 'createImzmlReader'],
+        ['dicom', 'createDicomSeriesReader'],
+        ['eiger', 'createEigerReader'],
+        ['ptu', 'createPtuReader'],
+        ['sdt', 'createSdtReader'],
+      ]);
+      const factory = factories.get(request.corpusCase.format.family);
+      if (!factory || typeof module[factory] !== 'function')
+        throw new Error('UNSUPPORTED_OPERATION: Missing configured reader');
+      const options =
+        'series' in processing
+          ? {
+              fileNames: request.corpusCase.assets
+                .map((a) => a.path)
+                .filter((path) => path !== request.corpusCase.layout.entrypoint),
+            }
+          : processing;
+      candidates = readersFromModule({ reader: callable(module[factory], factory)(options) });
+    } else candidates = readersFromModule(module);
+    const requested = request.corpusCase.coverage.features
+      .find((f) => f.startsWith('purejsimage.reader.'))
+      ?.slice('purejsimage.reader.'.length);
+    const readerId =
+      requested && request.corpusCase.domain === 'scientific'
+        ? `purejsimage/${requested}`
+        : undefined;
+    const readers = readerId
+      ? candidates.filter((reader) => reader.descriptor.id === readerId)
+      : candidates;
+    if (!readers.length) throw new Error(`UNSUPPORTED_FORMAT: No registered reader ${readerId}`);
     const library = record(
       callable(scientific.createScientificLibrary, 'createScientificLibrary')({ readers }),
       'scientific library',
     );
     operation = 'open';
-    const maxInputBytes = Math.max(1, request.corpusCase.expected.resourceLimits.maxInputBytes);
+    // Probes may ask for a fixed prefix longer than a short file. Actual input
+    // sizes were verified before opening and are still bounded by the catalog.
+    const maxInputBytes = Math.max(
+      16 * 1024,
+      request.corpusCase.expected.resourceLimits.maxInputBytes,
+    );
     const context = await callable(node.createScientificPathContext, 'createScientificPathContext')(
       entrypoint(request),
       {
         id: request.corpusCase.id,
+        ...(readerId ? { readerId } : {}),
         probeLimits: {
           maxReadBytes: maxInputBytes,
           maxTotalBytes: Math.min(
@@ -529,6 +594,21 @@ async function runScientific(request: PureJsImageWorkerRequest): Promise<PureJsI
       'scientific document',
     );
     const reader = record(document.reader, 'scientific document reader');
+    if (request.corpusCase.expected.comparison.method === 'regions') {
+      operation = 'metadata+region-read';
+      try {
+        return await runRegions(
+          request.corpusCase,
+          document,
+          adapter,
+          `${stringValue(reader.id, 'reader id')}@${stringValue(reader.version, 'version')}`,
+          scientific,
+          module,
+        );
+      } finally {
+        if (typeof document.close === 'function') await document.close();
+      }
+    }
     const summaries = arrayValue(document.datasets, 'scientific dataset summaries');
     const hash = createHash('sha256');
     let outputBytes = 0;
@@ -706,6 +786,19 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
     const reader = await selectGeoReader(readers, context);
     operation = 'open';
     const document = record(await reader.open(context), 'geo document');
+    if (request.corpusCase.expected.comparison.method === 'regions') {
+      operation = 'metadata+region-read';
+      try {
+        return await runRegions(
+          request.corpusCase,
+          document,
+          adapter,
+          `${reader.descriptor.id}@${reader.descriptor.version}`,
+        );
+      } finally {
+        if (typeof document.close === 'function') await document.close();
+      }
+    }
     const summaries = arrayValue(document.datasets, 'geo dataset summaries');
     const hash = createHash('sha256');
     let outputBytes = 0;
@@ -738,7 +831,7 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
       kind: 'success',
       adapter,
       operation,
-      executedOperations: ['metadata', 'full-decode'],
+      executedOperations: ['metadata', ...(outputBytes > 0 ? ['full-decode' as const] : [])],
       implementation: `${reader.descriptor.id}@${reader.descriptor.version}`,
       outputBytes,
       ...(outputBytes > 0 ? { outputSha256: hash.digest('hex') } : {}),
@@ -771,6 +864,7 @@ const request = parseWorkerRequest(
   JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as unknown,
 );
 const output = await runWorker(request);
+output.peakRssKiB = process.resourceUsage().maxRSS;
 if (process.send) {
   await new Promise<void>((resolveSend, rejectSend) => {
     process.send?.(output, (error) => {

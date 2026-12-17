@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geo-envi/envi-envi-rgbsmall-bil-img",
+  "caseRevision": 1,
+  "title": "geo-envi / envi_rgbsmall_bil.img",
+  "description": "geo-envi (envi/envi_rgbsmall_bil.img). Compare uint8 samples in a 5 × 3 selection from x=50, y=49, channel=3.",
+  "domain": "geo",
+  "format": {
+    "family": "geo-envi",
+    "extensions": ["img"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.geo-envi",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "envi_rgbsmall_bil.img",
+    "requiredPaths": ["envi_rgbsmall_bil.img", "envi_rgbsmall_bil.hdr"]
+  },
+  "assets": [
+    {
+      "sha256": "116fcf915852e5dbde609ca9aa756e5f68cdace4aeaa257f2cbb49c7cc5a358d",
+      "bytes": 7350,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/envi_rgbsmall_bil.img",
+      "path": "envi_rgbsmall_bil.img",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/envi_rgbsmall_bil.img",
+      "storage": "external"
+    },
+    {
+      "sha256": "0864aeac64c77cc89f967fc5534d5f14de95db189295eab7ad10956e29b9f123",
+      "bytes": 491,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/envi_rgbsmall_bil.hdr",
+      "path": "envi_rgbsmall_bil.hdr",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/envi_rgbsmall_bil.hdr",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/envi/envi_rgbsmall_bil.img",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, envi/envi_rgbsmall_bil.img",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 50
+            },
+            {
+              "id": "y",
+              "length": 49
+            },
+            {
+              "id": "channel",
+              "length": 3
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 18,
+            "y": 19,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 2
+              }
+            ]
+          },
+          "sampleType": "uint8",
+          "values": [39, 36, 11, 28, 36, 19, 39, 33, 20, 51, 39, 21, 55, 71, 37],
+          "pixelToWorld": [0.003432, 0, -44.84032, 0, -0.003432, -22.932584]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 7841,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.geo-envi",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for envi/envi_rgbsmall_bil.img with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

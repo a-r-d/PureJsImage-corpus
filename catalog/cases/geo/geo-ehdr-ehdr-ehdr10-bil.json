@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/ehdr/ehdr-ehdr10-bil",
+  "caseRevision": 1,
+  "title": "ESRI labeled binary rasters and detached headers / ehdr10.bil",
+  "description": "ESRI labeled binary rasters and detached headers (ehdr/ehdr10.bil). Compare float32 samples in a 5 × 2 selection from x=321, y=2.",
+  "domain": "geo",
+  "format": {
+    "family": "ehdr",
+    "extensions": ["bil"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.ehdr",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "ehdr10.bil",
+    "requiredPaths": ["ehdr10.bil", "ehdr10.hdr"]
+  },
+  "assets": [
+    {
+      "sha256": "2948a486a508d43d7f9ec1cdc695496a552e4ff0efb6d4a7204047929f8a001b",
+      "bytes": 2568,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/ehdr10.bil",
+      "path": "ehdr10.bil",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/ehdr10.bil",
+      "storage": "external"
+    },
+    {
+      "sha256": "cdb0d6c1b4ea74c5c725e4287d22b4d1f7b9e0e61fb4d75a9410b789c1e8e6e5",
+      "bytes": 110,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/ehdr10.hdr",
+      "path": "ehdr10.hdr",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/ehdr10.hdr",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/ehdr10.bil",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, ehdr/ehdr10.bil",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 321
+            },
+            {
+              "id": "y",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 126,
+            "y": 0,
+            "width": 5,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            71.33999633789062, 71.33999633789062, 71.33999633789062, 71.33999633789062,
+            71.33999633789062, 71.33999633789062, 71.33999633789062, 71.33999633789062,
+            71.33999633789062, 71.33999633789062
+          ],
+          "pixelToWorld": [2500, 0, -17973801.662435, 0, -2500, 2046811.701239]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2678,
+      "maxFrames": 1,
+      "maxDecodedPixels": 10,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.ehdr",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for ehdr/ehdr10.bil with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

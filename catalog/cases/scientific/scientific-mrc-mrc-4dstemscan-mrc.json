@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mrc/mrc-4dstemscan-mrc",
+  "caseRevision": 1,
+  "title": "MRC/CCP4 / 4DSTEMscan.mrc",
+  "description": "MRC/CCP4 (mrc/4DSTEMscan.mrc). Compare int16 samples in a 5 × 3 selection from x=256, y=256, z=256.",
+  "domain": "scientific",
+  "format": {
+    "family": "mrc",
+    "extensions": ["mrc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.mrc",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mrc"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "4DSTEMscan.mrc",
+    "requiredPaths": ["4DSTEMscan.mrc"]
+  },
+  "assets": [
+    {
+      "sha256": "9339446e7e981065718e5071a53aa7a5a6cf9fe5834f75a0bccb9a3365121823",
+      "bytes": 33783808,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/4DSTEMscan.mrc",
+      "path": "4DSTEMscan.mrc",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/4DSTEMscan.mrc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/4DSTEMscan.mrc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, mrc/4DSTEMscan.mrc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "mrcfile",
+        "version": "1.5.4",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 256
+            },
+            {
+              "id": "y",
+              "length": 256
+            },
+            {
+              "id": "z",
+              "length": 256
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 100,
+            "y": 108,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 128
+              }
+            ]
+          },
+          "sampleType": "int16",
+          "values": [5, 14, 17, 16, 27, 13, 13, 8, 21, 23, 20, 4, 12, 11, 15]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 33783808,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "benchmark.large",
+      "discipline.microscopy",
+      "format.mrc",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mrc"
+    ],
+    "selectionReason": "Check native values and dimensions for mrc/4DSTEMscan.mrc with mrcfile.",
+    "priority": "high"
+  },
+  "notes": []
+}

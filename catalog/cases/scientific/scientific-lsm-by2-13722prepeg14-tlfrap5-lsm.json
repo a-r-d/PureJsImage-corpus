@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/lsm/by2-13722prepeg14-tlfrap5-lsm",
+  "caseRevision": 1,
+  "title": "Zeiss LSM / BY2-13722pRepEG14_TLFrap5.lsm",
+  "description": "Zeiss LSM (BY2-13722pRepEG14_TLFrap5.lsm). Compare uint8 samples in a 3 × 1 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "lsm",
+    "extensions": ["lsm"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.lsm",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.lsm"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "BY2-13722pRepEG14_TLFrap5.lsm",
+    "requiredPaths": ["BY2-13722pRepEG14_TLFrap5.lsm"]
+  },
+  "assets": [
+    {
+      "sha256": "5b6def9bb6f54eaf3c811687374aeb0d84e312f1f3751bee16f776968017144f",
+      "bytes": 8615366,
+      "resolvedUrl": "https://raw.githubusercontent.com/mutterer/sample-data/358449c3385d98dd2937073e054622f904ee2f1e/data/confocal/BY2-13722pRepEG14_TLFrap5.lsm",
+      "path": "BY2-13722pRepEG14_TLFrap5.lsm",
+      "role": "primary",
+      "sourceId": "mutterer-sample-data-358449c",
+      "sourcePath": "mutterer/sample-data/358449c3385d98dd2937073e054622f904ee2f1e/data/confocal/BY2-13722pRepEG14_TLFrap5.lsm",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "mutterer-sample-data-358449c",
+    "originalUrl": "https://raw.githubusercontent.com/mutterer/sample-data/358449c3385d98dd2937073e054622f904ee2f1e/data/confocal/BY2-13722pRepEG14_TLFrap5.lsm",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/mutterer/sample-data/tree/358449c3385d98dd2937073e054622f904ee2f1e",
+    "attribution": "mutterer/sample-data contributors, BY2-13722pRepEG14_TLFrap5.lsm",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "libtiff",
+        "version": "4.7.0",
+        "operation": "Published selection 44 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff 4.7.0 TIFFReadEncodedStrip, second detector on the last full page. The three bytes start at offset 7616455."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 1,
+            "y": 1,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 0
+              },
+              {
+                "axisId": "channel",
+                "index": 1
+              },
+              {
+                "axisId": "time",
+                "index": 14
+              }
+            ],
+            "width": 3,
+            "height": 1
+          },
+          "values": [49, 50, 49]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8615366,
+      "maxFrames": 1,
+      "maxDecodedPixels": 3,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.lsm",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.lsm"
+    ],
+    "selectionReason": "Replay 1 published selection for BY2-13722pRepEG14_TLFrap5.lsm with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

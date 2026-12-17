@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hdf5/hdf5-complex-h5",
+  "caseRevision": 1,
+  "title": "HDF5 / complex.h5",
+  "description": "HDF5 (hdf5/complex.h5). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "scientific",
+  "format": {
+    "family": "hdf5",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "purejsimage.reader.hdf5"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "complex.h5",
+    "requiredPaths": ["complex.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "46575b21cacd7c429c2495b2b80c05db71595f709464fc69ff6f38410132798b",
+      "bytes": 2748,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/complex.h5",
+      "path": "complex.h5",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/complex.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hdf5/complex.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, hdf5/complex.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2748,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.arrays",
+      "format.hdf5",
+      "layout.single-file",
+      "purejsimage.reader.hdf5"
+    ],
+    "selectionReason": "Exercise hdf5/complex.h5 in the OSGeo/gdal hdf5 series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

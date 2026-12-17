@@ -1,3 +1,5 @@
+import { rangeStarts } from '../src/server/ranges.js';
+import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -36,7 +38,8 @@ describe('downloading, archives, and range serving', () => {
   it('downloads atomically, reuses cache, fails offline misses, and rejects bad checksums', async () => {
     const bytes = new Uint8Array([1, 2, 3, 4]);
     let requests = 0;
-    const upstream = createServer((_request, response) => {
+    const upstream = createServer((request, response) => {
+      expect(request.headers['accept-encoding']).toBe('identity');
       requests += 1;
       response.writeHead(200, { 'Content-Length': bytes.byteLength });
       response.end(bytes);
@@ -117,6 +120,10 @@ describe('downloading, archives, and range serving', () => {
     });
     const port = await listen(server);
     const url = `http://127.0.0.1:${port}/cases/${corpusCase.id}/${corpusCase.layout.entrypoint}`;
+    const html = await (await fetch(new URL('/range-check', url))).text();
+    expect(html).toContain(asset.sha256);
+    expect(html).toContain(`/cases/${corpusCase.id}`);
+    expect(rangeStarts(2 ** 32 + 3000)).toContain(2 ** 32 - 2048);
     const head = await fetch(url, { method: 'HEAD' });
     expect(head.status).toBe(200);
     expect(head.headers.get('content-length')).toBe(String(asset.bytes));
@@ -132,3 +139,44 @@ describe('downloading, archives, and range serving', () => {
     expect((await fetch(url, { headers: { 'If-None-Match': etag } })).status).toBe(304);
   });
 });
+
+it.each(['zip', 'gzip'] as const)(
+  'pins %s transport and member independently and reuses verified offline archives',
+  async (kind) => {
+    const cacheRoot = await mkdtemp(`${tmpdir()}/corpus-member-`);
+    cleanup.push(async () => rm(cacheRoot, { recursive: true }));
+    const bytes = Buffer.from('the selected raster');
+    const member = 'directory/band.img';
+    const archive =
+      kind === 'zip' ? zipSync({ [member]: bytes, other: Uint8Array.of(1) }) : gzipSync(bytes);
+    const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
+    let count = 0;
+    const port = await listen(
+      createServer((_request, response) => {
+        count++;
+        response.end(archive);
+      }),
+    );
+    const asset: CaseAsset = {
+      path: 'band.img',
+      sourceId: 'test',
+      role: 'primary',
+      storage: 'external',
+      resolvedUrl: `http://127.0.0.1:${port}/input`,
+      sha256: digest(bytes),
+      bytes: bytes.length,
+      archive: { kind, member, bytes: archive.length, sha256: digest(archive) },
+    };
+    const path = await fetchAsset(asset, { cacheRoot });
+    expect(await readFile(path)).toEqual(bytes);
+    await rm(path);
+    expect(await fetchAsset(asset, { cacheRoot, offline: true })).toBe(path);
+    await expect(
+      fetchAsset({ ...asset, sha256: '1'.repeat(64) }, { cacheRoot, offline: true }),
+    ).rejects.toThrow('Unpacked checksum');
+    await expect(
+      fetchAsset({ ...asset, bytes: bytes.length - 1 }, { cacheRoot, offline: true }),
+    ).rejects.toThrow();
+    expect(count).toBe(1);
+  },
+);

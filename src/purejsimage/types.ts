@@ -16,18 +16,21 @@ export interface PureJsImageError {
 }
 
 export interface PureJsImageWorkerSuccess {
+  peakRssKiB?: number;
   kind: 'success';
   adapter: PureJsImageAdapter;
   operation: string;
   executedOperations: CorpusCase['expected']['operations'];
   implementation: string;
   outputBytes: number;
+  regionFailures?: string[];
   outputSha256?: string;
   canonical?: 'rgba8-decoder-v1' | 'rgba8-srgb-v1' | 'ndarray-v1';
   metadata: Record<string, unknown>;
 }
 
 export interface PureJsImageWorkerError {
+  peakRssKiB?: number;
   kind: 'error';
   adapter: PureJsImageAdapter;
   operation: string;
@@ -64,9 +67,10 @@ export interface PureJsImageCorpusReport {
   library: PureJsImageLibraryIdentity;
   execution: {
     isolation: 'child-process-per-case';
+    jobs?: number;
     codec: 'metadata+canonical-rgba8-frame-decode';
-    scientific: 'metadata+full-plane-decode';
-    geo: 'metadata+full-primary-resolution-decode';
+    scientific: 'metadata+planes-series-or-regions';
+    geo: 'metadata+primary-or-regions';
     minimumTimeoutMs: number;
     timeoutGraceMs: number;
     minimumHeapMiB: number;

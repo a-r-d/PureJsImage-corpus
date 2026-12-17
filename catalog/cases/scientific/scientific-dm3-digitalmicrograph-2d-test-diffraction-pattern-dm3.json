@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dm3/digitalmicrograph-2d-test-diffraction-pattern-dm3",
+  "caseRevision": 1,
+  "title": "Gatan DigitalMicrograph / test_diffraction_pattern.dm3",
+  "description": "Gatan DigitalMicrograph (digitalmicrograph/2D/test_diffraction_pattern.dm3). Compare int32 samples in a 5 × 3 selection from x=87, y=87.",
+  "domain": "scientific",
+  "format": {
+    "family": "dm3",
+    "extensions": ["dm3"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_diffraction_pattern.dm3",
+    "requiredPaths": ["test_diffraction_pattern.dm3"]
+  },
+  "assets": [
+    {
+      "sha256": "ebd6c192ce39e6bd5e67e2c6d53a36809307723023b16c9e149c7afbc3ef601a",
+      "bytes": 192708,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test_diffraction_pattern.dm3",
+      "path": "test_diffraction_pattern.dm3",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test_diffraction_pattern.dm3",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/2D/test_diffraction_pattern.dm3",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalmicrograph/2D/test_diffraction_pattern.dm3",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 87,
+              "origin": 137.10422703623772,
+              "step": 0.17443285882472992,
+              "unit": "1/nm"
+            },
+            {
+              "id": "y",
+              "length": 87,
+              "origin": 131.87124127149582,
+              "step": 0.17443285882472992,
+              "unit": "1/nm"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 32,
+            "y": 36,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int32",
+          "values": [
+            1157, 1306, 1267, 1275, 1360, 1247, 1268, 1446, 1231, 1304, 1305, 1287, 1358, 1336, 1479
+          ],
+          "dataset": "image-1"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 192708,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ],
+    "selectionReason": "Check native values and dimensions for digitalmicrograph/2D/test_diffraction_pattern.dm3 with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

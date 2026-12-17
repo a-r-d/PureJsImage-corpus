@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/dted/dted-n43-sparse-cols-dt0",
+  "caseRevision": 1,
+  "title": "Digital Terrain Elevation Data profiles / n43_sparse_cols.dt0",
+  "description": "Digital Terrain Elevation Data profiles (dted/n43_sparse_cols.dt0). Compare int16 samples in a 5 × 3 selection from x=121, y=121.",
+  "domain": "geo",
+  "format": {
+    "family": "dted",
+    "extensions": ["dt0"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.dted",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "n43_sparse_cols.dt0",
+    "requiredPaths": ["n43_sparse_cols.dt0"]
+  },
+  "assets": [
+    {
+      "sha256": "9d212baa95495e2fcd93aaaa58ddb9fe044dbd862cbf233127005a355ab4513b",
+      "bytes": 3936,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/dted/n43_sparse_cols.dt0",
+      "path": "n43_sparse_cols.dt0",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/dted/n43_sparse_cols.dt0",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/dted/n43_sparse_cols.dt0",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, dted/n43_sparse_cols.dt0",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 121
+            },
+            {
+              "id": "y",
+              "length": 121
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 46,
+            "y": 50,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [
+            -32767, -32767, -32767, -32767, -32767, -32767, -32767, -32767, -32767, -32767, -32767,
+            -32767, -32767, -32767, -32767
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -32767.0,
+          "pixelToWorld": [
+            0.008333333333333333, 0.0, -80.00416666666666, 0.0, -0.008333333333333333,
+            44.00416666666666
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3936,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.dted",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for dted/n43_sparse_cols.dt0 with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/digital-surf/sur-3-sur",
+  "caseRevision": 1,
+  "title": "Digital Surf SUR/PRO / sur-3.sur",
+  "description": "Digital Surf SUR/PRO (sur-3.sur). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "digital-surf",
+    "extensions": ["sur"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.digital-surf",
+      "layout.single-file",
+      "purejsimage.reader.digital-surf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sur-3.sur",
+    "requiredPaths": ["sur-3.sur"]
+  },
+  "assets": [
+    {
+      "sha256": "33408fb02755c1f09c6f3ffc8fa1f209400d9febdb7acb67e9a1e9f4d9d55948",
+      "bytes": 1049088,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/sur-3.sur",
+      "path": "sur-3.sur",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/sur-3.sur",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/sur-3.sur",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, sur-3.sur",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1049088,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.digital-surf",
+      "layout.single-file",
+      "purejsimage.reader.digital-surf"
+    ],
+    "selectionReason": "Exercise sur-3.sur in the ContactEngineering/SurfaceTopography digital-surf series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

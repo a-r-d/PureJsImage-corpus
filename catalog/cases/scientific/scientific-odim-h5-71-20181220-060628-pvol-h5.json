@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/odim-h5/71-20181220-060628-pvol-h5",
+  "caseRevision": 1,
+  "title": "ODIM_H5 radar / 71_20181220_060628.pvol.h5",
+  "description": "ODIM_H5 radar (71_20181220_060628.pvol.h5). Compare uint16 samples in a 6 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "odim-h5",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.weather",
+      "format.odim-h5",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.odim-h5"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "71_20181220_060628.pvol.h5",
+    "requiredPaths": ["71_20181220_060628.pvol.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "5289ab5efaf5780b1d420633ceead02af329ad9ae55ef34d3759fecc108f26d5",
+      "bytes": 12490334,
+      "resolvedUrl": "https://raw.githubusercontent.com/openradar/open-radar-data/012b4d52fa65ef778980cfe8ebfdb77b3ab87803/data/71_20181220_060628.pvol.h5",
+      "path": "71_20181220_060628.pvol.h5",
+      "role": "primary",
+      "sourceId": "openradar-open-radar-data-012b4d5",
+      "sourcePath": "openradar/open-radar-data/012b4d52fa65ef778980cfe8ebfdb77b3ab87803/data/71_20181220_060628.pvol.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openradar-open-radar-data-012b4d5",
+    "originalUrl": "https://raw.githubusercontent.com/openradar/open-radar-data/012b4d52fa65ef778980cfe8ebfdb77b3ab87803/data/71_20181220_060628.pvol.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/openradar/open-radar-data/tree/012b4d52fa65ef778980cfe8ebfdb77b3ab87803",
+    "attribution": "openradar/open-radar-data contributors, 71_20181220_060628.pvol.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "hdf5",
+        "version": "reference-c155168",
+        "operation": "Published selection 25 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Read the fourteenth Australian radar sweep with libhdf5 H5LTread_dataset. Select raw DBZH_CLEAN codes at rays [35:37] and bins [85:91] in storage order."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "/dataset14/data10/data",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 85,
+            "y": 35,
+            "displayAxes": ["range", "azimuth"],
+            "fixedIndices": [],
+            "width": 6,
+            "height": 2
+          },
+          "values": [775, 765, 780, 805, 800, 775, 735, 730, 765, 780, 785, 790]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 12490334,
+      "maxFrames": 1,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.weather",
+      "format.odim-h5",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.odim-h5"
+    ],
+    "selectionReason": "Replay 1 published selection for 71_20181220_060628.pvol.h5 with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mrc/mrc-20241021-00405-final-mrc",
+  "caseRevision": 1,
+  "title": "MRC/CCP4 / 20241021_00405_final.mrc",
+  "description": "MRC/CCP4 (mrc/20241021_00405_final.mrc). Compare float32 samples in a 5 × 3 selection from x=8, y=4, z=1.",
+  "domain": "scientific",
+  "format": {
+    "family": "mrc",
+    "extensions": ["mrc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.mrc",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mrc"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "20241021_00405_final.mrc",
+    "requiredPaths": ["20241021_00405_final.mrc"]
+  },
+  "assets": [
+    {
+      "sha256": "56c87ae1703a91ecd1f5a95de520fdaa9b83968c1bac4f040b68b1c6314a5d89",
+      "bytes": 1152,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/20241021_00405_final.mrc",
+      "path": "20241021_00405_final.mrc",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/20241021_00405_final.mrc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/20241021_00405_final.mrc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, mrc/20241021_00405_final.mrc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "mrcfile",
+        "version": "1.5.4",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 8
+            },
+            {
+              "id": "y",
+              "length": 4
+            },
+            {
+              "id": "z",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 1,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496, 496]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1152,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.mrc",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mrc"
+    ],
+    "selectionReason": "Check native values and dimensions for mrc/20241021_00405_final.mrc with mrcfile.",
+    "priority": "high"
+  },
+  "notes": []
+}

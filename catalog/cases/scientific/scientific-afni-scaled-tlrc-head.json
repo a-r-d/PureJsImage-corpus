@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/afni/scaled-tlrc-head",
+  "caseRevision": 1,
+  "title": "AFNI HEAD + BRIK / scaled+tlrc.HEAD",
+  "description": "AFNI HEAD + BRIK (scaled+tlrc.HEAD). Compare float64 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "afni",
+    "extensions": ["head"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.afni",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.afni"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "scaled+tlrc.HEAD",
+    "requiredPaths": ["scaled+tlrc.HEAD", "scaled+tlrc.BRIK"]
+  },
+  "assets": [
+    {
+      "sha256": "878b7f260271c146db584c5706fa200f6befebfc0ec945613f7bc60e2cf9a5d6",
+      "bytes": 1923,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/scaled+tlrc.HEAD",
+      "path": "scaled+tlrc.HEAD",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/scaled+tlrc.HEAD",
+      "storage": "external"
+    },
+    {
+      "sha256": "50d211c725fcf4bd6a41757ccaf6975dd3a8e32bdd56e09613269a9cdeeb233b",
+      "bytes": 218268,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/scaled+tlrc.BRIK",
+      "path": "scaled+tlrc.BRIK",
+      "role": "payload",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/scaled+tlrc.BRIK",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/scaled+tlrc.HEAD",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, scaled+tlrc.HEAD",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NiBabel",
+        "version": "5.3.2",
+        "operation": "Published selection 31 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NiBabel 5.3.2 get_fdata()[12:15,16:18,32,0].T on scaled+tlrc with a factor of 3.883363e-08."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "brick-0",
+          "sampleType": "float64",
+          "selection": {
+            "x": 12,
+            "y": 16,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 32
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            0.00052254532528, 0.00051870079591, 0.00048095450755, 0.00047128493367999994,
+            0.00046425604664999997, 0.00044091703501999995
+          ],
+          "tolerance": 1e-16
+        }
+      ],
+      "processing": {
+        "values": "scaled"
+      }
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 220191,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.afni",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.afni"
+    ],
+    "selectionReason": "Replay 1 published selection for scaled+tlrc.HEAD with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

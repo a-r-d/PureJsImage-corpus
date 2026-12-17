@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/digital-surf/digitalsurf-test-rgbsurface-sur",
+  "caseRevision": 1,
+  "title": "Digital Surf SUR/PRO / test_RGBSURFACE.sur",
+  "description": "Digital Surf SUR/PRO (digitalsurf/test_RGBSURFACE.sur). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "digital-surf",
+    "extensions": ["sur"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.digital-surf",
+      "layout.single-file",
+      "purejsimage.reader.digital-surf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_RGBSURFACE.sur",
+    "requiredPaths": ["test_RGBSURFACE.sur"]
+  },
+  "assets": [
+    {
+      "sha256": "15e8b345cc5d67e7399831c881c63362fd92bc075fad8d763f3ff0d26dfe29a2",
+      "bytes": 3357,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_RGBSURFACE.sur",
+      "path": "test_RGBSURFACE.sur",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_RGBSURFACE.sur",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalsurf/test_RGBSURFACE.sur",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalsurf/test_RGBSURFACE.sur",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3357,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.digital-surf",
+      "layout.single-file",
+      "purejsimage.reader.digital-surf"
+    ],
+    "selectionReason": "Exercise digitalsurf/test_RGBSURFACE.sur in the RosettaSciIO test data digital-surf series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

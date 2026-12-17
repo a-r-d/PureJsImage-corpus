@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nanonis-sxm/au-mica-2023-y-a-dipamy-195-sxm",
+  "caseRevision": 1,
+  "title": "Nanonis SXM / Au_mica_2023_Y_A_diPAMY_195.sxm",
+  "description": "Nanonis SXM (Au_mica_2023_Y_A_diPAMY_195.sxm). Exercise the single file layout from FAIRmat-NFDI/pynxtools-spm.",
+  "domain": "scientific",
+  "format": {
+    "family": "nanonis-sxm",
+    "extensions": ["sxm"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-sxm",
+      "layout.single-file",
+      "purejsimage.reader.nanonis-sxm"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Au_mica_2023_Y_A_diPAMY_195.sxm",
+    "requiredPaths": ["Au_mica_2023_Y_A_diPAMY_195.sxm"]
+  },
+  "assets": [
+    {
+      "sha256": "fb0d522e71e21a0fe7bf165e8598118a7b5f752f8b7d4d26ce23d8d6e5dbfec6",
+      "bytes": 1056059,
+      "resolvedUrl": "https://raw.githubusercontent.com/FAIRmat-NFDI/pynxtools-spm/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e/tests/data/nanonis/stm/version_gen_5_with_default_config/Au_mica_2023_Y_A_diPAMY_195.sxm",
+      "path": "Au_mica_2023_Y_A_diPAMY_195.sxm",
+      "role": "primary",
+      "sourceId": "fairmat-nfdi-pynxtools-spm-28268e7",
+      "sourcePath": "FAIRmat-NFDI/pynxtools-spm/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e/tests/data/nanonis/stm/version_gen_5_with_default_config/Au_mica_2023_Y_A_diPAMY_195.sxm",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "fairmat-nfdi-pynxtools-spm-28268e7",
+    "originalUrl": "https://raw.githubusercontent.com/FAIRmat-NFDI/pynxtools-spm/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e/tests/data/nanonis/stm/version_gen_5_with_default_config/Au_mica_2023_Y_A_diPAMY_195.sxm",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e",
+    "attribution": "FAIRmat-NFDI/pynxtools-spm contributors, Au_mica_2023_Y_A_diPAMY_195.sxm",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1056059,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-sxm",
+      "layout.single-file",
+      "purejsimage.reader.nanonis-sxm"
+    ],
+    "selectionReason": "Exercise Au_mica_2023_Y_A_diPAMY_195.sxm in the FAIRmat-NFDI/pynxtools-spm nanonis-sxm series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

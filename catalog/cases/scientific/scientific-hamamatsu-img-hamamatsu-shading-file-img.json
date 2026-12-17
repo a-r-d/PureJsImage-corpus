@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hamamatsu-img/hamamatsu-shading-file-img",
+  "caseRevision": 1,
+  "title": "Hamamatsu streak camera IMG data / shading_file.img",
+  "description": "Hamamatsu streak camera IMG data (hamamatsu/shading_file.img). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "hamamatsu-img",
+    "extensions": ["img"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.microscopy", "format.hamamatsu-img", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "shading_file.img",
+    "requiredPaths": ["shading_file.img"]
+  },
+  "assets": [
+    {
+      "sha256": "d075910ca724cd9c999c4d5391b61bfde20fd0ee5348e3836b1c5b1239324353",
+      "bytes": 1383738,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/shading_file.img",
+      "path": "shading_file.img",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/shading_file.img",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hamamatsu/shading_file.img",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, hamamatsu/shading_file.img",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1383738,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.microscopy", "format.hamamatsu-img", "layout.single-file"],
+    "selectionReason": "Exercise hamamatsu/shading_file.img in the RosettaSciIO test data hamamatsu-img series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

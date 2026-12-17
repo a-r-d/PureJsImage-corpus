@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "fairmat-nfdi-pynxtools-spm-28268e7",
+  "project": "FAIRmat-NFDI/pynxtools-spm",
+  "homepage": "https://github.com/FAIRmat-NFDI/pynxtools-spm",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "28268e77894fdcd3c6a2c2fbed99d01ed37dc28e",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e"
+    ],
+    "licenseUrls": [
+      "https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/28268e77894fdcd3c6a2c2fbed99d01ed37dc28e"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

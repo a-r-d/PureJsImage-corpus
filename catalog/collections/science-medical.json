@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "science-medical",
+  "title": "Medical research imaging",
+  "description": "Medical research imaging",
+  "intendedUse": "Medical research imaging",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [],
+  "selectors": [
+    {
+      "feature": "discipline.medical"
+    }
+  ],
+  "exclusions": []
+}

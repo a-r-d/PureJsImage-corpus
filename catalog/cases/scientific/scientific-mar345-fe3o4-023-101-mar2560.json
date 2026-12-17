@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mar345/fe3o4-023-101-mar2560",
+  "caseRevision": 1,
+  "title": "MAR345 / Fe3O4_023_101.mar2560",
+  "description": "MAR345 (Fe3O4_023_101.mar2560). Compare uint32 samples in a 5 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "mar345",
+    "extensions": ["mar2560"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.mar345",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mar345"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Fe3O4_023_101.mar2560",
+    "requiredPaths": ["Fe3O4_023_101.mar2560"]
+  },
+  "assets": [
+    {
+      "sha256": "ba1b5d9596577e2af4133d0068d62797c51b9e3e82d759b442b47f803c29b054",
+      "bytes": 4159396,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/Fe3O4_023_101.mar2560",
+      "path": "Fe3O4_023_101.mar2560",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/Fe3O4_023_101.mar2560",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/Fe3O4_023_101.mar2560",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, Fe3O4_023_101.mar2560",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "FabIO",
+        "version": "2026.6.0",
+        "operation": "Published selection 12 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "FabIO 2026.6.0 fabio.open(path).data[2856:2859,667:672] on the 3072 by 2560 detector. The last HIGH entry has address 7314590 counting from one."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "uint32",
+          "selection": {
+            "x": 667,
+            "y": 2856,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 5,
+            "height": 3
+          },
+          "values": [101, 107, 93, 36980, 100, 102, 102, 258253, 65535, 108, 101, 99, 157, 95, 104]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4159396,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.mar345",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mar345"
+    ],
+    "selectionReason": "Replay 1 published selection for Fe3O4_023_101.mar2560 with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

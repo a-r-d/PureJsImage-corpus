@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/isis3/isis3-unit-test-cub",
+  "caseRevision": 1,
+  "title": "USGS ISIS3 / isis3_unit_test.cub",
+  "description": "USGS ISIS3 (isis3_unit_test.cub). Compare float64 samples in a 4 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "isis3",
+    "extensions": ["cub"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.planetary",
+      "format.isis3",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.isis3"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "isis3_unit_test.cub",
+    "requiredPaths": ["isis3_unit_test.cub"]
+  },
+  "assets": [
+    {
+      "sha256": "d74d78d722cb2ed8106aaa981e7c91fddf32fd72b57a5b25b4797b29b99f7456",
+      "bytes": 163009,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_unit_test.cub",
+      "path": "isis3_unit_test.cub",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-abba0d2",
+      "sourcePath": "OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_unit_test.cub",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-abba0d2",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/isis3/isis3_unit_test.cub",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/abba0d25343dbd36a59d1d4749d37449486de122",
+    "attribution": "OSGeo/gdal contributors, isis3_unit_test.cub",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "GDAL",
+        "version": "3.10.3",
+        "operation": "Published selection 57 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "GDAL 3.10.3 ISIS3 ReadAsArray(126,18,4,2) × GetScale() + GetOffset() on the Mars HiRISE crop, straddling the 128-sample tile boundary."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "float64",
+          "selection": {
+            "x": 126,
+            "y": 18,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 4,
+            "height": 2
+          },
+          "values": [
+            751.1948595065332, 745.4433675728951, 702.1821456372745, 708.9338970376311,
+            751.1948595065332, 738.6916161725385, 680.9266319694834, 684.6776049696819
+          ],
+          "tolerance": 1e-10
+        }
+      ],
+      "processing": {
+        "values": "physical"
+      }
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 163009,
+      "maxFrames": 1,
+      "maxDecodedPixels": 8,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.planetary",
+      "format.isis3",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.isis3"
+    ],
+    "selectionReason": "Replay 1 published selection for isis3_unit_test.cub with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

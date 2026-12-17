@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/galactic-center-gc-2mass-j-fits",
+  "caseRevision": 1,
+  "title": "FITS / gc_2mass_j.fits",
+  "description": "FITS (galactic_center/gc_2mass_j.fits). Compare float64 samples in a 5 × 3 selection from x=721, y=720.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "gc_2mass_j.fits",
+    "requiredPaths": ["gc_2mass_j.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "ff0c98cdfa450caad4f1a6819c18652414b47bd8ebd77de0d45846059830a5b6",
+      "bytes": 1045440,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_2mass_j.fits",
+      "path": "gc_2mass_j.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_2mass_j.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/galactic_center/gc_2mass_j.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, galactic_center/gc_2mass_j.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 721
+            },
+            {
+              "id": "y",
+              "length": 720
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 286,
+            "y": 307,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            154.04217658008952, 153.08084353159575, 153.67595446637756, 153.81328775901966,
+            154.1337321085175, 153.58439893794957, 153.49284340952158, 153.90484328744765,
+            155.2323984496536, 154.82039857172754, 152.94351023895365, 153.58439893794957,
+            154.59150975065745, 159.12350840784325, 173.223059785754
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1045440,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for galactic_center/gc_2mass_j.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

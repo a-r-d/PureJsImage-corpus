@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "a-r-d-purejsimage-c155168",
+  "project": "a-r-d/PureJsImage",
+  "homepage": "https://github.com/a-r-d/PureJsImage",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589"
+    ],
+    "licenseUrls": [
+      "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

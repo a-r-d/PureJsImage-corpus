@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/jobin-yvon/jobinyvon-jobinyvon-test-spec-range-xml",
+  "caseRevision": 1,
+  "title": "HORIBA Jobin Yvon Raman XML spectra and maps / jobinyvon_test_spec_range.xml",
+  "description": "HORIBA Jobin Yvon Raman XML spectra and maps (jobinyvon/jobinyvon_test_spec_range.xml). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "jobin-yvon",
+    "extensions": ["xml"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.spectroscopy", "format.jobin-yvon", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "jobinyvon_test_spec_range.xml",
+    "requiredPaths": ["jobinyvon_test_spec_range.xml"]
+  },
+  "assets": [
+    {
+      "sha256": "bfd40c8752171a684daa7a713ec51be6d4ddbee20498e100f0a7ffd5e1bcf58d",
+      "bytes": 11665,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_spec_range.xml",
+      "path": "jobinyvon_test_spec_range.xml",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_spec_range.xml",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/jobinyvon/jobinyvon_test_spec_range.xml",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, jobinyvon/jobinyvon_test_spec_range.xml",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 11665,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.spectroscopy", "format.jobin-yvon", "layout.single-file"],
+    "selectionReason": "Exercise jobinyvon/jobinyvon_test_spec_range.xml in the RosettaSciIO test data jobin-yvon series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "contactengineering-surfacetopography-e16bb6b",
+  "project": "ContactEngineering/SurfaceTopography",
+  "homepage": "https://github.com/ContactEngineering/SurfaceTopography",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf"
+    ],
+    "licenseUrls": [
+      "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

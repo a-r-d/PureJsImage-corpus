@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nanonis-3ds/bias-spectroscopy-3ds",
+  "caseRevision": 1,
+  "title": "Nanonis 3DS / Bias_spectroscopy.3ds",
+  "description": "Nanonis 3DS (Bias_spectroscopy.3ds). Compare float64 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "nanonis-3ds",
+    "extensions": ["3ds"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-3ds",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nanonis-3ds"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Bias_spectroscopy.3ds",
+    "requiredPaths": ["Bias_spectroscopy.3ds"]
+  },
+  "assets": [
+    {
+      "sha256": "4946835d559495d05d4f625bf360ca113f4fc5f1ff3830a6553a9dc88d551949",
+      "bytes": 2081851,
+      "resolvedUrl": "https://raw.githubusercontent.com/alexriss/SpmGrids.jl/79442226bc1aaea06da92db1f5395e5b1164414e/docs/src/Bias_spectroscopy.3ds",
+      "path": "Bias_spectroscopy.3ds",
+      "role": "primary",
+      "sourceId": "alexriss-spmgrids-jl-7944222",
+      "sourcePath": "alexriss/SpmGrids.jl/79442226bc1aaea06da92db1f5395e5b1164414e/docs/src/Bias_spectroscopy.3ds",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "alexriss-spmgrids-jl-7944222",
+    "originalUrl": "https://raw.githubusercontent.com/alexriss/SpmGrids.jl/79442226bc1aaea06da92db1f5395e5b1164414e/docs/src/Bias_spectroscopy.3ds",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/alexriss/SpmGrids.jl/tree/79442226bc1aaea06da92db1f5395e5b1164414e",
+    "attribution": "alexriss/SpmGrids.jl contributors, Bias_spectroscopy.3ds",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 4 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 big-endian float32 records at byte 5051. Each point of the 20 × 20 grid has 18 parameters and ten curves of 128 samples. Average channel 0 in float64 over indices 83 through 86 selected by the falling voltage in channel 2."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "channel/0",
+          "sampleType": "float64",
+          "selection": {
+            "x": 17,
+            "y": 18,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "reduction": {
+            "spectralAxis": "bias",
+            "from": -0.005,
+            "to": 0.005,
+            "reduction": "mean"
+          },
+          "values": [
+            1.796077189427682e-12, 2.376840654090724e-12, 1.8714841010453523e-12,
+            1.905371219417147e-12, 2.3389993690807118e-12, 2.363979671737848e-12
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2081851,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-3ds",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.nanonis-3ds"
+    ],
+    "selectionReason": "Replay 1 published selection for Bias_spectroscopy.3ds with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

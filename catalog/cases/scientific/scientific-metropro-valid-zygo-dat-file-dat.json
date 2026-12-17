@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/metropro/valid-zygo-dat-file-dat",
+  "caseRevision": 1,
+  "title": "Zygo MetroPro DAT / valid_zygo_dat_file.dat",
+  "description": "Zygo MetroPro DAT (valid_zygo_dat_file.dat). Compare uint16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "metropro",
+    "extensions": ["dat"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.metropro",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.metropro",
+      "samples.nan"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "valid_zygo_dat_file.dat",
+    "requiredPaths": ["valid_zygo_dat_file.dat"]
+  },
+  "assets": [
+    {
+      "sha256": "98acd633049e4b8f34345a028f9d5d733a91a9a42355e47850991bb7e1291df3",
+      "bytes": 1349634,
+      "resolvedUrl": "https://raw.githubusercontent.com/brandondube/prysm/5008f47803af6ff69eed474fca049456076e4a7d/sample_files/valid_zygo_dat_file.dat",
+      "path": "valid_zygo_dat_file.dat",
+      "role": "primary",
+      "sourceId": "brandondube-prysm-5008f47",
+      "sourcePath": "brandondube/prysm/5008f47803af6ff69eed474fca049456076e4a7d/sample_files/valid_zygo_dat_file.dat",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "brandondube-prysm-5008f47",
+    "originalUrl": "https://raw.githubusercontent.com/brandondube/prysm/5008f47803af6ff69eed474fca049456076e4a7d/sample_files/valid_zygo_dat_file.dat",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/brandondube/prysm/tree/5008f47803af6ff69eed474fca049456076e4a7d",
+    "attribution": "brandondube/prysm contributors, valid_zygo_dat_file.dat",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 41 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 reads the unscaled 640 × 480 intensity layer as big-endian uint16 at byte 834."
+      },
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 42 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 reads the 425 × 432 phase at byte 615234 as big-endian int32. Replace codes from 2147483640 up with NaN and multiply valid counts by 9.655761433469134e-12 m. The result matches prysm RMS 44.591 nm and 25.73% dropout."
+      },
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 43 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 CSV export of the complete phase-derived height field. The first row contains reserved codes on either side of a valid sample at column 194."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "intensity",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 233,
+            "y": 171,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [12, 11, 11, 13, 13, 12]
+        },
+        {
+          "dataset": "height",
+          "sampleType": "float64",
+          "selection": {
+            "x": 233,
+            "y": 171,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            -3.6431187888479044e-8, -3.514697161782765e-8, -3.6189793852642316e-8,
+            -3.715536999598923e-8, -3.668223768574924e-8, -3.756091197619493e-8
+          ]
+        },
+        {
+          "dataset": "height",
+          "sampleType": "float64",
+          "selection": {
+            "x": 193,
+            "y": 0,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 1
+          },
+          "values": [null, -3.96369006843908e-8, null]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1349634,
+      "maxFrames": 3,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.metropro",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.metropro",
+      "samples.nan"
+    ],
+    "selectionReason": "Replay 3 published selections for valid_zygo_dat_file.dat with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

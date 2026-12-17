@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-classic/netcdf-float-valid-range-nc",
+  "caseRevision": 1,
+  "title": "netcdf-classic / float_valid_range.nc",
+  "description": "netcdf-classic (netcdf/float_valid_range.nc). Exercise the single file layout from OSGeo/gdal.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-classic",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "float_valid_range.nc",
+    "requiredPaths": ["float_valid_range.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "3be50a32be3aef4f71f4355ee4a67a8cd1649c0396a2af735947450aef7aa942",
+      "bytes": 316,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/float_valid_range.nc",
+      "path": "float_valid_range.nc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/float_valid_range.nc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/netcdf/float_valid_range.nc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, netcdf/float_valid_range.nc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 316,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": ["discipline.geo", "format.netcdf-classic", "layout.single-file"],
+    "selectionReason": "Exercise netcdf/float_valid_range.nc in the OSGeo/gdal netcdf-classic series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

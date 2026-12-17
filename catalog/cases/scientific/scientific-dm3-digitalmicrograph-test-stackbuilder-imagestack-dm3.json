@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dm3/digitalmicrograph-test-stackbuilder-imagestack-dm3",
+  "caseRevision": 1,
+  "title": "Gatan DigitalMicrograph / test_stackbuilder_imagestack.dm3",
+  "description": "Gatan DigitalMicrograph (digitalmicrograph/test_stackbuilder_imagestack.dm3). Compare uint32 samples in a 5 × 2 selection from x=16, y=2, z=3.",
+  "domain": "scientific",
+  "format": {
+    "family": "dm3",
+    "extensions": ["dm3"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test_stackbuilder_imagestack.dm3",
+    "requiredPaths": ["test_stackbuilder_imagestack.dm3"]
+  },
+  "assets": [
+    {
+      "sha256": "41070d0fd25a838a504f705e1431735192b7a97ca7dd15d9328af5e939fe74a2",
+      "bytes": 32192,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/test_stackbuilder_imagestack.dm3",
+      "path": "test_stackbuilder_imagestack.dm3",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/test_stackbuilder_imagestack.dm3",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/test_stackbuilder_imagestack.dm3",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalmicrograph/test_stackbuilder_imagestack.dm3",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 16,
+              "origin": 0,
+              "step": 0.05998290330171585,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 2,
+              "origin": 0,
+              "step": 0.05998290330171585,
+              "unit": "µm"
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "origin": 0,
+              "step": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 4,
+            "y": 0,
+            "width": 5,
+            "height": 2,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "uint32",
+          "values": [
+            633323, 608139, 611964, 626021, 625505, 627389, 613080, 603551, 613465, 604864
+          ],
+          "dataset": "image-1"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 32192,
+      "maxFrames": 1,
+      "maxDecodedPixels": 10,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm3",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ],
+    "selectionReason": "Check native values and dimensions for digitalmicrograph/test_stackbuilder_imagestack.dm3 with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

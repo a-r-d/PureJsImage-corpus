@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nifti/anatomical-nii",
+  "caseRevision": 1,
+  "title": "NIfTI-1/2 / anatomical.nii",
+  "description": "NIfTI-1/2 (anatomical.nii). Compare int16 samples in a 5 × 3 selection from x=33, y=41, z=25.",
+  "domain": "scientific",
+  "format": {
+    "family": "nifti",
+    "extensions": ["nii"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "anatomical.nii",
+    "requiredPaths": ["anatomical.nii"]
+  },
+  "assets": [
+    {
+      "sha256": "1c089f37b6597a38bb4157a1e1b3f7f13f1bc9d4e7a8cfdfaf91d85cd8f66594",
+      "bytes": 68002,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/anatomical.nii",
+      "path": "anatomical.nii",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/anatomical.nii",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/anatomical.nii",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, anatomical.nii",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 33,
+              "unit": "mm",
+              "step": -2,
+              "origin": 32
+            },
+            {
+              "id": "y",
+              "length": 41,
+              "unit": "mm",
+              "step": 2,
+              "origin": -40
+            },
+            {
+              "id": "z",
+              "length": 25,
+              "unit": "mm",
+              "step": 2,
+              "origin": -16
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 11,
+            "y": 16,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 12
+              }
+            ]
+          },
+          "sampleType": "int16",
+          "values": [
+            9759, 8991, 10389, 9590, 7421, 10606, 8874, 10961, 8901, 9107, 10635, 9797, 11708, 7564,
+            9902
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 68002,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ],
+    "selectionReason": "Check native values and dimensions for anatomical.nii with nibabel.",
+    "priority": "high"
+  },
+  "notes": []
+}

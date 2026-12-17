@@ -1,3 +1,4 @@
+import { preservation } from '../src/reporting/preservation.js';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -130,4 +131,35 @@ describe('deterministic artifacts', () => {
       missingHashes: ['missing-hash'],
     });
   });
+});
+
+it('deduplicates transport hashes, applies the cutoff before extraction and respects conflicting rights', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find(
+    (d) => d.rights.redistribution === 'allowed' && d.assets[0]?.storage === 'external',
+  );
+  const asset = c?.assets[0];
+  if (!c || !asset) throw new Error('Missing allowed external fixture');
+  const sibling = structuredClone(c);
+  sibling.id += '/copy';
+  catalog.cases = [c, sibling];
+  c.assets = [asset];
+  const copy = { ...asset };
+  sibling.assets = [copy];
+  const first = preservation(catalog);
+  expect(first.dispositions.candidate).toEqual({ objects: 1, bytes: asset.bytes });
+  sibling.privacy.reviewStatus = 'pending';
+  expect(preservation(catalog).objects[0]?.reasons).toContain('privacy');
+  sibling.privacy.reviewStatus = 'passed';
+  sibling.rights.redistribution = 'unknown';
+  expect(preservation(catalog).objects[0]?.reasons).toContain('rights-unknown');
+  sibling.rights.redistribution = 'allowed';
+  asset.archive = { kind: 'bzip2', sha256: 'f'.repeat(64), bytes: 100_000_000 };
+  copy.archive = asset.archive;
+  expect(preservation(catalog).dispositions['size-review']?.objects).toBe(1);
+  expect(preservation(catalog).belowCutoff.transports.bytes).toBe(0);
+  asset.archive = { kind: 'zip', member: 'test', sha256: 'd'.repeat(64), bytes: 100 };
+  expect(
+    preservation(catalog).objects.some((o) => o.reasons.includes('whole-archive-review')),
+  ).toBe(true);
 });

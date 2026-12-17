@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/byn/byn-cgg2013ai08-reduced-byn",
+  "caseRevision": 1,
+  "title": "Canadian geoid grids / cgg2013ai08_reduced.byn",
+  "description": "Canadian geoid grids (byn/cgg2013ai08_reduced.byn). Compare int32 samples in a 5 × 3 selection from x=48, y=24.",
+  "domain": "geo",
+  "format": {
+    "family": "byn",
+    "extensions": ["byn"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.byn",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "cgg2013ai08_reduced.byn",
+    "requiredPaths": ["cgg2013ai08_reduced.byn"]
+  },
+  "assets": [
+    {
+      "sha256": "af28c9c433dd1fb6dc1bc62dd4d2c16464aca2643fc05251e55ad591b582e9ea",
+      "bytes": 4688,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/byn/cgg2013ai08_reduced.byn",
+      "path": "cgg2013ai08_reduced.byn",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/byn/cgg2013ai08_reduced.byn",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/byn/cgg2013ai08_reduced.byn",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, byn/cgg2013ai08_reduced.byn",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 48
+            },
+            {
+              "id": "y",
+              "length": 24
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 17,
+            "y": 9,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int32",
+          "values": [
+            -27820, -31402, -33602, -36764, -41482, -23579, -26471, -28883, -31470, -34773, -19408,
+            -20302, -21757, -24139, -31336
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": 9999000.0,
+          "pixelToWorld": [3.3333333333333335, 0.0, -170.0, 0.0, -3.3333333333333335, 90.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4688,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.byn",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for byn/cgg2013ai08_reduced.byn with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

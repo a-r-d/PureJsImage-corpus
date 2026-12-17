@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/afni/example4d-orig-head",
+  "caseRevision": 1,
+  "title": "AFNI HEAD + BRIK / example4d+orig.HEAD",
+  "description": "AFNI HEAD + BRIK (example4d+orig.HEAD). Compare int16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "afni",
+    "extensions": ["head"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.afni",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.afni"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "example4d+orig.HEAD",
+    "requiredPaths": ["example4d+orig.HEAD", "example4d+orig.BRIK.gz"]
+  },
+  "assets": [
+    {
+      "sha256": "9c12a532a980bef5479bcdc63b0f398d250a80012c3ae33ac14abcb9a0d8a576",
+      "bytes": 2672,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d+orig.HEAD",
+      "path": "example4d+orig.HEAD",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d+orig.HEAD",
+      "storage": "external"
+    },
+    {
+      "sha256": "76ee906d4e79f2420abc2627070e599bf34fc31f16038a8ab0baae82b31c63c9",
+      "bytes": 177051,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d+orig.BRIK.gz",
+      "path": "example4d+orig.BRIK.gz",
+      "role": "payload",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d+orig.BRIK.gz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example4d+orig.HEAD",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, example4d+orig.HEAD",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NiBabel",
+        "version": "5.3.2",
+        "operation": "Published selection 30 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NiBabel 5.3.2 dataobj.get_unscaled()[14:17,12:14,9,2].T on example4d+orig. Keep the companion compressed."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "brick-2",
+          "sampleType": "int16",
+          "selection": {
+            "x": 14,
+            "y": 12,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 9
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [2043, 1758, 1565, 2499, 2298, 2087]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 179723,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.medical",
+      "format.afni",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.afni"
+    ],
+    "selectionReason": "Replay 1 published selection for example4d+orig.HEAD with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

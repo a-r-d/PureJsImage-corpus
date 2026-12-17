@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "afm-spm-afmreader-df11c6e",
+  "project": "AFM-SPM/AFMReader",
+  "homepage": "https://github.com/AFM-SPM/AFMReader",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "df11c6e540d9f39e7b8f9781963fdd862370a576",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/AFM-SPM/AFMReader/tree/df11c6e540d9f39e7b8f9781963fdd862370a576"
+    ],
+    "licenseUrls": [
+      "https://github.com/AFM-SPM/AFMReader/tree/df11c6e540d9f39e7b8f9781963fdd862370a576"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

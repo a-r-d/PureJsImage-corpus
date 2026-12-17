@@ -18,8 +18,8 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "test": "vitest run",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run corpus -- validate && npm run corpus -- build-index --check && npm run corpus -- verify --collection smoke --offline"
+    "test": "vitest run --dir test",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run corpus -- validate && npm run corpus -- build-index --check && npm run corpus -- verify --collection smoke --offline && npm run corpus -- verify --collection numeric-smoke --offline"
   },
   "dependencies": {
     "ajv": "8.20.0",

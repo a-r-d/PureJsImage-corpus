@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-nrrd-int16-gzip-be",
+  "kind": "generated",
+  "caseId": "scientific/nrrd/int16-gzip-be",
+  "description": "Distinguish X, Y and Z increments in nrrd with int16-gzip-be storage.",
+  "generator": "calibrated-volume",
+  "parameters": {
+    "container": "nrrd",
+    "sample": "int16",
+    "order": "gzip",
+    "little": false
+  }
+}

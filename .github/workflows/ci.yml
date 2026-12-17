@@ -27,6 +27,7 @@ jobs:
       - run: npm run corpus -- build-index
       - run: git diff --exit-code -- generated README.md
       - run: npm run corpus -- verify --collection smoke --offline
+      - run: npm run corpus -- verify --collection numeric-smoke --offline
 
   purejsimage-smoke-report:
     name: PureJsImage 0.17 compatibility

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "phasorpy-phasorpy-data-e3e5dcf",
+  "project": "phasorpy/phasorpy-data",
+  "homepage": "https://github.com/phasorpy/phasorpy-data",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "e3e5dcf4c989a60a7c943dbdf5591f5b2b7221be",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/phasorpy/phasorpy-data/tree/e3e5dcf4c989a60a7c943dbdf5591f5b2b7221be"
+    ],
+    "licenseUrls": [
+      "https://github.com/phasorpy/phasorpy-data/tree/e3e5dcf4c989a60a7c943dbdf5591f5b2b7221be"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

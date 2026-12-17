@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/sdt/tcspc-sdt",
+  "caseRevision": 1,
+  "title": "Becker & Hickl SDT / tcspc.sdt",
+  "description": "Becker & Hickl SDT (tcspc.sdt). Compare uint32 samples in a 4 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "sdt",
+    "extensions": ["sdt"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.spectroscopy",
+      "format.sdt",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sdt"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "tcspc.sdt",
+    "requiredPaths": ["tcspc.sdt"]
+  },
+  "assets": [
+    {
+      "sha256": "0ff0b25b36cb9a7657112a3b081ff479bcae487ce8100b8756e5780e0957708d",
+      "bytes": 8393978,
+      "resolvedUrl": "https://raw.githubusercontent.com/phasorpy/phasorpy-data/e3e5dcf4c989a60a7c943dbdf5591f5b2b7221be/tests/tcspc.sdt",
+      "path": "tcspc.sdt",
+      "role": "primary",
+      "sourceId": "phasorpy-phasorpy-data-e3e5dcf",
+      "sourcePath": "phasorpy/phasorpy-data/e3e5dcf4c989a60a7c943dbdf5591f5b2b7221be/tests/tcspc.sdt",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "phasorpy-phasorpy-data-e3e5dcf",
+    "originalUrl": "https://raw.githubusercontent.com/phasorpy/phasorpy-data/e3e5dcf4c989a60a7c943dbdf5591f5b2b7221be/tests/tcspc.sdt",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/phasorpy/phasorpy-data/tree/e3e5dcf4c989a60a7c943dbdf5591f5b2b7221be",
+    "attribution": "phasorpy/phasorpy-data contributors, tcspc.sdt",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "sdtfile",
+        "version": "2026.12.4",
+        "operation": "Published selection 66 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "sdtfile 2026.12.4 SdtFile.blocks[0].asarray(). Sum delay bins 11 through 51 selected by the H coordinates in nanoseconds."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "gate-0.5-2.5",
+          "sampleType": "uint32",
+          "selection": {
+            "x": 64,
+            "y": 63,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 4,
+            "height": 2
+          },
+          "values": [56, 68, 84, 68, 100, 76, 84, 68]
+        }
+      ],
+      "processing": {
+        "timeGate": {
+          "fromNs": 0.5,
+          "toNs": 2.5
+        }
+      }
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8393978,
+      "maxFrames": 1,
+      "maxDecodedPixels": 8,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.spectroscopy",
+      "format.sdt",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sdt"
+    ],
+    "selectionReason": "Replay 1 published selection for tcspc.sdt with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

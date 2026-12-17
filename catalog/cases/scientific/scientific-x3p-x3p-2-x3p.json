@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/x3p/x3p-2-x3p",
+  "caseRevision": 1,
+  "title": "X3P surface exchange / x3p-2.x3p",
+  "description": "X3P surface exchange (x3p-2.x3p). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "x3p",
+    "extensions": ["x3p"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.x3p",
+      "layout.single-file",
+      "purejsimage.reader.x3p"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "x3p-2.x3p",
+    "requiredPaths": ["x3p-2.x3p"]
+  },
+  "assets": [
+    {
+      "sha256": "a53fbeb1764a6d0d2b22d189aebc1f7372a6d1430e5bbccc3cb2cc06616ce921",
+      "bytes": 3236186,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/x3p-2.x3p",
+      "path": "x3p-2.x3p",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/x3p-2.x3p",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/x3p-2.x3p",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, x3p-2.x3p",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 3236186,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.x3p",
+      "layout.single-file",
+      "purejsimage.reader.x3p"
+    ],
+    "selectionReason": "Exercise x3p-2.x3p in the ContactEngineering/SurfaceTopography x3p series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

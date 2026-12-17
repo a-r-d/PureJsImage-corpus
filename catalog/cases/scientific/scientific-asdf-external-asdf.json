@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/asdf/external-asdf",
+  "caseRevision": 1,
+  "title": "ASDF / external.asdf",
+  "description": "ASDF (external.asdf). Exercise the companion set layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "asdf",
+    "extensions": ["asdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.astronomy",
+      "format.asdf",
+      "layout.companion-set",
+      "purejsimage.reader.asdf"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "external.asdf",
+    "requiredPaths": ["external.asdf", "external0000.asdf"]
+  },
+  "assets": [
+    {
+      "sha256": "8d816dbe87bee885a8c6449b7925e0182005ee874c52cc530eb90b5d32398de8",
+      "bytes": 684,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/external.asdf",
+      "path": "external.asdf",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/external.asdf",
+      "storage": "external"
+    },
+    {
+      "sha256": "fee58c7e3a64d54aa7b16cb7d4e60c92353396d31cc80c28e4b4f7722a6a5523",
+      "bytes": 1127,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/external0000.asdf",
+      "path": "external0000.asdf",
+      "role": "payload",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/external0000.asdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/external.asdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, external.asdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1811,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.astronomy",
+      "format.asdf",
+      "layout.companion-set",
+      "purejsimage.reader.asdf"
+    ],
+    "selectionReason": "Exercise external.asdf in the a-r-d/PureJsImage asdf series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

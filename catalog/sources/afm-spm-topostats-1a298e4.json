@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "afm-spm-topostats-1a298e4",
+  "project": "AFM-SPM/TopoStats",
+  "homepage": "https://github.com/AFM-SPM/TopoStats",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "1a298e48bcfb7c06555652bef310fe030b584147",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/AFM-SPM/TopoStats/tree/1a298e48bcfb7c06555652bef310fe030b584147"
+    ],
+    "licenseUrls": [
+      "https://github.com/AFM-SPM/TopoStats/tree/1a298e48bcfb7c06555652bef310fe030b584147"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

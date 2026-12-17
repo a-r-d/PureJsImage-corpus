@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/bdv/scaled-bdv-h5",
+  "caseRevision": 1,
+  "title": "BigDataViewer HDF5 / scaled.bdv.h5",
+  "description": "BigDataViewer HDF5 (scaled.bdv.h5). Exercise the single file layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "bdv",
+    "extensions": ["h5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.bdv",
+      "layout.single-file",
+      "purejsimage.reader.bdv"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "scaled.bdv.h5",
+    "requiredPaths": ["scaled.bdv.h5"]
+  },
+  "assets": [
+    {
+      "sha256": "69725c80df6de99a4044c7e8c408a15c45753f14f7fe7cb7bd8ac98a9643d218",
+      "bytes": 23576,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scaled.bdv.h5",
+      "path": "scaled.bdv.h5",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scaled.bdv.h5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/scientific-containers/scaled.bdv.h5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, scaled.bdv.h5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 23576,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.bdv",
+      "layout.single-file",
+      "purejsimage.reader.bdv"
+    ],
+    "selectionReason": "Exercise scaled.bdv.h5 in the a-r-d/PureJsImage bdv series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

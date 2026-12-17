@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/asdf/observations-asdf",
+  "caseRevision": 1,
+  "title": "ASDF / observations.asdf",
+  "description": "ASDF (observations.asdf). Exercise the single file layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "asdf",
+    "extensions": ["asdf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.asdf",
+      "layout.single-file",
+      "purejsimage.reader.asdf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "observations.asdf",
+    "requiredPaths": ["observations.asdf"]
+  },
+  "assets": [
+    {
+      "sha256": "af30f8c50aa5a35f22b67ae48ab828a446ac08fe84226379003ba84c5c5e7eb9",
+      "bytes": 1233,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/observations.asdf",
+      "path": "observations.asdf",
+      "role": "primary",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/observations.asdf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/asdf/observations.asdf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, observations.asdf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1233,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.asdf",
+      "layout.single-file",
+      "purejsimage.reader.asdf"
+    ],
+    "selectionReason": "Exercise observations.asdf in the a-r-d/PureJsImage asdf series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

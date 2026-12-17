@@ -257,3 +257,46 @@ describe('schema and semantic validation', () => {
     expect(issues.some((item) => item.message.includes('checksum mismatch'))).toBe(true);
   });
 });
+
+it('rejects inconsistent scientific selections, mode, archive and unpinned media', async () => {
+  const c = corpusCase('scientific/test/input');
+  c.domain = 'scientific';
+  const a = c.assets[0];
+  if (!a) throw new Error('Missing test asset');
+  a.resolvedUrl = 'https://media.githubusercontent.com/media/org/project/main/input.zip';
+  a.archive = { kind: 'zip', member: '../outside', sha256: '1'.repeat(64), bytes: 7 };
+  c.expected.operations.push('region-read');
+  c.expected.comparison = {
+    method: 'regions',
+    processing: { series: true },
+    regions: [
+      {
+        sampleType: 'int16',
+        selection: { displayAxes: ['x', 'y'], fixedIndices: [], x: 1, y: 0, width: 2, height: 1 },
+        axes: [
+          { id: 'x', length: 2 },
+          { id: 'y', length: 2 },
+        ],
+        values: [null],
+      },
+    ],
+  };
+  const messages = (await validateSemantics(catalog([c]), '/does-not-matter'))
+    .map((i) => i.message)
+    .join(' ');
+  for (const msg of [
+    'unpinned GitHub',
+    'selection outside',
+    'sample count',
+    'archive member',
+    'processing',
+    'case limits',
+    'successful evidence',
+  ])
+    expect(messages).toContain(msg);
+  const validators = await createSchemaValidators();
+  const first = c.expected.comparison.regions[0];
+  if (!first) throw new Error('Missing test region');
+  c.expected.comparison.regions = [{ ...first, validMask: [true, true] }];
+  expect(validators.case(c)).toBe(false);
+});

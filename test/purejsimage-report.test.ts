@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog/load.js';
 import type { CorpusCase } from '../src/catalog/types.js';
 import {
+  compatibilitySnapshot,
   renderPureJsImageReport,
   summarizeResults,
   verdictFor,
@@ -63,7 +64,7 @@ describe('PureJsImage corpus reporting', () => {
     expect(verdictFor(wrongMetadata, success)).toBe('fail');
   });
 
-  it('renders build identity, per-format counts, and per-case evidence', () => {
+  it('renders build identity, per-format counts, and per-case evidence', async () => {
     const results: PureJsImageCaseResult[] = [
       {
         caseId: 'ordinary/qoi/rgba-2x2',
@@ -100,8 +101,8 @@ describe('PureJsImage corpus reporting', () => {
       execution: {
         isolation: 'child-process-per-case',
         codec: 'metadata+canonical-rgba8-frame-decode',
-        scientific: 'metadata+full-plane-decode',
-        geo: 'metadata+full-primary-resolution-decode',
+        scientific: 'metadata+planes-series-or-regions',
+        geo: 'metadata+primary-or-regions',
         minimumTimeoutMs: 5_000,
         timeoutGraceMs: 2_000,
         minimumHeapMiB: 64,
@@ -111,9 +112,17 @@ describe('PureJsImage corpus reporting', () => {
       results,
     };
 
+    const { cases } = await loadCatalog();
+    const first = caseById(cases, 'ordinary/qoi/rgba-2x2');
+    const second = { ...first, id: 'ordinary/png/example' };
+    const compact = compatibilitySnapshot(report, [first, second]);
+    expect(compact.byComparison.structural).toMatchObject({ total: 2, pass: 1, unsupported: 1 });
+    expect(compact.results[1]?.code).toBe('UNSUPPORTED_FORMAT');
+    expect(JSON.stringify(compact)).not.toContain('No codec matched');
+    expect(compact.results[0]).not.toHaveProperty('metadata');
     const markdown = renderPureJsImageReport(report);
     expect(markdown).toContain('dirty source checkout');
-    expect(markdown).toContain('Scientific cases: metadata+full-plane-decode');
+    expect(markdown).toContain('Scientific cases: metadata+planes-series-or-regions');
     expect(markdown).toContain(`Executed dist SHA-256: \`${'a'.repeat(64)}\``);
     expect(markdown).toContain('| `png` | 1 | 0 | 0 | 1 |');
     expect(markdown).toContain('| `qoi` | 1 | 1 | 0 | 0 |');

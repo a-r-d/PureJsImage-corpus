@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/cbf/run2-1-00148-cbf",
+  "caseRevision": 1,
+  "title": "CBF/imgCIF / run2_1_00148.cbf",
+  "description": "CBF/imgCIF (run2_1_00148.cbf). Compare int32 samples in a 5 × 3 selection from x=2463, y=2527.",
+  "domain": "scientific",
+  "format": {
+    "family": "cbf",
+    "extensions": ["cbf"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.cbf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.cbf"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "run2_1_00148.cbf",
+    "requiredPaths": ["run2_1_00148.cbf"]
+  },
+  "assets": [
+    {
+      "sha256": "6322bcd33dd2faed4dcac284c54ad6f318dee50829bb2e523a8537d2094eac37",
+      "bytes": 6230840,
+      "resolvedUrl": "https://www.silx.org/pub/fabio/testimages/run2_1_00148.cbf",
+      "path": "run2_1_00148.cbf",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/fabio/testimages/run2_1_00148.cbf",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/fabio/testimages/run2_1_00148.cbf",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, run2_1_00148.cbf",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "fabio",
+        "version": "2026.6.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2463
+            },
+            {
+              "id": "y",
+              "length": 2527
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 983,
+            "y": 1081,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int32",
+          "values": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 6230840,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.cbf",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.cbf"
+    ],
+    "selectionReason": "Check native values and dimensions for run2_1_00148.cbf with fabio.",
+    "priority": "high"
+  },
+  "notes": []
+}

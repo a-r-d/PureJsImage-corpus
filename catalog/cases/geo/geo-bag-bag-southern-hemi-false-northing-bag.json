@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/bag/bag-southern-hemi-false-northing-bag",
+  "caseRevision": 1,
+  "title": "Bathymetric Attributed Grid depths and uncertainty / southern_hemi_false_northing.bag",
+  "description": "Bathymetric Attributed Grid depths and uncertainty (bag/southern_hemi_false_northing.bag). Compare float32 samples in a 5 × 3 selection from x=52, y=71.",
+  "domain": "geo",
+  "format": {
+    "family": "bag",
+    "extensions": ["bag"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.bag",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "southern_hemi_false_northing.bag",
+    "requiredPaths": ["southern_hemi_false_northing.bag"]
+  },
+  "assets": [
+    {
+      "sha256": "8f08fae59caca546ed59741a1d28aecfc6cfc8e7b35c20defb759ebfec0c5f51",
+      "bytes": 26769,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bag/southern_hemi_false_northing.bag",
+      "path": "southern_hemi_false_northing.bag",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bag/southern_hemi_false_northing.bag",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bag/southern_hemi_false_northing.bag",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, bag/southern_hemi_false_northing.bag",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 52
+            },
+            {
+              "id": "y",
+              "length": 71
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 18,
+            "y": 29,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            -4157.275390625, -4163.20654296875, -4179.1083984375, -4034.85888671875,
+            -4168.0126953125, -4156.61083984375, -4107.49609375, -4153.1865234375,
+            -4023.861572265625, -4093.561767578125, -4057.5830078125, -4088.4716796875,
+            -4134.65185546875, -4045.8046875, -4059.018310546875
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": 1000000.0,
+          "pixelToWorld": [75.0, 0.0, 615037.5, 0.0, -75.0, 9559387.5]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 26769,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.bag",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for bag/southern_hemi_false_northing.bag with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

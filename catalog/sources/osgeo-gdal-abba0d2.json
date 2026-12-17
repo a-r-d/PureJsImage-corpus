@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "osgeo-gdal-abba0d2",
+  "project": "OSGeo/gdal",
+  "homepage": "https://github.com/OSGeo/gdal",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "abba0d25343dbd36a59d1d4749d37449486de122",
+  "evidence": {
+    "sourceUrls": ["https://github.com/OSGeo/gdal/tree/abba0d25343dbd36a59d1d4749d37449486de122"],
+    "licenseUrls": ["https://github.com/OSGeo/gdal/tree/abba0d25343dbd36a59d1d4749d37449486de122"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

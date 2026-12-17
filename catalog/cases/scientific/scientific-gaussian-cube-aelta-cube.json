@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/gaussian-cube/aelta-cube",
+  "caseRevision": 1,
+  "title": "Gaussian Cube / aelta.cube",
+  "description": "Gaussian Cube (aelta.cube). Compare float64 samples in a 5 × 3 selection from x=12, y=12, z=12.",
+  "domain": "scientific",
+  "format": {
+    "family": "gaussian-cube",
+    "extensions": ["cube"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.chemistry",
+      "format.gaussian-cube",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.gaussian-cube"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "aelta.cube",
+    "requiredPaths": ["aelta.cube"]
+  },
+  "assets": [
+    {
+      "sha256": "b2fea6a96cef900ccac9dba8151528e45f6d87f0a77e30857063fbb703f8ce0c",
+      "bytes": 26888,
+      "resolvedUrl": "https://raw.githubusercontent.com/theochem/iodata/25926adfa44a8001b4d0ff5ffcf650a5fd5ab396/iodata/test/data/aelta.cube",
+      "path": "aelta.cube",
+      "role": "primary",
+      "sourceId": "theochem-iodata-25926ad",
+      "sourcePath": "theochem/iodata/25926adfa44a8001b4d0ff5ffcf650a5fd5ab396/iodata/test/data/aelta.cube",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "theochem-iodata-25926ad",
+    "originalUrl": "https://raw.githubusercontent.com/theochem/iodata/25926adfa44a8001b4d0ff5ffcf650a5fd5ab396/iodata/test/data/aelta.cube",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/theochem/iodata/tree/25926adfa44a8001b4d0ff5ffcf650a5fd5ab396",
+    "attribution": "theochem/iodata contributors, aelta.cube",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 12
+            },
+            {
+              "id": "y",
+              "length": 12
+            },
+            {
+              "id": "z",
+              "length": 12
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 2,
+            "y": 3,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 6
+              }
+            ]
+          },
+          "sampleType": "float64",
+          "values": [
+            0.00459685, 0.000313608, 0.000048889, 0.0000071137, 0.00000196114, 0.0009065,
+            0.0000488885, 0.00000396689, 5.1685e-7, 1.65807e-7, 0.0000818876, 0.00000711362,
+            5.16846e-7, 4.68375e-8, 1.20954e-8
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 26888,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.chemistry",
+      "format.gaussian-cube",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.gaussian-cube"
+    ],
+    "selectionReason": "Check native values and dimensions for aelta.cube with numpy.",
+    "priority": "high"
+  },
+  "notes": []
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mib/merlin-4x2-roi",
+  "caseRevision": 1,
+  "title": "Quantum Detectors Merlin MIB / merlin-4x2-roi",
+  "description": "Quantum Detectors Merlin MIB (merlin-4x2-roi). Compare uint16 samples in a 5 \u00d7 3 selection from kx=256, ky=128, scanX=4, scanY=2.",
+  "domain": "scientific",
+  "format": {
+    "family": "mib",
+    "extensions": ["mib"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.diffraction",
+      "format.mib",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mib"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "002_merlin_test_roi_sig256x128_nav4x2_hot_pixel_52x_39y.mib",
+    "requiredPaths": [
+      "002_merlin_test_roi_sig256x128_nav4x2_hot_pixel_52x_39y.mib",
+      "002_merlin_test_roi_sig256x128_nav4x2_hot_pixel_52x_39y.hdr"
+    ]
+  },
+  "assets": [
+    {
+      "path": "002_merlin_test_roi_sig256x128_nav4x2_hot_pixel_52x_39y.mib",
+      "bytes": 527360,
+      "sha256": "0e6950bacc71763d86355e78b45f13ccb7d9ab5c4b9f1d35285fd7e6aa2bcf79",
+      "archive": {
+        "kind": "zip",
+        "sha256": "77f2faccadf9b1b4f0f80262b993bc06cabf8d70357460f8b3d92a5c554dd526",
+        "bytes": 5841,
+        "member": "002_merlin_test_roi_sig256x128_nav4x2_hot_pixel_52x_39y.mib"
+      },
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/quantumdetector/Merlin_navigation4x2_signalNx256_ROI.zip",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/quantumdetector/Merlin_navigation4x2_signalNx256_ROI.zip",
+      "storage": "external"
+    },
+    {
+      "path": "002_merlin_test_roi_sig256x128_nav4x2_hot_pixel_52x_39y.hdr",
+      "bytes": 2048,
+      "sha256": "b9cc117cc1ba47b328164e0984b11564f385dc3bf664dde6168fc1d28f335f76",
+      "archive": {
+        "kind": "zip",
+        "sha256": "77f2faccadf9b1b4f0f80262b993bc06cabf8d70357460f8b3d92a5c554dd526",
+        "bytes": 5841,
+        "member": "002_merlin_test_roi_sig256x128_nav4x2_hot_pixel_52x_39y.hdr"
+      },
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/quantumdetector/Merlin_navigation4x2_signalNx256_ROI.zip",
+      "role": "sidecar",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/quantumdetector/Merlin_navigation4x2_signalNx256_ROI.zip",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/quantumdetector/Merlin_navigation4x2_signalNx256_ROI.zip",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, merlin-4x2-roi",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "kx",
+              "length": 256
+            },
+            {
+              "id": "ky",
+              "length": 128
+            },
+            {
+              "id": "scanX",
+              "length": 4
+            },
+            {
+              "id": "scanY",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["kx", "ky"],
+            "x": 50,
+            "y": 87,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "scanX",
+                "index": 2
+              },
+              {
+                "axisId": "scanY",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "uint16",
+          "values": [0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0],
+          "dataset": "diffraction"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 529408,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.diffraction",
+      "format.mib",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mib"
+    ],
+    "selectionReason": "Check the hot pixel in detector coordinates after vertical reversal with RosettaSciIO.",
+    "priority": "high"
+  },
+  "notes": []
+}

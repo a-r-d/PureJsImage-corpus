@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "ilastik-webilastik-b9b7675",
+  "project": "ilastik/webilastik",
+  "homepage": "https://github.com/ilastik/webilastik",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "b9b767570b3656afb984ada1feb4e92344941f88",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/ilastik/webilastik/tree/b9b767570b3656afb984ada1feb4e92344941f88"
+    ],
+    "licenseUrls": [
+      "https://github.com/ilastik/webilastik/tree/b9b767570b3656afb984ada1feb4e92344941f88"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

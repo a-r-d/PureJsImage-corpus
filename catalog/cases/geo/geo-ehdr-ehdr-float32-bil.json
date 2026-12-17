@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/ehdr/ehdr-float32-bil",
+  "caseRevision": 1,
+  "title": "ESRI labeled binary rasters and detached headers / float32.bil",
+  "description": "ESRI labeled binary rasters and detached headers (ehdr/float32.bil). Compare float32 samples in a 5 × 3 selection from x=20, y=20.",
+  "domain": "geo",
+  "format": {
+    "family": "ehdr",
+    "extensions": ["bil"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.ehdr",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "float32.bil",
+    "requiredPaths": ["float32.bil", "float32.hdr", "float32.prj"]
+  },
+  "assets": [
+    {
+      "sha256": "3b9d7c7142c29a46eee2e83e97da9ad53f008357eb726feccd42b45bd6b858b0",
+      "bytes": 1600,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/float32.bil",
+      "path": "float32.bil",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/float32.bil",
+      "storage": "external"
+    },
+    {
+      "sha256": "1236c23e3b8bb28c64dd71cd44a804799cd4357e075fd9e227597ddc032cbc1d",
+      "bytes": 245,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/float32.hdr",
+      "path": "float32.hdr",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/float32.hdr",
+      "storage": "external"
+    },
+    {
+      "sha256": "34a51f15e65ac57294095fa870aa15baefab803d77cf0915addd4b2a7b062199",
+      "bytes": 423,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/float32.prj",
+      "path": "float32.prj",
+      "role": "sidecar",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/float32.prj",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/ehdr/float32.bil",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, ehdr/float32.bil",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20
+            },
+            {
+              "id": "y",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float32",
+          "values": [
+            0.19607843458652496, -0.07058823853731155, -0.32156863808631897, -0.19607843458652496,
+            0.07058823853731155, -0.19607843458652496, 0.07058823853731155, 0.07058823853731155,
+            -0.07058823853731155, -0.07058823853731155, -0.07058823853731155, -0.32156863808631897,
+            0.07058823853731155, -0.32156863808631897, -0.19607843458652496
+          ],
+          "pixelToWorld": [60, 0, 440720, 0, -60, 3751320]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2268,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.geo",
+      "format.ehdr",
+      "geo.affine",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for ehdr/float32.bil with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

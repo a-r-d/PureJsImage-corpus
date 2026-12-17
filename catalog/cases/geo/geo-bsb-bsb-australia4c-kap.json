@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/bsb/bsb-australia4c-kap",
+  "caseRevision": 1,
+  "title": "BSB nautical charts with indexed colors / australia4c.kap",
+  "description": "BSB nautical charts with indexed colors (bsb/australia4c.kap). Compare uint8 samples in a 5 × 3 selection from x=625, y=480.",
+  "domain": "geo",
+  "format": {
+    "family": "bsb",
+    "extensions": ["kap"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.bsb",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "australia4c.kap",
+    "requiredPaths": ["australia4c.kap"]
+  },
+  "assets": [
+    {
+      "sha256": "13a95be95a2ef10ca0a7014b8c76ac97018db6859c5a22ae0d21e115ecb665d7",
+      "bytes": 11863,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bsb/australia4c.kap",
+      "path": "australia4c.kap",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bsb/australia4c.kap",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/bsb/australia4c.kap",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, bsb/australia4c.kap",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 625
+            },
+            {
+              "id": "y",
+              "length": 480
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 248,
+            "y": 204,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+          "pixelToWorld": [
+            8080.6741092812945, 502.44438291549517, -3121374.3844021396, 429.76429693813174,
+            -8042.695524930346, -1354278.8125374322
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 11863,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.bsb",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for bsb/australia4c.kap with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

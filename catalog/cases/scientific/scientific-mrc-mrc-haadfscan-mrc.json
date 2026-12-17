@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mrc/mrc-haadfscan-mrc",
+  "caseRevision": 1,
+  "title": "MRC/CCP4 / HAADFscan.mrc",
+  "description": "MRC/CCP4 (mrc/HAADFscan.mrc). Compare uint16 samples in a 5 × 3 selection from x=16, y=16, z=1.",
+  "domain": "scientific",
+  "format": {
+    "family": "mrc",
+    "extensions": ["mrc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.mrc",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mrc"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "HAADFscan.mrc",
+    "requiredPaths": ["HAADFscan.mrc"]
+  },
+  "assets": [
+    {
+      "sha256": "873e9f862eb8f2372589be366317c9940ed71e94e440a219be07c0db977de758",
+      "bytes": 910848,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/HAADFscan.mrc",
+      "path": "HAADFscan.mrc",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/HAADFscan.mrc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/mrc/HAADFscan.mrc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, mrc/HAADFscan.mrc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "mrcfile",
+        "version": "1.5.4",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 16
+            },
+            {
+              "id": "y",
+              "length": 16
+            },
+            {
+              "id": "z",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 4,
+            "y": 5,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "uint16",
+          "values": [
+            5775, 5835, 6006, 6288, 6519, 5207, 5459, 5782, 6047, 6426, 5156, 5135, 5352, 5789, 6211
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 910848,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.mrc",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.mrc"
+    ],
+    "selectionReason": "Check native values and dimensions for mrc/HAADFscan.mrc with mrcfile.",
+    "priority": "high"
+  },
+  "notes": []
+}

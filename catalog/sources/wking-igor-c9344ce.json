@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "wking-igor-c9344ce",
+  "project": "wking/igor",
+  "homepage": "https://github.com/wking/igor",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "c9344ceb607d7b9bb3fde6f5a64943507454b9e7",
+  "evidence": {
+    "sourceUrls": ["https://github.com/wking/igor/tree/c9344ceb607d7b9bb3fde6f5a64943507454b9e7"],
+    "licenseUrls": ["https://github.com/wking/igor/tree/c9344ceb607d7b9bb3fde6f5a64943507454b9e7"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

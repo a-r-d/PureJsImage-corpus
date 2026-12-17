@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/sif/nd-lum-image-no-glue-sif",
+  "caseRevision": 1,
+  "title": "Andor SIF / nd_lum_image_no_glue.sif",
+  "description": "Andor SIF (nd_lum_image_no_glue.sif). Compare float32 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "sif",
+    "extensions": ["sif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.cameras",
+      "format.sif",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sif"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "nd_lum_image_no_glue.sif",
+    "requiredPaths": ["nd_lum_image_no_glue.sif"]
+  },
+  "assets": [
+    {
+      "sha256": "adf94206d113bd457649f177b0b73cec8644c90f82401e436678e28cefaf7334",
+      "bytes": 8700159,
+      "resolvedUrl": "https://raw.githubusercontent.com/fujiisoup/sif_parser/8362a4844d7521c8cbd889ff80694332281ed1d8/testings/examples_with_calibration/nd_lum_image_no_glue.sif",
+      "path": "nd_lum_image_no_glue.sif",
+      "role": "primary",
+      "sourceId": "fujiisoup-sif-parser-8362a48",
+      "sourcePath": "fujiisoup/sif_parser/8362a4844d7521c8cbd889ff80694332281ed1d8/testings/examples_with_calibration/nd_lum_image_no_glue.sif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "fujiisoup-sif-parser-8362a48",
+    "originalUrl": "https://raw.githubusercontent.com/fujiisoup/sif_parser/8362a4844d7521c8cbd889ff80694332281ed1d8/testings/examples_with_calibration/nd_lum_image_no_glue.sif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/fujiisoup/sif_parser/tree/8362a4844d7521c8cbd889ff80694332281ed1d8",
+    "attribution": "fujiisoup/sif_parser contributors, nd_lum_image_no_glue.sif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5",
+        "operation": "Published selection 9 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy 2.3.5 reads the first 10240 rows of the matching nd_lum_image_no_glue.asc export. Drop the pixel index, reshape the values to [10, 1024, 101] and transpose each image before cropping."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "float32",
+          "selection": {
+            "x": 1021,
+            "y": 99,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 9
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [184, 62, -46, -25, 25, 24]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 8700159,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.cameras",
+      "format.sif",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.sif"
+    ],
+    "selectionReason": "Replay 1 published selection for nd_lum_image_no_glue.sif with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "imagingdatacommons-highdicom-94931a3",
+  "project": "ImagingDataCommons/highdicom",
+  "homepage": "https://github.com/ImagingDataCommons/highdicom",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "94931a3fff02b83fc5f83c4a3a7b06bbef6d1425",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/ImagingDataCommons/highdicom/tree/94931a3fff02b83fc5f83c4a3a7b06bbef6d1425"
+    ],
+    "licenseUrls": [
+      "https://github.com/ImagingDataCommons/highdicom/tree/94931a3fff02b83fc5f83c4a3a7b06bbef6d1425"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

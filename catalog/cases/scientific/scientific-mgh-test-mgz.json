@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mgh/test-mgz",
+  "caseRevision": 1,
+  "title": "FreeSurfer MGH / MGZ / test.mgz",
+  "description": "FreeSurfer MGH / MGZ (test.mgz). Exercise the single file layout from nipy/nibabel.",
+  "domain": "scientific",
+  "format": {
+    "family": "mgh",
+    "extensions": ["mgz"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": ["discipline.medical", "format.mgh", "layout.single-file", "purejsimage.reader.mgh"]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "test.mgz",
+    "requiredPaths": ["test.mgz"]
+  },
+  "assets": [
+    {
+      "sha256": "ee0d09022fa30dca0c16959a769893141122fe8c04b19708e2264576d2b7a6e9",
+      "bytes": 680,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/test.mgz",
+      "path": "test.mgz",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/test.mgz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/test.mgz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, test.mgz",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 680,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.mgh",
+      "layout.single-file",
+      "purejsimage.reader.mgh"
+    ],
+    "selectionReason": "Exercise test.mgz in the nipy/nibabel mgh series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

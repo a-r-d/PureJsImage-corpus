@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/neuroglancer/cells-info",
+  "caseRevision": 1,
+  "title": "Neuroglancer precomputed / info",
+  "description": "Neuroglancer precomputed (cells/info). Compare uint8 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "neuroglancer",
+    "extensions": ["precomputed"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.neuroglancer",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.neuroglancer"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "cells/info",
+    "requiredPaths": [
+      "cells/info",
+      "cells/data/512-697_256-450_0-1",
+      "cells/data/0-256_0-256_0-1",
+      "cells/data/0-256_256-450_0-1",
+      "cells/data/256-512_0-256_0-1",
+      "cells/data/256-512_256-450_0-1",
+      "cells/data/512-697_0-256_0-1"
+    ]
+  },
+  "assets": [
+    {
+      "sha256": "1579d19d364222c3df800afe4d29f781716e3c029e2892814d319f71c6303d8f",
+      "bytes": 471,
+      "resolvedUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/info",
+      "path": "cells/info",
+      "role": "directory-object",
+      "sourceId": "ilastik-webilastik-b9b7675",
+      "sourcePath": "ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/info",
+      "storage": "external"
+    },
+    {
+      "sha256": "80c16afde0503f3711c68e2d9d3e15dc025343268a6157710621fb4c38bf2660",
+      "bytes": 107670,
+      "resolvedUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/512-697_256-450_0-1",
+      "path": "cells/data/512-697_256-450_0-1",
+      "role": "directory-object",
+      "sourceId": "ilastik-webilastik-b9b7675",
+      "sourcePath": "ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/512-697_256-450_0-1",
+      "storage": "external"
+    },
+    {
+      "sha256": "e5fa13135ea9c1971de7bd208411ecce318ac05e887fe424152932ab7487baa1",
+      "bytes": 196608,
+      "resolvedUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/0-256_0-256_0-1",
+      "path": "cells/data/0-256_0-256_0-1",
+      "role": "directory-object",
+      "sourceId": "ilastik-webilastik-b9b7675",
+      "sourcePath": "ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/0-256_0-256_0-1",
+      "storage": "external"
+    },
+    {
+      "sha256": "5343296ae34f7a2ed17e78dd57ccbe96f4d071bcbee6aeb5dc3ef866bec3bb88",
+      "bytes": 148992,
+      "resolvedUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/0-256_256-450_0-1",
+      "path": "cells/data/0-256_256-450_0-1",
+      "role": "directory-object",
+      "sourceId": "ilastik-webilastik-b9b7675",
+      "sourcePath": "ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/0-256_256-450_0-1",
+      "storage": "external"
+    },
+    {
+      "sha256": "938d697991f4ce551367858d70cb94c5cf3b0055e27310919917097ad9c8550e",
+      "bytes": 196608,
+      "resolvedUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/256-512_0-256_0-1",
+      "path": "cells/data/256-512_0-256_0-1",
+      "role": "directory-object",
+      "sourceId": "ilastik-webilastik-b9b7675",
+      "sourcePath": "ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/256-512_0-256_0-1",
+      "storage": "external"
+    },
+    {
+      "sha256": "d5ac39807f0efca476b646d6506e7760f10c9cc2a60ee6e92fc3809b9539ad1b",
+      "bytes": 148992,
+      "resolvedUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/256-512_256-450_0-1",
+      "path": "cells/data/256-512_256-450_0-1",
+      "role": "directory-object",
+      "sourceId": "ilastik-webilastik-b9b7675",
+      "sourcePath": "ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/256-512_256-450_0-1",
+      "storage": "external"
+    },
+    {
+      "sha256": "ac35cf92311652a632f86879adf51605a3ce2dc6d305d8e33059b6258da7f78f",
+      "bytes": 142080,
+      "resolvedUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/512-697_0-256_0-1",
+      "path": "cells/data/512-697_0-256_0-1",
+      "role": "directory-object",
+      "sourceId": "ilastik-webilastik-b9b7675",
+      "sourcePath": "ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/data/512-697_0-256_0-1",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ilastik-webilastik-b9b7675",
+    "originalUrl": "https://raw.githubusercontent.com/ilastik/webilastik/b9b767570b3656afb984ada1feb4e92344941f88/public/images/c_cells_2.precomputed/info",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ilastik/webilastik/tree/b9b767570b3656afb984ada1feb4e92344941f88",
+    "attribution": "ilastik/webilastik contributors, cells/info",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 79 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "ilastik c_cells_2. NumPy uint8 from the clipped edge file, reshaped to (3,194,185) in C order. Select channel 1 and its last two rows and three columns."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 694,
+            "y": 448,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "z",
+                "index": 0
+              },
+              {
+                "axisId": "channel",
+                "index": 1
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [94, 107, 100, 93, 86, 98]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 941421,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.neuroglancer",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.neuroglancer"
+    ],
+    "selectionReason": "Replay 1 published selection for cells/info with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

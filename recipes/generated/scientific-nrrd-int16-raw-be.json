@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-nrrd-int16-raw-be",
+  "kind": "generated",
+  "caseId": "scientific/nrrd/int16-raw-be",
+  "description": "Distinguish X, Y and Z increments in nrrd with int16-raw-be storage.",
+  "generator": "calibrated-volume",
+  "parameters": {
+    "container": "nrrd",
+    "sample": "int16",
+    "order": "raw",
+    "little": false
+  }
+}

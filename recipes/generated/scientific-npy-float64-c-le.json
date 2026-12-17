@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-npy-float64-c-le",
+  "kind": "generated",
+  "caseId": "scientific/npy/float64-c-le",
+  "description": "Distinguish X, Y and Z increments in npy with float64-c-le storage.",
+  "generator": "calibrated-volume",
+  "parameters": {
+    "container": "npy",
+    "sample": "float64",
+    "order": "c",
+    "little": true
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/pds3/pds-3355-lbl",
+  "caseRevision": 1,
+  "title": "NASA PDS3 / pds_3355.lbl",
+  "description": "NASA PDS3 (pds_3355.lbl). Compare uint8 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "pds3",
+    "extensions": ["lbl"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.pds3",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.pds3"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "pds_3355.lbl",
+    "requiredPaths": ["pds_3355.lbl", "small.raw"]
+  },
+  "assets": [
+    {
+      "sha256": "dd067b115d4b7748350e3f37bc6e77b616328053adf8154540d937653b1dc009",
+      "bytes": 3614,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/pds/pds_3355.lbl",
+      "path": "pds_3355.lbl",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-abba0d2",
+      "sourcePath": "OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/pds/pds_3355.lbl",
+      "storage": "external"
+    },
+    {
+      "sha256": "e6b423bc8e243ffe2b37d4c8213ad70f4ae19c25757175ec9f2aa1290f97f6c4",
+      "bytes": 1085,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/pds/small.raw",
+      "path": "small.raw",
+      "role": "payload",
+      "sourceId": "osgeo-gdal-abba0d2",
+      "sourcePath": "OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/pds/small.raw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-abba0d2",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/abba0d25343dbd36a59d1d4749d37449486de122/autotest/gdrivers/data/pds/pds_3355.lbl",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/abba0d25343dbd36a59d1d4749d37449486de122",
+    "attribution": "OSGeo/gdal contributors, pds_3355.lbl",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "GDAL",
+        "version": "3.10.3",
+        "operation": "Published selection 54 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "GDAL 3.10.3 PDS ReadAsArray(4,6,3,2) on the detached image with a three-byte prefix on every line."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 4,
+            "y": 6,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 3,
+            "height": 2
+          },
+          "values": [115, 132, 132, 132, 99, 107]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4699,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "companion-files",
+      "discipline.planetary",
+      "format.pds3",
+      "layout.companion-set",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.pds3"
+    ],
+    "selectionReason": "Replay 1 published selection for pds_3355.lbl with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

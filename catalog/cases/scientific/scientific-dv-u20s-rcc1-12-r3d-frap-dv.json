@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dv/u20s-rcc1-12-r3d-frap-dv",
+  "caseRevision": 1,
+  "title": "DeltaVision DV / U20S-RCC1.12_R3D_FRAP.dv",
+  "description": "DeltaVision DV (U20S-RCC1.12_R3D_FRAP.dv). Compare float32 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "dv",
+    "extensions": ["dv"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.dv",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.dv"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "U20S-RCC1.12_R3D_FRAP.dv",
+    "requiredPaths": ["U20S-RCC1.12_R3D_FRAP.dv"]
+  },
+  "assets": [
+    {
+      "sha256": "3eb6176f67118718510031c4c9800a978ce2fba269f18ce2cf36c2c0e7a86b5a",
+      "bytes": 30751744,
+      "resolvedUrl": "https://downloads.openmicroscopy.org/images/DV/will/FRAP/U20S-RCC1.12_R3D_FRAP.dv",
+      "path": "U20S-RCC1.12_R3D_FRAP.dv",
+      "role": "primary",
+      "sourceId": "ome-images-20261217",
+      "sourcePath": "images/DV/will/FRAP/U20S-RCC1.12_R3D_FRAP.dv",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ome-images-20261217",
+    "originalUrl": "https://downloads.openmicroscopy.org/images/DV/will/FRAP/U20S-RCC1.12_R3D_FRAP.dv",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://downloads.openmicroscopy.org/images/",
+    "attribution": "OME Bio-Formats sample images contributors, U20S-RCC1.12_R3D_FRAP.dv",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 76 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NumPy little-endian float32 from byte 31744, shape (64,3,200,200). Time index 9 corresponds to 1.760 seconds in the FRAP recovery log."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image-0",
+          "sampleType": "float32",
+          "selection": {
+            "x": 97,
+            "y": 102,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 0
+              },
+              {
+                "axisId": "z",
+                "index": 0
+              },
+              {
+                "axisId": "time",
+                "index": 9
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [
+            229.0113525390625, 198.32565307617188, 199.3485107421875, 200.37136840820312,
+            195.257080078125, 185.02850341796875
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 30751744,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.dv",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.dv"
+    ],
+    "selectionReason": "Replay 1 published selection for U20S-RCC1.12_R3D_FRAP.dv with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

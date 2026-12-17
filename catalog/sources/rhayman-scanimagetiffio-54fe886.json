@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "rhayman-scanimagetiffio-54fe886",
+  "project": "rhayman/ScanImageTiffIO",
+  "homepage": "https://github.com/rhayman/ScanImageTiffIO",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "54fe8867ac1e49a3bf64ac025eae5b081760487d",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/rhayman/ScanImageTiffIO/tree/54fe8867ac1e49a3bf64ac025eae5b081760487d"
+    ],
+    "licenseUrls": [
+      "https://github.com/rhayman/ScanImageTiffIO/tree/54fe8867ac1e49a3bf64ac025eae5b081760487d"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

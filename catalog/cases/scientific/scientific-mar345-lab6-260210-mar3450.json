@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mar345/lab6-260210-mar3450",
+  "caseRevision": 1,
+  "title": "MAR345 / LaB6_260210.mar3450",
+  "description": "MAR345 (LaB6_260210.mar3450). Compare uint32 samples in a 5 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "mar345",
+    "extensions": ["mar3450"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.diffraction",
+      "format.mar345",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mar345"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "LaB6_260210.mar3450",
+    "requiredPaths": ["LaB6_260210.mar3450"]
+  },
+  "assets": [
+    {
+      "sha256": "157d777bd9d623d34a4b956dc341b3267cde3128b9f04c47f0d7150692facccf",
+      "bytes": 7473209,
+      "resolvedUrl": "https://www.silx.org/pub/pyFAI/testimages/LaB6_260210.mar3450",
+      "path": "LaB6_260210.mar3450",
+      "role": "primary",
+      "sourceId": "silx-detectors-20261217",
+      "sourcePath": "pub/pyFAI/testimages/LaB6_260210.mar3450",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "silx-detectors-20261217",
+    "originalUrl": "https://www.silx.org/pub/pyFAI/testimages/LaB6_260210.mar3450",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.silx.org/pub/",
+    "attribution": "FabIO and pyFAI detector test images contributors, LaB6_260210.mar3450",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "FabIO",
+        "version": "2026.6.0",
+        "operation": "Published selection 11 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "FabIO 2026.6.0 fabio.open(path).data[100:103,2039:2044] including the first 999999 saturation and adjacent 65535 samples."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "image",
+          "sampleType": "uint32",
+          "selection": {
+            "x": 2039,
+            "y": 100,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            8476, 10672, 16696, 88804, 65535, 8245, 10264, 999999, 999999, 65535, 7917, 8872, 12210,
+            999999, 65535
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 7473209,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.diffraction",
+      "format.mar345",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mar345"
+    ],
+    "selectionReason": "Replay 1 published selection for LaB6_260210.mar3450 with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

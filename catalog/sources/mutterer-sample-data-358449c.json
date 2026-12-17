@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "mutterer-sample-data-358449c",
+  "project": "mutterer/sample-data",
+  "homepage": "https://github.com/mutterer/sample-data",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "358449c3385d98dd2937073e054622f904ee2f1e",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/mutterer/sample-data/tree/358449c3385d98dd2937073e054622f904ee2f1e"
+    ],
+    "licenseUrls": [
+      "https://github.com/mutterer/sample-data/tree/358449c3385d98dd2937073e054622f904ee2f1e"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

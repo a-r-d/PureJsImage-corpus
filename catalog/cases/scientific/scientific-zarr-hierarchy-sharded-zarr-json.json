@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/zarr/hierarchy-sharded-zarr-json",
+  "caseRevision": 1,
+  "title": "Zarr / zarr.json",
+  "description": "Zarr (hierarchy/sharded/zarr.json). Compare uint16 samples in a 2 × 3 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "zarr",
+    "extensions": ["json"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.zarr",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.zarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "hierarchy/sharded/zarr.json",
+    "requiredPaths": [
+      "hierarchy/sharded/zarr.json",
+      "hierarchy/sharded/c/0/0",
+      "hierarchy/sharded/c/1/0"
+    ]
+  },
+  "assets": [
+    {
+      "sha256": "94d4a7a434d68b735d77bd8c9101a9c66fb2fd7ddfbc402e2a7cf6e447196f19",
+      "bytes": 1135,
+      "resolvedUrl": "https://raw.githubusercontent.com/d-v-b/refkv/a1c69129907625534a76882271ee8cb04f2a78c1/formats/zarr3/fixtures/zarr3_hierarchy/sharded/zarr.json",
+      "path": "hierarchy/sharded/zarr.json",
+      "role": "directory-object",
+      "sourceId": "d-v-b-refkv-a1c6912",
+      "sourcePath": "d-v-b/refkv/a1c69129907625534a76882271ee8cb04f2a78c1/formats/zarr3/fixtures/zarr3_hierarchy/sharded/zarr.json",
+      "storage": "external"
+    },
+    {
+      "sha256": "b7db84cdeb85dc4be0dcfa5be0fccd92c26345a0d31ad76e754367376f5aec73",
+      "bytes": 136,
+      "resolvedUrl": "https://raw.githubusercontent.com/d-v-b/refkv/a1c69129907625534a76882271ee8cb04f2a78c1/formats/zarr3/fixtures/zarr3_hierarchy/sharded/c/0/0",
+      "path": "hierarchy/sharded/c/0/0",
+      "role": "directory-object",
+      "sourceId": "d-v-b-refkv-a1c6912",
+      "sourcePath": "d-v-b/refkv/a1c69129907625534a76882271ee8cb04f2a78c1/formats/zarr3/fixtures/zarr3_hierarchy/sharded/c/0/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "ff6ec9a151809ca683a07b59ae06798e565d57cfe9c71d260a7ce9071fe62fae",
+      "bytes": 136,
+      "resolvedUrl": "https://raw.githubusercontent.com/d-v-b/refkv/a1c69129907625534a76882271ee8cb04f2a78c1/formats/zarr3/fixtures/zarr3_hierarchy/sharded/c/1/0",
+      "path": "hierarchy/sharded/c/1/0",
+      "role": "directory-object",
+      "sourceId": "d-v-b-refkv-a1c6912",
+      "sourcePath": "d-v-b/refkv/a1c69129907625534a76882271ee8cb04f2a78c1/formats/zarr3/fixtures/zarr3_hierarchy/sharded/c/1/0",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "d-v-b-refkv-a1c6912",
+    "originalUrl": "https://raw.githubusercontent.com/d-v-b/refkv/a1c69129907625534a76882271ee8cb04f2a78c1/formats/zarr3/fixtures/zarr3_hierarchy/sharded/zarr.json",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/d-v-b/refkv/tree/a1c69129907625534a76882271ee8cb04f2a78c1",
+    "attribution": "d-v-b/refkv contributors, hierarchy/sharded/zarr.json",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "reference-c155168",
+        "operation": "Published selection 82 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "refkv indexed v3 shards. NumPy reads the four little-endian uint64 offset and length pairs from the final index of each shard. Decode each 2×2 uint16 tile using libzstd and select rows 3 to 5, columns 1 and 2."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "array",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 1,
+            "y": 3,
+            "displayAxes": ["dim1", "dim0"],
+            "fixedIndices": [],
+            "width": 2,
+            "height": 3
+          },
+          "values": [13, 14, 17, 18, 21, 22]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1407,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.arrays",
+      "format.zarr",
+      "layout.directory-tree",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.zarr"
+    ],
+    "selectionReason": "Replay 1 published selection for hierarchy/sharded/zarr.json with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

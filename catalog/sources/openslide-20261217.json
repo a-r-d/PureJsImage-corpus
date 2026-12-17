@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openslide-20261217",
+  "project": "OpenSlide slide archive",
+  "homepage": "https://openslide.cs.cmu.edu/download/openslide-testdata/",
+  "sourceType": "http-index",
+  "trackingRef": "website",
+  "pinnedRevision": "snapshot-2026-12-17",
+  "evidence": {
+    "sourceUrls": ["https://openslide.cs.cmu.edu/download/openslide-testdata/"],
+    "licenseUrls": ["https://openslide.cs.cmu.edu/download/openslide-testdata/"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

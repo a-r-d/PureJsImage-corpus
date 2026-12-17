@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "google-neuroglancer-a92c5e7",
+  "project": "google/neuroglancer",
+  "homepage": "https://github.com/google/neuroglancer",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "a92c5e7cdd98626341b3cc1b7ecd982b06c91739",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/google/neuroglancer/tree/a92c5e7cdd98626341b3cc1b7ecd982b06c91739"
+    ],
+    "licenseUrls": [
+      "https://github.com/google/neuroglancer/tree/a92c5e7cdd98626341b3cc1b7ecd982b06c91739"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

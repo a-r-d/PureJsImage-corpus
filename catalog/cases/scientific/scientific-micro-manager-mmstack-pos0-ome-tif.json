@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/micro-manager/mmstack-pos0-ome-tif",
+  "caseRevision": 1,
+  "title": "Micro-Manager multipage TIFF / MMStack_Pos0.ome.tif",
+  "description": "Micro-Manager multipage TIFF (MMStack_Pos0.ome.tif). Compare uint16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "micro-manager",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.micro-manager",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.micro-manager"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "MMStack_Pos0.ome.tif",
+    "requiredPaths": ["MMStack_Pos0.ome.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "87cccf98fe4c17188a8ce59a0f2312ba71597d8c91974035a39ea0ec24e47db8",
+      "bytes": 2792690,
+      "resolvedUrl": "https://downloads.openmicroscopy.org/images/Micro-Manager/1.4.22/thomas/test/test2_stack/MMStack_Pos0.ome.tif",
+      "path": "MMStack_Pos0.ome.tif",
+      "role": "primary",
+      "sourceId": "ome-images-20261217",
+      "sourcePath": "images/Micro-Manager/1.4.22/thomas/test/test2_stack/MMStack_Pos0.ome.tif",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ome-images-20261217",
+    "originalUrl": "https://downloads.openmicroscopy.org/images/Micro-Manager/1.4.22/thomas/test/test2_stack/MMStack_Pos0.ome.tif",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://downloads.openmicroscopy.org/images/",
+    "attribution": "OME Bio-Formats sample images contributors, MMStack_Pos0.ome.tif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Pillow",
+        "version": "reference-c155168",
+        "operation": "Published selection 74 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Pillow, physical frame 1. Its TIFF tag 51123 identifies FITC channel 0 at time 0. Physical frame 0 is channel 1."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "position-0",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 63,
+            "y": 64,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 0
+              },
+              {
+                "axisId": "z",
+                "index": 0
+              },
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [3024, 3276, 3528, 3056, 3308, 3559]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2792690,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.micro-manager",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.micro-manager"
+    ],
+    "selectionReason": "Replay 1 published selection for MMStack_Pos0.ome.tif with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

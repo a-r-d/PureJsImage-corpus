@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pydicom-pydicom-7b14ec4",
+  "project": "pydicom/pydicom",
+  "homepage": "https://github.com/pydicom/pydicom",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "7b14ec4e51e9092720bfa66f24757007d3bc20ed",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/pydicom/pydicom/tree/7b14ec4e51e9092720bfa66f24757007d3bc20ed"
+    ],
+    "licenseUrls": [
+      "https://github.com/pydicom/pydicom/tree/7b14ec4e51e9092720bfa66f24757007d3bc20ed"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

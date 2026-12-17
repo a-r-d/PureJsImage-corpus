@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "mdanalysis-griddataformats-313fde2",
+  "project": "MDAnalysis/GridDataFormats",
+  "homepage": "https://github.com/MDAnalysis/GridDataFormats",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "313fde264cba425bf682aa71a2273fd9a9a45bcc",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/MDAnalysis/GridDataFormats/tree/313fde264cba425bf682aa71a2273fd9a9a45bcc"
+    ],
+    "licenseUrls": [
+      "https://github.com/MDAnalysis/GridDataFormats/tree/313fde264cba425bf682aa71a2273fd9a9a45bcc"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

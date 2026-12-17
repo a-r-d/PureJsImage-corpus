@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nanonis-sxm/a151216-123306-02602-sxm",
+  "caseRevision": 1,
+  "title": "Nanonis SXM / A151216.123306-02602.sxm",
+  "description": "Nanonis SXM (A151216.123306-02602.sxm). Exercise the single file layout from FAIRmat-NFDI/pynxtools-spm.",
+  "domain": "scientific",
+  "format": {
+    "family": "nanonis-sxm",
+    "extensions": ["sxm"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-sxm",
+      "layout.single-file",
+      "purejsimage.reader.nanonis-sxm"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "A151216.123306-02602.sxm",
+    "requiredPaths": ["A151216.123306-02602.sxm"]
+  },
+  "assets": [
+    {
+      "sha256": "f00657fc956b9ca9bf415f5513e58d225ef3a63f2f12269a2379475a483c20a4",
+      "bytes": 1184246,
+      "resolvedUrl": "https://raw.githubusercontent.com/FAIRmat-NFDI/pynxtools-spm/7fbd50b1c0572800f04d3a47d49ca729c90437fd/tests/data/nanonis/afm/version_gen_4_default_config/A151216.123306-02602.sxm",
+      "path": "A151216.123306-02602.sxm",
+      "role": "primary",
+      "sourceId": "fairmat-nfdi-pynxtools-spm-7fbd50b",
+      "sourcePath": "FAIRmat-NFDI/pynxtools-spm/7fbd50b1c0572800f04d3a47d49ca729c90437fd/tests/data/nanonis/afm/version_gen_4_default_config/A151216.123306-02602.sxm",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "fairmat-nfdi-pynxtools-spm-7fbd50b",
+    "originalUrl": "https://raw.githubusercontent.com/FAIRmat-NFDI/pynxtools-spm/7fbd50b1c0572800f04d3a47d49ca729c90437fd/tests/data/nanonis/afm/version_gen_4_default_config/A151216.123306-02602.sxm",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/FAIRmat-NFDI/pynxtools-spm/tree/7fbd50b1c0572800f04d3a47d49ca729c90437fd",
+    "attribution": "FAIRmat-NFDI/pynxtools-spm contributors, A151216.123306-02602.sxm",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1184246,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.nanonis-sxm",
+      "layout.single-file",
+      "purejsimage.reader.nanonis-sxm"
+    ],
+    "selectionReason": "Exercise A151216.123306-02602.sxm in the FAIRmat-NFDI/pynxtools-spm nanonis-sxm series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

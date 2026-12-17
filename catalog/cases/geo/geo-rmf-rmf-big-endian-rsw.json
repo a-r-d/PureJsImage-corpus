@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/rmf/rmf-big-endian-rsw",
+  "caseRevision": 1,
+  "title": "Raster Matrix Format maps and elevations / big-endian.rsw",
+  "description": "Raster Matrix Format maps and elevations (rmf/big-endian.rsw). Compare uint8 samples in a 5 × 3 selection from x=132, y=96.",
+  "domain": "geo",
+  "format": {
+    "family": "rmf",
+    "extensions": ["rsw"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.rmf",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "big-endian.rsw",
+    "requiredPaths": ["big-endian.rsw"]
+  },
+  "assets": [
+    {
+      "sha256": "4dd4d9b66d7ab731411672a274bdff87e2f06a573e56f6228bca8885ddce0635",
+      "bytes": 54642,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/rmf/big-endian.rsw",
+      "path": "big-endian.rsw",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/rmf/big-endian.rsw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/rmf/big-endian.rsw",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, rmf/big-endian.rsw",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 132
+            },
+            {
+              "id": "y",
+              "length": 96
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 50,
+            "y": 39,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [73, 75, 79, 77, 80, 74, 70, 78, 81, 75, 69, 71, 70, 76, 76],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": 0.0,
+          "pixelToWorld": [
+            12.800285591236449, 0.0, 7419113.875592204, 0.0, -12.800285591236449, 6152414.062371912
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 54642,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.rmf",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for rmf/big-endian.rsw with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

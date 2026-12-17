@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/dm4/digitalmicrograph-3d-eels-si-dm4",
+  "caseRevision": 1,
+  "title": "Gatan DigitalMicrograph / EELS_SI.dm4",
+  "description": "Gatan DigitalMicrograph (digitalmicrograph/3D/EELS_SI.dm4). Compare float32 samples in a 2 × 2 selection from x=2, y=2, Energy loss=2048.",
+  "domain": "scientific",
+  "format": {
+    "family": "dm4",
+    "extensions": ["dm4"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "EELS_SI.dm4",
+    "requiredPaths": ["EELS_SI.dm4"]
+  },
+  "assets": [
+    {
+      "sha256": "f9b8203f384cc355437594b649d4ea3a12cddeb231ebb65508a841a379fa171a",
+      "bytes": 340075,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/3D/EELS_SI.dm4",
+      "path": "EELS_SI.dm4",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/3D/EELS_SI.dm4",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/digitalmicrograph/3D/EELS_SI.dm4",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, digitalmicrograph/3D/EELS_SI.dm4",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2,
+              "origin": -0.0,
+              "step": 0.0019920736085623503,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 2,
+              "origin": -0.0,
+              "step": 0.0019920736085623503,
+              "unit": "µm"
+            },
+            {
+              "id": "energy",
+              "length": 2048,
+              "origin": 300.0,
+              "step": 1.0,
+              "unit": "eV"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2,
+            "fixedIndices": [
+              {
+                "axisId": "energy",
+                "index": 1024
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [209.16162109375, 169.16162109375, 231.16162109375, 197.16162109375],
+          "dataset": "image-1"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 340075,
+      "maxFrames": 1,
+      "maxDecodedPixels": 4,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "calibration.linear",
+      "discipline.microscopy",
+      "format.dm4",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.digital-micrograph"
+    ],
+    "selectionReason": "Check native values and dimensions for digitalmicrograph/3D/EELS_SI.dm4 with rosettasciio.",
+    "priority": "high"
+  },
+  "notes": []
+}

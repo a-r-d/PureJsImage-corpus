@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "d-v-b-refkv-a1c6912",
+  "project": "d-v-b/refkv",
+  "homepage": "https://github.com/d-v-b/refkv",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "a1c69129907625534a76882271ee8cb04f2a78c1",
+  "evidence": {
+    "sourceUrls": ["https://github.com/d-v-b/refkv/tree/a1c69129907625534a76882271ee8cb04f2a78c1"],
+    "licenseUrls": ["https://github.com/d-v-b/refkv/tree/a1c69129907625534a76882271ee8cb04f2a78c1"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

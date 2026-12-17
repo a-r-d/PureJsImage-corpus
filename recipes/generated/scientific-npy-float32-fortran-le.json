@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-npy-float32-fortran-le",
+  "kind": "generated",
+  "caseId": "scientific/npy/float32-fortran-le",
+  "description": "Distinguish X, Y and Z increments in npy with float32-fortran-le storage.",
+  "generator": "calibrated-volume",
+  "parameters": {
+    "container": "npy",
+    "sample": "float32",
+    "order": "fortran",
+    "little": true
+  }
+}

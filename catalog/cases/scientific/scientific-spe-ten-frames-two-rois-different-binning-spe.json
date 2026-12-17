@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/spe/ten-frames-two-rois-different-binning-spe",
+  "caseRevision": 1,
+  "title": "Princeton Instruments SPE 3 / ten_frames_two_rois_different_binning.spe",
+  "description": "Princeton Instruments SPE 3 (ten_frames_two_rois_different_binning.spe). Compare uint16 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "spe",
+    "extensions": ["spe"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.cameras",
+      "format.spe",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.spe"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "ten_frames_two_rois_different_binning.spe",
+    "requiredPaths": ["ten_frames_two_rois_different_binning.spe"]
+  },
+  "assets": [
+    {
+      "sha256": "75c0562350706f3169544daf296afa8045c6d90d069f192f0dbde660edae595b",
+      "bytes": 2492473,
+      "resolvedUrl": "https://raw.githubusercontent.com/ashirsch/spe2py/cf5534bb997774e5edf2fa4f7385214ea835cd8b/tests/test_files/ten_frames_two_rois_different_binning.spe",
+      "path": "ten_frames_two_rois_different_binning.spe",
+      "role": "primary",
+      "sourceId": "ashirsch-spe2py-cf5534b",
+      "sourcePath": "ashirsch/spe2py/cf5534bb997774e5edf2fa4f7385214ea835cd8b/tests/test_files/ten_frames_two_rois_different_binning.spe",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "ashirsch-spe2py-cf5534b",
+    "originalUrl": "https://raw.githubusercontent.com/ashirsch/spe2py/cf5534bb997774e5edf2fa4f7385214ea835cd8b/tests/test_files/ten_frames_two_rois_different_binning.spe",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ashirsch/spe2py/tree/cf5534bb997774e5edf2fa4f7385214ea835cd8b",
+    "attribution": "ashirsch/spe2py contributors, ten_frames_two_rois_different_binning.spe",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NumPy",
+        "version": "2.3.5.",
+        "operation": "Published selection 7 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "ElementTree and NumPy 2.3.5. The second region uses 2 × 5 binning. Read the last 256 × 46 image as little-endian uint16 at byte 225704 plus nine frame strides of 245156 bytes."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "roi/1",
+          "sampleType": "uint16",
+          "selection": {
+            "x": 253,
+            "y": 44,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 9
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [8208, 7945, 7124, 7978, 8186, 7268]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2492473,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.cameras",
+      "format.spe",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.spe"
+    ],
+    "selectionReason": "Replay 1 published selection for ten_frames_two_rois_different_binning.spe with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

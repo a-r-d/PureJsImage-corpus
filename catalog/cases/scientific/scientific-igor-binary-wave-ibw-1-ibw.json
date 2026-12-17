@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/igor-binary-wave/ibw-1-ibw",
+  "caseRevision": 1,
+  "title": "Igor Binary Wave v5 / ibw-1.ibw",
+  "description": "Igor Binary Wave v5 (ibw-1.ibw). Exercise the single file layout from ContactEngineering/SurfaceTopography.",
+  "domain": "scientific",
+  "format": {
+    "family": "igor-binary-wave",
+    "extensions": ["ibw"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "purejsimage.reader.igor-binary-wave"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "ibw-1.ibw",
+    "requiredPaths": ["ibw-1.ibw"]
+  },
+  "assets": [
+    {
+      "sha256": "780eafd1c6b3b81ccdd5a3572410796d970f33c0e3145f2c7c95494ad952fb14",
+      "bytes": 4292178,
+      "resolvedUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/ibw-1.ibw",
+      "path": "ibw-1.ibw",
+      "role": "primary",
+      "sourceId": "contactengineering-surfacetopography-e16bb6b",
+      "sourcePath": "ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/ibw-1.ibw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "contactengineering-surfacetopography-e16bb6b",
+    "originalUrl": "https://raw.githubusercontent.com/ContactEngineering/SurfaceTopography/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf/test/file_format_examples/ibw-1.ibw",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/ContactEngineering/SurfaceTopography/tree/e16bb6b587fa7983cb8c62a4c22a3f2d38980fcf",
+    "attribution": "ContactEngineering/SurfaceTopography contributors, ibw-1.ibw",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 4292178,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.surfaces",
+      "format.igor-binary-wave",
+      "layout.single-file",
+      "purejsimage.reader.igor-binary-wave"
+    ],
+    "selectionReason": "Exercise ibw-1.ibw in the ContactEngineering/SurfaceTopography igor-binary-wave series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

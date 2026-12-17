@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/fits/tutorials-fits-images-stacked-m13-blue-fits",
+  "caseRevision": 1,
+  "title": "FITS / stacked_M13_blue.fits",
+  "description": "FITS (tutorials/FITS-images/stacked_M13_blue.fits). Compare float64 samples in a 5 × 3 selection from x=1392, y=1040.",
+  "domain": "scientific",
+  "format": {
+    "family": "fits",
+    "extensions": ["fits"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "stacked_M13_blue.fits",
+    "requiredPaths": ["stacked_M13_blue.fits"]
+  },
+  "assets": [
+    {
+      "sha256": "951a62d97211b90e85fb0379686043a0d090a6973dd14af185d3474b986710f0",
+      "bytes": 11586240,
+      "resolvedUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-images/stacked_M13_blue.fits",
+      "path": "stacked_M13_blue.fits",
+      "role": "primary",
+      "sourceId": "astropy-data",
+      "sourcePath": "astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-images/stacked_M13_blue.fits",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "astropy-data",
+    "originalUrl": "https://raw.githubusercontent.com/astropy/astropy-data/55caddceddd4eb1694bb3712e4ab6358c15afe67/tutorials/FITS-images/stacked_M13_blue.fits",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/astropy/astropy-data/tree/55caddceddd4eb1694bb3712e4ab6358c15afe67",
+    "attribution": "Astropy data contributors, tutorials/FITS-images/stacked_M13_blue.fits",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "astropy",
+        "version": "8.0.3",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1392
+            },
+            {
+              "id": "y",
+              "length": 1040
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 554,
+            "y": 444,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "float64",
+          "values": [
+            2456, 2671, 2575, 2491, 2561, 2576, 2546, 2607, 2582, 2488, 2605, 2447, 2670, 2548, 2617
+          ],
+          "dataset": "hdu-0"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 11586240,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.astronomy",
+      "format.fits",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.fits"
+    ],
+    "selectionReason": "Check native values and dimensions for tutorials/FITS-images/stacked_M13_blue.fits with astropy.",
+    "priority": "high"
+  },
+  "notes": []
+}

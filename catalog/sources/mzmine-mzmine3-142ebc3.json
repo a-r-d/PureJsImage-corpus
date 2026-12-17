@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "mzmine-mzmine3-142ebc3",
+  "project": "mzmine/mzmine3",
+  "homepage": "https://github.com/mzmine/mzmine3",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "142ebc3957fc615e9c55b8c9b422fddbceb768ce",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/mzmine/mzmine3/tree/142ebc3957fc615e9c55b8c9b422fddbceb768ce"
+    ],
+    "licenseUrls": [
+      "https://github.com/mzmine/mzmine3/tree/142ebc3957fc615e9c55b8c9b422fddbceb768ce"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

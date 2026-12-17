@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/evt3/evt3-raw",
+  "caseRevision": 1,
+  "title": "Prophesee EVT3 / evt3.raw",
+  "description": "Prophesee EVT3 (evt3.raw). Compare uint32 samples in a 1280 × 720 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "evt3",
+    "extensions": ["raw"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.cameras",
+      "format.evt3",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.evt3"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "evt3.raw",
+    "requiredPaths": ["evt3.raw"]
+  },
+  "assets": [
+    {
+      "sha256": "8eca19cd8f0580ae939490484a023d858192a4c102b6649d8f5e19a62cb77ad3",
+      "bytes": 9363577,
+      "resolvedUrl": "https://raw.githubusercontent.com/neuromorphicsystems/faery/084894bf85a6390a1ca6394e34c9ba9ef6c8317d/tests/data/evt3.raw",
+      "path": "evt3.raw",
+      "role": "primary",
+      "sourceId": "neuromorphicsystems-faery-084894b",
+      "sourcePath": "neuromorphicsystems/faery/084894bf85a6390a1ca6394e34c9ba9ef6c8317d/tests/data/evt3.raw",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "neuromorphicsystems-faery-084894b",
+    "originalUrl": "https://raw.githubusercontent.com/neuromorphicsystems/faery/084894bf85a6390a1ca6394e34c9ba9ef6c8317d/tests/data/evt3.raw",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/neuromorphicsystems/faery/tree/084894bf85a6390a1ca6394e34c9ba9ef6c8317d",
+    "attribution": "neuromorphicsystems/faery contributors, evt3.raw",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "Faery",
+        "version": "0.7.1",
+        "operation": "Published selection 16 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "canonicalOutputSha256": "f39abcb25a0e67173da4a26545e3fe62b086e397b81cff72a2f76fb70fe17754",
+        "notes": "Faery 0.7.1 evt.Decoder and NumPy 2.3.5 bincount of x + 1280*y for all 1,218,618 CD events. Hash the 720 by 1280 array as big-endian uint32."
+      },
+      {
+        "implementation": "Faery",
+        "version": "0.7.1",
+        "operation": "Published selection 17 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Faery 0.7.1 evt.Decoder and NumPy 2.3.5. Count the 5,385 ON events from 16,600,000 to 16,800,000 µs inclusive across the 24-bit rollover. Crop [253:256,543:548]."
+      },
+      {
+        "implementation": "Faery",
+        "version": "0.7.1",
+        "operation": "Published selection 18 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "Faery 0.7.1 evt.Decoder and NumPy 2.3.5. Count the 7,557 OFF events from 16,600,000 to 16,800,000 µs inclusive across the 24-bit rollover. Crop [253:256,543:548]."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "all",
+          "sampleType": "uint32",
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 1280,
+            "height": 720
+          },
+          "sha256": "f39abcb25a0e67173da4a26545e3fe62b086e397b81cff72a2f76fb70fe17754"
+        },
+        {
+          "dataset": "on-16600000-16800000",
+          "sampleType": "uint32",
+          "selection": {
+            "x": 543,
+            "y": 253,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 5,
+            "height": 3
+          },
+          "values": [0, 1, 8, 11, 10, 4, 7, 17, 11, 6, 2, 7, 14, 16, 8],
+          "timeWindow": {
+            "fromUs": 16600000,
+            "toUs": 16800000
+          }
+        },
+        {
+          "dataset": "off-16600000-16800000",
+          "sampleType": "uint32",
+          "selection": {
+            "x": 543,
+            "y": 253,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "width": 5,
+            "height": 3
+          },
+          "values": [0, 2, 12, 14, 11, 1, 2, 16, 11, 7, 0, 4, 6, 14, 8],
+          "timeWindow": {
+            "fromUs": 16600000,
+            "toUs": 16800000
+          }
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 9363577,
+      "maxFrames": 3,
+      "maxDecodedPixels": 921630,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.cameras",
+      "format.evt3",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.evt3"
+    ],
+    "selectionReason": "Replay 3 published selections for evt3.raw with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

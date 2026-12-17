@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/nifti/example-nifti2-nii-gz",
+  "caseRevision": 1,
+  "title": "NIfTI-1/2 / example_nifti2.nii.gz",
+  "description": "NIfTI-1/2 (example_nifti2.nii.gz). Compare int16 samples in a 5 × 3 selection from voxel-x=32, voxel-y=20, voxel-z=12, time=2.",
+  "domain": "scientific",
+  "format": {
+    "family": "nifti",
+    "extensions": ["gz"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example_nifti2.nii.gz",
+    "requiredPaths": ["example_nifti2.nii.gz"]
+  },
+  "assets": [
+    {
+      "sha256": "a53e59e70eb0d8275a4fe347422a89551aee92d0eb1137a3444b1932a28c3fe2",
+      "bytes": 21160,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example_nifti2.nii.gz",
+      "path": "example_nifti2.nii.gz",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example_nifti2.nii.gz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/example_nifti2.nii.gz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, example_nifti2.nii.gz",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "nibabel",
+        "version": "5.5.0",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "voxel-x",
+              "length": 32
+            },
+            {
+              "id": "voxel-y",
+              "length": 20
+            },
+            {
+              "id": "voxel-z",
+              "length": 12
+            },
+            {
+              "id": "time",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["voxel-x", "voxel-y"],
+            "x": 10,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "voxel-z",
+                "index": 6
+              },
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "int16",
+          "values": [381, 428, 446, 453, 491, 408, 414, 445, 458, 502, 434, 436, 432, 448, 459]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 21160,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.nifti",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.nifti"
+    ],
+    "selectionReason": "Check native values and dimensions for example_nifti2.nii.gz with nibabel.",
+    "priority": "high"
+  },
+  "notes": []
+}

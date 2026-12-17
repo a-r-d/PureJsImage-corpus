@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pds-imaging-20261217",
+  "project": "NASA PDS Mars 2020 Navcam",
+  "homepage": "https://pds-imaging.jpl.nasa.gov/data/mars2020/",
+  "sourceType": "http-index",
+  "trackingRef": "website",
+  "pinnedRevision": "snapshot-2026-12-17",
+  "evidence": {
+    "sourceUrls": ["https://pds-imaging.jpl.nasa.gov/data/mars2020/"],
+    "licenseUrls": ["https://pds-imaging.jpl.nasa.gov/data/mars2020/"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

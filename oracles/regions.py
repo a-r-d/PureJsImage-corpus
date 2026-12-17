@@ -1,0 +1,289 @@
+"""Offline scientific oracle. Never imports the consumer or writes to the catalog."""
+import argparse
+import hashlib
+import json
+import math
+import sys
+import struct
+import xml.etree.ElementTree as ET
+from importlib.metadata import version
+from pathlib import Path
+
+import numpy as np
+
+
+def crop(plane, ids, lengths, indices=(), **extra):
+    height, width = plane.shape
+    w, h = min(5, width), min(3, height)
+    x, y = (width - w) * 2 // 5, (height - h) * 3 // 7
+    samples = plane[y:y+h, x:x+w]
+    if samples.dtype.kind not in "iuf" or np.isinf(samples).any():
+        raise ValueError("Expected a scalar raster without infinities")
+    axes = [dict(id=name, length=int(length)) for name, length in zip(ids, lengths, strict=True)]
+    selection = dict(displayAxes=ids[:2], x=x, y=y, width=w, height=h,
+                     fixedIndices=[dict(axisId=a, index=i) for a, i in zip(ids[2:], indices, strict=True)])
+    values = [None if math.isnan(v) else v for v in samples.ravel().tolist()]
+    return dict(axes=axes, selection=selection, sampleType=samples.dtype.name, values=values, **extra)
+
+
+def stack(data, ids, **extra):
+    # NumPy storage has the horizontal coordinate last.
+    indices = [n // 2 for n in data.shape[:-2]]
+    return crop(data[tuple(indices)], ids, data.shape[::-1], indices[::-1], **extra)
+
+
+def measure(path, family, domain):
+    if family == "astro-zarr":
+        import zarr
+        group = zarr.open_group(str(path.parent), mode="r")
+        name = "flux" if "flux" in group else "SKY"
+        array = group[name]
+        axes = getattr(array.metadata, "dimension_names", None) or array.attrs["_ARRAY_DIMENSIONS"]
+        return "zarr", stack(array[:], list(reversed(axes)), dataset=name)
+    if family == "hdf5":
+        import h5py
+        with h5py.File(path, "r") as f:
+            def scalar(name, obj):
+                if isinstance(obj, h5py.Dataset) and 2 <= obj.ndim <= 3 and obj.dtype.kind in "uif":
+                    return obj.name
+            key = f.visititems(scalar)
+            if key is None:
+                raise ValueError("No scalar dataset")
+            data = f[key][...]
+            return "h5py", stack(data, [f"axis{i}" for i in reversed(range(data.ndim))], dataset=key)
+    if family == "npz":
+        with np.load(path, allow_pickle=False) as archive:
+            key = next(k for k in archive.files if archive[k].ndim > 1)
+            data = archive[key]
+            ids = [f"axis{i}" for i in range(data.ndim)]
+            return "numpy", stack(data, ids[::-1], dataset=key)
+    if family == "wdf":
+        from rsciio.renishaw import file_reader
+        data = file_reader(str(path))[0]["data"]
+        return "rosettasciio", stack(np.moveaxis(data, -1, 0), ["x", "y", "shift"], dataset="image")
+    if family == "bcf":
+        from rsciio.bruker import file_reader
+        signal = next(s for s in file_reader(str(path)) if s["data"].ndim == 3)
+        axis = signal["axes"][-1]
+        energy = axis["offset"] + np.arange(axis["size"]) * axis["scale"]
+        window = (energy >= 1.747) & (energy <= 1.758)
+        counts = signal["data"][:, :, window].sum(axis=2, dtype=np.float64)
+        return "rosettasciio", stack(counts, ["x", "y"], dataset="map/0",
+            reduction={"spectralAxis":"energy", "from":1.747, "to":1.758, "reduction":"sum"})
+    if family == "lif":
+        # Project007 has a simple channel-interleaved stack and a stitched volume.
+        # Parse the Leica XML strides and the binary memory block directory independently.
+        with path.open("rb") as f:
+            _, _, _, chars = struct.unpack("<IIBI", f.read(13))
+            if chars > 1_000_000:
+                raise ValueError("LIF metadata exceeds this recipe")
+            root = ET.fromstring(f.read(chars * 2).decode("utf-16-le"))
+            offsets = {}
+            while f.tell() < path.stat().st_size:
+                magic, _, _, size, _, chars = struct.unpack("<IIBQBI", f.read(22))
+                if magic != 112 or chars > 1024:
+                    raise ValueError("Unexpected LIF memory block")
+                key = f.read(chars * 2).decode("utf-16-le")
+                offsets[key] = (f.tell(), size)
+                f.seek(size, 1)
+            regions = []
+            for key, x, y, z, channel in [("MemBlock_2642", 256, 256, 3, 1),
+                                          ("MemBlock_2647", 488, 486, 6, 2)]:
+                image = next(el for el in root.iter("Element")
+                             if el.find("Memory") is not None and el.find("Memory").get("MemoryBlockID") == key)
+                desc = image.find("./Data/Image/ImageDescription")
+                dims = desc.findall("Dimensions/DimensionDescription")
+                channels = desc.findall("Channels/ChannelDescription")
+                axes = []
+                pos = int(channels[channel].get("BytesInc"))
+                for dim, name, index in zip(dims, "xyz", (x, y, z), strict=True):
+                    length = int(dim.get("NumberOfElements"))
+                    pos += index * int(dim.get("BytesInc"))
+                    axes.append(dict(id=name, length=length, origin=float(dim.get("Origin")),
+                                     step=float(dim.get("Length"))/(length-1), unit=dim.get("Unit")))
+                axes.append(dict(id="channel", length=len(channels)))
+                offset, size = offsets[key]
+                if pos + 4 > size or dims[0].get("BytesInc") != "1" or channels[channel].get("Resolution") != "8":
+                    raise ValueError("Unexpected LIF layout")
+                f.seek(offset + pos)
+                row = np.frombuffer(f.read(4), dtype=np.uint8)
+                regions.append(dict(dataset=key, sampleType="uint8", axes=axes, values=row.tolist(),
+                    selection=dict(x=x, y=y, width=4, height=1, displayAxes=["x","y"],
+                                   fixedIndices=[dict(axisId="z",index=z),dict(axisId="channel",index=channel)])))
+            return "numpy", regions
+    if family == "mib":
+        from rsciio.quantumdetector import file_reader
+        # Detector coordinates are reversed vertically relative to raw frame storage.
+        frames = file_reader(str(path), navigation_shape=(4, 2))[0]["data"]
+        reg = stack(frames, ["kx", "ky", "scanX", "scanY"], dataset="diffraction")
+        reg["selection"].update(x=50, y=87)
+        reg["values"] = frames[1, 2, 87:90, 50:55].ravel().tolist()
+        return "rosettasciio", reg
+    if family == "gaussian-cube":
+        lines = path.read_text().splitlines()
+        atoms = int(lines[2].split()[0])
+        grid = tuple(int(line.split()[0]) for line in lines[3:6])
+        volume = np.fromstring(" ".join(lines[6+atoms:]), sep=" ").reshape(grid)
+        return "numpy", stack(volume.T, ["x", "y", "z"])
+    if family == "ebsd-text":
+        rows = np.loadtxt(path).reshape(3, 4, 8)
+        reg = crop(rows[:, :, 0], ["x", "y"], [4, 3])
+        reg["values"] = rows.ravel().tolist()
+        return "numpy", reg
+    if domain == "geo" or family == "vicar":
+        import rasterio
+        from rasterio.windows import Window
+        with rasterio.open(path, "r") as ds:
+            width, height = ds.width, ds.height
+            w, h = min(5, width), min(3, height)
+            x, y = (width - w) * 2 // 5, (height - h) * 3 // 7
+            ids, sizes, indices = ["x", "y"], [width, height], []
+            if family in ("vicar", "geo-envi") and (ds.count > 1 or family == "geo-envi"):
+                ids.append("channel" if family == "geo-envi" else "band")
+                sizes.append(ds.count)
+                indices.append(ds.count - 1)
+            # Read the samples, mask and no-data sentinel at the same precision.
+            window = Window(x, y, w, h)
+            band = 1 + sum(indices)
+            if ds.driver == "AAIGrid" and ds.dtypes[0].startswith("float"):
+                with rasterio.Env(AAIGRID_DATATYPE="Float64"), rasterio.open(path) as precise:
+                    data = precise.read(band, window=window)
+                    nodata = precise.nodata
+                    valid = precise.read_masks(band, window=window) != 0
+            else:
+                data = ds.read(band, window=window)
+                nodata = ds.nodata
+                if domain == "geo" and nodata is not None:
+                    valid = ds.read_masks(band, window=window) != 0
+            reg = crop(data, ids, sizes, indices)
+            reg["selection"].update(x=x, y=y)
+            if domain == "geo" and nodata is not None:
+                reg["validMask"] = valid.ravel().tolist()
+                reg["noData"] = None if math.isnan(nodata) else nodata
+            if domain == "geo" and not ds.transform.is_identity:
+                reg["pixelToWorld"] = list(ds.transform)[:6]
+            return "rasterio", reg
+    if family == "fits":
+        from astropy.io import fits
+        with fits.open(path, memmap=False, do_not_scale_image_data=True) as hdus:
+            for i, hdu in enumerate(hdus):
+                if not hdu.is_image or hdu.data is None or hdu.data.ndim < 2:
+                    continue
+                data = hdu.data
+                hdr = hdu.header
+                scale, zero = hdr.get("BSCALE", 1), hdr.get("BZERO", 0)
+                # Preserve pseudo-unsigned images. Apply nontrivial physical calibration
+                # in double precision, without the default float32 intermediate.
+                if data.dtype == np.dtype(">i2") and scale == 1 and zero == 32768:
+                    data = (data.astype(np.int32) + zero).astype(np.uint16)
+                elif scale != 1 or zero != 0:
+                    data = data.astype(np.float64) * scale + zero
+                if "BLANK" in hdr and isinstance(hdr["BLANK"], int):
+                    data = np.where(hdu.data == hdr["BLANK"], np.nan, data.astype(np.float64))
+                ids = ["x", "y"] + [f"axis-{j+1}" for j in range(2, data.ndim)]
+                reg = stack(data, ids, dataset=f"hdu-{i}")
+                if data.ndim == 3 and all(k in hdr for k in ("CRVAL3", "CRPIX3", "CDELT3", "CUNIT3")):
+                    step = hdr["CDELT3"]
+                    reg["axes"][2].update(step=step, origin=hdr["CRVAL3"] + (1-hdr["CRPIX3"])*step,
+                                          unit=hdr["CUNIT3"])
+                return "astropy", reg
+    if family == "nifti":
+        import nibabel as nib
+        image = nib.load(path)
+        # ArrayProxy applies the header slope and intercept at native precision.
+        data = np.asanyarray(image.dataobj)
+        matrix = image.affine[:3, :3]
+        aligned = np.array_equal(matrix, np.diag(np.diag(matrix)))
+        ids = ["x", "y", "z"] if aligned else ["voxel-x", "voxel-y", "voxel-z"]
+        reg = stack(data.T, (ids + ["time"])[:data.ndim])
+        if aligned:
+            for i, axis in enumerate(reg["axes"][:3]):
+                axis.update(unit=image.header.get_xyzt_units()[0], step=matrix[i, i], origin=image.affine[i, 3])
+        return "nibabel", reg
+    if family == "npy":
+        data = np.load(path, allow_pickle=False)
+        ids = [f"axis{i}" for i in range(data.ndim)]
+        return "numpy", stack(data.T if data.flags.f_contiguous else data,
+                              ids if data.flags.f_contiguous else ids[::-1])
+    if family == "nrrd":
+        import nrrd
+        data, header = nrrd.read(str(path), index_order="C")
+        reg = stack(data, [f"axis{i}" for i in range(data.ndim)])
+        if "spacings" in header and "units" in header:
+            for i, axis in enumerate(reg["axes"]):
+                axis.update(step=header["spacings"][i], unit=header["units"][i])
+        return "pynrrd", reg
+    if family == "mrc":
+        import mrcfile
+        with mrcfile.open(path) as m:
+            return "mrcfile", stack(np.atleast_3d(m.data) if m.data.ndim == 3 else m.data[None],
+                                    ["x", "y", "z"])
+    if family in ("dm3", "dm4"):
+        from rsciio.digitalmicrograph import file_reader
+        image = file_reader(str(path), lazy=False)[0]
+        data = image["data"]
+        axes = image["axes"][::-1]
+        ids = [a["name"] for a in axes]
+        if ids == ["x", "y", "Energy loss"]:
+            ids[2] = "energy"
+        elif ids == ["x", "y", "Wavelength"]:
+            ids = ["dimension-0", "dimension-1", "dimension-2"]
+        reg = stack(data, ids, dataset="image-1")
+        for axis, a in zip(reg["axes"], axes, strict=True):
+            axis.update(origin=float(a["offset"]), step=float(a["scale"]))
+            if a.get("units"):
+                axis["unit"] = a["units"]
+        return "rosettasciio", reg
+    if family in ("edf", "cbf", "mar345", "marccd", "fit2d", "fit2d-mask", "kcd", "mpa", "ge-detector"):
+        import fabio
+        with fabio.open(str(path)) as image:
+            return "fabio", stack(image.data, ["x", "y"])
+    if family == "ndpi":
+        import openslide
+        with openslide.open_slide(path) as slide:
+            data = np.asarray(slide.read_region((3841, 101370), 0, (3, 1)).convert("RGB"))
+            reg = crop(data[:, :, 0], ["x", "y"], slide.dimensions)
+            reg["selection"].update(x=3841, y=101370)
+            reg.update(values=data.ravel().tolist(), tolerance=2)
+            return "openslide-python", reg
+    raise ValueError(f"No scalar selection for {path.name}")
+
+
+def reference(path, family, domain):
+    package, region = measure(path, family, domain)
+    evidence = dict(implementation=package, version=version(package), result="success",
+                    operation="regions.py")
+    return dict(evidence=evidence, regions=region if isinstance(region, list) else [region])
+
+
+def verify(case, root):
+    assets = case["assets"]
+    for a in assets:
+        path = root / a["path"]
+        with path.open("rb") as stream:
+            if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
+                raise ValueError(f"Input mismatch for {path}")
+    result = reference(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
+    if (result["evidence"] not in case["certification"]["evidence"] or
+            result["regions"] != case["expected"]["comparison"]["regions"]):
+        raise ValueError(f"Measurement or version drift for {case['id']}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", help="Check one case ID")
+    parser.add_argument("--local", action="store_true", help="Read only vendored and generated cases")
+    args = parser.parse_args()
+    total = 0
+    for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
+        if args.case and args.case != case["id"]:
+            continue
+        if not any(e["operation"] == "regions.py" for e in case["certification"]["evidence"]):
+            continue
+        if args.local and any(a["storage"] == "external" for a in case["assets"]):
+            continue
+        verify(case, Path(".cache/materialized") / case["id"])
+        total += 1
+    if not total:
+        sys.exit("No matching oracle cases")
+    print(f"Verified {total} independent measurements")

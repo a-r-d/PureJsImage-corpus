@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/esri-ascii-grid/aaigrid-nodata-int-asc",
+  "caseRevision": 1,
+  "title": "esri-ascii-grid / nodata_int.asc",
+  "description": "esri-ascii-grid (aaigrid/nodata_int.asc). Compare int32 samples in a 5 × 3 selection from x=5, y=5.",
+  "domain": "geo",
+  "format": {
+    "family": "esri-ascii-grid",
+    "extensions": ["asc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "nodata_int.asc",
+    "requiredPaths": ["nodata_int.asc"]
+  },
+  "assets": [
+    {
+      "sha256": "3b4e0e4c68265f03d48b60fd35ff5aa24f8e8aeef38bcee681d0720a4ce8b3ec",
+      "bytes": 326,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/nodata_int.asc",
+      "path": "nodata_int.asc",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/nodata_int.asc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/aaigrid/nodata_int.asc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, aaigrid/nodata_int.asc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 5
+            },
+            {
+              "id": "y",
+              "length": 5
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int32",
+          "values": [107, 123, 132, 115, 132, 115, 132, 107, 123, 148, 115, 132, 140, 132, 123],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -99999.0,
+          "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3750420.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 326,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.esri-ascii-grid",
+      "geo.affine",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for aaigrid/nodata_int.asc with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

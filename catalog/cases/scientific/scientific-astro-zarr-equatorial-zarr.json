@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/astro-zarr/equatorial-zarr",
+  "caseRevision": 1,
+  "title": "Astronomy Zarr / equatorial.zarr",
+  "description": "Astronomy Zarr (equatorial.zarr). Exercise the directory tree layout from a-r-d/PureJsImage.",
+  "domain": "scientific",
+  "format": {
+    "family": "astro-zarr",
+    "extensions": ["json"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "directory-tree",
+      "discipline.astronomy",
+      "format.astro-zarr",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.astro-zarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "equatorial.zarr/zarr.json",
+    "requiredPaths": [
+      "equatorial.zarr/zarr.json",
+      "equatorial.zarr/ra/c/0",
+      "equatorial.zarr/dec/c/0",
+      "equatorial.zarr/flux/c/0/0/0",
+      "equatorial.zarr/flux/c/0/0/1",
+      "equatorial.zarr/flux/c/1/0/0",
+      "equatorial.zarr/flux/c/1/0/1",
+      "equatorial.zarr/ra/zarr.json",
+      "equatorial.zarr/dec/zarr.json",
+      "equatorial.zarr/flux/zarr.json",
+      "equatorial.zarr/wavelength/c/0",
+      "equatorial.zarr/wavelength/zarr.json"
+    ]
+  },
+  "assets": [
+    {
+      "sha256": "38dbf3e767a8aeca967bffb6ce8bb4efa74467559d853905cc36f35a9dfa4c20",
+      "bytes": 67,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/zarr.json",
+      "path": "equatorial.zarr/zarr.json",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/zarr.json",
+      "storage": "external"
+    },
+    {
+      "sha256": "a9339da5319244b3caec86cd543d535afd215995b8bf74322f306c7c0e9e6c85",
+      "bytes": 29,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/ra/c/0",
+      "path": "equatorial.zarr/ra/c/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/ra/c/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "bd0fdc2420f62e39f392ee68947bebbdf61dc92abac918a75313d94e703982a2",
+      "bytes": 30,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/dec/c/0",
+      "path": "equatorial.zarr/dec/c/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/dec/c/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "bf3742c693cb24cc9315e6157bb3bd434c26f96e916cb79d7a6235902ac7ef7b",
+      "bytes": 21,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/0/0/0",
+      "path": "equatorial.zarr/flux/c/0/0/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/0/0/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "e3b22abb8ee36384ef10f2753dc63a97d586e84b97ff69fc787c03fc71046732",
+      "bytes": 21,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/0/0/1",
+      "path": "equatorial.zarr/flux/c/0/0/1",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/0/0/1",
+      "storage": "external"
+    },
+    {
+      "sha256": "c0054745288871e7282e65049731398d65d937a29b645d7a38cf245a5452d8c8",
+      "bytes": 21,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/1/0/0",
+      "path": "equatorial.zarr/flux/c/1/0/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/1/0/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "9ccae5ba6e313908718e51bfdcc41dc3329ad2ade7e39ffee18b36885592ac83",
+      "bytes": 21,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/1/0/1",
+      "path": "equatorial.zarr/flux/c/1/0/1",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/c/1/0/1",
+      "storage": "external"
+    },
+    {
+      "sha256": "1edfde41f8b69d2dc7686f9622de60eb496860ce896bf61f8a67a912d30b0774",
+      "bytes": 681,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/ra/zarr.json",
+      "path": "equatorial.zarr/ra/zarr.json",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/ra/zarr.json",
+      "storage": "external"
+    },
+    {
+      "sha256": "4cb1ea85235105c5d70f00f9c5d0a9459225c61a7b53e68d9823b0896056ca95",
+      "bytes": 646,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/dec/zarr.json",
+      "path": "equatorial.zarr/dec/zarr.json",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/dec/zarr.json",
+      "storage": "external"
+    },
+    {
+      "sha256": "c09180202874da3360b24081ba86d22111935a6ae9361dfba4f18168c56dfc51",
+      "bytes": 674,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/zarr.json",
+      "path": "equatorial.zarr/flux/zarr.json",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/flux/zarr.json",
+      "storage": "external"
+    },
+    {
+      "sha256": "8e3e18b179d9b8a7ca8df1248a06c3cb506a651794b8ebc095abee965b012c6f",
+      "bytes": 25,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/wavelength/c/0",
+      "path": "equatorial.zarr/wavelength/c/0",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/wavelength/c/0",
+      "storage": "external"
+    },
+    {
+      "sha256": "b4309468ab3ba3c33de4dcf5e13fc70e2a1ebe5bb2f3ee34a6b43c952670c662",
+      "bytes": 652,
+      "resolvedUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/wavelength/zarr.json",
+      "path": "equatorial.zarr/wavelength/zarr.json",
+      "role": "directory-object",
+      "sourceId": "a-r-d-purejsimage-c155168",
+      "sourcePath": "a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/wavelength/zarr.json",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "a-r-d-purejsimage-c155168",
+    "originalUrl": "https://raw.githubusercontent.com/a-r-d/PureJsImage/c155168a0dd82e3e5ed0d14ee1d215b45450a589/tests/fixtures/astro-zarr/equatorial.zarr/zarr.json",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589",
+    "attribution": "a-r-d/PureJsImage contributors, equatorial.zarr",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "ra",
+              "length": 4
+            },
+            {
+              "id": "dec",
+              "length": 3
+            },
+            {
+              "id": "wavelength",
+              "length": 2
+            }
+          ],
+          "selection": {
+            "displayAxes": ["ra", "dec"],
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "wavelength",
+                "index": 1
+              }
+            ]
+          },
+          "sampleType": "int16",
+          "values": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+          "dataset": "flux"
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2888,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "directory-tree",
+      "discipline.astronomy",
+      "format.astro-zarr",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.astro-zarr"
+    ],
+    "selectionReason": "Check named celestial dimensions and array order against Zarr Python for flux.",
+    "priority": "medium"
+  },
+  "notes": [
+    "The library supplies the input fixture only. Zarr Python reads the declared dimension names and decodes the selected variable."
+  ]
+}

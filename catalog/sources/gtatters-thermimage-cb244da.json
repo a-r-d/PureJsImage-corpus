@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gtatters-thermimage-cb244da",
+  "project": "gtatters/Thermimage",
+  "homepage": "https://github.com/gtatters/Thermimage",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/gtatters/Thermimage/tree/cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1"
+    ],
+    "licenseUrls": [
+      "https://github.com/gtatters/Thermimage/tree/cb244dac8fffaac50b1ba8bbbf58b7d37b5d96e1"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

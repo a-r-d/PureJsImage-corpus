@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/mgh/brain-mgz",
+  "caseRevision": 1,
+  "title": "FreeSurfer MGH / MGZ / brain.mgz",
+  "description": "FreeSurfer MGH / MGZ (brain.mgz). Compare uint8 samples in a 2 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "mgh",
+    "extensions": ["mgz"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.mgh",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mgh"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "brain.mgz",
+    "requiredPaths": ["brain.mgz"]
+  },
+  "assets": [
+    {
+      "sha256": "858b49916ff47690f7a2e988a2234f3fc87fe5933ec3a0df2c472133d189025b",
+      "bytes": 1471687,
+      "resolvedUrl": "https://raw.githubusercontent.com/mne-tools/mne-testing-data/5be5d24b7f0fdacd7a89866fdfdaf46a245f4081/subjects/sample/mri/brain.mgz",
+      "path": "brain.mgz",
+      "role": "primary",
+      "sourceId": "mne-tools-mne-testing-data-5be5d24",
+      "sourcePath": "mne-tools/mne-testing-data/5be5d24b7f0fdacd7a89866fdfdaf46a245f4081/subjects/sample/mri/brain.mgz",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "mne-tools-mne-testing-data-5be5d24",
+    "originalUrl": "https://raw.githubusercontent.com/mne-tools/mne-testing-data/5be5d24b7f0fdacd7a89866fdfdaf46a245f4081/subjects/sample/mri/brain.mgz",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/mne-tools/mne-testing-data/tree/5be5d24b7f0fdacd7a89866fdfdaf46a245f4081",
+    "attribution": "mne-tools/mne-testing-data contributors, brain.mgz",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "NiBabel",
+        "version": "5.3.2",
+        "operation": "Published selection 29 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "NiBabel 5.3.2 dataobj.get_unscaled()[107:109,133:135,116].T on MNE brain.mgz. Storage axes point along RAS X, Z and Y."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "volume",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 107,
+            "y": 133,
+            "displayAxes": ["x", "z"],
+            "fixedIndices": [
+              {
+                "axisId": "y",
+                "index": 116
+              }
+            ],
+            "width": 2,
+            "height": 2
+          },
+          "values": [38, 66, 39, 73]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1471687,
+      "maxFrames": 1,
+      "maxDecodedPixels": 4,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.mgh",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.mgh"
+    ],
+    "selectionReason": "Replay 1 published selection for brain.mgz with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

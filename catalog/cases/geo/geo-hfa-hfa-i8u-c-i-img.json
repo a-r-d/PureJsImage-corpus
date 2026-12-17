@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/hfa/hfa-i8u-c-i-img",
+  "caseRevision": 1,
+  "title": "Erdas Imagine hierarchical raster files / i8u_c_i.img",
+  "description": "Erdas Imagine hierarchical raster files (hfa/i8u_c_i.img). Compare uint8 samples in a 5 × 3 selection from x=233, y=250.",
+  "domain": "geo",
+  "format": {
+    "family": "hfa",
+    "extensions": ["img"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.hfa",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "i8u_c_i.img",
+    "requiredPaths": ["i8u_c_i.img"]
+  },
+  "assets": [
+    {
+      "sha256": "18d4576b5d3ff5dd0d50fe330a99517dbeba133a419a71129e94d5af0b707de6",
+      "bytes": 60624,
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hfa/i8u_c_i.img",
+      "path": "i8u_c_i.img",
+      "role": "primary",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hfa/i8u_c_i.img",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/hfa/i8u_c_i.img",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, hfa/i8u_c_i.img",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 233
+            },
+            {
+              "id": "y",
+              "length": 250
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 91,
+            "y": 105,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [146, 218, 255, 251, 255, 255, 255, 255, 255, 255, 255, 223, 251, 223, 255]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 60624,
+      "maxFrames": 1,
+      "maxDecodedPixels": 15,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.hfa",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check native values and dimensions for hfa/i8u_c_i.img with rasterio.",
+    "priority": "high"
+  },
+  "notes": []
+}

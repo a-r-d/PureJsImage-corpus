@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/minc2/minc2-1-scale-mnc",
+  "caseRevision": 1,
+  "title": "MINC2 / minc2_1_scale.mnc",
+  "description": "MINC2 (minc2_1_scale.mnc). Exercise the single file layout from nipy/nibabel.",
+  "domain": "scientific",
+  "format": {
+    "family": "minc2",
+    "extensions": ["mnc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.medical",
+      "format.minc2",
+      "layout.single-file",
+      "purejsimage.reader.minc2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "minc2_1_scale.mnc",
+    "requiredPaths": ["minc2_1_scale.mnc"]
+  },
+  "assets": [
+    {
+      "sha256": "f8910c3cb9a6fb2e4bb0a9bfff1219861109119bc002525c7620c93b1565e49e",
+      "bytes": 18268,
+      "resolvedUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2_1_scale.mnc",
+      "path": "minc2_1_scale.mnc",
+      "role": "primary",
+      "sourceId": "nipy-nibabel-853a7ff",
+      "sourcePath": "nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2_1_scale.mnc",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "nipy-nibabel-853a7ff",
+    "originalUrl": "https://raw.githubusercontent.com/nipy/nibabel/853a7ff435ff3ae353037cd971b43749242e2b1b/nibabel/tests/data/minc2_1_scale.mnc",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/nipy/nibabel/tree/853a7ff435ff3ae353037cd971b43749242e2b1b",
+    "attribution": "nipy/nibabel contributors, minc2_1_scale.mnc",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 18268,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.medical",
+      "format.minc2",
+      "layout.single-file",
+      "purejsimage.reader.minc2"
+    ],
+    "selectionReason": "Exercise minc2_1_scale.mnc in the nipy/nibabel minc2 series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/scn/leica-fluorescence-1-scn",
+  "caseRevision": 1,
+  "title": "Leica SCN / Leica-Fluorescence-1.scn",
+  "description": "Leica SCN (Leica-Fluorescence-1.scn). Compare uint8 samples in a 3 × 2 selection.",
+  "domain": "scientific",
+  "format": {
+    "family": "scn",
+    "extensions": ["scn"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.scn",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.scn"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "Leica-Fluorescence-1.scn",
+    "requiredPaths": ["Leica-Fluorescence-1.scn"]
+  },
+  "assets": [
+    {
+      "sha256": "a9037f7d683dc0a95e2e5f33bceee71f0449042e70e6d1421ca580bcd97a023a",
+      "bytes": 21740518,
+      "resolvedUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Leica/Leica-Fluorescence-1.scn",
+      "path": "Leica-Fluorescence-1.scn",
+      "role": "primary",
+      "sourceId": "openslide-20261217",
+      "sourcePath": "download/openslide-testdata/Leica/Leica-Fluorescence-1.scn",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "openslide-20261217",
+    "originalUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/Leica/Leica-Fluorescence-1.scn",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://openslide.cs.cmu.edu/download/openslide-testdata/",
+    "attribution": "OpenSlide slide archive contributors, Leica-Fluorescence-1.scn",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "pending",
+    "containsHumanData": true,
+    "phi": "unknown",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "unknown",
+    "deidentified": "unknown",
+    "notes": [
+      "Treat as potentially human-derived. No clearance for sharing pixels or metadata. Keep external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "libtiff",
+        "version": "reference-c155168",
+        "operation": "Published selection 71 in benchmark/scientific-readers/reference-catalog.ts",
+        "result": "success",
+        "notes": "libtiff, IFD 8, grayscale fluorescence channel 2"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "region-0",
+          "sampleType": "uint8",
+          "selection": {
+            "x": 2047,
+            "y": 3071,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 2
+              }
+            ],
+            "width": 3,
+            "height": 2
+          },
+          "values": [15, 20, 28, 9, 16, 26],
+          "tolerance": 1
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 21740518,
+      "maxFrames": 1,
+      "maxDecodedPixels": 6,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.scn",
+      "layout.single-file",
+      "oracle.published",
+      "oracle.region",
+      "purejsimage.reader.scn"
+    ],
+    "selectionReason": "Replay 1 published selection for Leica-Fluorescence-1.scn with measured input identities.",
+    "priority": "high"
+  },
+  "notes": [
+    "Independent reference transcribed from https://github.com/a-r-d/PureJsImage/tree/c155168a0dd82e3e5ed0d14ee1d215b45450a589/benchmark/scientific-readers/references . Selection numbers are zero-based. Versions beginning with reference- identify the measurement snapshot when no tool release was recorded."
+  ]
+}

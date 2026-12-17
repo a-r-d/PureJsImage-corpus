@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/hspy/hspy-example1-v1-0-hdf5",
+  "caseRevision": 1,
+  "title": "HyperSpy HSpy / example1_v1.0.hdf5",
+  "description": "HyperSpy HSpy (hspy/example1_v1.0.hdf5). Exercise the single file layout from RosettaSciIO test data.",
+  "domain": "scientific",
+  "format": {
+    "family": "hspy",
+    "extensions": ["hdf5"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "format.hspy",
+      "layout.single-file",
+      "purejsimage.reader.hspy"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example1_v1.0.hdf5",
+    "requiredPaths": ["example1_v1.0.hdf5"]
+  },
+  "assets": [
+    {
+      "sha256": "54ddd193e336b15909d33fcafdfec617f20e1d285a69d407beece83faa2df6fd",
+      "bytes": 17136,
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hspy/example1_v1.0.hdf5",
+      "path": "example1_v1.0.hdf5",
+      "role": "primary",
+      "sourceId": "rosettasciio",
+      "sourcePath": "hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hspy/example1_v1.0.hdf5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/hspy/example1_v1.0.hdf5",
+    "resolvedAt": "2026-12-17T12:00:00.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, hspy/example1_v1.0.hdf5",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
+  },
+  "certification": {
+    "status": "uncertified",
+    "evidence": []
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode"],
+    "comparison": {
+      "method": "structural"
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 17136,
+      "maxFrames": 4096,
+      "maxDecodedPixels": 64000000,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "format.hspy",
+      "layout.single-file",
+      "purejsimage.reader.hspy"
+    ],
+    "selectionReason": "Exercise hspy/example1_v1.0.hdf5 in the RosettaSciIO test data hspy series. This profile still needs a numerical reference.",
+    "priority": "medium"
+  },
+  "notes": ["Structural compatibility only. No independent sample comparison."]
+}

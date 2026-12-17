@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific-npy-int16-c-le",
+  "kind": "generated",
+  "caseId": "scientific/npy/int16-c-le",
+  "description": "Distinguish X, Y and Z increments in npy with int16-c-le storage.",
+  "generator": "calibrated-volume",
+  "parameters": {
+    "container": "npy",
+    "sample": "int16",
+    "order": "c",
+    "little": true
+  }
+}
