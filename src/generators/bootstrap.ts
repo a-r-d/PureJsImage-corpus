@@ -462,11 +462,11 @@ const sources: SourceRecord[] = [
     schemaVersion: 1,
     id: generatedSourceId,
     project: 'purejsimage-corpus deterministic generators',
-    homepage: 'https://github.com/a-r-d/purejsimage-corpus',
+    homepage: 'https://github.com/PureJsImage/PureJsImage-corpus',
     sourceType: 'generated',
     pinnedRevision: 'generator-v1',
     evidence: {
-      sourceUrls: ['https://github.com/a-r-d/purejsimage-corpus'],
+      sourceUrls: ['https://github.com/PureJsImage/PureJsImage-corpus'],
       licenseUrls: ['https://creativecommons.org/publicdomain/zero/1.0/'],
     },
     defaultRedistribution: 'allowed',
@@ -1749,7 +1749,7 @@ async function generatedCases(): Promise<CorpusCase[]> {
       assets,
       provenance: {
         sourceId: generatedSourceId,
-        originalUrl: 'https://github.com/a-r-d/purejsimage-corpus',
+        originalUrl: 'https://github.com/PureJsImage/PureJsImage-corpus',
         resolvedAt,
         method: 'generated',
       },
@@ -2141,7 +2141,7 @@ async function negativeCases(parents: CorpusCase[]): Promise<CorpusCase[]> {
       assets,
       provenance: {
         sourceId: generatedSourceId,
-        originalUrl: 'https://github.com/a-r-d/purejsimage-corpus',
+        originalUrl: 'https://github.com/PureJsImage/PureJsImage-corpus',
         resolvedAt,
         method: 'mutated',
         parentSha256: target.sha256,

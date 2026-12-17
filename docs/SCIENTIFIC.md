@@ -6,9 +6,9 @@ discipline from the [collection list](../README.md#scientific-collections).
 Review [privacy and rights](LICENSING.md) before downloading medical or slide
 collections. The [preservation plan](PRESERVATION.md) prioritizes rare examples.
 
-## What changed
+## Expansion from the initial catalog
 
-| Measure | Before, a4ef57b | After |
+| Measure | Before, a4ef57b | After, dc689ab |
 | --- | ---: | ---: |
 | Logical datasets, all domains | 117 | 682 |
 | Format families, all domains | 53 | 185 |
@@ -83,7 +83,7 @@ data file. Other segments are outside that contract.
 ## LabViewer candidates
 
 These are proposed workflows for the
-[LabViewer example system](https://github.com/a-r-d/PureJsImage-LabViewer/blob/71ee449f15f0a007ed925fb16807ce799d6bfcd2/docs/EXAMPLE_LIBRARY_AND_CORPUS.md).
+[LabViewer example system](https://github.com/PureJsImage/PureJsImage-LabViewer/blob/71ee449f15f0a007ed925fb16807ce799d6bfcd2/docs/EXAMPLE_LIBRARY_AND_CORPUS.md).
 Gallery admission still needs its own metadata review, integrity checks and
 workflow replay. Indices are zero-based.
 

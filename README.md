@@ -2,47 +2,49 @@
 
 <div align="center">
 
-<img src="docs/assets/purejsimage-mark.svg" width="54" height="54" alt="PureJsImage corpus brand mark">
+<h1>
+  <a href="https://purejsimage.com/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/assets/purejsimage-accent-for-dark-1024.png">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/purejsimage-accent-for-light-1024.png">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/purejsimage-accent-for-dark-1024.gif">
+      <img src="docs/assets/purejsimage-accent-for-light-1024.gif" width="510" alt="PureJsImage">
+    </picture>
+  </a>
+  <br>Image test corpus
+</h1>
 
-<h1>PureJsImage Corpus</h1>
-
-<p><strong>Verified image files for testing codecs, scientific readers, and geospatial rasters.</strong></p>
-
-<p>Exact bytes · traceable sources · clear licenses · checked expectations</p>
+<p><strong>Reproducible tests for image codecs, scientific instruments and geospatial rasters</strong></p>
 
 <p>
-  <a href="https://github.com/a-r-d/purejsimage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/a-r-d/purejsimage-corpus/ci.yml?branch=main&amp;style=for-the-badge&amp;logo=githubactions&amp;logoColor=white&amp;label=CI"></a>
-  <a href="#format-table"><img alt="Test case count" src="https://img.shields.io/badge/test_cases-682-6b57e8?style=for-the-badge"></a>
-  <a href="#format-table"><img alt="Format count" src="https://img.shields.io/badge/formats-185-3f7f12?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"></a>
+  <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-682-d52677?labelColor=262a3e"></a>
+  <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-185-0866cd?labelColor=262a3e"></a>
+  <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
 
 <p>
   <a href="#quick-start"><strong>Quick start</strong></a> ·
-  <a href="#format-table"><strong>Format table</strong></a> ·
-  <a href="generated/coverage.md">Coverage details</a> ·
+  <a href="#format-table">Formats</a> ·
+  <a href="docs/SCIENTIFIC.md">Scientific results</a> ·
   <a href="docs/ADDING_CASES.md">Add a case</a> ·
-  <a href="https://github.com/a-r-d/PureJsImage">PureJsImage</a>
+  <a href="https://github.com/a-r-d/PureJsImage">PureJsImage</a> ·
+  <a href="https://github.com/PureJsImage/PureJsImage-LabViewer">LabViewer</a>
 </p>
 
 </div>
 
-This repository answers a practical question: **which files should an image reader be tested
-against?** It contains ordinary images, scientific arrays, medical and microscopy files,
-geospatial rasters, directory-based formats, and deliberately broken inputs.
+Use the corpus to check whether an image reader opens a file, returns the
+right samples and preserves their scientific meaning. A case can be a JPEG,
+a volume with a separate header, a Zarr directory or a whole slide. Negative
+cases specify how a reader should reject a damaged input.
 
-It is not a photo collection. One test case might be a JPEG, an MHD file plus its RAW data, a Zarr
-directory, a whole-slide image downloaded on demand, or a two-byte mutation that must be rejected.
-
-Every scientific and geospatial dataset has at least one independent numerical
-selection. Use `numeric-smoke` for offline checks. A passing crop covers the
-requested samples and metadata. Other channels, time points and resolutions
-can still behave differently.
-
-Start with the [scientific coverage report and roadmap](docs/SCIENTIFIC.md),
-[oracle replay instructions](docs/ORACLES.md#replaying-the-independent-measurements)
-and [preservation plan](docs/PRESERVATION.md). The
-[download inventory](generated/preservation.json) counts each archive only once.
+The [scientific and geospatial collections](#scientific-collections) have an
+independent numerical reference for every dataset. A comparison covers the
+selected samples, axes and metadata. Other planes or resolutions can still
+behave differently. See the [measurement recipes](docs/ORACLES.md),
+[coverage report](generated/coverage.md) and [preservation plan](docs/PRESERVATION.md).
+The [download inventory](generated/preservation.json) counts each archive once.
 
 ## What a test case contains
 
@@ -69,17 +71,20 @@ under `.cache/materialized/`. Git LFS is not required.
 
 ## Quick start
 
-Node.js 22 or newer is required.
+Use Node.js 22 or newer. The checks use local fixtures and need no data downloads.
 
 ```sh
+git clone https://github.com/PureJsImage/PureJsImage-corpus.git
+cd PureJsImage-corpus
 npm ci
 npm run check
+npm run corpus -- inspect scientific/nrrd/float32-gzip-be
 ```
 
-The strict smoke collection is fully offline, stays below 25 MiB, and contains only explicitly
-selected cases whose generators or mutations have been reviewed. It is a regression gate, not a
-claim that every expected output has independent conformance certification. These commands help
-when exploring or preparing other collections:
+The last command shows a compressed, big-endian volume. The expected first
+sample is 5.25 and the slice spacing is 4 mm. The `smoke` and `numeric-smoke`
+collections each have a 25 MiB budget. To compare samples with a reader,
+follow [Test PureJsImage](#test-purejsimage).
 
 | Command | What it does |
 | --- | --- |
@@ -93,7 +98,7 @@ when exploring or preparing other collections:
 
 | Collection | Purpose |
 | --- | --- |
-| `numeric-smoke` | Check 58 local datasets including NPY storage order, NRRD spacing, ENVI layouts, ND2 positions and EBSD phase columns. |
+| `numeric-smoke` | Check local datasets including NPY storage order, NRRD spacing, ENVI layouts, ND2 positions and EBSD phase columns. |
 | `extended-science` | Run all scientific and geospatial cases, including unsupported profiles. |
 | `oracle-replay` | Replay local Python measurements after sync. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
@@ -112,17 +117,20 @@ needs neither Python nor bzip2.
 
 ## Test PureJsImage
 
-Build the sibling `../PureJsImage` checkout and start with the offline numerical collection.
+Build a sibling [PureJsImage checkout](https://github.com/a-r-d/PureJsImage)
+with `npm ci` and `npm run build` there. From the corpus root, first check
+one offline case. Then run the offline numerical collection. Supply
+`--library <path>` if the built checkout is outside `../PureJsImage`.
 
 ```sh
+npm run report:purejsimage -- --case scientific/nrrd/float32-gzip-be --offline
 npm run report:purejsimage -- --collection numeric-smoke --offline
 ```
 
 The command writes detailed Markdown and JSON plus a compact `.summary.json`
 under `reports/purejsimage/`. Keep detailed output local because it can include
 reader metadata. The compact report omits raw document metadata and messages.
-Every case runs
-in its own process with the limits recorded in the catalog. The report identifies the exact library
+Each case runs in its own process with the limits recorded in the catalog. The report identifies the exact library
 build and hashes the built `dist/` directory.
 
 | Verdict | Meaning |
@@ -150,7 +158,7 @@ npm run report:purejsimage -- --case ordinary/qoi/rgba-2x2 --offline
 ```
 
 The full command reports failures, timeouts, crashes and missing files with
-a nonzero exit code after writing the reports. The 0.17 smoke command above
+a nonzero exit code after writing the reports. The full offline run requires a populated cache. The 0.17 smoke command above
 reports three ENVI transform failures on the pinned package. CI checks the
 [complete 0.17 baseline](expectations/purejsimage/README.md) including those
 discrepancies and all output digests.

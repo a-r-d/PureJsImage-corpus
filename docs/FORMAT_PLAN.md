@@ -1,7 +1,14 @@
-# Format plan
+# Initial format plan
 
-Every current PureJsImage registration appears below. `seeded` means the catalog contains an actual
-case; it does not claim exhaustive conformance or PureJsImage success.
+These tables record the first acquisition plan. `seeded` means the initial
+catalog included a case. The source suggestions and gaps below describe that
+stage of the project.
+
+For current coverage, use the [generated format table](../README.md#format-table)
+and [numerical cases by family](../generated/coverage.md#numericalcasesbyfamily).
+The [scientific report](SCIENTIFIC.md) lists measured results for a pinned reader
+build and prioritizes the remaining gaps. The [original migration report](MIGRATION_REPORT.md)
+explains the first imported cases.
 
 ## Ordinary codecs
 

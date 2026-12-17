@@ -77,8 +77,16 @@ describe('deterministic artifacts', () => {
     expect(readme).not.toContain('{{FORMAT_TABLE}}');
     expect(readme).not.toContain('{{CASE_COUNT}}');
     expect(readme).not.toContain('{{FORMAT_COUNT}}');
-    expect(readme).toContain(`test_cases-${catalog.cases.length}-6b57e8`);
-    expect(readme).toContain(`formats-${catalog.formats.length}-3f7f12`);
+    expect(readme).toContain(`datasets-${catalog.cases.length}-`);
+    expect(readme).toContain(`format_families-${catalog.formats.length}-`);
+    expect(readme).toContain('PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml');
+    for (const theme of ['light', 'dark']) {
+      for (const extension of ['png', 'gif']) {
+        const path = `docs/assets/purejsimage-accent-for-${theme}-1024.${extension}`;
+        expect(readme).toContain(path);
+        expect((await readFile(fromRoot(path))).length).toBeGreaterThan(0);
+      }
+    }
     expect(readme).toContain(table);
     for (const format of catalog.formats) expect(table).toContain(`**\`${format}\`**`);
     expect(table).toContain(
