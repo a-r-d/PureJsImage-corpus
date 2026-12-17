@@ -1,0 +1,41 @@
+docs/assets/purejsimage-mark.svg
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 1-52
+docs/STORAGE.md
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 10-17
+docs/SCIENTIFIC.md
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 9,11,86
+reports/purejsimage/README.md
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 1,3-4,6-15
+README.md
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 5-17,20-23,28-29,31-32,37-40,42-47,74,77-78,81,84-87,101,120-123,126,133,161
+docs/FORMAT_PLAN.md
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 1,3-11
+README.template.md
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 5-17,20-23,28-29,31-32,37-40,42-47,74,77-78,81,84-87,101,120-123,126,133,161
+src/generators/bootstrap.ts
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 465,469,1752,2144
+docs/assets/README.md
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 1-8
+test/determinism.test.ts
+  s_6f7488375f7bf5::t_462128333c5ff5 80-89
+catalog/sources/purejsimage-corpus-generated.json
+  s_6f7488375f7bf5::t_a69b8ddf1bfd36 5,9
+generated/catalog.json
+  s_6f7488375f7bf5::t_2575541649e33e 1595,1600
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a06ff92f494acb0b2aefa6196625a144961c130",
+  "prompts": {},
+  "sessions": {
+    "s_6f7488375f7bf5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a283cf-32f2-7363-8b55-bf15e288432e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
