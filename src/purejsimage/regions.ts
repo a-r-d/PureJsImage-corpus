@@ -418,7 +418,23 @@ export async function runRegions(
         issues.push('Expected one-bit NITF C1 2DH in block mode');
     }
     if (c.coverage.features.includes('geo.rpc-only')) {
-      if (descriptor.spatialReference !== undefined)
+      if (c.coverage.features.includes('geo.rpc-gml')) {
+        const reference = record(descriptor.spatialReference, 'GML container');
+        const profile = record(
+          record(reference.metadata, 'TIFF metadata')['purejsimage:geotiff'],
+          'GeoTIFF',
+        );
+        const items = arrayValue(profile.gdalMetadata, 'GDAL metadata');
+        if (
+          record(reference.crs, 'CRS').kind !== 'unknown' ||
+          reference.pixelInterpretation !== 'unspecified' ||
+          reference.pixelToModel !== undefined ||
+          reference.modelToPixel !== undefined ||
+          reference.bounds !== undefined ||
+          !items.some((item) => record(item, 'metadata item').name === 'gml.root-instance')
+        )
+          issues.push('Expected unregistered RPC pixels with embedded GML');
+      } else if (descriptor.spatialReference !== undefined)
         issues.push('RPC-only TIFF has a spatial reference');
       if (descriptor.noDataValue !== undefined)
         issues.push('Expected all-valid TIFF pixels without a missing value');

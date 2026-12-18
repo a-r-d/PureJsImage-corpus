@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geotiff/worldclim-elevation-10m",
+  "caseRevision": 1,
+  "title": "WorldClim elevation at 10 arc minutes",
+  "description": "Check signed elevations, missing cells and registration on a global grid. Test a wrapped Fiji window separately against both extreme columns.",
+  "domain": "geo",
+  "format": {
+    "family": "geotiff",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "compression.deflate",
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "geo.nodata",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "wc2.1_10m_elev.tif",
+    "requiredPaths": ["wc2.1_10m_elev.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "b89becfdece8b61f4c28ea779e4a979d6729672dd99e870c8732026d5a9823aa",
+      "bytes": 1340441,
+      "path": "wc2.1_10m_elev.tif",
+      "resolvedUrl": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_elev.zip",
+      "sourceId": "worldclim-elevation-21",
+      "sourcePath": "wc2.1_10m_elev.zip",
+      "role": "primary",
+      "storage": "external",
+      "archive": {
+        "kind": "zip",
+        "member": "wc2.1_10m_elev.tif",
+        "sha256": "6a9f4e9a37f289d594ed1567b63be344a4dacf247f0b69756e81df031087e3bd",
+        "bytes": 1332437
+      }
+    }
+  ],
+  "provenance": {
+    "sourceId": "worldclim-elevation-21",
+    "originalUrl": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_elev.zip",
+    "resolvedAt": "2026-12-18T17:49:34.419Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.worldclim.org/data/worldclim21.html",
+    "attribution": "WorldClim version 2.1, elevation derived from SRTM",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Earth observation raster. No clinical data. Keep upstream-only pending redistribution review."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "regions.py"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2160
+            },
+            {
+              "id": "y",
+              "length": 1080
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 862,
+            "y": 461,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [
+            -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768,
+            -32768, -32768, -32768, -32768
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -32768.0,
+          "pixelToWorld": [0.16666666666666666, 0.0, -180.0, 0.0, -0.16666666666666666, 90.0]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2160
+            },
+            {
+              "id": "y",
+              "length": 1080
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 2154,
+            "y": 636,
+            "width": 6,
+            "height": 6,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [
+            -32768, -32768, -32768, -32768, -32768, 24, 48, -32768, 79, 60, 94, 102, 135, 81, 81,
+            181, 154, 96, 138, 313, 288, 182, 270, 147, 160, 119, 167, 101, 151, 119, 44, -32768,
+            -32768, -32768, -32768, 324
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "noData": -32768.0,
+          "pixelToWorld": [0.16666666666666666, 0.0, -180.0, 0.0, -0.16666666666666666, 90.0]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 2160
+            },
+            {
+              "id": "y",
+              "length": 1080
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 636,
+            "width": 6,
+            "height": 6,
+            "fixedIndices": []
+          },
+          "sampleType": "int16",
+          "values": [
+            37, -32768, -32768, -32768, -32768, 6, -32768, -32768, -32768, -32768, 3, -32768, 110,
+            -32768, -32768, -32768, -32768, -32768, 117, 36, -32768, -32768, -32768, -32768, 322,
+            77, -32768, 2, -32768, -32768, 517, -32768, -32768, -32768, -32768, -32768
+          ],
+          "validMask": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -32768.0,
+          "pixelToWorld": [0.16666666666666666, 0.0, -180.0, 0.0, -0.16666666666666666, 90.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 1340441,
+      "maxFrames": 3,
+      "maxDecodedPixels": 87,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "compression.deflate",
+      "discipline.geo",
+      "format.geotiff",
+      "geo.affine",
+      "geo.nodata",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check signed elevations, missing cells and registration on a global grid. Test a wrapped Fiji window separately against both extreme columns.",
+    "priority": "high"
+  },
+  "notes": [
+    "Check signed elevations, missing cells and registration on a global grid. Test a wrapped Fiji window separately against both extreme columns."
+  ]
+}

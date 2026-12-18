@@ -499,3 +499,29 @@ the numeric arrays. Keep the logs local.
   the file's own header. These recipes only handle the pinned layouts.
   NumPy supplies array and arithmetic operations. It does not provide a
   general vendor format reader. No expected sample comes from PureJsImage.
+
+## Positioning and the antimeridian
+
+Run the full corpus or select `--collection geo-positioning` to cache the files.
+Then run these offline checks from the corpus root with the built library checkout.
+
+```sh
+.cache/oracles/bin/python oracles/geolocation.py > /tmp/geolocation.json
+.cache/oracles/bin/python -c "import json; assert json.load(open('/tmp/geolocation.json')) == json.load(open('expectations/geolocation.json'))"
+node --import tsx src/purejsimage/geolocation.ts ../PureJsImage
+```
+
+[Coordinate expectations](../expectations/geolocation.json) bind five TIFFs to
+SHA-256 identities. GDAL supplies RPC transforms for both [s2p stereo images](https://github.com/centreborelli/s2p/tree/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair).
+Four heights and four pixel locations per image check both directions. Coordinates
+use the top left corner as (0, 0). Each Sentinel-1 GRDM polarization has 147 control
+points. NumPy fits each direction independently at orders 1, 2 and 3. Rasterio's
+GDAL transformer also checks order 2. Compare maximum residuals and four
+locations at each order within 1e-9 degrees and 1e-6 pixels. These tolerances
+measure agreement with the reference implementations, not ground accuracy.
+
+The [WorldClim elevation grid](https://www.worldclim.org/data/worldclim21.html)
+covers the globe at ten arc minutes. At Fiji the last six columns precede the
+first six columns. The reference selects centers on each side separately and
+reads the GDAL mask. The library has a 72-pixel source limit for this 12 by 6
+window. A read spanning all 2160 columns would exceed that limit.

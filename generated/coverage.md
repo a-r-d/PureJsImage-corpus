@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 692
+Total cases: 695
 
 ## discipline
 
@@ -12,7 +12,7 @@ Total cases: 692
 | chemistry | 7 |
 | diffraction | 31 |
 | earth | 13 |
-| geo | 106 |
+| geo | 109 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
@@ -24,7 +24,7 @@ Total cases: 692
 
 | Value | Cases |
 | --- | ---: |
-| regions | 614 |
+| regions | 617 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 692
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 539 |
+| replay | 542 |
 
 ## numericalCasesByFamily
 
@@ -84,7 +84,7 @@ Total cases: 692
 | gaussian-cube | 2 |
 | ge-detector | 1 |
 | geo-envi | 9 |
-| geotiff | 18 |
+| geotiff | 21 |
 | geozarr | 1 |
 | grass-ascii | 1 |
 | grib1 | 1 |
@@ -259,7 +259,7 @@ Total cases: 692
 | gaussian-cube | 2 |
 | ge-detector | 1 |
 | geo-envi | 9 |
-| geotiff | 18 |
+| geotiff | 21 |
 | geozarr | 2 |
 | gif | 2 |
 | grass-ascii | 1 |
@@ -403,7 +403,7 @@ Total cases: 692
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 692 |
+| unspecified | 695 |
 
 ## layoutType
 
@@ -412,7 +412,7 @@ Total cases: 692
 | archive | 2 |
 | companion-set | 51 |
 | directory-tree | 14 |
-| single-file | 625 |
+| single-file | 628 |
 
 ## classification
 
@@ -420,15 +420,15 @@ Total cases: 692
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 677 |
+| valid | 680 |
 
 ## certification
 
 | Value | Cases |
 | --- | ---: |
 | generator-reviewed | 26 |
-| multi-oracle | 4 |
-| single-oracle | 610 |
+| multi-oracle | 6 |
+| single-oracle | 611 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -468,7 +468,7 @@ Total cases: 692
 | Value | Cases |
 | --- | ---: |
 | ccitt-2dh | 1 |
-| deflate | 7 |
+| deflate | 8 |
 | gzip | 8 |
 | jpeg2000 | 1 |
 | lzw | 1 |
@@ -513,21 +513,21 @@ Total cases: 692
 
 | Value | Cases |
 | --- | ---: |
-| no | 641 |
+| no | 644 |
 | yes | 51 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 678 |
+| no | 681 |
 | yes | 14 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 692 |
+| no | 695 |
 
 ## pureJsImageRegistration
 

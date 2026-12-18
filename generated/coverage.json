@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalCases": 692,
+  "totalCases": 695,
   "families": 187,
   "research": {
-    "cases": 614,
+    "cases": 617,
     "families": 168
   },
   "uniqueStorage": {
@@ -12,22 +12,22 @@
       "bytes": 2919668
     },
     "externalMembers": {
-      "objects": 802,
-      "bytes": 12292203417
+      "objects": 805,
+      "bytes": 12297935750
     },
     "externalDownloads": {
-      "objects": 777,
-      "bytes": 12073076448
+      "objects": 780,
+      "bytes": 12078800777
     }
   },
   "numerical": {
-    "cases": 614,
+    "cases": 617,
     "families": 168,
-    "regions": 798,
+    "regions": 807,
     "series": 52,
     "calibrated": 106,
-    "transforms": 226,
-    "masks": 178,
+    "transforms": 229,
+    "masks": 181,
     "reductions": 5,
     "missingResearchFamilies": []
   },
@@ -39,7 +39,7 @@
       "chemistry": 7,
       "diffraction": 31,
       "earth": 13,
-      "geo": 106,
+      "geo": 109,
       "medical": 21,
       "microscopy": 171,
       "planetary": 19,
@@ -48,12 +48,12 @@
       "weather": 18
     },
     "comparison": {
-      "regions": 614,
+      "regions": 617,
       "structural": 78
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 539
+      "replay": 542
     },
     "numericalCasesByFamily": {
       "afni": 2,
@@ -102,7 +102,7 @@
       "gaussian-cube": 2,
       "ge-detector": 1,
       "geo-envi": 9,
-      "geotiff": 18,
+      "geotiff": 21,
       "geozarr": 1,
       "grass-ascii": 1,
       "grib1": 1,
@@ -274,7 +274,7 @@
       "gaussian-cube": 2,
       "ge-detector": 1,
       "geo-envi": 9,
-      "geotiff": 18,
+      "geotiff": 21,
       "geozarr": 2,
       "gif": 2,
       "grass-ascii": 1,
@@ -415,23 +415,23 @@
       "zspy": 4
     },
     "dialect": {
-      "unspecified": 692
+      "unspecified": 695
     },
     "layoutType": {
       "archive": 2,
       "companion-set": 51,
       "directory-tree": 14,
-      "single-file": 625
+      "single-file": 628
     },
     "classification": {
       "invalid": 14,
       "nonconformant": 1,
-      "valid": 677
+      "valid": 680
     },
     "certification": {
       "generator-reviewed": 26,
-      "multi-oracle": 4,
-      "single-oracle": 610,
+      "multi-oracle": 6,
+      "single-oracle": 611,
       "uncertified": 52
     },
     "bitDepth": {
@@ -459,7 +459,7 @@
     },
     "compression": {
       "ccitt-2dh": 1,
-      "deflate": 7,
+      "deflate": 8,
       "gzip": 8,
       "jpeg2000": 1,
       "lzw": 1,
@@ -484,15 +484,15 @@
     "tiling": {},
     "pyramids": {},
     "companionFiles": {
-      "no": 641,
+      "no": 644,
       "yes": 51
     },
     "directoryTrees": {
-      "no": 678,
+      "no": 681,
       "yes": 14
     },
     "httpRange": {
-      "no": 692
+      "no": 695
     },
     "pureJsImageRegistration": {
       "afni": 2,

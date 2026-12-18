@@ -503,12 +503,13 @@ def rpc_reference(path):
                 not np.allclose(numbers, tag.value, rtol=1e-14, atol=0)):
             raise ValueError("RPC metadata disagrees with GDAL")
         image = page.asarray()
-        if (image.shape != (20, 20) or image.dtype != np.uint8 or ds.count != 1 or
+        if (image.ndim != 2 or image.dtype not in (np.uint8, np.uint16) or ds.count != 1 or
                 ds.nodata is not None or ds.mask_flag_enums != ([MaskFlags.all_valid],) or
                 not np.all(ds.read_masks(1) == 255)):
-            raise ValueError("Expected one all-valid byte band")
+            raise ValueError("Expected one all-valid unsigned band")
         regions = []
-        for x, y, width, height in [(6, 7, 5, 3), (17, 18, 3, 2), (0, 0, 20, 20)]:
+        h, w = image.shape
+        for x, y, width, height in [(6, 7, 5, 3), (w-3, h-2, 3, 2), (0, 0, w, h)]:
             window = ds.read(1, window=Window(x, y, width, height))
             if not np.array_equal(window, image[y:y+height, x:x+width]):
                 raise ValueError("TIFF pixels disagree with GDAL")
@@ -518,7 +519,7 @@ def rpc_reference(path):
                              height=height, fixedIndices=[])
             region = dict(axes=axes, selection=selection, sampleType=image.dtype.name)
             if window.shape == image.shape:
-                region["sha256"] = hashlib.sha256(image.tobytes()).hexdigest()
+                region["sha256"] = hashlib.sha256(image.astype(image.dtype.newbyteorder(">")).tobytes()).hexdigest()
             else:
                 region["values"] = window.ravel().tolist()
             regions.append(region)
@@ -539,6 +540,18 @@ def reference(path, family, domain, *, rpc_only=False, c1=False):
             raise ValueError("RPC-only checks require GeoTIFF")
         return rpc_reference(path)
     package, region = measure(path, family, domain)
+    if family == "geotiff" and path.name == "wc2.1_10m_elev.tif":
+        import rasterio
+        windows = [region]
+        with rasterio.open(path) as ds:
+            for x in (ds.width-6, 0):
+                location = ((636, 642), (x, x+6))
+                values = ds.read(1, window=location)
+                valid = ds.read_masks(1, window=location) != 0
+                assert values.shape == (6, 6) and valid.any()
+                windows.append(dict(region, selection=dict(region["selection"], x=x, y=636,
+                    width=6, height=6), values=values.ravel().tolist(), validMask=valid.ravel().tolist()))
+        region = windows
     evidence = dict(implementation=package, version=version(package), result="success",
                     operation="regions.py")
     return dict(evidence=evidence, regions=region if isinstance(region, list) else [region])

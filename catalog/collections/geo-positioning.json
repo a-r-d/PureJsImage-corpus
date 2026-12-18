@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "geo-positioning",
+  "title": "Satellite positioning and longitude wrapping",
+  "description": "RPC stereo, Sentinel-1 control points and a global elevation grid.",
+  "intendedUse": "Run the independent coordinate checks after materialization.",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 0,
+  "caseIds": [
+    "geo/geotiff/s2p-stereo-1",
+    "geo/geotiff/s2p-stereo-2",
+    "geo/geotiff/worldclim-elevation-10m",
+    "scientific/sentinel1/grdm-safe-manifest-safe"
+  ],
+  "selectors": [],
+  "exclusions": []
+}

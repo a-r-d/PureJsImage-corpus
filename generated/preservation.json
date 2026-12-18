@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "cutoffBytes": 100000000,
   "external": {
-    "references": 805,
+    "references": 808,
     "members": {
-      "objects": 802,
-      "bytes": 12292203417
+      "objects": 805,
+      "bytes": 12297935750
     },
     "transports": {
-      "objects": 777,
-      "bytes": 12073076448
+      "objects": 780,
+      "bytes": 12078800777
     }
   },
   "belowCutoff": {
-    "references": 796,
+    "references": 799,
     "members": {
-      "objects": 793,
-      "bytes": 3911578199
+      "objects": 796,
+      "bytes": 3917310532
     },
     "transports": {
-      "objects": 769,
-      "bytes": 3714589345
+      "objects": 772,
+      "bytes": 3720313674
     }
   },
   "dispositions": {
@@ -37,8 +37,8 @@
       "bytes": 211804671
     },
     "upstream-only": {
-      "objects": 657,
-      "bytes": 9530541860
+      "objects": 660,
+      "bytes": 9536266189
     }
   },
   "soleExternalCases": [
@@ -2250,6 +2250,21 @@
           "caseId": "ordinary/libjxl/jpeg-reconstruction-1x1",
           "path": "1x1_exif_xmp.jxl",
           "memberSha256": "30966de3d58f38a4b9f29a26483f5839b32c283c69552cf5d6aa1ec18e5f77b2"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "31217ea96671618dad477c5f9d14c6762ee242e56fb3e7475c6cc0a8f61af62c",
+      "bytes": 2284428,
+      "references": [
+        {
+          "caseId": "geo/geotiff/s2p-stereo-2",
+          "path": "img_02.tif",
+          "memberSha256": "31217ea96671618dad477c5f9d14c6762ee242e56fb3e7475c6cc0a8f61af62c"
         }
       ],
       "reasons": [
@@ -4973,6 +4988,22 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "6a9f4e9a37f289d594ed1567b63be344a4dacf247f0b69756e81df031087e3bd",
+      "bytes": 1332437,
+      "references": [
+        {
+          "caseId": "geo/geotiff/worldclim-elevation-10m",
+          "path": "wc2.1_10m_elev.tif",
+          "memberSha256": "b89becfdece8b61f4c28ea779e4a979d6729672dd99e870c8732026d5a9823aa"
+        }
+      ],
+      "reasons": [
+        "rights-unknown",
+        "whole-archive-review"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "6b699af5e227db37cbfe90da6c4f1e64654e7dda21161428410449db5b89b3ee",
       "bytes": 26652,
       "references": [
@@ -5717,6 +5748,21 @@
           "caseId": "scientific/hdf5/hdf5-scale-offset-h5",
           "path": "scale_offset.h5",
           "memberSha256": "7914c84c1a5cc89fef76e314855db91eb639749a39f5ae6a53c18606a6c54d46"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "791d9bc7ffa12555bcc29d76879020a13d72506b6b6169bc25984e387571a51f",
+      "bytes": 2107464,
+      "references": [
+        {
+          "caseId": "geo/geotiff/s2p-stereo-1",
+          "path": "img_01.tif",
+          "memberSha256": "791d9bc7ffa12555bcc29d76879020a13d72506b6b6169bc25984e387571a51f"
         }
       ],
       "reasons": [

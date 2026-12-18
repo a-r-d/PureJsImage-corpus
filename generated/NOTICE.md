@@ -352,6 +352,20 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://github.com/centreborelli/s2p/blob/75ea354dc7de658bf696eabf11944e92c65412c5/LICENSE.txt
+
+Attribution:
+
+- Centre Borelli s2p stereo test pair, img_01.tif
+- Centre Borelli s2p stereo test pair, img_02.tif
+
+Cases:
+
+- geo/geotiff/s2p-stereo-1
+- geo/geotiff/s2p-stereo-2
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://github.com/cljdevitre/Kamaehu_evo_2025/tree/7670d1cb18bff325fb60fcc6793e0581e34037e2
 
 Attribution:
@@ -1789,6 +1803,18 @@ Cases:
 - scientific/mpa/mpa-test-mpa
 - scientific/sfrm/nacl-10-01-0009-sfrm
 - scientific/smv/mb-lp-1-001-img
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://www.worldclim.org/data/worldclim21.html
+
+Attribution:
+
+- WorldClim version 2.1, elevation derived from SRTM
+
+Cases:
+
+- geo/geotiff/worldclim-elevation-10m
 
 ## BSD 3-Clause
 

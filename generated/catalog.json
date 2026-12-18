@@ -233,6 +233,29 @@
     },
     {
       "schemaVersion": 1,
+      "id": "centreborelli-s2p-75ea354",
+      "project": "centreborelli/s2p",
+      "homepage": "https://github.com/centreborelli/s2p",
+      "sourceType": "github-tree",
+      "trackingRef": "master",
+      "pinnedRevision": "75ea354dc7de658bf696eabf11944e92c65412c5",
+      "evidence": {
+        "sourceUrls": [
+          "https://github.com/centreborelli/s2p/tree/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair"
+        ],
+        "licenseUrls": [
+          "https://github.com/centreborelli/s2p/blob/75ea354dc7de658bf696eabf11944e92c65412c5/LICENSE.txt"
+        ]
+      },
+      "defaultRedistribution": "unknown",
+      "expectedStability": "repository",
+      "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+      "notes": [
+        "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "cljdevitre-kamaehu-evo-2025-7670d1c",
       "project": "cljdevitre/Kamaehu_evo_2025",
       "homepage": "https://github.com/cljdevitre/Kamaehu_evo_2025",
@@ -2316,6 +2339,30 @@
       },
       "defaultRedistribution": "unknown",
       "expectedStability": "repository",
+      "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+      "notes": [
+        "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "worldclim-elevation-21",
+      "project": "WorldClim 2.1 elevation",
+      "homepage": "https://www.worldclim.org/data/worldclim21.html",
+      "sourceType": "archive",
+      "trackingRef": "https://www.worldclim.org/data/worldclim21.html",
+      "pinnedRevision": "wc2.1_10m_elev.zip",
+      "evidence": {
+        "sourceUrls": [
+          "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_elev.zip",
+          "https://www.worldclim.org/data/worldclim21.html"
+        ],
+        "licenseUrls": [
+          "https://www.worldclim.org/data/worldclim21.html"
+        ]
+      },
+      "defaultRedistribution": "unknown",
+      "expectedStability": "unstable",
       "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
       "notes": [
         "The source index identifies the collection. No general redistribution grant is assumed for its test files."
@@ -11259,6 +11306,476 @@
     },
     {
       "schemaVersion": 1,
+      "id": "geo/geotiff/s2p-stereo-1",
+      "caseRevision": 1,
+      "title": "S2P stereo satellite image 1",
+      "description": "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL.",
+      "domain": "geo",
+      "format": {
+        "family": "geotiff",
+        "extensions": [
+          "tif"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "discipline.geo",
+          "format.geotiff",
+          "geo.pixel-space",
+          "geo.rpc-gml",
+          "geo.rpc-only",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "img_01.tif",
+        "requiredPaths": [
+          "img_01.tif"
+        ]
+      },
+      "assets": [
+        {
+          "sha256": "791d9bc7ffa12555bcc29d76879020a13d72506b6b6169bc25984e387571a51f",
+          "bytes": 2107464,
+          "path": "img_01.tif",
+          "resolvedUrl": "https://raw.githubusercontent.com/centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_01.tif",
+          "sourceId": "centreborelli-s2p-75ea354",
+          "sourcePath": "centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_01.tif",
+          "role": "primary",
+          "storage": "external"
+        }
+      ],
+      "provenance": {
+        "sourceId": "centreborelli-s2p-75ea354",
+        "originalUrl": "https://raw.githubusercontent.com/centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_01.tif",
+        "resolvedAt": "2026-12-18T17:49:05.763Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "licenseName": "Asset redistribution rights unconfirmed",
+        "evidenceUrl": "https://github.com/centreborelli/s2p/blob/75ea354dc7de658bf696eabf11944e92c65412c5/LICENSE.txt",
+        "attribution": "Centre Borelli s2p stereo test pair, img_01.tif",
+        "redistribution": "unknown"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "present",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Earth observation raster. No clinical data. Keep upstream-only pending redistribution review."
+        ]
+      },
+      "certification": {
+        "status": "multi-oracle",
+        "evidence": [
+          {
+            "implementation": "rasterio",
+            "version": "1.5.2",
+            "operation": "regions.py",
+            "result": "success",
+            "canonicalOutputSha256": "9e480bfca3c0d5a501e17a7d295db66e15517a59b0cb1a46feddb2e9f0a56db3"
+          },
+          {
+            "implementation": "tifffile",
+            "version": "2026.12.12",
+            "operation": "regions.rpc_reference",
+            "result": "success",
+            "canonicalOutputSha256": "9e480bfca3c0d5a501e17a7d295db66e15517a59b0cb1a46feddb2e9f0a56db3"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "full-decode",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1024,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 1024,
+                  "coordinateType": "index"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 6,
+                "y": 7,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "uint16",
+              "values": [
+                249,
+                252,
+                261,
+                268,
+                241,
+                223,
+                228,
+                236,
+                247,
+                238,
+                194,
+                218,
+                243,
+                263,
+                280
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1024,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 1024,
+                  "coordinateType": "index"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 1021,
+                "y": 1022,
+                "width": 3,
+                "height": 2,
+                "fixedIndices": []
+              },
+              "sampleType": "uint16",
+              "values": [
+                225,
+                255,
+                273,
+                233,
+                251,
+                244
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1024,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 1024,
+                  "coordinateType": "index"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 1024,
+                "height": 1024,
+                "fixedIndices": []
+              },
+              "sampleType": "uint16",
+              "sha256": "9e480bfca3c0d5a501e17a7d295db66e15517a59b0cb1a46feddb2e9f0a56db3"
+            }
+          ]
+        },
+        "metadata": {
+          "pixelSpace": true,
+          "rpcTagSha256": "755d382542a1fbddbb48c7464a1bc3a4df99362696b3f1b3a9525f5270f03ea6"
+        },
+        "resourceLimits": {
+          "timeoutMs": 10000,
+          "maxInputBytes": 2107464,
+          "maxFrames": 3,
+          "maxDecodedPixels": 1048597,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "discipline.geo",
+          "format.geotiff",
+          "geo.pixel-space",
+          "geo.rpc-gml",
+          "geo.rpc-only",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ],
+        "selectionReason": "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL.",
+        "priority": "high"
+      },
+      "notes": [
+        "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "geo/geotiff/s2p-stereo-2",
+      "caseRevision": 1,
+      "title": "S2P stereo satellite image 2",
+      "description": "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL.",
+      "domain": "geo",
+      "format": {
+        "family": "geotiff",
+        "extensions": [
+          "tif"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "discipline.geo",
+          "format.geotiff",
+          "geo.pixel-space",
+          "geo.rpc-gml",
+          "geo.rpc-only",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "img_02.tif",
+        "requiredPaths": [
+          "img_02.tif"
+        ]
+      },
+      "assets": [
+        {
+          "sha256": "31217ea96671618dad477c5f9d14c6762ee242e56fb3e7475c6cc0a8f61af62c",
+          "bytes": 2284428,
+          "path": "img_02.tif",
+          "resolvedUrl": "https://raw.githubusercontent.com/centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_02.tif",
+          "sourceId": "centreborelli-s2p-75ea354",
+          "sourcePath": "centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_02.tif",
+          "role": "primary",
+          "storage": "external"
+        }
+      ],
+      "provenance": {
+        "sourceId": "centreborelli-s2p-75ea354",
+        "originalUrl": "https://raw.githubusercontent.com/centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_02.tif",
+        "resolvedAt": "2026-12-18T17:49:06.274Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "licenseName": "Asset redistribution rights unconfirmed",
+        "evidenceUrl": "https://github.com/centreborelli/s2p/blob/75ea354dc7de658bf696eabf11944e92c65412c5/LICENSE.txt",
+        "attribution": "Centre Borelli s2p stereo test pair, img_02.tif",
+        "redistribution": "unknown"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "present",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Earth observation raster. No clinical data. Keep upstream-only pending redistribution review."
+        ]
+      },
+      "certification": {
+        "status": "multi-oracle",
+        "evidence": [
+          {
+            "implementation": "rasterio",
+            "version": "1.5.2",
+            "operation": "regions.py",
+            "result": "success",
+            "canonicalOutputSha256": "43333997dec91e8b7913d3fe49ea0cfc9aa529816c70d604e2fac75767acbd9f"
+          },
+          {
+            "implementation": "tifffile",
+            "version": "2026.12.12",
+            "operation": "regions.rpc_reference",
+            "result": "success",
+            "canonicalOutputSha256": "43333997dec91e8b7913d3fe49ea0cfc9aa529816c70d604e2fac75767acbd9f"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "full-decode",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1031,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 1102,
+                  "coordinateType": "index"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 6,
+                "y": 7,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "uint16",
+              "values": [
+                127,
+                156,
+                172,
+                166,
+                163,
+                141,
+                167,
+                190,
+                173,
+                146,
+                172,
+                201,
+                223,
+                201,
+                164
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1031,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 1102,
+                  "coordinateType": "index"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 1028,
+                "y": 1100,
+                "width": 3,
+                "height": 2,
+                "fixedIndices": []
+              },
+              "sampleType": "uint16",
+              "values": [
+                220,
+                226,
+                223,
+                205,
+                226,
+                225
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1031,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 1102,
+                  "coordinateType": "index"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 1031,
+                "height": 1102,
+                "fixedIndices": []
+              },
+              "sampleType": "uint16",
+              "sha256": "43333997dec91e8b7913d3fe49ea0cfc9aa529816c70d604e2fac75767acbd9f"
+            }
+          ]
+        },
+        "metadata": {
+          "pixelSpace": true,
+          "rpcTagSha256": "bebf9b377fb8c35915c8252809f6c07183d64d95cf4db639a99474f555a7e602"
+        },
+        "resourceLimits": {
+          "timeoutMs": 10000,
+          "maxInputBytes": 2284428,
+          "maxFrames": 3,
+          "maxDecodedPixels": 1136183,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "discipline.geo",
+          "format.geotiff",
+          "geo.pixel-space",
+          "geo.rpc-gml",
+          "geo.rpc-only",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ],
+        "selectionReason": "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL.",
+        "priority": "high"
+      },
+      "notes": [
+        "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL."
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "geo/geotiff/uint16-tif",
       "caseRevision": 1,
       "title": "geotiff / uint16.tif",
@@ -11750,6 +12267,416 @@
       },
       "notes": [
         "The generator is independent of PureJsImage codec implementations."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "geo/geotiff/worldclim-elevation-10m",
+      "caseRevision": 1,
+      "title": "WorldClim elevation at 10 arc minutes",
+      "description": "Check signed elevations, missing cells and registration on a global grid. Test a wrapped Fiji window separately against both extreme columns.",
+      "domain": "geo",
+      "format": {
+        "family": "geotiff",
+        "extensions": [
+          "tif"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "compression.deflate",
+          "discipline.geo",
+          "format.geotiff",
+          "geo.affine",
+          "geo.nodata",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "wc2.1_10m_elev.tif",
+        "requiredPaths": [
+          "wc2.1_10m_elev.tif"
+        ]
+      },
+      "assets": [
+        {
+          "sha256": "b89becfdece8b61f4c28ea779e4a979d6729672dd99e870c8732026d5a9823aa",
+          "bytes": 1340441,
+          "path": "wc2.1_10m_elev.tif",
+          "resolvedUrl": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_elev.zip",
+          "sourceId": "worldclim-elevation-21",
+          "sourcePath": "wc2.1_10m_elev.zip",
+          "role": "primary",
+          "storage": "external",
+          "archive": {
+            "kind": "zip",
+            "member": "wc2.1_10m_elev.tif",
+            "sha256": "6a9f4e9a37f289d594ed1567b63be344a4dacf247f0b69756e81df031087e3bd",
+            "bytes": 1332437
+          }
+        }
+      ],
+      "provenance": {
+        "sourceId": "worldclim-elevation-21",
+        "originalUrl": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_elev.zip",
+        "resolvedAt": "2026-12-18T17:49:34.419Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "licenseName": "Asset redistribution rights unconfirmed",
+        "evidenceUrl": "https://www.worldclim.org/data/worldclim21.html",
+        "attribution": "WorldClim version 2.1, elevation derived from SRTM",
+        "redistribution": "unknown"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "present",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Earth observation raster. No clinical data. Keep upstream-only pending redistribution review."
+        ]
+      },
+      "certification": {
+        "status": "single-oracle",
+        "evidence": [
+          {
+            "implementation": "rasterio",
+            "version": "1.5.2",
+            "result": "success",
+            "operation": "regions.py"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 2160
+                },
+                {
+                  "id": "y",
+                  "length": 1080
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 862,
+                "y": 461,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "int16",
+              "values": [
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768
+              ],
+              "validMask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "noData": -32768,
+              "pixelToWorld": [
+                0.16666666666666666,
+                0,
+                -180,
+                0,
+                -0.16666666666666666,
+                90
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 2160
+                },
+                {
+                  "id": "y",
+                  "length": 1080
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 2154,
+                "y": 636,
+                "width": 6,
+                "height": 6,
+                "fixedIndices": []
+              },
+              "sampleType": "int16",
+              "values": [
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                24,
+                48,
+                -32768,
+                79,
+                60,
+                94,
+                102,
+                135,
+                81,
+                81,
+                181,
+                154,
+                96,
+                138,
+                313,
+                288,
+                182,
+                270,
+                147,
+                160,
+                119,
+                167,
+                101,
+                151,
+                119,
+                44,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                324
+              ],
+              "validMask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "noData": -32768,
+              "pixelToWorld": [
+                0.16666666666666666,
+                0,
+                -180,
+                0,
+                -0.16666666666666666,
+                90
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 2160
+                },
+                {
+                  "id": "y",
+                  "length": 1080
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 0,
+                "y": 636,
+                "width": 6,
+                "height": 6,
+                "fixedIndices": []
+              },
+              "sampleType": "int16",
+              "values": [
+                37,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                6,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                3,
+                -32768,
+                110,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                117,
+                36,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                322,
+                77,
+                -32768,
+                2,
+                -32768,
+                -32768,
+                517,
+                -32768,
+                -32768,
+                -32768,
+                -32768,
+                -32768
+              ],
+              "validMask": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "noData": -32768,
+              "pixelToWorld": [
+                0.16666666666666666,
+                0,
+                -180,
+                0,
+                -0.16666666666666666,
+                90
+              ]
+            }
+          ]
+        },
+        "metadata": {},
+        "resourceLimits": {
+          "timeoutMs": 10000,
+          "maxInputBytes": 1340441,
+          "maxFrames": 3,
+          "maxDecodedPixels": 87,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "compression.deflate",
+          "discipline.geo",
+          "format.geotiff",
+          "geo.affine",
+          "geo.nodata",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ],
+        "selectionReason": "Check signed elevations, missing cells and registration on a global grid. Test a wrapped Fiji window separately against both extreme columns.",
+        "priority": "high"
+      },
+      "notes": [
+        "Check signed elevations, missing cells and registration on a global grid. Test a wrapped Fiji window separately against both extreme columns."
       ]
     },
     {
@@ -131597,6 +132524,23 @@
     },
     {
       "schemaVersion": 1,
+      "id": "geo-positioning",
+      "title": "Satellite positioning and longitude wrapping",
+      "description": "RPC stereo, Sentinel-1 control points and a global elevation grid.",
+      "intendedUse": "Run the independent coordinate checks after materialization.",
+      "networkPolicy": "optional",
+      "maximumVendoredBytes": 0,
+      "caseIds": [
+        "geo/geotiff/s2p-stereo-1",
+        "geo/geotiff/s2p-stereo-2",
+        "geo/geotiff/worldclim-elevation-10m",
+        "scientific/sentinel1/grdm-safe-manifest-safe"
+      ],
+      "selectors": [],
+      "exclusions": []
+    },
+    {
+      "schemaVersion": 1,
       "id": "geo-small",
       "title": "Small geospatial readers",
       "description": "Small geospatial readers",
@@ -133012,6 +133956,7 @@
       "geo.filename-location",
       "geo.nodata",
       "geo.pixel-space",
+      "geo.rpc-gml",
       "geo.rpc-only",
       "geo.unverified-registration",
       "image.bit-depth.1",

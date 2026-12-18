@@ -226,6 +226,7 @@
     "geo.filename-location",
     "geo.nodata",
     "geo.pixel-space",
+    "geo.rpc-gml",
     "geo.rpc-only",
     "geo.unverified-registration",
     "image.bit-depth.1",
