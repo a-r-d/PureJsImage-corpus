@@ -91,6 +91,34 @@ def column_major_wdf(path, data):
     return grid, calibration
 
 
+def iris_cappi(path, ds):
+    """Verify GDAL's complete plane first, then apply IRIS product missing codes."""
+    if (ds.driver != "IRIS" or ds.tags().get("PRODUCT") != "CAPPI" or
+            ds.tags().get("DATA_TYPE_CODE") != "dBZ" or ds.dtypes != ("float32",) or
+            ds.shape != (262, 260) or ds.nodata != -9999 or path.stat().st_size != 640 + 262 * 260):
+        raise ValueError("Expected the pinned one-byte IRIS CAPPI product")
+    # Vaisala M212927EN-C, 4.4.31. In product files 0 has no observation,
+    # 254 is saturated and 255 is unscanned. GDAL 3.12.2 masks only 255.
+    codes = np.fromfile(path, dtype=np.uint8, offset=640).reshape(ds.shape)[::-1]
+    scaled = codes.astype(np.float32) / 2 - 32
+    scaled[codes == 255] = ds.nodata
+    if (not np.array_equal(ds.read(1), scaled) or
+            not np.array_equal(ds.read_masks(1) != 0, codes != 255)):
+        raise ValueError("IRIS sample or GDAL mask drift")
+    valid = (codes != 0) & (codes != 255)
+    scaled[~valid] = ds.nodata
+    regions = []
+    # Keep the original empty selection, then include the weakest and strongest echoes.
+    for x, y in ((102, 111), (59, 194), (232, 85)):
+        window = np.s_[y:y+3, x:x+5]
+        reg = crop(scaled[window], ["x", "y"], [ds.width, ds.height],
+                   noData=ds.nodata, validMask=valid[window].ravel().tolist(),
+                   pixelToWorld=list(ds.transform)[:6])
+        reg["selection"].update(x=x, y=y)
+        regions.append(reg)
+    return "rasterio", regions
+
+
 def measure(path, family, domain):
     if family == "astro-zarr":
         import zarr
@@ -200,6 +228,8 @@ def measure(path, family, domain):
         import rasterio
         from rasterio.windows import Window
         with rasterio.open(path, "r") as ds:
+            if family == "iris":
+                return iris_cappi(path, ds)
             if family == "nitf" and ds.subdatasets:
                 # Test the compressed image independently of the blank first image.
                 regions = []

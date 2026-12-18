@@ -87,6 +87,26 @@ it('normalizes padded planes and out-of-order tiles, releases blocks and respect
   ).toContain('digest mismatch');
 });
 
+it('separates absent IRIS returns from weak reflectivity and checks the peak', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((item) => item.id === 'geo/iris/iris-iristest-dat');
+  if (!c || c.expected.comparison.method !== 'regions') throw Error('Expected IRIS windows');
+  const [empty, weak, peak] = c.expected.comparison.regions;
+  if (!empty || !weak || !peak || !('values' in weak) || !('values' in peak))
+    throw Error('Missing IRIS samples');
+  expect(empty.selection).toMatchObject({ x: 102, y: 111, width: 5, height: 3 });
+  expect(empty.validMask).toEqual(Array(15).fill(false));
+  const gdal = new Uint8Array(60);
+  const view = new DataView(gdal.buffer);
+  for (let i = 0; i < 15; i++) view.setFloat32(4 * i, -32);
+  expect(compareSamples(empty, gdal)).toContain('expected -9999');
+  expect(weak.values.slice(0, 4)).toEqual([-31.5, -9999, -18.5, -16]);
+  expect(weak.validMask?.slice(0, 4)).toEqual([true, false, true, true]);
+  expect(peak.values[7]).toBe(54.5);
+  expect(peak.validMask).toEqual(Array(15).fill(true));
+  expect(peak.pixelToWorld).toEqual(empty.pixelToWorld);
+});
+
 it('checks both complex GeoTIFF components in selection order and rejects a lost imaginary part', async () => {
   const catalog = await loadCatalog();
   const c = catalog.cases.find((item) => item.id === 'geo/geotiff/cint16-tif');

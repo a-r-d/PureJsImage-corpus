@@ -11,6 +11,21 @@ not independent implementation evidence. `single-oracle`, `multi-oracle`,
 `upstream-conformance-vector`, and `spec-derived` require recorded evidence. Exact comparison
 hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
+## IRIS reflectivity
+
+For the one-byte CAPPI product in `iristest.dat`, `oracles/regions.py` first checks
+all 68,120 Rasterio samples and mask bits against the stored south-first bytes.
+Rasterio 1.5.2 with GDAL 3.12.2 marks code 255 as invalid and converts 0 to
+−32 dBZ. The original 5 × 3 window at (102, 111) contains only code 0.
+
+The [Vaisala IRIS Programming Guide, section 4.4.31](https://ftp.sigmet.vaisala.com/files/manuals/10.3.0/IRIS-Programming-Guide.pdf#page=82)
+distinguishes product data from ingest data. Code 0 means missing and 255 means
+unscanned. Both become −9999 with a false validity bit. Codes 1 through 254 give
+`(code - 64) / 2` dBZ, with 254 indicating at least 95 dBZ. Revision 2 keeps the
+original window and adds windows containing the weakest and strongest returns.
+The affine comes from the GDAL IRIS driver. The source does not declare point or
+area registration. The input hash and redistribution policy are unchanged.
+
 ## `rgba8-decoder-v1`
 
 Row-major, top-left-origin RGBA bytes normalized directly from the decoder's pixel blocks. Gray is

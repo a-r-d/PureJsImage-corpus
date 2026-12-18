@@ -12127,9 +12127,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/iris/iris-iristest-dat",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "Vaisala IRIS radar data / iristest.dat",
-      "description": "Vaisala IRIS radar data (iris/iristest.dat). Compare float32 samples in a 5 × 3 selection from x=260, y=262.",
+      "description": "Single-level Vaisala IRIS CAPPI reflectivity. Compare missing cells and weak and strong echoes in three north-first windows.",
       "domain": "geo",
       "format": {
         "family": "iris",
@@ -12207,7 +12207,8 @@
         "outcome": "success",
         "operations": [
           "metadata",
-          "region-read"
+          "region-read",
+          "full-decode"
         ],
         "comparison": {
           "method": "regions",
@@ -12236,22 +12237,157 @@
               },
               "sampleType": "float32",
               "values": [
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32,
-                -32
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999
               ],
+              "noData": -9999,
+              "validMask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "pixelToWorld": [
+                1370.4262934055005,
+                0,
+                16435.710572536977,
+                0,
+                -1357.6498545706272,
+                5289829.672729362
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 260
+                },
+                {
+                  "id": "y",
+                  "length": 262
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 59,
+                "y": 194,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "float32",
+              "values": [
+                -31.5,
+                -9999,
+                -18.5,
+                -16,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -9999,
+                -16.5,
+                -9999
+              ],
+              "noData": -9999,
+              "validMask": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ],
+              "pixelToWorld": [
+                1370.4262934055005,
+                0,
+                16435.710572536977,
+                0,
+                -1357.6498545706272,
+                5289829.672729362
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 260
+                },
+                {
+                  "id": "y",
+                  "length": 262
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 232,
+                "y": 85,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "float32",
+              "values": [
+                44.5,
+                51,
+                53,
+                45,
+                44.5,
+                51.5,
+                51,
+                54.5,
+                42,
+                42.5,
+                48,
+                47.5,
+                47.5,
+                42,
+                49
+              ],
+              "noData": -9999,
               "validMask": [
                 true,
                 true,
@@ -12269,7 +12405,6 @@
                 true,
                 true
               ],
-              "noData": -9999,
               "pixelToWorld": [
                 1370.4262934055005,
                 0,
@@ -12285,8 +12420,8 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 68760,
-          "maxFrames": 1,
-          "maxDecodedPixels": 15,
+          "maxFrames": 3,
+          "maxDecodedPixels": 68120,
           "maxHeapMiB": 512
         }
       },
@@ -12299,10 +12434,12 @@
           "oracle.region",
           "oracle.replay"
         ],
-        "selectionReason": "Check native values and dimensions for iris/iristest.dat with rasterio.",
+        "selectionReason": "Check product missing codes, orientation, the Mercator affine and the dBZ range with Rasterio and the Vaisala IRIS Programming Guide.",
         "priority": "high"
       },
-      "notes": []
+      "notes": [
+        "Rasterio 1.5.2 with GDAL 3.12.2 treats code 0 as valid at -32 dBZ. Revision 2 retains that check in the oracle and applies Vaisala M212927EN-C section 4.4.31 to the expected masks. Codes 0 and 255 map to -9999. Pixel registration is unspecified."
+      ]
     },
     {
       "schemaVersion": 1,
