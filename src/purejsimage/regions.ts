@@ -248,7 +248,7 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     )
       failures.push(`Pixel-to-world transform mismatch, observed ${JSON.stringify(actual)}`);
   }
-  const { x, y, width, height, fixedIndices } = region.selection;
+  const { x, y, width, height, fixedIndices, sourceBands = [0] } = region.selection;
   // The catalog uses canonical X/Y roles. CF datasets may name them lon/lat.
   const spatial = record(descriptor.spatialDimensions, 'geo spatial dimensions');
   const displayAxes = ['x', 'y'].map((role) =>
@@ -258,7 +258,7 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     await callable(dataset.createView, 'createView').call(dataset, {
       spatialDimensions: displayAxes,
       nonSpatial: fixedIndices.map((a) => ({ kind: 'index', ...a })),
-      sourceBands: [0],
+      sourceBands,
       levelId: level.id,
     }),
     'view',
@@ -268,13 +268,15 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     await callable(view.readPixelRegion, 'readPixelRegion').call(view, {
       region: { x, y, width, height },
     }),
-    'values' in region ? region.values.length / (width * height) : 1,
+    sourceBands.length,
     true,
   );
   if (region.validMask) {
     const marker = record(record(level.geometry, 'geometry').noData, 'no data');
     const sentinel =
-      marker.kind === 'components' ? arrayValue(marker.values, 'no-data values')[0] : marker.value;
+      marker.kind === 'components'
+        ? arrayValue(marker.values, 'no-data values')[sourceBands[0] ?? 0]
+        : marker.value;
     checkMask(region, pixels, sentinel, failures);
   }
   return pixels;

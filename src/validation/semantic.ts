@@ -215,6 +215,16 @@ export async function validateSemantics(
         if (displayAxes.length === 1 && (height !== 1 || y !== 0 || region.reduction))
           issues.push(issue(corpusCase.id, 'invalid one-dimensional series selection'));
         const count = width * height;
+        const bands = region.selection.sourceBands;
+        const registered = corpusCase.domain === 'geo' && !pixelSpace;
+        if (
+          (bands && !registered) ||
+          (registered &&
+            'values' in region &&
+            region.values.length !== count * (bands?.length ?? 1)) ||
+          (bands && bands.length !== 1 && region.validMask)
+        )
+          issues.push(issue(corpusCase.id, 'invalid geo source band selection'));
         if (region.validMask && (corpusCase.domain !== 'geo' || region.validMask.length !== count))
           issues.push(issue(corpusCase.id, 'invalid geo mask'));
         pixels += count;

@@ -6,6 +6,7 @@ import { assembleRegion, compareSamples, runRegions } from '../src/purejsimage/r
 import { verdictFor } from '../src/purejsimage/report.js';
 
 import { planeRequests } from '../src/purejsimage/worker.js';
+import { validateSemantics } from '../src/validation/semantic.js';
 
 it('covers all bins in an alternate plane without increasing frame or pixel budgets', () => {
   const ds = {
@@ -84,6 +85,67 @@ it('normalizes padded planes and out-of-order tiles, releases blocks and respect
   expect(
     compareSamples({ selection, sampleType: 'uint16', sha256: '0'.repeat(64) }, result),
   ).toContain('digest mismatch');
+});
+
+it('checks both complex GeoTIFF components in selection order and rejects a lost imaginary part', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((item) => item.id === 'geo/geotiff/cint16-tif');
+  if (!c || c.expected.comparison.method !== 'regions') throw Error('Expected CInt16');
+  const r = c.expected.comparison.regions[0];
+  if (!r || !('values' in r)) throw Error('Missing component values');
+  expect(r.sampleType).toBe('int16');
+  expect(r.selection.sourceBands).toEqual([0, 1]);
+  const tile = {
+    ...block,
+    sampleType: 'int16',
+    componentCount: 2,
+    rowStrideElements: 4,
+    data: Int16Array.of(-32768, 91, 32767, -42),
+  };
+  const createView = vi.fn(() => ({ readPixelRegion: () => blocks(tile) }));
+  const descriptor = {
+    sampleType: 'int16',
+    spatialDimensions: { x: { id: 'x' }, y: { id: 'y' } },
+    primaryLevelId: 'base',
+    axes: [],
+    levels: [
+      {
+        id: 'base',
+        width: 20,
+        height: 20,
+        geometry: {
+          pixelRegistration: 'pixel-is-area',
+          pixelToWorld: r.pixelToWorld,
+          noData: { kind: 'components', values: [0, 91] },
+        },
+      },
+    ],
+  };
+  const doc = { datasets: [{ id: 'grid' }], openDataset: () => ({ descriptor, createView }) };
+  r.selection = { ...selection, sourceBands: [1, 0] };
+  r.values = [-32768, 91, 32767, -42];
+  const check = async () => (await runRegions(c, doc, 'geo', 'test')).regionFailures;
+  expect(await check()).toEqual([]);
+  expect(createView).toHaveBeenCalledWith(expect.objectContaining({ sourceBands: [1, 0] }));
+  tile.data[0] = 0;
+  expect(await check()).toEqual([expect.stringContaining('Sample 0 expected -32768')]);
+  descriptor.sampleType = 'float32';
+  expect(await check()).toEqual([expect.stringContaining('sample type expected int16')]);
+  descriptor.sampleType = 'int16';
+  tile.componentCount = 1;
+  await expect(check()).rejects.toThrow('component count');
+  r.selection.sourceBands = [1];
+  const issues = await validateSemantics(
+    { ...catalog, cases: [c], collections: [] },
+    process.cwd(),
+  );
+  expect(issues.map((i) => i.message)).toContain('invalid geo source band selection');
+  tile.data = Int16Array.of(91, -42);
+  tile.rowStrideElements = 2;
+  r.values = [91, -42];
+  r.validMask = [false, true];
+  r.noData = 91;
+  expect(await check()).toEqual([]);
 });
 
 it('matches the stored float32 marker exactly while checking the original decimal metadata', async () => {

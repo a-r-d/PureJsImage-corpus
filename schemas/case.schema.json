@@ -828,6 +828,13 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "sourceBands": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 0 },
+              "minItems": 1,
+              "maxItems": 65535,
+              "uniqueItems": true
+            },
             "x": {
               "type": "integer",
               "minimum": 0,

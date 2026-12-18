@@ -93,6 +93,7 @@ export type Region = {
   noData?: number | null;
   validMask?: boolean[];
   selection: {
+    sourceBands?: number[];
     displayAxes: [string] | [string, string];
     fixedIndices: Array<{ axisId: string; index: number }>;
     x: number;

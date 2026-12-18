@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/geotiff/cint16-tif",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "geotiff / cint16.tif",
   "description": "geotiff (cint16.tif). Exercise the single file layout from OSGeo/gdal.",
   "domain": "geo",
@@ -86,20 +86,21 @@
               "length": 20
             }
           ],
-          "sampleType": "float32",
+          "sampleType": "int16",
           "selection": {
             "displayAxes": ["x", "y"],
             "fixedIndices": [],
             "x": 6,
             "y": 7,
             "width": 5,
-            "height": 3
+            "height": 3,
+            "sourceBands": [0, 1]
           },
           "values": [
-            140.0, 0.0, 123.0, 0.0, 107.0, 0.0, 115.0, 0.0, 132.0, 0.0, 115.0, 0.0, 132.0, 0.0,
-            132.0, 0.0, 123.0, 0.0, 123.0, 0.0, 123.0, 0.0, 107.0, 0.0, 132.0, 0.0, 107.0, 0.0,
-            115.0, 0.0
+            140, 0, 123, 0, 107, 0, 115, 0, 132, 0, 115, 0, 132, 0, 132, 0, 123, 0, 123, 0, 123, 0,
+            107, 0, 132, 0, 107, 0, 115, 0
           ],
+          "pixelRegistration": "pixel-is-area",
           "pixelToWorld": [60.0, 0.0, 440720.0, 0.0, -60.0, 3751320.0]
         }
       ]
@@ -125,5 +126,7 @@
     "selectionReason": "Exercise cint16.tif in the OSGeo/gdal geotiff series. Compare a 5 × 3 window with rasterio.",
     "priority": "medium"
   },
-  "notes": []
+  "notes": [
+    "Revision 3 checks real and imaginary components in storage order at the native component precision. All imaginary samples in this file are zero."
+  ]
 }

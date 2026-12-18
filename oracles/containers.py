@@ -180,6 +180,23 @@ def geo(path, family):
     with rasterio.Env(AAIGRID_DATATYPE="Float64"), rasterio.open(path) as ds:
         if family in ("geo-envi", "envi"):
             region = samples(ds.read(), ["channel", "y", "x"])
+        elif family == "geotiff" and ds.dtypes[0] in ("complex_int16", "complex64"):
+            if ds.count != 1 or ds.nodata is not None or not np.all(ds.read_masks(1) == 255):
+                raise ValueError("Expected one unmasked complex GeoTIFF band")
+            data = ds.read(1)
+            pairs = np.stack((data.real, data.imag), axis=-1)
+            # Rasterio exposes CInt16 as complex64. Only restore the stored
+            # component type after proving every value survives the conversion.
+            if ds.dtypes[0] == "complex_int16":
+                integers = pairs.astype(np.int16)
+                if not np.array_equal(pairs, integers):
+                    raise ValueError("CInt16 samples must be exact signed 16-bit integers")
+                pairs = integers
+            region = samples(pairs, ["y", "x"], components=True)
+            region["selection"]["sourceBands"] = [0, 1]
+            if ds.tags().get("AREA_OR_POINT") != "Area" or ds.transform.is_identity:
+                raise ValueError("Expected an area-registered complex GeoTIFF")
+            region["pixelRegistration"] = "pixel-is-area"
         else:
             region = samples(ds.read(1), ["y", "x"])
         if family != "envi" and not ds.transform.is_identity:

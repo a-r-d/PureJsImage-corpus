@@ -103,13 +103,19 @@ it('checks non-affine coordinates and both records through the same native array
   expect(records).toEqual([1, 0, 1]);
   lon[1] = -84.5;
   expect(verdictFor(c, await run())).toBe('fail');
+  r.selection.sourceBands = [0, 1];
+  await expect(run()).resolves.toMatchObject({
+    kind: 'error',
+    error: { message: expect.stringContaining('grid assertions') },
+  });
+  delete r.selection.sourceBands;
   r.pixelToWorld = [1, 0, 0, 0, 1, 0];
   await expect(run()).resolves.toMatchObject({
     kind: 'error',
     error: { message: expect.stringContaining('grid assertions') },
   });
   expect(openDataset).not.toHaveBeenCalled();
-  expect(close).toHaveBeenCalledTimes(3);
+  expect(close).toHaveBeenCalledTimes(4);
   const lookup = r.axes[0]?.lookup;
   if (!lookup) throw Error('Expected first lookup');
   lookup.pop();

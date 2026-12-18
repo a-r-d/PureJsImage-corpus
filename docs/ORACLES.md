@@ -146,6 +146,19 @@ segment, physical or scaled samples, mass window or lifetime gate. An event
 window is specific to a region. A spectral reduction uses the stated calibrated
 interval and sum or mean. Compare the resulting arrays before color mapping.
 
+For registered grids, `selection.sourceBands` lists zero-based bands in
+output order and defaults to `[0]`. Store one value per selected band per
+pixel. A scalar validity mask requires a single selected band.
+
+The GDAL files `cint16.tif` and `cfloat32.tif` each contain one complex
+sample per pixel. Select `[0, 1]` to check the real component followed by
+the imaginary component. Rasterio 1.5.2 reads both files as complex64.
+For `cint16.tif`, the stored type in `ds.dtypes[0]` is `complex_int16`.
+Revision 3 restores signed 16-bit components after an exact round trip.
+For `cfloat32.tif`, keep float32. The replay also checks that all cells
+are valid. Both files have zero imaginary values throughout. They cannot
+detect a decoder that replaces imaginary components with zero.
+
 For GTX, NTv2 and point-registered BYN grids the affine starts at the first
 node. Use Rasterio’s `xy(0, 0)` for its location. These GDAL drivers provide
 the outer corner in `transform` and omit the point registration tag. The
