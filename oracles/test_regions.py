@@ -8,11 +8,32 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from regions import column_major_wdf, measure, verify
+from regions import column_major_wdf, measure, rpc_reference, verify
 from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_rpc_native_tag_and_crops(self):
+        import tifffile
+        image = np.arange(400, dtype=np.uint8).reshape(20, 20)
+        tag = [-1., -1., 10., 10., 5., 6., 7., 10., 10., .2, .3, 12.] + [0.] * 80
+        for i in [14, 32, 53, 72]:
+            tag[i] = 1.
+        tag[-1] = 1 / 300
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "test.tif"
+            for order in ("<", ">"):
+                tifffile.imwrite(path, image, byteorder=order, extratags=[(50844, "d", 92, tag, False)])
+                ref = rpc_reference(path)
+                self.assertEqual(ref["metadata"]["rpcTagSha256"],
+                                 hashlib.sha256(struct.pack(">92d", *tag)).hexdigest())
+                self.assertEqual(ref["regions"][0]["values"], image[7:10, 6:11].ravel().tolist())
+                self.assertEqual(ref["regions"][1]["values"], image[18:, 17:].ravel().tolist())
+                self.assertEqual(ref["regions"][2]["sha256"], hashlib.sha256(image.tobytes()).hexdigest())
+            tifffile.imwrite(path, image)
+            with self.assertRaisesRegex(ValueError, "RPC-only"):
+                rpc_reference(path)
+
     def test_zarr_index_order_and_zero_mask(self):
         from containers import unregistered_zarr
         import zarr

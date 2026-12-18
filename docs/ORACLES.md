@@ -110,6 +110,17 @@ also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to
 4,096 numbers per axis. The length and each value must match exactly.
 
+For `geo/geotiff/byte-rpc-tif`, compare the original 5 × 3 window at (6, 7),
+the lower right corner and all 400 native bytes against Rasterio and tifffile.
+GDAL reports all pixels valid with no no-data marker. Check that the reader
+adds no marker. Require `geo.pixel-space` and `geo.rpc-only`. The expected
+`rpcTagSha256` hashes the 92 original doubles from TIFF tag 50844 in
+big-endian binary64 order. Compare them separately with the decimal fields
+from [GDAL's RPC domain](https://gdal.org/en/stable/development/rfc/rfc22_rpc.html)
+at relative tolerance 1e-14. The consumer digest must match exactly.
+The file has no affine tags or CRS. Treat GDAL's identity as a placeholder.
+The check does not evaluate the rational polynomials or verify reprojection.
+
 The historical ID `geo/netcdf/netcdf4-grouped` identifies Unidata's NetCDF-4.0
 record test. It contains root variables only. netCDF4 reports two records on
 the unlimited `Dr` dimension. The HDF5 placeholder has length zero. Keep the

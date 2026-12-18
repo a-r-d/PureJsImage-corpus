@@ -423,8 +423,8 @@ Total cases: 682
 | Value | Cases |
 | --- | ---: |
 | generator-reviewed | 26 |
-| multi-oracle | 1 |
-| single-oracle | 603 |
+| multi-oracle | 2 |
+| single-oracle | 602 |
 | uncertified | 52 |
 
 ## bitDepth

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
 import { loadCatalog } from '../src/catalog/load.js';
 import { negativeGeoReaderId, readDocument, selectGeoReader } from '../src/purejsimage/worker.js';
@@ -34,6 +35,76 @@ it('preserves only the named probe error and requires positive recognition', asy
   await expect(
     selectGeoReader([reader('target', async () => ({ confidence: 0 }))], {}, 'target'),
   ).rejects.toThrow('UNSUPPORTED_FORMAT');
+});
+
+it('checks every RPC double and rejects invented registration or missing data', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((entry) => entry.id === 'geo/geotiff/byte-rpc-tif');
+  if (c?.expected.comparison.method !== 'regions') throw Error('Missing RPC reference');
+  const tag = Array.from({ length: 92 }, (_, i) => i + 0.125);
+  const packed = Buffer.alloc(736);
+  for (const [i, n] of tag.entries()) packed.writeDoubleBE(n, 8 * i);
+  c.expected.metadata.rpcTagSha256 = createHash('sha256').update(packed).digest('hex');
+  // A small stand-in uses only the pinned interior crop.
+  const crop = c.expected.comparison.regions[0];
+  if (!crop || !('values' in crop)) throw Error('Missing reference crop');
+  const pixels = Uint8Array.from(crop.values.map((v) => Number(v)));
+  const descriptor = {
+    axes: ['x', 'y'].map((id) => ({ id, length: 20, coordinates: { type: 'index' } })),
+    sampleType: 'uint8',
+    components: [{}],
+  };
+  const pixelSpace = {
+    datasets: [{ id: 'series-0' }],
+    openDataset: () => ({
+      descriptor,
+      async *readPlane() {
+        yield {
+          x: 6,
+          y: 7,
+          width: 5,
+          height: 3,
+          stride: 5,
+          data: pixels,
+          format: { sampleType: 'uint8', channels: 1, planar: false },
+        };
+      },
+    }),
+  };
+  const one = {
+    ...c,
+    expected: {
+      ...c.expected,
+      operations: c.expected.operations.filter((op) => op !== 'full-decode'),
+      comparison: { ...c.expected.comparison, regions: [crop] },
+    },
+  };
+  const run = (profile: unknown = { rpcTag: tag }, datasets: unknown[] = []) =>
+    readDocument(
+      { corpusCase: one, libraryPath: '.', materializedDirectory: '.' },
+      { pixelSpace, datasets, inspectStructure: () => ({ geospatialMetadata: [profile] }) },
+      'geo',
+      'test',
+    );
+  expect(verdictFor(one, await run())).toBe('pass');
+  expect(verdictFor(one, await run({ rpcTag: tag.with(91, 91.125 + 1e-13) }))).toBe('fail');
+  for (const profile of [
+    {},
+    { rpcTag: tag.slice(0, 91) },
+    { rpcTag: tag.with(5, NaN) },
+    { rpcTag: tag, affine: [1, 0, 0, 0, 1, 0] },
+    { rpcTag: tag, geographicCrs: 4326 },
+  ])
+    expect(await run(profile)).toMatchObject({ kind: 'error' });
+  expect(await run({ rpcTag: tag }, [{}])).toMatchObject({ kind: 'error' });
+  Object.assign(descriptor, { noDataValue: 0 });
+  expect(verdictFor(one, await run())).toBe('fail');
+  delete c.expected.metadata.rpcTagSha256;
+  const issues = await validateSemantics(
+    { ...catalog, cases: [c], collections: [] },
+    process.cwd(),
+  );
+  expect(issues.map((i) => i.message)).toContainEqual(expect.stringContaining('tag digest'));
 });
 
 it('checks unverified Zarr attributes separately and refuses geographic results in pixel space', async () => {

@@ -408,7 +408,62 @@ def measure(path, family, domain):
     raise ValueError(f"No scalar selection for {path.name}")
 
 
-def reference(path, family, domain):
+def rpc_reference(path):
+    """Compare native bytes and RPC metadata without applying a camera model."""
+    import rasterio
+    import tifffile
+    from rasterio.enums import MaskFlags
+    from rasterio.windows import Window
+
+    with rasterio.open(path) as ds, tifffile.TiffFile(path) as tf:
+        page = tf.pages[0]
+        tag = page.tags.get(50844)
+        if (len(tf.pages) != 1 or tag is None or tag.dtype != 12 or tag.count != 92 or
+                any(t in page.tags for t in (33550, 33922, 34264)) or
+                not ds.transform.is_identity or ds.crs or ds.gcps[0]):
+            raise ValueError("Expected a single RPC-only TIFF")
+        # GDAL serializes the RPC domain as decimal text. Use the original
+        # binary64 values for the exact digest, including both -1 errors.
+        fields = ("ERR_BIAS ERR_RAND LINE_OFF SAMP_OFF LAT_OFF LONG_OFF HEIGHT_OFF "
+                  "LINE_SCALE SAMP_SCALE LAT_SCALE LONG_SCALE HEIGHT_SCALE "
+                  "LINE_NUM_COEFF LINE_DEN_COEFF SAMP_NUM_COEFF SAMP_DEN_COEFF").split()
+        rpc = ds.tags(ns="RPC")
+        numbers = [float(n) for key in fields for n in rpc[key].split()]
+        if (len(numbers) != 92 or not np.isfinite(tag.value).all() or
+                not np.allclose(numbers, tag.value, rtol=1e-14, atol=0)):
+            raise ValueError("RPC metadata disagrees with GDAL")
+        image = page.asarray()
+        if (image.shape != (20, 20) or image.dtype != np.uint8 or ds.count != 1 or
+                ds.nodata is not None or ds.mask_flag_enums != ([MaskFlags.all_valid],) or
+                not np.all(ds.read_masks(1) == 255)):
+            raise ValueError("Expected one all-valid byte band")
+        regions = []
+        for x, y, width, height in [(6, 7, 5, 3), (17, 18, 3, 2), (0, 0, 20, 20)]:
+            window = ds.read(1, window=Window(x, y, width, height))
+            if not np.array_equal(window, image[y:y+height, x:x+width]):
+                raise ValueError("TIFF pixels disagree with GDAL")
+            axes = [dict(id=name, length=n, coordinateType="index")
+                    for name, n in zip(["x", "y"], image.shape[::-1], strict=True)]
+            selection = dict(displayAxes=["x", "y"], x=x, y=y, width=width,
+                             height=height, fixedIndices=[])
+            region = dict(axes=axes, selection=selection, sampleType=image.dtype.name)
+            if window.shape == image.shape:
+                region["sha256"] = hashlib.sha256(image.tobytes()).hexdigest()
+            else:
+                region["values"] = window.ravel().tolist()
+            regions.append(region)
+        return dict(regions=regions, metadata=dict(pixelSpace=True,
+                    rpcTagSha256=hashlib.sha256(struct.pack(">92d", *tag.value)).hexdigest()),
+                    evidence=dict(implementation="rasterio", version=version("rasterio"),
+                                  operation="regions.py", result="success",
+                                  canonicalOutputSha256=regions[-1]["sha256"]))
+
+
+def reference(path, family, domain, *, rpc_only=False):
+    if rpc_only:
+        if domain != "geo" or family != "geotiff":
+            raise ValueError("RPC-only checks require GeoTIFF")
+        return rpc_reference(path)
     package, region = measure(path, family, domain)
     evidence = dict(implementation=package, version=version(package), result="success",
                     operation="regions.py")
@@ -428,8 +483,18 @@ def verify(case, root):
         options["pixel_space"] = "geo.pixel-space" in case["coverage"]["features"]
     else:
         measure_case = reference
+        options["rpc_only"] = "geo.rpc-only" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
+    if "geo.rpc-only" in case["coverage"]["features"] or "rpcTagSha256" in case["expected"]["metadata"]:
+        if "geo.rpc-only" not in case["coverage"]["features"] or "metadata" not in result:
+            raise ValueError("Missing RPC reference or coverage tag")
+        evidence = dict(implementation="tifffile", version=version("tifffile"),
+                        operation="regions.rpc_reference", result="success",
+                        canonicalOutputSha256=result["evidence"]["canonicalOutputSha256"])
+        if (evidence not in case["certification"]["evidence"] or
+                result.get("metadata") != case["expected"]["metadata"]):
+            raise ValueError("RPC tag or tifffile version drift")
     if "geo.unverified-registration" in case["coverage"]["features"]:
         cross_check = dict(implementation="zarr", version=version("zarr"),
                            operation="containers.unregistered_zarr", result="success")

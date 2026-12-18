@@ -168,6 +168,18 @@ export async function validateSemantics(
     const certification = corpusCase.certification;
     const comparison = corpusCase.expected.comparison;
     const pixelSpace = corpusCase.coverage.features.includes('geo.pixel-space');
+    const rpc = corpusCase.coverage.features.includes('geo.rpc-only');
+    const rpcHash = corpusCase.expected.metadata.rpcTagSha256;
+    if (
+      (rpc || rpcHash !== undefined) &&
+      (!rpc ||
+        !pixelSpace ||
+        corpusCase.format.family !== 'geotiff' ||
+        corpusCase.expected.metadata.pixelSpace !== true ||
+        typeof rpcHash !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(rpcHash))
+    )
+      issues.push(issue(corpusCase.id, 'RPC-only TIFF requires pixel space and a tag digest'));
     const unverified = corpusCase.coverage.features.includes('geo.unverified-registration');
     if (unverified || (pixelSpace && corpusCase.format.family === 'geozarr')) {
       const { metadata } = corpusCase.expected;

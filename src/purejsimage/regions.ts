@@ -319,6 +319,12 @@ export async function runRegions(
     );
     const descriptor = record(dataset.descriptor, 'descriptor');
     const issues: string[] = [];
+    if (c.coverage.features.includes('geo.rpc-only')) {
+      if (descriptor.spatialReference !== undefined)
+        issues.push('RPC-only TIFF has a spatial reference');
+      if (descriptor.noDataValue !== undefined)
+        issues.push('Expected all-valid TIFF pixels without a missing value');
+    }
     if (c.coverage.features.includes('geo.unverified-registration')) {
       if (descriptor.spatialReference !== undefined)
         issues.push('Unverified array has a spatial reference');

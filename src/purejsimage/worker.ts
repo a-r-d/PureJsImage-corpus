@@ -812,6 +812,30 @@ export async function readDocument(
       throw new Error('Pixel-space reads cannot verify Geo grid assertions');
     const source = pixelSpace ? record(document.pixelSpace, 'geo pixel-space arrays') : document;
     const rawMetadata: Record<string, string> = {};
+    if (pixelSpace && c.coverage.features.includes('geo.rpc-only')) {
+      if (arrayValue(document.datasets, 'map grids').length)
+        throw new Error('RPC-only TIFF exposed a map grid');
+      const report = record(
+        await callable(document.inspectStructure, 'inspectStructure').call(document),
+        'GeoTIFF report',
+      );
+      const profiles = arrayValue(report.geospatialMetadata, 'GeoTIFF metadata');
+      if (profiles.length !== 1) throw new Error('Expected one RPC directory');
+      const profile = record(profiles[0], 'RPC directory');
+      if (
+        profile.affine !== undefined ||
+        profile.bounds !== undefined ||
+        profile.projectedCrs !== undefined ||
+        profile.geographicCrs !== undefined
+      )
+        throw new Error('Unexpected geographic registration on RPC-only TIFF');
+      const tag = arrayValue(profile.rpcTag, 'RPC tag');
+      if (tag.length !== 92) throw new Error('Expected 92 RPC values');
+      const bytes = new Uint8Array(92 * 8);
+      const view = new DataView(bytes.buffer);
+      for (let i = 0; i < tag.length; i++) view.setFloat64(i * 8, numberValue(tag[i], 'RPC value'));
+      rawMetadata.rpcTagSha256 = createHash('sha256').update(bytes).digest('hex');
+    }
     if (pixelSpace && c.coverage.features.includes('geo.unverified-registration')) {
       if (arrayValue(document.datasets, 'map grids').length)
         throw new Error('Unverified registration exposed a map grid');
