@@ -1,19 +1,19 @@
-import { rangeStarts } from '../src/server/ranges.js';
-import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { tmpdir } from 'node:os';
 import type { AddressInfo } from 'node:net';
-import { afterEach, describe, expect, it } from 'vitest';
+import { tmpdir } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { zipSync } from 'fflate';
-import type { CaseAsset } from '../src/catalog/types.js';
-import { fetchAsset } from '../src/download/fetch.js';
+import { afterEach, describe, expect, it } from 'vitest';
 import { loadCatalog } from '../src/catalog/load.js';
 import { fromRoot } from '../src/catalog/paths.js';
+import type { CaseAsset } from '../src/catalog/types.js';
+import { fetchAsset } from '../src/download/fetch.js';
 import { extractAllowedZip, validateArchiveMember } from '../src/materialize/archive.js';
 import { materializeCase } from '../src/materialize/index.js';
 import { createCorpusServer } from '../src/server/index.js';
+import { rangeStarts } from '../src/server/ranges.js';
 
 const cleanup: Array<() => Promise<void>> = [];
 
@@ -34,49 +34,54 @@ async function listen(server: ReturnType<typeof createServer>): Promise<number> 
   return (server.address() as AddressInfo).port;
 }
 
-it('resolves only the exact public Landsat blob and keeps the unsigned cache identity', async () => {
-  const cacheRoot = await mkdtemp(`${tmpdir()}/landsat-`);
-  cleanup.push(async () => rm(cacheRoot, { recursive: true }));
-  const bytes = Uint8Array.of(12, 34);
-  const resolvedUrl =
-    'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF';
-  const asset: CaseAsset = {
-    path: 'QA_PIXEL.TIF',
-    sourceId: 'test',
-    role: 'primary',
-    storage: 'external',
-    resolvedUrl,
-    bytes: 2,
-    sha256: createHash('sha256').update(bytes).digest('hex'),
-  };
-  let calls = 0;
-  const options = { cacheRoot, retries: 0 };
-  await expect(
-    fetchAsset(asset, {
+it.each([
+  'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF',
+  'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/1989/044/034/LT04_L2SP_044034_19890727_20200916_02_T1/LT04_L2SP_044034_19890727_20200916_02_T1_QA_PIXEL.TIF',
+  'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2002/044/034/LE07_L2SP_044034_20020629_20200916_02_T1/LE07_L2SP_044034_20020629_20200916_02_T1_QA_PIXEL.TIF',
+])(
+  'resolves only the exact public Landsat blob and keeps the unsigned cache identity %s',
+  async (resolvedUrl) => {
+    const cacheRoot = await mkdtemp(`${tmpdir()}/landsat-`);
+    cleanup.push(async () => rm(cacheRoot, { recursive: true }));
+    const bytes = Uint8Array.of(12, 34);
+    const asset: CaseAsset = {
+      path: 'QA_PIXEL.TIF',
+      sourceId: 'test',
+      role: 'primary',
+      storage: 'external',
+      resolvedUrl,
+      bytes: 2,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+    };
+    let calls = 0;
+    const options = { cacheRoot, retries: 0 };
+    await expect(
+      fetchAsset(asset, {
+        ...options,
+        fetchImplementation: async () => Response.json({ href: `${resolvedUrl}2?sig=mock` }),
+      }),
+    ).rejects.toThrow('different');
+    const path = await fetchAsset(asset, {
       ...options,
-      fetchImplementation: async () => Response.json({ href: `${resolvedUrl}2?sig=mock` }),
-    }),
-  ).rejects.toThrow('different');
-  const path = await fetchAsset(asset, {
-    ...options,
-    fetchImplementation: async (input, init) => {
-      expect(init?.redirect).toBe('error');
-      if (calls++ === 0) {
-        const url = new URL(String(input));
-        expect(url.origin + url.pathname).toBe(
-          'https://planetarycomputer.microsoft.com/api/sas/v1/sign',
-        );
-        expect(url.searchParams.get('href')).toBe(resolvedUrl);
-        return Response.json({ href: `${resolvedUrl}?sig=mock` });
-      }
-      expect(input).toBe(`${resolvedUrl}?sig=mock`);
-      return new Response(bytes);
-    },
-  });
-  expect(calls).toBe(2);
-  expect(await fetchAsset(asset, { ...options, offline: true })).toBe(path);
-  expect(asset.resolvedUrl).toBe(resolvedUrl);
-});
+      fetchImplementation: async (input, init) => {
+        expect(init?.redirect).toBe('error');
+        if (calls++ === 0) {
+          const url = new URL(String(input));
+          expect(url.origin + url.pathname).toBe(
+            'https://planetarycomputer.microsoft.com/api/sas/v1/sign',
+          );
+          expect(url.searchParams.get('href')).toBe(resolvedUrl);
+          return Response.json({ href: `${resolvedUrl}?sig=mock` });
+        }
+        expect(input).toBe(`${resolvedUrl}?sig=mock`);
+        return new Response(bytes);
+      },
+    });
+    expect(calls).toBe(2);
+    expect(await fetchAsset(asset, { ...options, offline: true })).toBe(path);
+    expect(asset.resolvedUrl).toBe(resolvedUrl);
+  },
+);
 
 it('streams a selected ZIP member across chunk boundaries without extracting its siblings', async () => {
   const folder = await mkdtemp(`${tmpdir()}/burst-`);

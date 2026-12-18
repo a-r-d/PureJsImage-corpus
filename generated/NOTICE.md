@@ -2203,8 +2203,14 @@ Evidence: https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-w
 
 Attribution:
 
+- Landsat 4 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
+- Landsat 5 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
+- Landsat 7 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
 - Landsat 9 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
 
 Cases:
 
 - geo/landsat/lc09-044034-20240625
+- geo/landsat/le07-044034-20020629
+- geo/landsat/lt04-044034-19890727
+- geo/landsat/lt05-044034-20091115

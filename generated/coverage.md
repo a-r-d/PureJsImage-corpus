@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 685
+Total cases: 688
 
 ## discipline
 
@@ -11,8 +11,8 @@ Total cases: 685
 | cameras | 6 |
 | chemistry | 7 |
 | diffraction | 31 |
-| earth | 6 |
-| geo | 99 |
+| earth | 9 |
+| geo | 102 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
@@ -24,7 +24,7 @@ Total cases: 685
 
 | Value | Cases |
 | --- | ---: |
-| regions | 607 |
+| regions | 610 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 685
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 532 |
+| replay | 535 |
 
 ## numericalCasesByFamily
 
@@ -111,7 +111,7 @@ Total cases: 685
 | jpk | 2 |
 | kcd | 1 |
 | lan | 2 |
-| landsat | 1 |
+| landsat | 4 |
 | lcp | 1 |
 | leveller | 1 |
 | lext | 2 |
@@ -292,7 +292,7 @@ Total cases: 685
 | jpk | 2 |
 | kcd | 1 |
 | lan | 2 |
-| landsat | 1 |
+| landsat | 4 |
 | lcp | 1 |
 | leveller | 1 |
 | lext | 2 |
@@ -403,14 +403,14 @@ Total cases: 685
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 685 |
+| unspecified | 688 |
 
 ## layoutType
 
 | Value | Cases |
 | --- | ---: |
 | archive | 2 |
-| companion-set | 47 |
+| companion-set | 50 |
 | directory-tree | 14 |
 | single-file | 622 |
 
@@ -420,7 +420,7 @@ Total cases: 685
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 670 |
+| valid | 673 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 685
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 4 |
-| single-oracle | 603 |
+| single-oracle | 606 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -468,7 +468,7 @@ Total cases: 685
 | Value | Cases |
 | --- | ---: |
 | ccitt-2dh | 1 |
-| deflate | 4 |
+| deflate | 7 |
 | gzip | 8 |
 | jpeg2000 | 1 |
 | lzw | 1 |
@@ -496,7 +496,7 @@ Total cases: 685
 
 | Value | Cases |
 | --- | ---: |
-| xy | 119 |
+| xy | 122 |
 | xyz | 35 |
 
 ## tiling
@@ -514,20 +514,20 @@ Total cases: 685
 | Value | Cases |
 | --- | ---: |
 | no | 638 |
-| yes | 47 |
+| yes | 50 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 671 |
+| no | 674 |
 | yes | 14 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 685 |
+| no | 688 |
 
 ## pureJsImageRegistration
 
@@ -584,7 +584,7 @@ Total cases: 685
 | jpeg | 11 |
 | jpeg-xl | 1 |
 | jpk | 2 |
-| landsat | 1 |
+| landsat | 4 |
 | lif | 3 |
 | lsm | 2 |
 | mar345 | 3 |

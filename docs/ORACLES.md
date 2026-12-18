@@ -13,8 +13,8 @@ hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
 ## Satellite acquisitions
 
-The [collection](../catalog/collections/satellite-acquisitions.json) has 48
-external files in 47 downloads totaling 1,258,756,130 bytes. Use the pinned
+The [collection](../catalog/collections/satellite-acquisitions.json) has 75
+external files in 74 downloads totaling 2,504,501,612 bytes. Use the pinned
 [Python tools](../oracles/environment.txt) and a built library checkout.
 The first command needs the network. The rest work from the verified cache.
 
@@ -26,8 +26,8 @@ npm run corpus -- sync --collection satellite-acquisitions
 npm run report:purejsimage -- --library ../PureJsImage --offline --collection satellite-acquisitions
 ```
 
-[The replay script](../oracles/satellites.py) checks 71 windows of 5 by 3
-pixels. It reads 1,170 scalar components, counting both parts of a complex
+[The replay script](../oracles/satellites.py) checks 131 windows of 5 by 3
+pixels. It reads 2,070 scalar components, counting both parts of a complex
 sample. These checks cover the selected windows and metadata. They do not
 establish whole-scene fidelity. Each example below uses zero-based (x, y).
 
@@ -42,6 +42,7 @@ calculations share the same decoder.
 | Scene | 7 × 3 crops | 600 × 420 crops | Layer results | Numerical components |
 | --- | ---: | ---: | ---: | ---: |
 | Sentinel-2A | 4 | 1 | 25 | 2,268,756 |
+| Landsat 4, 5 or 7 (each) | 5 | 2 | 42 | 5,041,050 |
 | Landsat 9 | 5 | 2 | 42 | 5,041,050 |
 
 The reference computes reflectance from the declared coefficients. For
@@ -99,6 +100,15 @@ Their normalized difference `(NIR - red) / (NIR + red)` is about -0.08044.
 That is a calibration example without quality screening. The real JP2 files
 use one part per tile. They do not exercise split tile parts.
 
+### Landsat 4, 5 and 7 over California
+
+The three path 044 row 034 scenes use the TM or ETM+ layouts. The
+selection includes the MTL, six reflectance bands, QA_PIXEL and ST_B6.
+The reference checks all four pixel centers, six reflectance masks
+against QA fill, and the Level-2 coefficients. Bit 2 carries no cirrus
+flag here. The local cache keys use the SHA-256 of each original file.
+Signing follows the same rules as Landsat 9.
+
 ### Landsat 9 over California
 
 For [path 044, row 034](../catalog/cases/geo/geo-landsat-lc09-044034-20240625.json),
@@ -114,6 +124,28 @@ SR_B4 is 10919 while ST_B10 is zero and ST_QA is -9999. The red pixel is
 valid. Both thermal samples are missing. Each thermal layer uses its own mask.
 The two optical acquisitions share a date, June 25, 2024, but use different
 grids. Matching pixel indices across sensors does not identify a location.
+
+### Sentinel-1 IW swath seams
+
+An extra [Rasterio and NumPy check](../oracles/sentinel1_iw.py) uses
+[the German SLC archive](https://registry.opendata.aws/sentinel1-slc/).
+The acquisition is
+`2021/06/01/S1A_IW_SLC__1SDV_20210601T051639_20210601T051706_038142_048071_006F.SAFE`
+in `sentinel1-slc.s3.eu-west-1.amazonaws.com`. Contains modified Copernicus
+Sentinel data 2021. Keep the original manifest, product and calibration
+XML files and six signed complex TIFFs in their SAFE paths. Run
+`.cache/oracles/bin/python oracles/sentinel1_iw.py path/to/product.SAFE > iw.json`.
+With the pinned Python tools the JSON SHA-256 is
+`b52283b0367b5604984616ef044c984c53b6bd2824e1fcf9f2eb206e3fcdfe23`.
+
+For each of 48 windows, open the named swath and polarization. Compare
+`readSentinel1IwRegion(dataset, region)` with all six arrays in `expected`.
+JSON null represents missing power. Source lines use the nearest burst
+center, with earlier ties. Power uses the squared magnitude of the
+complex sample divided by the squared gain, interpolated in range and
+azimuth time. The mask uses the original annotation bounds. Only the
+required ranges were verified, so this acquisition stays outside the
+full-file catalog and its totals.
 
 ### Sentinel-1A IW2 VV burst subset
 
@@ -395,7 +427,7 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 532 cases
+original tools for these 75 cases were not rerun here. The other 535 cases
 have local Python replay. A single measurement covers its stated view and
 cannot certify the entire dataset.
 

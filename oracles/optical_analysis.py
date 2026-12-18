@@ -61,7 +61,8 @@ def measure(path, family):
             return dict(re.findall(r"(\w+) = ([^\s]+)", group))
         sr = params("REFLECTANCE")
         temp = params("TEMPERATURE")
-        bands = ["SR_B2", "SR_B3", "SR_B4", "SR_B5"]
+        legacy = path.name.startswith(("LE07_", "LT04_", "LT05_"))
+        bands = ["SR_B1", "SR_B2", "SR_B3", "SR_B4"] if legacy else ["SR_B2", "SR_B3", "SR_B4", "SR_B5"]
         paths = [next(path.parent.glob(f"*_{b}.TIF")) for b in bands]
         quality, = path.parent.glob("*_QA_PIXEL.TIF")
         locations = [(3500, 3200, False), (6600, 1198, True), (2363, 263, True),
@@ -93,7 +94,7 @@ def measure(path, family):
                 mask = np.where(raw < 2, 255, np.isin(raw, [3, 8, 9, 10]))
             else:
                 bits = np.unpackbits((raw & 255).astype(np.uint8)[..., None], axis=-1, bitorder="little")
-                mask = np.where(bits[..., 0], 255, bits[..., 1:5].any(axis=-1))
+                mask = np.where(bits[..., 0], 255, bits[..., [1, 3, 4] if legacy else [1, 2, 3, 4]].any(axis=-1))
             mask = mask.astype(np.uint8)
         def read(file):
             with rasterio.open(file) as src:
@@ -125,9 +126,10 @@ def measure(path, family):
                   "false-color": ("reflectance", rgb(nir, red, green)),
                   "cloud-mask": ("code", mask)}
         if not s2:
-            dn = read(next(path.parent.glob("*_ST_B10.TIF")))
-            arrays["surface-temperature"] = ("K", dn * float(temp["TEMPERATURE_MULT_BAND_ST_B10"])
-                                              + float(temp["TEMPERATURE_ADD_BAND_ST_B10"]))
+            thermal = "ST_B6" if legacy else "ST_B10"
+            dn = read(next(path.parent.glob(f"*_{thermal}.TIF")))
+            arrays["surface-temperature"] = ("K", dn * float(temp[f"TEMPERATURE_MULT_BAND_{thermal}"])
+                                              + float(temp[f"TEMPERATURE_ADD_BAND_{thermal}"]))
         layers = []
         for name, (unit, data) in arrays.items():
             if name != "cloud-mask":

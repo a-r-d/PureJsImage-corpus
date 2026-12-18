@@ -1,14 +1,14 @@
 import { spawn } from 'node:child_process';
-import { gunzipSync } from 'node:zlib';
-import { extractAllowedZip } from '../materialize/archive.js';
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream, type Dirent } from 'node:fs';
-import { mkdir, open, rename, rm, stat, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, open, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { pipeline } from 'node:stream/promises';
 import { Readable, Transform } from 'node:stream';
-import type { CaseAsset } from '../catalog/types.js';
+import { pipeline } from 'node:stream/promises';
+import { gunzipSync } from 'node:zlib';
 import { blobPath } from '../cache/paths.js';
+import type { CaseAsset } from '../catalog/types.js';
+import { extractAllowedZip } from '../materialize/archive.js';
 
 export interface DownloadOptions {
   cacheRoot: string;
@@ -80,7 +80,7 @@ async function requestBody(url: string, request: typeof fetch, signal: AbortSign
     signal,
   };
   if (
-    !/^https:\/\/landsateuwest\.blob\.core\.windows\.net\/landsat-c2\/level-2\/standard\/oli-tirs\/[0-9/]+\/LC0[89]_[A-Z0-9_]+\/LC0[89]_[A-Z0-9_]+\.(?:TIF|txt)$/.test(
+    !/^https:\/\/landsateuwest\.blob\.core\.windows\.net\/landsat-c2\/level-2\/standard\/(?:oli-tirs|tm|etm)\/[0-9/]+\/(LC0[89]|LT0[45]|LE07)_[A-Z0-9_]+\/\1_[A-Z0-9_]+\.(?:TIF|txt)$/.test(
       url,
     )
   )

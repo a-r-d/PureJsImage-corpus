@@ -134,10 +134,14 @@ def landsat(path):
     ancillaries = {"ST_ATRAN": (.0001, None), "ST_EMIS": (.0001, None), "ST_EMSD": (.0001, None),
                    "ST_QA": (.01, "K"), "ST_CDIST": (.01, "km"),
                    **{n: (.001, "W/(m² sr µm)") for n in ("ST_TRAD", "ST_DRAD", "ST_URAD")}}
-    metadata = dict(datasetCount=19, productId=files["LANDSAT_PRODUCT_ID"], calibrationApplied=False)
+    legacy = path.name.startswith(("LE07_", "LT04_", "LT05_"))
+    metadata = dict(datasetCount=8 if legacy else 19, productId=files["LANDSAT_PRODUCT_ID"], calibrationApplied=False)
     regions = []
     filenames = [f for f in files.values() if f.endswith(".TIF")]
-    if len(set(filenames)) != 19:
+    if legacy:
+        selected = {"SR_B1", "SR_B2", "SR_B3", "SR_B4", "SR_B5", "SR_B7", "ST_B6", "QA_PIXEL"}
+        filenames = [f for f in filenames if f.removeprefix(files["LANDSAT_PRODUCT_ID"] + "_")[:-4] in selected]
+    if len(set(filenames)) != metadata["datasetCount"]:
         raise ValueError("Expected all 19 Landsat bands")
     for file in filenames:
         name = file.removeprefix(files["LANDSAT_PRODUCT_ID"] + "_")[:-4]
@@ -156,9 +160,9 @@ def landsat(path):
                     locations += [(3500, 3200), (1251, 1280), (ds.width-5, ds.height-3)]
                 if name == "QA_RADSAT":
                     locations = [(3572, 709)]
-            elif name == "ST_B10":
-                metadata[name + ".scale"] = float(thermal["TEMPERATURE_MULT_BAND_ST_B10"])
-                metadata[name + ".offset"] = float(thermal["TEMPERATURE_ADD_BAND_ST_B10"])
+            elif name in ("ST_B10", "ST_B6"):
+                metadata[name + ".scale"] = float(thermal[f"TEMPERATURE_MULT_BAND_{name}"])
+                metadata[name + ".offset"] = float(thermal[f"TEMPERATURE_ADD_BAND_{name}"])
                 metadata[name + ".unit"] = "K"
                 locations = [(6600, 1198), (3500, 3200)]
             elif name in ancillaries:
@@ -182,6 +186,14 @@ def landsat(path):
                 raise ValueError(f"Unexpected band {name}")
             for x, y in locations:
                 regions.append(optical(ds, 1, name, x, y, point=True))
+    if legacy:
+        for x, y in [(1294, 1024), (3500, 3200)]:
+            windows = [r for r in regions if r["selection"]["x"] == x and r["selection"]["y"] == y]
+            words, = [r["values"] for r in windows if r["dataset"] == "QA_PIXEL"]
+            for region in windows:
+                if region["dataset"].startswith("SR_B"):
+                    np.testing.assert_array_equal(region["validMask"], (np.asarray(words) & 1) == 0)
+        return regions, metadata
     masks = [r["validMask"] for r in regions if r["dataset"].startswith("SR_B") and r["selection"]["x"] == 1294]
     valid = [not (word & 1) for word in next(r["values"] for r in regions
              if r["dataset"] == "QA_PIXEL" and r["selection"]["x"] == 1294)]

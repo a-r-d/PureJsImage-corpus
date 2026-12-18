@@ -103,7 +103,7 @@ follow [Test PureJsImage](#test-purejsimage).
 | `oracle-replay` | Replay local Python measurements after sync. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
 | `science-benchmarks` | Read bounded regions in large datasets. |
-| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 bursts and Sentinel-2 and Landsat 9 imagery, including NDVI, NDWI, composites, cloud masking and Landsat surface temperature. |
+| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 bursts and Sentinel-2 and Landsat 4, 5, 7 and 9 imagery, including NDVI, NDWI, composites, cloud masking and Landsat surface temperature. |
 | `large-range` | Check the local server from a browser at `/range-check`. |
 
 Choose a discipline with `science-microscopy`, `science-diffraction`,

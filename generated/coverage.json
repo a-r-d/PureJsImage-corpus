@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalCases": 685,
+  "totalCases": 688,
   "families": 187,
   "research": {
-    "cases": 607,
+    "cases": 610,
     "families": 168
   },
   "uniqueStorage": {
@@ -12,22 +12,22 @@
       "bytes": 2919668
     },
     "externalMembers": {
-      "objects": 770,
-      "bytes": 10955872275
+      "objects": 797,
+      "bytes": 12201617757
     },
     "externalDownloads": {
-      "objects": 745,
-      "bytes": 10736745306
+      "objects": 772,
+      "bytes": 11982490788
     }
   },
   "numerical": {
-    "cases": 607,
+    "cases": 610,
     "families": 168,
-    "regions": 708,
+    "regions": 768,
     "series": 52,
     "calibrated": 106,
-    "transforms": 154,
-    "masks": 100,
+    "transforms": 214,
+    "masks": 148,
     "reductions": 5,
     "missingResearchFamilies": []
   },
@@ -38,8 +38,8 @@
       "cameras": 6,
       "chemistry": 7,
       "diffraction": 31,
-      "earth": 6,
-      "geo": 99,
+      "earth": 9,
+      "geo": 102,
       "medical": 21,
       "microscopy": 171,
       "planetary": 19,
@@ -48,12 +48,12 @@
       "weather": 18
     },
     "comparison": {
-      "regions": 607,
+      "regions": 610,
       "structural": 78
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 532
+      "replay": 535
     },
     "numericalCasesByFamily": {
       "afni": 2,
@@ -129,7 +129,7 @@
       "jpk": 2,
       "kcd": 1,
       "lan": 2,
-      "landsat": 1,
+      "landsat": 4,
       "lcp": 1,
       "leveller": 1,
       "lext": 2,
@@ -307,7 +307,7 @@
       "jpk": 2,
       "kcd": 1,
       "lan": 2,
-      "landsat": 1,
+      "landsat": 4,
       "lcp": 1,
       "leveller": 1,
       "lext": 2,
@@ -415,23 +415,23 @@
       "zspy": 4
     },
     "dialect": {
-      "unspecified": 685
+      "unspecified": 688
     },
     "layoutType": {
       "archive": 2,
-      "companion-set": 47,
+      "companion-set": 50,
       "directory-tree": 14,
       "single-file": 622
     },
     "classification": {
       "invalid": 14,
       "nonconformant": 1,
-      "valid": 670
+      "valid": 673
     },
     "certification": {
       "generator-reviewed": 26,
       "multi-oracle": 4,
-      "single-oracle": 603,
+      "single-oracle": 606,
       "uncertified": 52
     },
     "bitDepth": {
@@ -459,7 +459,7 @@
     },
     "compression": {
       "ccitt-2dh": 1,
-      "deflate": 4,
+      "deflate": 7,
       "gzip": 8,
       "jpeg2000": 1,
       "lzw": 1,
@@ -478,21 +478,21 @@
       "single": 114
     },
     "dimensionalityAndAxes": {
-      "xy": 119,
+      "xy": 122,
       "xyz": 35
     },
     "tiling": {},
     "pyramids": {},
     "companionFiles": {
       "no": 638,
-      "yes": 47
+      "yes": 50
     },
     "directoryTrees": {
-      "no": 671,
+      "no": 674,
       "yes": 14
     },
     "httpRange": {
-      "no": 685
+      "no": 688
     },
     "pureJsImageRegistration": {
       "afni": 2,
@@ -546,7 +546,7 @@
       "jpeg": 11,
       "jpeg-xl": 1,
       "jpk": 2,
-      "landsat": 1,
+      "landsat": 4,
       "lif": 3,
       "lsm": 2,
       "mar345": 3,

@@ -8,6 +8,9 @@
   "maximumVendoredBytes": 0,
   "caseIds": [
     "geo/landsat/lc09-044034-20240625",
+    "geo/landsat/le07-044034-20020629",
+    "geo/landsat/lt04-044034-19890727",
+    "geo/landsat/lt05-044034-20091115",
     "geo/sentinel2/t10seg-20240625",
     "scientific/sentinel1/rosamond-iw2-vv-20221016"
   ],

@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-685-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-688-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -103,7 +103,7 @@ follow [Test PureJsImage](#test-purejsimage).
 | `oracle-replay` | Replay local Python measurements after sync. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
 | `science-benchmarks` | Read bounded regions in large datasets. |
-| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 bursts and Sentinel-2 and Landsat 9 imagery, including NDVI, NDWI, composites, cloud masking and Landsat surface temperature. |
+| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 bursts and Sentinel-2 and Landsat 4, 5, 7 and 9 imagery, including NDVI, NDWI, composites, cloud masking and Landsat surface temperature. |
 | `large-range` | Check the local server from a browser at `/range-check`. |
 
 Choose a discipline with `science-microscopy`, `science-diffraction`,
@@ -259,7 +259,7 @@ generated; external files are checksum-checked downloads.
 | **`jpk`** | JPK image TIFF. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`kcd`** | KappaCCD detector frames. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`lan`** | Erdas LAN packed and byte imagery. | 2 | 2 | 0 | 2 | geo | single-file |
-| **`landsat`** | Landsat Collection 2 Level-2 reflectance, temperature and quality bands. | 1 | 20 | 0 | 20 | geo | companion-set |
+| **`landsat`** | Landsat Collection 2 Level-2 reflectance, temperature and quality bands. | 4 | 47 | 0 | 47 | geo | companion-set |
 | **`lcp`** | FARSITE landscape raster layers. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`leveller`** | Leveller terrain surfaces. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`lext`** | Olympus LEXT microscopy. | 2 | 2 | 0 | 2 | scientific | single-file |
@@ -365,7 +365,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **685** | **871** | **98** | **773** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **688** | **898** | **98** | **800** | — | — |
 
 ## Use the catalog in another tool
 
