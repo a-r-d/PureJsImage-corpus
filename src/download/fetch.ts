@@ -69,6 +69,43 @@ async function acquireLock(path: string): Promise<() => Promise<void>> {
   throw new Error(`Timed out waiting for cache lock: ${path}`);
 }
 
+// Public Planetary Computer downloads use temporary URLs. Persist and log
+// only the unsigned, pinned object path. Never follow a redirect with a grant.
+async function requestBody(url: string, request: typeof fetch, signal: AbortSignal) {
+  const init = {
+    headers: {
+      'Accept-Encoding': 'identity',
+      'User-Agent': 'PureJsImage-corpus (https://github.com/PureJsImage/PureJsImage-corpus)',
+    },
+    signal,
+  };
+  if (
+    !/^https:\/\/landsateuwest\.blob\.core\.windows\.net\/landsat-c2\/level-2\/standard\/oli-tirs\/[0-9/]+\/LC0[89]_[A-Z0-9_]+\/LC0[89]_[A-Z0-9_]+\.(?:TIF|txt)$/.test(
+      url,
+    )
+  )
+    return request(url, { ...init, redirect: 'follow' });
+  const endpoint = new URL('https://planetarycomputer.microsoft.com/api/sas/v1/sign');
+  endpoint.searchParams.set('href', url);
+  const response = await request(endpoint.href, { signal, redirect: 'error' });
+  if (!response.ok) throw new Error(`Planetary Computer signing failed (${response.status})`);
+  const result: unknown = await response.json();
+  if (
+    !result ||
+    typeof result !== 'object' ||
+    !('href' in result) ||
+    typeof result.href !== 'string' ||
+    !result.href.startsWith(`${url}?`) ||
+    !new URL(result.href).searchParams.has('sig')
+  )
+    throw new Error('Planetary Computer returned a different or unsigned object');
+  try {
+    return await request(result.href, { ...init, redirect: 'error' });
+  } catch {
+    throw new Error('Planetary Computer asset request failed');
+  }
+}
+
 async function fetchOnce(
   url: string,
   destination: string,
@@ -77,11 +114,7 @@ async function fetchOnce(
   timeoutMs: number,
   fetchImplementation: typeof fetch,
 ): Promise<void> {
-  const response = await fetchImplementation(url, {
-    redirect: 'follow',
-    headers: { 'Accept-Encoding': 'identity' },
-    signal: AbortSignal.timeout(timeoutMs),
-  });
+  const response = await requestBody(url, fetchImplementation, AbortSignal.timeout(timeoutMs));
   if (!response.ok || !response.body) throw new Error(`${response.status} ${response.statusText}`);
   const finalUrl = new URL(response.url || url);
   if (!['http:', 'https:'].includes(finalUrl.protocol)) {
@@ -127,7 +160,7 @@ async function fetchOnce(
 }
 
 function archiveLimit(kind: 'gzip' | 'zip' | 'bzip2'): number {
-  return kind === 'bzip2' ? 256 * 1024 * 1024 : 32 * 1024 * 1024;
+  return (kind === 'bzip2' ? 256 : kind === 'zip' ? 128 : 32) * 1024 * 1024;
 }
 
 // Large FabIO acquisitions use the system bzip2 command only during opt-in sync.
@@ -171,7 +204,12 @@ async function unpack(asset: CaseAsset, source: string, destination: string): Pr
   try {
     let member: string;
     if (archive.kind === 'zip') {
-      await extractAllowedZip(await readFile(source), staging, [archive.member], asset.bytes);
+      await extractAllowedZip(
+        createReadStream(source, { highWaterMark: 8192 }),
+        staging,
+        [archive.member],
+        asset.bytes,
+      );
       member = join(staging, archive.member);
     } else {
       member = join(staging, 'payload');

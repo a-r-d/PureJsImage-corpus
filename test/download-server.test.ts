@@ -34,6 +34,63 @@ async function listen(server: ReturnType<typeof createServer>): Promise<number> 
   return (server.address() as AddressInfo).port;
 }
 
+it('resolves only the exact public Landsat blob and keeps the unsigned cache identity', async () => {
+  const cacheRoot = await mkdtemp(`${tmpdir()}/landsat-`);
+  cleanup.push(async () => rm(cacheRoot, { recursive: true }));
+  const bytes = Uint8Array.of(12, 34);
+  const resolvedUrl =
+    'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF';
+  const asset: CaseAsset = {
+    path: 'QA_PIXEL.TIF',
+    sourceId: 'test',
+    role: 'primary',
+    storage: 'external',
+    resolvedUrl,
+    bytes: 2,
+    sha256: createHash('sha256').update(bytes).digest('hex'),
+  };
+  let calls = 0;
+  const options = { cacheRoot, retries: 0 };
+  await expect(
+    fetchAsset(asset, {
+      ...options,
+      fetchImplementation: async () => Response.json({ href: `${resolvedUrl}2?sig=mock` }),
+    }),
+  ).rejects.toThrow('different');
+  const path = await fetchAsset(asset, {
+    ...options,
+    fetchImplementation: async (input, init) => {
+      expect(init?.redirect).toBe('error');
+      if (calls++ === 0) {
+        const url = new URL(String(input));
+        expect(url.origin + url.pathname).toBe(
+          'https://planetarycomputer.microsoft.com/api/sas/v1/sign',
+        );
+        expect(url.searchParams.get('href')).toBe(resolvedUrl);
+        return Response.json({ href: `${resolvedUrl}?sig=mock` });
+      }
+      expect(input).toBe(`${resolvedUrl}?sig=mock`);
+      return new Response(bytes);
+    },
+  });
+  expect(calls).toBe(2);
+  expect(await fetchAsset(asset, { ...options, offline: true })).toBe(path);
+  expect(asset.resolvedUrl).toBe(resolvedUrl);
+});
+
+it('streams a selected ZIP member across chunk boundaries without extracting its siblings', async () => {
+  const folder = await mkdtemp(`${tmpdir()}/burst-`);
+  cleanup.push(async () => rm(folder, { recursive: true }));
+  const bytes = Uint8Array.from({ length: 40123 }, (_, i) => i % 251);
+  const archive = zipSync({ skip: Uint8Array.of(1), 'iw/vv.tiff': bytes }, { level: 0 });
+  async function* chunks() {
+    for (let i = 0; i < archive.length; i += 1023) yield archive.subarray(i, i + 1023);
+  }
+  await extractAllowedZip(chunks(), folder, ['iw/vv.tiff'], bytes.length);
+  expect(await readdir(folder)).toEqual(['iw']);
+  expect(await readFile(`${folder}/iw/vv.tiff`)).toEqual(Buffer.from(bytes));
+});
+
 describe('downloading, archives, and range serving', () => {
   it('downloads atomically, reuses cache, fails offline misses, and rejects bad checksums', async () => {
     const bytes = new Uint8Array([1, 2, 3, 4]);

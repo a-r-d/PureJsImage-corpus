@@ -366,7 +366,11 @@ export async function validateSemantics(
         asset.archive &&
         (asset.storage !== 'external' ||
           Math.max(asset.archive.bytes, asset.bytes) >
-            (asset.archive.kind === 'bzip2' ? 268435456 : 33554432) ||
+            (asset.archive.kind === 'bzip2'
+              ? 268435456
+              : asset.archive.kind === 'zip'
+                ? 134217728
+                : 33554432) ||
           asset.archive.sha256 === asset.sha256 ||
           (asset.archive.kind === 'zip' && !isSafeRelativePath(asset.archive.member)))
       )

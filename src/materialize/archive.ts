@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, open } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { Unzip, UnzipInflate } from 'fflate';
 import { isSafeRelativePath } from '../validation/semantic.js';
@@ -10,7 +10,7 @@ export function validateArchiveMember(path: string): void {
 }
 
 export async function extractAllowedZip(
-  archive: Uint8Array,
+  archive: Uint8Array | AsyncIterable<Uint8Array>,
   destination: string,
   allowedMembers: readonly string[],
   maximumExtractedBytes: number,
@@ -18,7 +18,8 @@ export async function extractAllowedZip(
   const allowed = new Set(allowedMembers);
   const started = new Set<string>();
   for (const member of allowed) validateArchiveMember(member);
-  const files = new Map<string, Uint8Array>();
+  const complete = new Set<string>();
+  const pending: Array<{ name: string; bytes: Uint8Array }> = [];
   let total = 0;
   let failure: Error | undefined;
   const unzip = new Unzip((file) => {
@@ -40,42 +41,49 @@ export async function extractAllowedZip(
       file.terminate();
       return;
     }
-    const chunks: Uint8Array[] = [];
-    let memberBytes = 0;
     file.ondata = (error, chunk, final) => {
       if (failure) return;
       if (error) {
         failure = error;
         return;
       }
-      memberBytes += chunk.byteLength;
       total += chunk.byteLength;
       if (total > maximumExtractedBytes) {
         failure = new Error('Archive extraction exceeds configured limit');
         file.terminate();
         return;
       }
-      chunks.push(chunk.slice());
-      if (final) {
-        const output = new Uint8Array(memberBytes);
-        let offset = 0;
-        for (const part of chunks) {
-          output.set(part, offset);
-          offset += part.byteLength;
-        }
-        files.set(file.name, output);
-      }
+      pending.push({ name: file.name, bytes: chunk.slice() });
+      if (final) complete.add(file.name);
     };
     file.start();
   });
   unzip.register(UnzipInflate);
-  unzip.push(archive, true);
-  if (failure) throw failure;
-  for (const member of allowed) {
-    const bytes = files.get(member);
-    if (!bytes) throw new Error(`Allowed archive member not found: ${member}`);
-    const output = join(destination, ...member.split('/'));
-    await mkdir(dirname(output), { recursive: true });
-    await writeFile(output, bytes, { flag: 'wx' });
+  // Drain the selected member after every compressed chunk. The caller
+  // verifies its hash before moving the staged file into the cache.
+  const outputs = new Map<string, Awaited<ReturnType<typeof open>>>();
+  const push = async (input: Uint8Array, final: boolean) => {
+    unzip.push(input, final);
+    if (failure) throw failure;
+    for (const { name, bytes } of pending) {
+      let output = outputs.get(name);
+      if (!output) {
+        const path = join(destination, ...name.split('/'));
+        await mkdir(dirname(path), { recursive: true });
+        output = await open(path, 'wx');
+        outputs.set(name, output);
+      }
+      await output.writeFile(bytes);
+    }
+    pending.length = 0;
+  };
+  try {
+    for await (const chunk of archive instanceof Uint8Array ? [archive] : archive)
+      await push(chunk, false);
+    await push(new Uint8Array(), true);
+    for (const member of allowed)
+      if (!complete.has(member)) throw new Error(`Allowed archive member not found: ${member}`);
+  } finally {
+    await Promise.all([...outputs.values()].map((out) => out.close()));
   }
 }
