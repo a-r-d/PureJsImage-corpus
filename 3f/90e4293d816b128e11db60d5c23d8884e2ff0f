@@ -1,0 +1,53 @@
+README.md
+  s_ed89003ae1de69::t_7ccff04f014dad 21,291,293,368
+catalog/cases/geo/geo-netcdf-4-noaa-oisst-1981.json
+  s_ed89003ae1de69::t_c0344b956f1f39 1-352
+catalog/cases/geo/geo-netcdf-classic-rasm-arctic.json
+  s_ed89003ae1de69::t_def8fa7402eb6e 1-476
+catalog/collections/climate-windows.json
+  s_ed89003ae1de69::t_6c9c9b8bf2e79a 1-12
+catalog/sources/noaa-psl-oisst-1981.json
+  s_ed89003ae1de69::t_1184d19ad4c5c9 1-22
+catalog/sources/pydata-xarray-data-a35297e.json
+  s_ed89003ae1de69::t_001c2c74ef5abf 1-23
+catalog/taxonomy/features.json
+  s_ed89003ae1de69::t_44b40e3f87d104 226
+docs/ORACLES.md
+  s_ed89003ae1de69::t_b8cee09ea6f492 528-538
+generated/NOTICE.md
+  s_ed89003ae1de69::t_b83ff92eeb0264 1491-1502,1707-1718
+generated/cases.jsonl
+  s_ed89003ae1de69::t_94df2fe6f68747 80,91
+generated/catalog.json
+  s_ed89003ae1de69::t_ddf294897e0d7b 1401-1424,1887-1909,30318-30764,33224-33946,133685-133699,135188
+generated/coverage.json
+  s_ed89003ae1de69::t_e0f3f2622bb20a 3,6,15-16,19-20,24,26,28-30,42,48,51,56,161,163,339,341,418,424,429,434,487,491,495
+generated/coverage.md
+  s_ed89003ae1de69::t_7291684b65a32c 3,15,21,27,35,143,145,324,326,406,415,423,431,516,523,530
+generated/preservation.json
+  s_ed89003ae1de69::t_25e2a0bd120bb3 5,7-8,11-12,16,18-19,22-23,40-41,5919-5933,8926-8940
+oracles/regions.py
+  s_ed89003ae1de69::t_0383d43770ed68 568-570,640
+oracles/weather.py
+  s_ed89003ae1de69::t_49145a8763118c 1-55
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_88a0f26863ba4a 164,172-173,175,237
+test/regions.test.ts
+  s_ed89003ae1de69::t_da7b895d2065b0 275-315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f90e4293d816b128e11db60d5c23d8884e2ff0f",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
