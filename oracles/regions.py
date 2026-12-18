@@ -565,7 +565,9 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "weather.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "cloud_zarr.py" for e in case["certification"]["evidence"]):
+        from cloud_zarr import measure as measure_case
+    elif any(e["operation"] == "weather.py" for e in case["certification"]["evidence"]):
         from weather import measure as measure_case
     elif any(e["operation"] == "mission_products.py" for e in case["certification"]["evidence"]):
         from mission_products import measure as measure_case
@@ -580,7 +582,7 @@ def verify(case, root):
         options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
-    if result["evidence"]["operation"] == "weather.py" and result.get("metadata", {}) != case["expected"]["metadata"]:
+    if result["evidence"]["operation"] in ("weather.py", "cloud_zarr.py") and result.get("metadata", {}) != case["expected"]["metadata"]:
         raise ValueError("Climate field metadata drift")
     if result["evidence"]["operation"] == "mission_products.py" and result["metadata"] != case["expected"]["metadata"]:
         raise ValueError("Changed satellite packing or unit")
@@ -639,7 +641,7 @@ if __name__ == "__main__":
     for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
         if args.case and args.case != case["id"]:
             continue
-        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py", "weather.py") for e in case["certification"]["evidence"]):
+        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py", "weather.py", "cloud_zarr.py") for e in case["certification"]["evidence"]):
             continue
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

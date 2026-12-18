@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-698-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-701-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -227,7 +227,7 @@ generated; external files are checksum-checked downloads.
 | **`ge-detector`** | GE flat panel detector exposures. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`geo-envi`** | Georeferenced ENVI rasters in BIL, BIP, or BSQ layout. | 9 | 18 | 6 | 12 | geo | companion-set |
 | **`geotiff`** | TIFF rasters with CRS and affine geospatial metadata. | 21 | 22 | 1 | 21 | geo | companion-set, single-file |
-| **`geozarr`** | Chunked geospatial arrays stored as Zarr trees. | 2 | 4 | 4 | 0 | geo, negative | directory-tree |
+| **`geozarr`** | Chunked geospatial arrays stored as Zarr trees. | 5 | 99 | 4 | 95 | geo, negative | directory-tree |
 | **`gif`** | Palette images and animation using GIF/LZW. | 2 | 2 | 0 | 2 | ordinary | single-file |
 | **`grass-ascii`** | GRASS ASCII grid extents and values. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`grib1`** | GRIB edition 1 meteorological grids. | 1 | 1 | 0 | 1 | scientific | single-file |
@@ -365,7 +365,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **698** | **909** | **98** | **811** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **701** | **1004** | **98** | **906** | — | — |
 
 ## Use the catalog in another tool
 

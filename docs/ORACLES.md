@@ -542,3 +542,40 @@ field digest, two windows, missing cells and the end of the statistical
 interval. Hash the samples in native scan order as big-endian binary64.
 The file contains a 1970 reference timestamp and an explicit 2008 interval
 end. Preserve both fields. The end time comes directly from template 4.8.
+
+## Cloud Zarr windows
+
+The [cloud-zarr collection](../catalog/collections/cloud-zarr.json) pins 95
+object paths with 88 distinct SHA-256 hashes (28,454,105 bytes). The files
+stay external. Each tree contains the original metadata and the chunks needed
+to reproduce the selections. A missing chunk elsewhere in these sparse trees
+can read as fill. Do not use these subsets for other dates or bands.
+
+[Zarr Python](../oracles/cloud_zarr.py) reads 52 windows of five by three
+float32 samples. The comparison checks each value exactly, including NaNs,
+validity masks, array dimensions, grid registration, physical units and time
+coordinates. The reference derives the grid from the coordinate vectors and
+checks all nodes. Resolution indices start at zero in the selected level list.
+
+- The Sentinel-1 ascending RTC tree supplies VV and VH on three dates.
+  Keep the nanoseconds as decimal strings. Some windows cross missing data.
+- The Sentinel-2 reflectance tree supplies B04 and B08. Both satellite trees
+  cover 120, 360 and 720 metre levels. Check the per-level transforms and
+  EPSG codes. The spatial bounds of the optical product differ from the
+  grid edges. Matching the declared transform does not establish the absolute
+  positioning accuracy of the product.
+- ARCO-ERA5 uses Zarr v2 with CF-style coordinates. Check hours 701280
+  and 701304 since 1900, descending latitude, 0 to 359.75 degree longitude
+  and two metre temperature in kelvin. No datum is inferred. Google object
+  generation numbers pin each download. If a generation expires, keep the
+  original hashes and review a new revision separately.
+
+Sync once, then use the pinned Python environment and a built library.
+
+```sh
+npm run corpus -- sync --collection cloud-zarr
+.cache/oracles/bin/python -B oracles/regions.py --case geo/geozarr/sentinel-1-rtc-32upb
+.cache/oracles/bin/python -B oracles/regions.py --case geo/geozarr/sentinel-2-reflectance-26smj
+.cache/oracles/bin/python -B oracles/regions.py --case geo/geozarr/arco-era5-temperature
+npm run report:purejsimage -- --library ../PureJsImage --collection cloud-zarr --offline
+```

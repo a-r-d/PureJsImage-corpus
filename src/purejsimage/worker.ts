@@ -738,6 +738,39 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
     const node = record(nodeValue, 'scientific Node module');
     const readersModule = record(readersValue, 'geo readers module');
     const c = request.corpusCase;
+    const pyramid = c.coverage.features.includes('geo.zarr-pyramid');
+    if (c.format.family === 'geozarr' && (pyramid || c.coverage.features.includes('geo.zarr-cf'))) {
+      const api = record(
+        await import(moduleUrl(request.libraryPath, 'geo/readers/geozarr/node.js')),
+        'GeoZarr Node module',
+      );
+      const comparison = c.expected.comparison;
+      if (comparison.method !== 'regions') throw new Error('Expected Zarr regions');
+      const variables = [
+        ...new Set(comparison.regions.map((r) => stringValue(r.dataset, 'Zarr variable'))),
+      ];
+      const selection = pyramid
+        ? {
+            kind: 'group-pyramid',
+            variables,
+            levels: stringValue(c.expected.metadata.levelAssets, 'pyramid levels').split(','),
+          }
+        : { kind: 'cf-latlon', variables };
+      operation = 'open';
+      const document = record(
+        await callable(api.openGeoZarrDirectory, 'openGeoZarrDirectory')(
+          request.materializedDirectory,
+          { conventionMode: 'compatibility', selection },
+        ),
+        'GeoZarr document',
+      );
+      return await readDocument(
+        request,
+        document,
+        adapter,
+        'purejsimage/geo/readers/geozarr/node#openGeoZarrDirectory',
+      );
+    }
     if (c.coverage.features.includes('satellite.packed-product')) {
       const modis = c.format.family === 'geotiff';
       const file = modis ? 'geotiff' : 'netcdf4';

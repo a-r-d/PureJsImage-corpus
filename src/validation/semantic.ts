@@ -175,6 +175,32 @@ export async function validateSemantics(
         corpusCase.expected.metadata.pixelSpace !== true)
     )
       issues.push(issue(corpusCase.id, 'NITF 2DH requires pixel space'));
+    const pyramid = corpusCase.coverage.features.includes('geo.zarr-pyramid');
+    const cfZarr = corpusCase.coverage.features.includes('geo.zarr-cf');
+    const levelNames = corpusCase.expected.metadata.levelAssets;
+    const levels = typeof levelNames === 'string' ? levelNames.split(',') : [];
+    if (
+      (pyramid || cfZarr) &&
+      (pyramid === cfZarr ||
+        pixelSpace ||
+        corpusCase.domain !== 'geo' ||
+        corpusCase.format.family !== 'geozarr' ||
+        comparison.method !== 'regions' ||
+        (pyramid &&
+          (!levels.length ||
+            new Set(levels).size !== levels.length ||
+            levels.some((name) => !/^[a-zA-Z0-9_-]+$/.test(name)))) ||
+        comparison.regions.some(
+          (r) =>
+            !r.dataset ||
+            !r.pixelToWorld ||
+            !r.pixelRegistration ||
+            (pyramid &&
+              (r.selection.resolutionLevel === undefined ||
+                r.selection.resolutionLevel >= levels.length)),
+        ))
+    )
+      issues.push(issue(corpusCase.id, 'invalid cloud Zarr grid or level selection'));
     const rpc = corpusCase.coverage.features.includes('geo.rpc-only');
     const rpcHash = corpusCase.expected.metadata.rpcTagSha256;
     if (
@@ -368,7 +394,7 @@ export async function validateSemantics(
         if (
           corpusCase.domain === 'geo'
             ? region.reduction ||
-              region.selection.resolutionLevel !== undefined ||
+              (!pyramid && region.selection.resolutionLevel !== undefined) ||
               (pixelSpace
                 ? displayAxes.length !== 2 ||
                   !region.axes ||

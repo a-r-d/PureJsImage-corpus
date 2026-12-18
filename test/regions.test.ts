@@ -523,3 +523,93 @@ it('allows one validity bit per GRIB2 sample and rejects extra values or missing
   edge.values.push(...edge.values);
   expect(await check()).toHaveLength(1);
 });
+
+it('uses the selected Zarr overview and checks exact time, unit and CRS independently of the samples', async () => {
+  const c = (await loadCatalog()).cases.find(
+    (item) => item.id === 'geo/geozarr/sentinel-1-rtc-32upb',
+  );
+  if (!c) throw Error('Missing Zarr pyramid');
+  const time = '1782407230000000001';
+  const r: Region = {
+    ...region,
+    dataset: 'vv',
+    pixelRegistration: 'pixel-is-area',
+    pixelToWorld: [2, 0, 3, 0, -2, 4],
+    selection: { ...selection, resolutionLevel: 1, fixedIndices: [{ axisId: 'time', index: 1 }] },
+  };
+  c.expected.comparison = { method: 'regions', regions: [r] };
+  c.expected.metadata = {
+    levelAssets: 'fine,coarse',
+    timeCoordinates: time,
+    unit: '1',
+    crs: 'EPSG:32632',
+  };
+  const geometry = { pixelRegistration: r.pixelRegistration, pixelToWorld: r.pixelToWorld };
+  const overview = { id: 'zoom-out', sourceResolutionLevel: 1, arrayPath: 'coarse/vv', geometry };
+  const descriptor = {
+    primaryLevelId: 'original',
+    sampleType: 'uint16',
+    spatialDimensions: { x: { id: 'x' }, y: { id: 'y' } },
+    levels: [{ id: 'original', sourceResolutionLevel: 0, arrayPath: 'fine/vv' }, overview],
+    axes: [{ id: 'time' }],
+    bands: [{ unit: '1' }],
+    spatialReference: { authority: 'EPSG', code: '32632' },
+  };
+  const tile = {
+    ...block,
+    data: Uint16Array.of(258, 772),
+    sampleType: 'uint16',
+    componentCount: 1,
+    rowStrideElements: 2,
+  };
+  const dataset = {
+    descriptor,
+    createView: vi.fn(() => ({ readPixelRegion: () => blocks(tile) })),
+    readAxisCoordinates: vi.fn(() => ({ axisId: 'time', start: 1, values: [time] })),
+  };
+  const doc = { datasets: [{ id: 'vv' }], openDataset: () => dataset };
+  const check = async () => verdictFor(c, await runRegions(c, doc, 'geo', 'test'));
+  expect(await check()).toBe('pass');
+  expect(dataset.createView).toHaveBeenCalledWith(expect.objectContaining({ levelId: 'zoom-out' }));
+  expect(dataset.readAxisCoordinates).toHaveBeenCalledWith({ axisId: 'time', start: 1, length: 1 });
+  dataset.readAxisCoordinates.mockReturnValueOnce({
+    axisId: 'time',
+    start: 1,
+    values: [String(Number(time))],
+  });
+  expect(await check()).toBe('fail');
+  descriptor.bands = [{ unit: 'K' }];
+  expect(await check()).toBe('fail');
+  descriptor.bands = [{ unit: '1' }];
+  descriptor.spatialReference.code = '32626';
+  expect(await check()).toBe('fail');
+  overview.sourceResolutionLevel = 2;
+  await expect(check()).rejects.toThrow('Missing requested grid level');
+});
+
+it('restricts geospatial resolution indices to registered Zarr pyramid selections', async () => {
+  const catalog = await loadCatalog();
+  const radar = catalog.cases.find((item) => item.id === 'geo/geozarr/sentinel-1-rtc-32upb');
+  const climate = catalog.cases.find((item) => item.id === 'geo/geozarr/arco-era5-temperature');
+  if (
+    radar?.expected.comparison.method !== 'regions' ||
+    climate?.expected.comparison.method !== 'regions'
+  )
+    throw Error('Missing cloud regions');
+  const r = radar.expected.comparison.regions[0];
+  const t = climate.expected.comparison.regions[0];
+  if (!r || !t) throw Error('Missing grid');
+  const issues = async () =>
+    (
+      await validateSemantics(
+        { ...catalog, cases: [radar, climate], collections: [] },
+        process.cwd(),
+      )
+    ).map((issue) => issue.message);
+  expect(await issues()).not.toContain('invalid cloud Zarr grid or level selection');
+  r.selection.resolutionLevel = 3;
+  expect(await issues()).toContain('invalid cloud Zarr grid or level selection');
+  r.selection.resolutionLevel = 0;
+  t.selection.resolutionLevel = 0;
+  expect(await issues()).toContain('unsupported region operation for domain');
+});

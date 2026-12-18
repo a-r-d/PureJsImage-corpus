@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "cloud-zarr-sentinel-1-rtc-32upb",
+  "project": "Sentinel-1 ascending radar over tile 32UPB",
+  "homepage": "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/",
+  "sourceType": "object-tree",
+  "trackingRef": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/zarr.json",
+  "pinnedRevision": "sha256:70c2c2a217ed59e1a49e0baff1422946fc2627f14e44a2b40315aafc99144685",
+  "evidence": {
+    "sourceUrls": [
+      "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/",
+      "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/zarr.json"
+    ],
+    "licenseUrls": [
+      "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "Subset revision hashes UTF-8 lines sorted by relative path. Each line contains the object SHA-256, two spaces, the path and a newline.",
+    "An upstream dataset license alone does not establish redistribution rights for these derived objects."
+  ]
+}

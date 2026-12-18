@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 698
+Total cases: 701
 
 ## discipline
 
@@ -12,19 +12,19 @@ Total cases: 698
 | chemistry | 7 |
 | diffraction | 31 |
 | earth | 13 |
-| geo | 111 |
+| geo | 114 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
 | spectroscopy | 52 |
 | surfaces | 53 |
-| weather | 21 |
+| weather | 22 |
 
 ## comparison
 
 | Value | Cases |
 | --- | ---: |
-| regions | 620 |
+| regions | 623 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 698
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 545 |
+| replay | 548 |
 
 ## numericalCasesByFamily
 
@@ -85,7 +85,7 @@ Total cases: 698
 | ge-detector | 1 |
 | geo-envi | 9 |
 | geotiff | 21 |
-| geozarr | 1 |
+| geozarr | 4 |
 | grass-ascii | 1 |
 | grib1 | 1 |
 | grib2 | 16 |
@@ -260,7 +260,7 @@ Total cases: 698
 | ge-detector | 1 |
 | geo-envi | 9 |
 | geotiff | 21 |
-| geozarr | 2 |
+| geozarr | 5 |
 | gif | 2 |
 | grass-ascii | 1 |
 | grib1 | 1 |
@@ -403,7 +403,7 @@ Total cases: 698
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 698 |
+| unspecified | 701 |
 
 ## layoutType
 
@@ -411,7 +411,7 @@ Total cases: 698
 | --- | ---: |
 | archive | 2 |
 | companion-set | 51 |
-| directory-tree | 14 |
+| directory-tree | 17 |
 | single-file | 631 |
 
 ## classification
@@ -420,7 +420,7 @@ Total cases: 698
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 683 |
+| valid | 686 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 698
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 614 |
+| single-oracle | 617 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -446,7 +446,7 @@ Total cases: 698
 
 | Value | Cases |
 | --- | ---: |
-| float | 7 |
+| float | 10 |
 | signed | 22 |
 | unknown | 65 |
 | unsigned | 25 |
@@ -496,7 +496,7 @@ Total cases: 698
 
 | Value | Cases |
 | --- | ---: |
-| xy | 126 |
+| xy | 129 |
 | xyz | 35 |
 
 ## tiling
@@ -513,7 +513,7 @@ Total cases: 698
 
 | Value | Cases |
 | --- | ---: |
-| no | 647 |
+| no | 650 |
 | yes | 51 |
 
 ## directoryTrees
@@ -521,13 +521,13 @@ Total cases: 698
 | Value | Cases |
 | --- | ---: |
 | no | 684 |
-| yes | 14 |
+| yes | 17 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 698 |
+| no | 701 |
 
 ## pureJsImageRegistration
 
@@ -565,7 +565,7 @@ Total cases: 698
 | gaussian-cube | 2 |
 | geo-envi | 3 |
 | geotiff | 1 |
-| geozarr | 2 |
+| geozarr | 5 |
 | gif | 2 |
 | grib2 | 16 |
 | gsf | 1 |

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "cloud-zarr",
+  "title": "Cloud Zarr windows",
+  "description": "Selected Sentinel-1, Sentinel-2 and ERA5 arrays from public object stores.",
+  "intendedUse": "Compare pyramid grids, times, units, masks and float32 samples against Zarr Python.",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 0,
+  "caseIds": [
+    "geo/geozarr/arco-era5-temperature",
+    "geo/geozarr/sentinel-1-rtc-32upb",
+    "geo/geozarr/sentinel-2-reflectance-26smj"
+  ],
+  "selectors": [],
+  "exclusions": []
+}

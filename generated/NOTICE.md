@@ -134,6 +134,20 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/
+
+Attribution:
+
+- Contains modified Copernicus Sentinel-1 data (2026) via titiler-benchmark-public.
+- Contains modified Copernicus Sentinel-2 data (2026) via titiler-benchmark-public.
+
+Cases:
+
+- geo/geozarr/sentinel-1-rtc-32upb
+- geo/geozarr/sentinel-2-reflectance-26smj
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://downloads.openmicroscopy.org/images/
 
 Attribution:
@@ -547,6 +561,18 @@ Cases:
 
 - scientific/sif/measurement-sif
 - scientific/sif/nd-lum-image-no-glue-sif
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://github.com/google-research/arco-era5
+
+Attribution:
+
+- Contains modified Copernicus Climate Change Service information (2020) from ECMWF ERA5 via Google Research ARCO-ERA5.
+
+Cases:
+
+- geo/geozarr/arco-era5-temperature
 
 ## Asset redistribution rights unconfirmed
 

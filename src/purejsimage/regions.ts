@@ -227,8 +227,12 @@ function checkMask(region: Region, pixels: Uint8Array, sentinel: unknown, failur
 async function readGeo(dataset: Fields, descriptor: Fields, region: Region, failures: string[]) {
   const level = arrayValue(descriptor.levels, 'levels')
     .map((v) => record(v, 'level'))
-    .find((l) => l.id === descriptor.primaryLevelId);
-  if (!level) throw new Error('Missing primary level');
+    .find((l) =>
+      region.selection.resolutionLevel === undefined
+        ? l.id === descriptor.primaryLevelId
+        : l.sourceResolutionLevel === region.selection.resolutionLevel,
+    );
+  if (!level) throw new Error('Missing requested grid level');
   const axes = arrayValue(descriptor.axes, 'axes').map((v) => record(v, 'axis'));
   compareAxes(
     region,
@@ -402,6 +406,62 @@ export async function runRegions(
       'dataset',
     );
     const descriptor = record(dataset.descriptor, 'descriptor');
+    if (
+      (c.coverage.features.includes('geo.zarr-pyramid') ||
+        c.coverage.features.includes('geo.zarr-cf')) &&
+      !measured.has(id)
+    ) {
+      const fields: Fields = {
+        unit: record(arrayValue(descriptor.bands, 'bands')[0], 'band').unit,
+      };
+      const reference = record(descriptor.spatialReference, 'spatial reference');
+      if (c.coverage.features.includes('geo.zarr-pyramid')) {
+        fields.crs = `${String(reference.authority)}:${String(reference.code)}`;
+        fields.levelAssets = arrayValue(descriptor.levels, 'levels')
+          .map((value) => {
+            const path = stringValue(record(value, 'level').arrayPath, 'array path');
+            const [group, variable] = path.split('/');
+            if (variable !== id) throw new Error('Wrong Zarr variable');
+            return group;
+          })
+          .join(',');
+      } else if (reference.code !== undefined) failures.push('Unexpected assigned CRS on CF grid');
+      const times = new Set<number>();
+      for (const r of comparison.regions) {
+        if (r.dataset !== id) continue;
+        for (const fixed of r.selection.fixedIndices)
+          if (fixed.axisId === 'time') times.add(fixed.index);
+      }
+      if (times.size) {
+        const coordinates = [];
+        for (const start of times) {
+          const axis = record(
+            await callable(dataset.readAxisCoordinates, 'readAxisCoordinates').call(dataset, {
+              axisId: 'time',
+              start,
+              length: 1,
+            }),
+            'time coordinates',
+          );
+          const values = arrayValue(axis.values, 'time values');
+          if (
+            axis.axisId !== 'time' ||
+            axis.start !== start ||
+            values.length !== 1 ||
+            !(typeof values[0] === 'string' || Number.isSafeInteger(values[0]))
+          )
+            throw new Error('Invalid or imprecise time coordinate');
+          coordinates.push(String(values[0]));
+        }
+        fields.timeCoordinates = coordinates.join(',');
+      }
+      for (const [key, value] of Object.entries(fields)) {
+        if (key in observations && observations[key] !== value)
+          failures.push(`Inconsistent Zarr ${key}`);
+        observations[key] = value;
+      }
+      measured.add(id);
+    }
     if ((burst || optical) && !measured.has(id)) {
       Object.assign(observations, satelliteMetadata(id, document, descriptor, burst));
       measured.add(id);

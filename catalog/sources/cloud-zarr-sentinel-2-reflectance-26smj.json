@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "cloud-zarr-sentinel-2-reflectance-26smj",
+  "project": "Sentinel-2 surface reflectance over tile 26SMJ",
+  "homepage": "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/",
+  "sourceType": "object-tree",
+  "trackingRef": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/zarr.json",
+  "pinnedRevision": "sha256:e197d4c845c66d3a5c803cf3b42e01ec90c1fd21e528e73e39e074da1b5a68ce",
+  "evidence": {
+    "sourceUrls": [
+      "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/",
+      "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/zarr.json"
+    ],
+    "licenseUrls": [
+      "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "Subset revision hashes UTF-8 lines sorted by relative path. Each line contains the object SHA-256, two spaces, the path and a newline.",
+    "An upstream dataset license alone does not establish redistribution rights for these derived objects."
+  ]
+}
