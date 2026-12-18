@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-688-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-692-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -103,7 +103,7 @@ follow [Test PureJsImage](#test-purejsimage).
 | `oracle-replay` | Replay local Python measurements after sync. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
 | `science-benchmarks` | Read bounded regions in large datasets. |
-| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 bursts and Sentinel-2 and Landsat 4, 5, 7 and 9 imagery, including NDVI, NDWI, composites, cloud masking and Landsat surface temperature. |
+| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 radar, Sentinel-2 and Landsat 4/5/7/9 optical measurements, MODIS vegetation indices, Sentinel-3 and VIIRS surface temperature and GOES brightness temperature. |
 | `large-range` | Check the local server from a browser at `/range-check`. |
 
 Choose a discipline with `science-microscopy`, `science-diffraction`,
@@ -226,7 +226,7 @@ generated; external files are checksum-checked downloads.
 | **`gaussian-cube`** | Gaussian Cube. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`ge-detector`** | GE flat panel detector exposures. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`geo-envi`** | Georeferenced ENVI rasters in BIL, BIP, or BSQ layout. | 9 | 18 | 6 | 12 | geo | companion-set |
-| **`geotiff`** | TIFF rasters with CRS and affine geospatial metadata. | 17 | 17 | 1 | 16 | geo | single-file |
+| **`geotiff`** | TIFF rasters with CRS and affine geospatial metadata. | 18 | 19 | 1 | 18 | geo | companion-set, single-file |
 | **`geozarr`** | Chunked geospatial arrays stored as Zarr trees. | 2 | 4 | 4 | 0 | geo, negative | directory-tree |
 | **`gif`** | Palette images and animation using GIF/LZW. | 2 | 2 | 0 | 2 | ordinary | single-file |
 | **`grass-ascii`** | GRASS ASCII grid extents and values. | 1 | 1 | 0 | 1 | geo | single-file |
@@ -288,7 +288,7 @@ generated; external files are checksum-checked downloads.
 | **`ncem-emd`** | NCEM electron-microscopy data in HDF5. | 11 | 11 | 0 | 11 | scientific | single-file |
 | **`nd2`** | Nikon ND2. | 3 | 3 | 0 | 3 | scientific | single-file |
 | **`ndpi`** | Hamamatsu NDPI. | 2 | 2 | 0 | 2 | scientific | single-file |
-| **`netcdf-4`** | Grouped HDF5-backed NetCDF-4 datasets. | 8 | 8 | 0 | 8 | geo, scientific | single-file |
+| **`netcdf-4`** | Grouped HDF5-backed NetCDF-4 datasets. | 11 | 11 | 0 | 11 | geo, scientific | single-file |
 | **`netcdf-cf`** | NetCDF datasets using Climate and Forecast metadata. | 1 | 1 | 1 | 0 | geo | single-file |
 | **`netcdf-classic`** | Classic NetCDF multidimensional arrays. | 9 | 9 | 1 | 8 | geo | single-file |
 | **`neuroglancer`** | Neuroglancer precomputed. | 1 | 7 | 0 | 7 | scientific | directory-tree |
@@ -365,7 +365,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **688** | **898** | **98** | **800** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **692** | **903** | **98** | **805** | — | — |
 
 ## Use the catalog in another tool
 

@@ -1,7 +1,7 @@
 # Scientific coverage and next measurements
 
-The catalog has 610 scientific and geospatial datasets in 168 format families.
-Each has independent numerical evidence. The current catalog has 606 single-oracle
+The catalog has 614 scientific and geospatial datasets in 168 format families.
+Each has independent numerical evidence. The current catalog has 610 single-oracle
 cases and four [cases with multiple oracles](ORACLES.md). The Zarr array, the
 RPC-only GeoTIFF and the NITF 2DH image have pixel checks without a verified affine grid.
 The table below records the original expansion.
@@ -40,17 +40,17 @@ The later [NGFF fixture revision](ORACLES.md#scientific-regions) adds 829 bytes
 of generated metadata. Git now holds 93 distinct fixture objects totaling
 2,919,668 bytes. Case counts, families and external storage are unchanged.
 
-The [satellite acquisitions](ORACLES.md#satellite-acquisitions) add six cases,
-two format families and 74 unique downloads. The catalog now has 688 cases
-in 187 families from 97 sources. The external files take 11,982,490,788 bytes
-to download and 12,201,617,757 bytes after extraction, counting each hash once.
+The [satellite acquisitions](ORACLES.md#satellite-acquisitions) add ten cases,
+two format families and 79 unique downloads. The catalog now has 692 cases
+in 187 families from 101 sources. The external files take 12,073,076,448 bytes
+to download and 12,292,203,417 bytes after extraction, counting each hash once.
 The satellite cases add no fixture bytes to Git.
 
-The [oracle instructions](ORACLES.md) separate 535 locally replayed cases from
-75 published-reference cases. Across 168 families there are 768 selections,
+The [oracle instructions](ORACLES.md) separate 539 locally replayed cases from
+75 published-reference cases. Across 168 families there are 798 selections,
 including 52 one-dimensional series, 106 selections with linear calibration,
-214 affine transforms, 148 validity masks and five spectral reductions. Of the
-masks, 52 contain invalid pixels. The local script recreates the independent expectation.
+226 affine transforms, 178 validity masks and five spectral reductions. Of the
+masks, 68 contain invalid pixels. The local script recreates the independent expectation.
 The compatibility worker measures a consumer against it.
 
 The [optical analysis checks](ORACLES.md#calibrated-optical-analysis) extend

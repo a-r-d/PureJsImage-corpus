@@ -552,7 +552,9 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "satellites.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "mission_products.py" for e in case["certification"]["evidence"]):
+        from mission_products import measure as measure_case
+    elif any(e["operation"] == "satellites.py" for e in case["certification"]["evidence"]):
         from satellites import reference as measure_case
     elif any(e["operation"] == "additional.py" for e in case["certification"]["evidence"]):
         from additional import reference as measure_case
@@ -563,6 +565,8 @@ def verify(case, root):
         options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
+    if result["evidence"]["operation"] == "mission_products.py" and result["metadata"] != case["expected"]["metadata"]:
+        raise ValueError("Changed satellite packing or unit")
     if result["evidence"]["operation"] == "satellites.py":
         if case["domain"] == "geo":
             from optical_analysis import measure
@@ -618,7 +622,7 @@ if __name__ == "__main__":
     for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
         if args.case and args.case != case["id"]:
             continue
-        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py") for e in case["certification"]["evidence"]):
+        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py") for e in case["certification"]["evidence"]):
             continue
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

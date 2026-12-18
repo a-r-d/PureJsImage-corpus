@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 688
+Total cases: 692
 
 ## discipline
 
@@ -11,8 +11,8 @@ Total cases: 688
 | cameras | 6 |
 | chemistry | 7 |
 | diffraction | 31 |
-| earth | 9 |
-| geo | 102 |
+| earth | 13 |
+| geo | 106 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
@@ -24,7 +24,7 @@ Total cases: 688
 
 | Value | Cases |
 | --- | ---: |
-| regions | 610 |
+| regions | 614 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 688
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 535 |
+| replay | 539 |
 
 ## numericalCasesByFamily
 
@@ -84,7 +84,7 @@ Total cases: 688
 | gaussian-cube | 2 |
 | ge-detector | 1 |
 | geo-envi | 9 |
-| geotiff | 17 |
+| geotiff | 18 |
 | geozarr | 1 |
 | grass-ascii | 1 |
 | grib1 | 1 |
@@ -140,7 +140,7 @@ Total cases: 688
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-4 | 8 |
+| netcdf-4 | 11 |
 | netcdf-cf | 1 |
 | netcdf-classic | 9 |
 | neuroglancer | 1 |
@@ -259,7 +259,7 @@ Total cases: 688
 | gaussian-cube | 2 |
 | ge-detector | 1 |
 | geo-envi | 9 |
-| geotiff | 17 |
+| geotiff | 18 |
 | geozarr | 2 |
 | gif | 2 |
 | grass-ascii | 1 |
@@ -321,7 +321,7 @@ Total cases: 688
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-4 | 8 |
+| netcdf-4 | 11 |
 | netcdf-cf | 1 |
 | netcdf-classic | 9 |
 | neuroglancer | 1 |
@@ -403,16 +403,16 @@ Total cases: 688
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 688 |
+| unspecified | 692 |
 
 ## layoutType
 
 | Value | Cases |
 | --- | ---: |
 | archive | 2 |
-| companion-set | 50 |
+| companion-set | 51 |
 | directory-tree | 14 |
-| single-file | 622 |
+| single-file | 625 |
 
 ## classification
 
@@ -420,7 +420,7 @@ Total cases: 688
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 673 |
+| valid | 677 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 688
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 4 |
-| single-oracle | 606 |
+| single-oracle | 610 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -496,7 +496,7 @@ Total cases: 688
 
 | Value | Cases |
 | --- | ---: |
-| xy | 122 |
+| xy | 126 |
 | xyz | 35 |
 
 ## tiling
@@ -513,21 +513,21 @@ Total cases: 688
 
 | Value | Cases |
 | --- | ---: |
-| no | 638 |
-| yes | 50 |
+| no | 641 |
+| yes | 51 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 674 |
+| no | 678 |
 | yes | 14 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 688 |
+| no | 692 |
 
 ## pureJsImageRegistration
 

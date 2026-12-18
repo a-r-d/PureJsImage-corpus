@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/goes16-c13-2024177",
+  "caseRevision": 1,
+  "title": "GOES-16 ABI CONUS channel 13 brightness temperature",
+  "description": "Compare stored codes and physical values with packed-range and fill masks at a validity transition and the last column and row. Preserve native axis order in pixel space. No affine assumed.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/x-netcdf"],
+    "features": [
+      "axes.xy",
+      "calibration.linear",
+      "discipline.earth",
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.nodata",
+      "geo.pixel-space",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "satellite.packed-product"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+    "requiredPaths": [
+      "OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc"
+    ]
+  },
+  "assets": [
+    {
+      "path": "OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+      "role": "primary",
+      "sourceId": "eo-goes16-c13-2024177",
+      "sourcePath": "ABI-L2-CMIPC/2024/177/18/OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+      "resolvedUrl": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2024/177/18/OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+      "sha256": "14aae6c225c7a503f7c1b88a8b1f647ea972ebd29e3b4611e4b560b3715acfaf",
+      "bytes": 4102864,
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "eo-goes16-c13-2024177",
+    "originalUrl": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2024/177/18/OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+    "resolvedAt": "2026-12-18T17:23:03.019Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.noaa.gov/disclaimer",
+    "attribution": "NOAA GOES-R, NOAA Open Data Dissemination",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Earth observation. Location and time refer to the public scene."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "result": "success",
+        "operation": "mission_products.py",
+        "notes": "Stored int16, validity and unpacked float32 windows with NumPy 2.5.5."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "metadata": {
+      "goes-abi-c13.scale": 0.06145332008600235,
+      "goes-abi-c13.offset": 89.62000274658203,
+      "goes-abi-c13.unit": "K"
+    },
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "goes-abi-c13.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 162,
+            "y": 136,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 2500
+            },
+            {
+              "id": "y",
+              "length": 1500
+            }
+          ],
+          "values": [
+            -1, -1, -1, -1, -1, 2748, 2768, -1, -1, -1, -1, 2754, 2780, 2792, -1, -1, -1, 2759,
+            2788, 2791, 2783
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -1
+        },
+        {
+          "dataset": "goes-abi-c13.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 162,
+            "y": 136,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 2500
+            },
+            {
+              "id": "y",
+              "length": 1500
+            }
+          ],
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            258.49371337890625,
+            259.7227783203125,
+            null,
+            null,
+            null,
+            null,
+            258.8624572753906,
+            260.4602355957031,
+            261.1976623535156,
+            null,
+            null,
+            null,
+            259.1697082519531,
+            260.9518737792969,
+            261.13623046875,
+            260.64459228515625
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": null
+        },
+        {
+          "dataset": "goes-abi-c13.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 997,
+            "y": 499,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 2500
+            },
+            {
+              "id": "y",
+              "length": 1500
+            }
+          ],
+          "values": [
+            3221, 3273, 3285, 3297, 3327, 3369, 3414, 3260, 3317, 3361, 3332, 3323, 3335, 3341,
+            3271, 3296, 3312, 3336, 3364, 3376, 3356
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -1
+        },
+        {
+          "dataset": "goes-abi-c13.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 997,
+            "y": 499,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 2500
+            },
+            {
+              "id": "y",
+              "length": 1500
+            }
+          ],
+          "values": [
+            287.5611572265625, 290.7567138671875, 291.4941711425781, 292.2315979003906,
+            294.0751953125, 296.65625, 299.421630859375, 289.95782470703125, 293.4606628417969,
+            296.16461181640625, 294.3824768066406, 293.8293762207031, 294.56683349609375,
+            294.935546875, 290.6338195800781, 292.1701354980469, 293.1534118652344,
+            294.6282653808594, 296.3489685058594, 297.08642578125, 295.8573303222656
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": null
+        },
+        {
+          "dataset": "goes-abi-c13.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 2493,
+            "y": 1497,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 2500
+            },
+            {
+              "id": "y",
+              "length": 1500
+            }
+          ],
+          "values": [
+            2744, 2768, 2744, 2670, 2723, 2865, 2893, 2721, 2813, 2736, 2696, 2799, 2967, 2934,
+            2735, 2728, 2588, 2635, 2794, 2998, 3011
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -1
+        },
+        {
+          "dataset": "goes-abi-c13.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 2493,
+            "y": 1497,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 2500
+            },
+            {
+              "id": "y",
+              "length": 1500
+            }
+          ],
+          "values": [
+            258.2479248046875, 259.7227783203125, 258.2479248046875, 253.7003631591797,
+            256.9573974609375, 265.68377685546875, 267.4044494628906, 256.83447265625,
+            262.4881896972656, 257.75628662109375, 255.29815673828125, 261.6278381347656,
+            271.9519958496094, 269.9240417480469, 257.69482421875, 257.2646484375,
+            248.66119384765625, 251.54949951171875, 261.3205871582031, 273.8570556640625,
+            274.65594482421875
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": null
+        }
+      ]
+    },
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 4102864,
+      "maxFrames": 6,
+      "maxDecodedPixels": 126,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "priority": "high",
+    "features": [
+      "axes.xy",
+      "calibration.linear",
+      "discipline.earth",
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.nodata",
+      "geo.pixel-space",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "satellite.packed-product"
+    ],
+    "selectionReason": "Compare stored codes and physical values with packed-range and fill masks at a validity transition and the last column and row. Preserve native axis order in pixel space. No affine assumed."
+  },
+  "notes": [
+    "External only. Validity checks exclude fill and out-of-range codes. No quality filtering."
+  ]
+}

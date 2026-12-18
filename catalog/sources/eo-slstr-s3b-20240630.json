@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "eo-slstr-s3b-20240630",
+  "project": "Sentinel-3B SLSTR nadir land surface temperature",
+  "homepage": "https://sentiwiki.copernicus.eu/web/slstr-products",
+  "sourceType": "object-tree",
+  "trackingRef": "https://sentiwiki.copernicus.eu/web/slstr-products",
+  "pinnedRevision": "S3B_SL_2_LST_20240630T182831_20240630T183131_0179_094_355_2340",
+  "evidence": {
+    "sourceUrls": [
+      "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-3-slstr-lst-l2-netcdf/items/S3B_SL_2_LST_20240630T182831_20240630T183131_0179_094_355_2340",
+      "https://sentiwiki.copernicus.eu/web/slstr-products"
+    ],
+    "licenseUrls": [
+      "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Review product metadata, source terms, SHA-256 and independent windows before revising.",
+  "notes": ["Keep upstream-only pending asset-level rights review."]
+}

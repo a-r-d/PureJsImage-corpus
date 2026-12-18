@@ -35,11 +35,14 @@ async function listen(server: ReturnType<typeof createServer>): Promise<number> 
 }
 
 it.each([
+  'https://modiseuwest.blob.core.windows.net/modis-061-cogs/MOD13Q1/08/05/2024177/MOD13Q1.A2024177.h08v05.061.2024195021251_250m_16_days_NDVI.tif',
+  'https://modiseuwest.blob.core.windows.net/modis-061-cogs/MOD13Q1/08/05/2024177/MOD13Q1.A2024177.h08v05.061.2024195021251_250m_16_days_EVI.tif',
+  'https://sentinel3euwest.blob.core.windows.net/sentinel-3/SLSTR/SL_2_LST___/2024/06/30/S3B_SL_2_LST____20240630T182831_20240630T183131_20240701T122450_0179_094_355_2340_PS2_O_NT_004.SEN3/LST_in.nc',
   'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF',
   'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/1989/044/034/LT04_L2SP_044034_19890727_20200916_02_T1/LT04_L2SP_044034_19890727_20200916_02_T1_QA_PIXEL.TIF',
   'https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2002/044/034/LE07_L2SP_044034_20020629_20200916_02_T1/LE07_L2SP_044034_20020629_20200916_02_T1_QA_PIXEL.TIF',
 ])(
-  'resolves only the exact public Landsat blob and keeps the unsigned cache identity %s',
+  'resolves only the exact public Planetary Computer blob and keeps the unsigned cache identity %s',
   async (resolvedUrl) => {
     const cacheRoot = await mkdtemp(`${tmpdir()}/landsat-`);
     cleanup.push(async () => rm(cacheRoot, { recursive: true }));

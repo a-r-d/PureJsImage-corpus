@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/slstr-s3b-20240630",
+  "caseRevision": 1,
+  "title": "Sentinel-3B SLSTR nadir land surface temperature",
+  "description": "Compare stored codes and physical values with packed-range and fill masks at a validity transition and the last column and row. Preserve native axis order in pixel space. No affine assumed.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/x-netcdf"],
+    "features": [
+      "axes.xy",
+      "calibration.linear",
+      "discipline.earth",
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.nodata",
+      "geo.pixel-space",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "satellite.packed-product"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "LST_in.nc",
+    "requiredPaths": ["LST_in.nc"]
+  },
+  "assets": [
+    {
+      "path": "LST_in.nc",
+      "role": "primary",
+      "sourceId": "eo-slstr-s3b-20240630",
+      "sourcePath": "sentinel-3/SLSTR/SL_2_LST___/2024/06/30/S3B_SL_2_LST____20240630T182831_20240630T183131_20240701T122450_0179_094_355_2340_PS2_O_NT_004.SEN3/LST_in.nc",
+      "resolvedUrl": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/SLSTR/SL_2_LST___/2024/06/30/S3B_SL_2_LST____20240630T182831_20240630T183131_20240701T122450_0179_094_355_2340_PS2_O_NT_004.SEN3/LST_in.nc",
+      "sha256": "6a317043d4740466d6d5aa9405ee8b39689fd2bf8d0ba7ea7a831f02bce71e64",
+      "bytes": 1302508,
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "eo-slstr-s3b-20240630",
+    "originalUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-3-slstr-lst-l2-netcdf/items/S3B_SL_2_LST_20240630T182831_20240630T183131_0179_094_355_2340",
+    "resolvedAt": "2026-12-18T17:23:02.772Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+    "attribution": "Contains modified Copernicus Sentinel data 2024, delivered by Microsoft Planetary Computer",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Earth observation. Location and time refer to the public scene."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "result": "success",
+        "operation": "mission_products.py",
+        "notes": "Stored int16, validity and unpacked float32 windows with NumPy 2.5.5."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "metadata": {
+      "sentinel3-slstr-lst.scale": 0.0020000000949949026,
+      "sentinel3-slstr-lst.offset": 290.0,
+      "sentinel3-slstr-lst.unit": "K"
+    },
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "sentinel3-slstr-lst.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 891,
+            "y": 452,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1500
+            },
+            {
+              "id": "y",
+              "length": 1200
+            }
+          ],
+          "values": [
+            -32768, -32768, -32768, -32768, 3151, 3151, 7484, -32768, -32768, -32768, -32768, 2209,
+            7072, 5629, -32768, -32768, -32768, -32768, 2921, 2921, 5771
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "noData": -32768
+        },
+        {
+          "dataset": "sentinel3-slstr-lst.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 891,
+            "y": 452,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1500
+            },
+            {
+              "id": "y",
+              "length": 1200
+            }
+          ],
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            296.302001953125,
+            296.302001953125,
+            304.9679870605469,
+            null,
+            null,
+            null,
+            null,
+            294.4179992675781,
+            304.1440124511719,
+            301.25799560546875,
+            null,
+            null,
+            null,
+            null,
+            295.8420104980469,
+            295.8420104980469,
+            301.5419921875
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "noData": null
+        },
+        {
+          "dataset": "sentinel3-slstr-lst.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 997,
+            "y": 499,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1500
+            },
+            {
+              "id": "y",
+              "length": 1200
+            }
+          ],
+          "values": [
+            9362, 8886, 9068, 9068, 9594, 10697, 13081, 9148, 8386, 8386, 8791, 10538, 12055, 13550,
+            11049, 10185, 10109, 10109, 11493, 10881, 11129
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -32768
+        },
+        {
+          "dataset": "sentinel3-slstr-lst.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 997,
+            "y": 499,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1500
+            },
+            {
+              "id": "y",
+              "length": 1200
+            }
+          ],
+          "values": [
+            308.7239990234375, 307.7720031738281, 308.135986328125, 308.135986328125,
+            309.18798828125, 311.3940124511719, 316.1619873046875, 308.2959899902344,
+            306.7720031738281, 306.7720031738281, 307.5820007324219, 311.07598876953125,
+            314.1100158691406, 317.1000061035156, 312.0979919433594, 310.3699951171875,
+            310.2179870605469, 310.2179870605469, 312.9859924316406, 311.7619934082031,
+            312.25799560546875
+          ],
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": null
+        },
+        {
+          "dataset": "sentinel3-slstr-lst.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 1493,
+            "y": 1197,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1500
+            },
+            {
+              "id": "y",
+              "length": 1200
+            }
+          ],
+          "values": [
+            -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768,
+            -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -32768
+        },
+        {
+          "dataset": "sentinel3-slstr-lst.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 1493,
+            "y": 1197,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1500
+            },
+            {
+              "id": "y",
+              "length": 1200
+            }
+          ],
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": null
+        }
+      ]
+    },
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 1302508,
+      "maxFrames": 6,
+      "maxDecodedPixels": 126,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "priority": "high",
+    "features": [
+      "axes.xy",
+      "calibration.linear",
+      "discipline.earth",
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.nodata",
+      "geo.pixel-space",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "satellite.packed-product"
+    ],
+    "selectionReason": "Compare stored codes and physical values with packed-range and fill masks at a validity transition and the last column and row. Preserve native axis order in pixel space. No affine assumed."
+  },
+  "notes": [
+    "External only. Validity checks exclude fill and out-of-range codes. No quality filtering."
+  ]
+}

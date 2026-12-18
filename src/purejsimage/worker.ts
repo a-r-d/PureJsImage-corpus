@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { CorpusCase, Domain } from '../catalog/types.js';
 import { arrayValue, callable, numberValue, record, stringValue } from './guards.js';
+import { runMissionWindows } from './mission-products.js';
 import { runRegions } from './regions.js';
 import type {
   PureJsImageAdapter,
@@ -737,6 +738,35 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
     const node = record(nodeValue, 'scientific Node module');
     const readersModule = record(readersValue, 'geo readers module');
     const c = request.corpusCase;
+    if (c.coverage.features.includes('satellite.packed-product')) {
+      const modis = c.format.family === 'geotiff';
+      const file = modis ? 'geotiff' : 'netcdf4';
+      const fn = modis ? 'readModisVegetation' : 'readSatelliteTemperature';
+      const api = record(
+        await import(moduleUrl(request.libraryPath, `geo/readers/${file}.js`)),
+        file,
+      );
+      if (typeof api[fn] !== 'function')
+        return {
+          kind: 'error',
+          adapter,
+          operation: 'open',
+          error: { name: 'ImageError', code: 'UNSUPPORTED_OPERATION', message: `Missing ${fn}` },
+        };
+      const read = callable(api[fn], fn);
+      operation = 'region-read';
+      return await runMissionWindows(
+        c,
+        `purejsimage/geo/readers/${file}#${fn}`,
+        async (path, selection) => {
+          const context = await callable(
+            node.createScientificPathContext,
+            'createScientificPathContext',
+          )(join(request.materializedDirectory, ...path.split('/')));
+          return read(context, selection);
+        },
+      );
+    }
     const pixels =
       c.domain === 'geo' &&
       c.format.family === 'geozarr' &&

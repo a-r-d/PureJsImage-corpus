@@ -13,8 +13,8 @@ hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
 ## Satellite acquisitions
 
-The [collection](../catalog/collections/satellite-acquisitions.json) has 75
-external files in 74 downloads totaling 2,504,501,612 bytes. Use the pinned
+The [collection](../catalog/collections/satellite-acquisitions.json) has 80
+external files in 79 downloads totaling 2,595,087,272 bytes. Use the pinned
 [Python tools](../oracles/environment.txt) and a built library checkout.
 The first command needs the network. The rest work from the verified cache.
 
@@ -54,13 +54,13 @@ Both use difference divided by sum. NDVI takes near infrared first and red
 second. NDWI takes green first and near infrared second. A zero sum is
 missing. True color uses red, green and blue. False color uses near infrared,
 red and green. A missing channel invalidates the whole RGB sample. Temperature
-uses the ST_B10 scale and offset in kelvin.
+uses the ST_B6 (TM/ETM+) or ST_B10 (OLI/TIRS) scale and offset in kelvin.
 
 The oracle maps each spectral pixel center through world coordinates into
 the quality grid. The mask codes are 0 unflagged, 1 cloud or shadow and 255
 unavailable. Sentinel-2 [classes](https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/scene-classification/)
 3, 8, 9 and 10 give 1. Classes 0 and 1 give 255. Landsat QA_PIXEL bits
-1 through 4 give 1 and fill bit 0 takes precedence. If `maskClouds` is
+1, 3 and 4 give 1. OLI also checks bit 2. Fill bit 0 takes precedence. If `maskClouds` is
 true, both 1 and 255 exclude the pixel from the numerical outputs. The
 Sentinel-2 crop at (13, 21) runs both ways to test odd origins and screening.
 
@@ -99,6 +99,30 @@ At (13, 21) on the 10 m grid, red and near infrared have raw values 2464 and
 Their normalized difference `(NIR - red) / (NIR + red)` is about -0.08044.
 That is a calibration example without quality screening. The real JP2 files
 use one part per tile. They do not exercise split tile parts.
+
+### Packed vegetation and thermal products
+
+The [packed product oracle](../oracles/mission_products.py) checks five
+files in four cases. Each array has three 7 × 3 selections, including a
+validity transition and the bottom right edge. Each selection checks raw
+int16, unpacked Float32, validity and dimensions. Pass the case ID to
+`oracles/regions.py --case` after sync. These cases complement the
+131 optical and radar windows above.
+
+| Case | Reference |
+| --- | --- |
+| `geo/geotiff/mod13q1-2024177-h08v05` | Rasterio reads both NDVI and EVI grids. The [MOD13Q1 product](https://doi.org/10.5067/MODIS/MOD13Q1.061) uses a divisor of 10000. Check the full affine and retain negative indices down to −0.2. |
+| `geo/netcdf-4/slstr-s3b-20240630` | Sentinel-3B SLSTR nadir land surface temperature from LST_in.nc. |
+| `geo/netcdf-4/noaa20-viirs-20260918` | NOAA-20 VIIRS land surface temperature from JPSSRR_LST, including valid_range exclusions. |
+| `geo/netcdf-4/goes16-c13-2024177` | GOES-16 ABI CONUS channel 13 top-of-atmosphere brightness temperature. Signed storage retains −1 for the unsigned fill code. |
+
+The thermal cases use netCDF4's automatic masks and compare its unpacked
+values with the file's scale and offset evaluated in double precision.
+Physical samples round once to Float32. The adapter uses the library's
+explicit measurement functions. No navigation, cloud filtering or
+affine grid is assumed for these three products. All four cases remain
+upstream-only pending asset rights review. Planetary Computer access
+signatures are temporary and never form part of a pinned URL.
 
 ### Landsat 4, 5 and 7 over California
 
@@ -427,7 +451,7 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 535 cases
+original tools for these 75 cases were not rerun here. The other 539 cases
 have local Python replay. A single measurement covers its stated view and
 cannot certify the entire dataset.
 

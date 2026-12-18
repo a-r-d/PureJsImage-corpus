@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "cutoffBytes": 100000000,
   "external": {
-    "references": 800,
+    "references": 805,
     "members": {
-      "objects": 797,
-      "bytes": 12201617757
+      "objects": 802,
+      "bytes": 12292203417
     },
     "transports": {
-      "objects": 772,
-      "bytes": 11982490788
+      "objects": 777,
+      "bytes": 12073076448
     }
   },
   "belowCutoff": {
-    "references": 791,
+    "references": 796,
     "members": {
-      "objects": 788,
-      "bytes": 3820992539
+      "objects": 793,
+      "bytes": 3911578199
     },
     "transports": {
-      "objects": 764,
-      "bytes": 3624003685
+      "objects": 769,
+      "bytes": 3714589345
     }
   },
   "dispositions": {
@@ -37,8 +37,8 @@
       "bytes": 211804671
     },
     "upstream-only": {
-      "objects": 652,
-      "bytes": 9439956200
+      "objects": 657,
+      "bytes": 9530541860
     }
   },
   "soleExternalCases": [
@@ -919,6 +919,21 @@
           "caseId": "scientific/digital-surf/digitalsurf-test-spectrum-pro",
           "path": "test_spectrum.pro",
           "memberSha256": "14a6971914cd2fbb0def79b70d72bc4bc105b6e18060d3a400d37a11758013e9"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "14aae6c225c7a503f7c1b88a8b1f647ea972ebd29e3b4611e4b560b3715acfaf",
+      "bytes": 4102864,
+      "references": [
+        {
+          "caseId": "geo/netcdf-4/goes16-c13-2024177",
+          "path": "OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+          "memberSha256": "14aae6c225c7a503f7c1b88a8b1f647ea972ebd29e3b4611e4b560b3715acfaf"
         }
       ],
       "reasons": [
@@ -4618,6 +4633,21 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "655eb1f185495751ed24dd6fa92c601ecee31e997cce9473eff44b0d3f31c0a0",
+      "bytes": 38913043,
+      "references": [
+        {
+          "caseId": "geo/geotiff/mod13q1-2024177-h08v05",
+          "path": "MOD13Q1.A2024177.h08v05.061.2024195021251_250m_16_days_NDVI.tif",
+          "memberSha256": "655eb1f185495751ed24dd6fa92c601ecee31e997cce9473eff44b0d3f31c0a0"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "658917155fae82b52cce0ec544260a23dff9ec09fdbac6133383a6b54c835821",
       "bytes": 401453,
       "references": [
@@ -4893,6 +4923,21 @@
       ],
       "reasons": [
         "privacy"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "6a317043d4740466d6d5aa9405ee8b39689fd2bf8d0ba7ea7a831f02bce71e64",
+      "bytes": 1302508,
+      "references": [
+        {
+          "caseId": "geo/netcdf-4/slstr-s3b-20240630",
+          "path": "LST_in.nc",
+          "memberSha256": "6a317043d4740466d6d5aa9405ee8b39689fd2bf8d0ba7ea7a831f02bce71e64"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
       ],
       "disposition": "upstream-only"
     },
@@ -8555,6 +8600,21 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "b5894d30e9940e81c84e725344404bda8bec928c2d4bad9c212ee6e16909f9a6",
+      "bytes": 8491134,
+      "references": [
+        {
+          "caseId": "geo/netcdf-4/noaa20-viirs-20260918",
+          "path": "LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+          "memberSha256": "b5894d30e9940e81c84e725344404bda8bec928c2d4bad9c212ee6e16909f9a6"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "b58bddb07242d3587b45166d5a7c6120079c9f3c3dfe69ac5c7e009eb8511981",
       "bytes": 33595,
       "references": [
@@ -10759,6 +10819,21 @@
           "caseId": "scientific/edf/a0009-edf",
           "path": "a0009.edf",
           "memberSha256": "ea72d10efb4755e157cc783b89913bcb0c1a5866ec8df8bc3b47932fedfda7fd"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "eae92bd1a8ef0fe60ba85f6f6ead20f748ab23f42f87ead97d1b9e26f738e601",
+      "bytes": 37776111,
+      "references": [
+        {
+          "caseId": "geo/geotiff/mod13q1-2024177-h08v05",
+          "path": "MOD13Q1.A2024177.h08v05.061.2024195021251_250m_16_days_EVI.tif",
+          "memberSha256": "eae92bd1a8ef0fe60ba85f6f6ead20f748ab23f42f87ead97d1b9e26f738e601"
         }
       ],
       "reasons": [

@@ -1690,6 +1690,44 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+
+Attribution:
+
+- Contains modified Copernicus Sentinel data 2024, delivered by Microsoft Planetary Computer
+
+Cases:
+
+- geo/netcdf-4/slstr-s3b-20240630
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy
+
+Attribution:
+
+- NASA LP DAAC via Microsoft Planetary Computer
+
+Cases:
+
+- geo/geotiff/mod13q1-2024177-h08v05
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://www.noaa.gov/disclaimer
+
+Attribution:
+
+- NOAA GOES-R, NOAA Open Data Dissemination
+- NOAA NESDIS JPSS, NOAA Open Data Dissemination
+
+Cases:
+
+- geo/netcdf-4/goes16-c13-2024177
+- geo/netcdf-4/noaa20-viirs-20260918
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://www.silx.org/pub/
 
 Attribution:

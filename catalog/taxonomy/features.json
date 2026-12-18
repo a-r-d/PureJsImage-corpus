@@ -402,6 +402,7 @@
     "satellite.analysis",
     "satellite.cloud-probability",
     "satellite.iw-bursts",
+    "satellite.packed-product",
     "satellite.qa-pixel",
     "satellite.qa-radsat",
     "satellite.reflectance",

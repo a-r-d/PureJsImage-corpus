@@ -82,6 +82,12 @@ async function requestBody(url: string, request: typeof fetch, signal: AbortSign
   if (
     !/^https:\/\/landsateuwest\.blob\.core\.windows\.net\/landsat-c2\/level-2\/standard\/(?:oli-tirs|tm|etm)\/[0-9/]+\/(LC0[89]|LT0[45]|LE07)_[A-Z0-9_]+\/\1_[A-Z0-9_]+\.(?:TIF|txt)$/.test(
       url,
+    ) &&
+    !/^https:\/\/modiseuwest\.blob\.core\.windows\.net\/modis-061-cogs\/MOD13Q1\/[0-9/]+\/MOD13Q1\.[A-Za-z0-9._]+_(NDVI|EVI)\.tif$/.test(
+      url,
+    ) &&
+    !/^https:\/\/sentinel3euwest\.blob\.core\.windows\.net\/sentinel-3\/SLSTR\/SL_2_LST___\/[0-9/]+\/S3[AB]_SL_2_LST_[A-Z0-9_]+\.SEN3\/LST_in\.nc$/.test(
+      url,
     )
   )
     return request(url, { ...init, redirect: 'follow' });
