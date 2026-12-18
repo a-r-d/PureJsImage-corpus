@@ -1,0 +1,39 @@
+src/validation/semantic.ts
+  s_ed89003ae1de69::t_34bbe8d7b86793 267-268
+src/purejsimage/worker.ts
+  s_ed89003ae1de69::t_cf919fe4b5773a 793
+docs/ORACLES.md
+  s_ed89003ae1de69::t_5c5e64ad8f89d5 89-92
+catalog/cases/geo/geo-rmf-rmf-1bit-rsw.json
+  s_ed89003ae1de69::t_6995860e4b09bb 4,15,133
+catalog/cases/geo/geo-rmf-rmf-4bit-lzw-rsw.json
+  s_ed89003ae1de69::t_0ff83daaa76621 4,15,133
+catalog/cases/geo/geo-rmf-rmf-jpeg-in-rmf-rsw.json
+  s_ed89003ae1de69::t_592fc2f0a0c863 4,15,133
+catalog/cases/geo/geo-rmf-rmf-rgbsmall-lzw-rsw.json
+  s_ed89003ae1de69::t_c47db54d141c75 4,15,133
+generated/cases.jsonl
+  s_ed89003ae1de69::t_091c4506653901 95-96,99-100
+generated/catalog.json
+  s_ed89003ae1de69::t_99061c8dbc7c03 18022,18037,18181,18194,18209,18353,18726,18741,18885,18898,18913,19057
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_06123abab62e39 201-224,278,358-359
+test/geo-worker.test.ts
+  s_ed89003ae1de69::t_c67637bae14f1e 127-173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "61a1b858a178abaf8aed98ec9e92c5379da77e12",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
