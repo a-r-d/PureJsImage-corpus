@@ -564,6 +564,12 @@ def verify(case, root):
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
     if result["evidence"]["operation"] == "satellites.py":
+        if case["domain"] == "geo":
+            from optical_analysis import measure
+            analysis, evidence = measure(root / case["layout"]["entrypoint"], case["format"]["family"])
+            if (analysis != case["expected"]["comparison"].get("satellite") or
+                    any(e not in case["certification"]["evidence"] for e in evidence)):
+                raise ValueError("Satellite analysis values, display digest or evidence changed")
         if result["metadata"] != case["expected"]["metadata"]:
             raise ValueError("Satellite calibration or acquisition metadata changed")
         if result.get("cross_check") and result["cross_check"] not in case["certification"]["evidence"]:

@@ -854,9 +854,16 @@ export async function readDocument(
       rawMetadata.unverifiedTransform = JSON.stringify(arrayValue(raw.transform, 'raw transform'));
     }
     const readAdapter = pixelSpace ? 'scientific' : adapter;
+    const geo =
+      comparison.method === 'regions' && comparison.satellite
+        ? record(
+            await import(moduleUrl(request.libraryPath, 'geo/index.js')),
+            'geo analysis module',
+          )
+        : undefined;
     const numerical =
       c.expected.comparison.method === 'regions'
-        ? await runRegions(c, source, readAdapter, implementation, scientific, readers)
+        ? await runRegions(c, source, readAdapter, implementation, scientific, readers, geo)
         : undefined;
     if (numerical && !c.expected.operations.includes('full-decode'))
       return {
@@ -869,7 +876,7 @@ export async function readDocument(
         },
       };
 
-    operation = numerical ? 'metadata+region-read+full-decode' : 'metadata+full-decode';
+    operation = numerical ? `${numerical.operation}+full-decode` : 'metadata+full-decode';
     const summaries = arrayValue(source.datasets, 'dataset summaries');
     const { maxFrames, maxDecodedPixels } = c.expected.resourceLimits;
     const decode = readAdapter === 'geo' ? decodeGeoDataset : decodeScientificDataset;
@@ -899,7 +906,7 @@ export async function readDocument(
       implementation,
       executedOperations: [
         'metadata',
-        ...(numerical ? ['region-read' as const] : []),
+        ...(numerical?.executedOperations.filter((op) => op !== 'metadata') ?? []),
         ...(outputBytes > 0 ? ['full-decode' as const] : []),
       ],
       ...(numerical?.regionFailures ? { regionFailures: numerical.regionFailures } : {}),
@@ -910,7 +917,7 @@ export async function readDocument(
         datasetCount: summaries.length,
         ...(pixelSpace ? { pixelSpace: true } : {}),
         ...rawMetadata,
-        ...(numerical ? { regions: numerical.metadata.regions } : {}),
+        ...(numerical ? numerical.metadata : {}),
         decodedDatasets,
         decodedFrames,
         decodedPixels,

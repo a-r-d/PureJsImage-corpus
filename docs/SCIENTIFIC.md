@@ -53,6 +53,11 @@ including 52 one-dimensional series, 106 selections with linear calibration,
 masks, 34 contain invalid pixels. The local script recreates the independent expectation.
 The compatibility worker measures a consumer against it.
 
+The [optical analysis checks](ORACLES.md#calibrated-optical-analysis) extend
+two existing acquisitions with 12 windows covering 67 layer results. They
+compare 7,309,806 numerical components and the corresponding RGBA8 displays.
+These checks reuse the registered files and keep the original region tests.
+
 ### Closing the numerical backlog
 
 The second pass added measurements to all 293 remaining research cases across

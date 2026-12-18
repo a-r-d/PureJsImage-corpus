@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { CorpusCase, Region, SampleType } from '../catalog/types.js';
 import type { PureJsImageWorkerSuccess } from './types.js';
 import { record, callable, numberValue, arrayValue, stringValue } from './guards.js';
+import { compareSatelliteAnalysis } from './satellite.js';
 
 type Fields = Record<string, unknown>;
 const sampleBytes: Record<SampleType, number> = {
@@ -365,6 +366,7 @@ export async function runRegions(
   implementation: string,
   scientific?: Fields,
   readers?: Fields,
+  geo?: Fields,
 ): Promise<PureJsImageWorkerSuccess> {
   const comparison = c.expected.comparison;
   if (comparison.method !== 'regions') throw new Error('Expected regions');
@@ -478,12 +480,32 @@ export async function runRegions(
     if (mismatch) issues.push(mismatch);
     for (const issue of issues) failures.push(`${id} region ${index} ${issue}`);
   }
+  const executedOperations: PureJsImageWorkerSuccess['executedOperations'] = [
+    'metadata',
+    'region-read',
+  ];
+  if (comparison.satellite) {
+    if (!geo || adapter !== 'geo') throw new Error('Satellite comparison requires the geo API');
+    const limits = c.expected.resourceLimits;
+    const analysis = await compareSatelliteAnalysis(
+      comparison.satellite,
+      document,
+      geo,
+      limits.maxFrames - comparison.regions.length,
+      limits.maxDecodedPixels - decodedPixels,
+    );
+    failures.push(...analysis.failures);
+    Object.assign(observations, analysis.metadata);
+    decodedPixels += analysis.pixels;
+    outputBytes += analysis.bytes;
+    executedOperations.push('satellite-analysis');
+  }
   return {
     kind: 'success',
     adapter,
     implementation,
-    operation: 'metadata+region-read',
-    executedOperations: ['metadata', 'region-read'],
+    operation: executedOperations.join('+'),
+    executedOperations,
     outputBytes,
     regionFailures: failures,
     metadata: {

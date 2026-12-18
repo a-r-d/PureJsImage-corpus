@@ -207,6 +207,17 @@ export async function validateSemantics(
     }
     if (pixelSpace && (comparison.method !== 'regions' || corpusCase.domain !== 'geo'))
       issues.push(issue(corpusCase.id, 'pixel space requires a geo region comparison'));
+    const analysis = comparison.method === 'regions' ? comparison.satellite : undefined;
+    if (
+      Boolean(analysis) !== corpusCase.expected.operations.includes('satellite-analysis') ||
+      Boolean(analysis) !== corpusCase.coverage.features.includes('satellite.analysis')
+    )
+      issues.push(
+        issue(
+          corpusCase.id,
+          'satellite analysis requires matching feature, operation and references',
+        ),
+      );
     if (comparison.method === 'regions') {
       const limits = corpusCase.expected.resourceLimits;
       if (
@@ -242,6 +253,46 @@ export async function validateSemantics(
           issues.push(issue(corpusCase.id, 'invalid processing for format'));
       }
       let pixels = 0;
+      let frames = comparison.regions.length;
+      if (analysis) {
+        if (
+          corpusCase.domain !== 'geo' ||
+          !['sentinel2', 'landsat'].includes(family) ||
+          pixelSpace ||
+          !corpusCase.coverage.features.includes('satellite.reflectance') ||
+          ![analysis.samplesSha256, analysis.rgbaSha256].every((hash) =>
+            certification.evidence.some(
+              (e) => e.result === 'success' && e.canonicalOutputSha256 === hash,
+            ),
+          )
+        )
+          issues.push(issue(corpusCase.id, 'invalid optical analysis or missing digest evidence'));
+        for (const { region, layers } of analysis.windows) {
+          const count = region.width * region.height;
+          pixels += count * layers.length;
+          frames += layers.length;
+          if (new Set(layers.map((l) => l.product)).size !== layers.length)
+            issues.push(issue(corpusCase.id, 'duplicate satellite analysis layer'));
+          for (const { product, unit, values } of layers) {
+            const rgb = product === 'true-color' || product === 'false-color';
+            const expectedUnit = rgb
+              ? 'reflectance'
+              : product === 'cloud-mask'
+                ? 'code'
+                : product === 'surface-temperature'
+                  ? 'K'
+                  : 'ratio';
+            if (
+              unit !== expectedUnit ||
+              (count <= 1024 && !values) ||
+              (values && values.length !== count * (rgb ? 3 : 1)) ||
+              (product === 'surface-temperature' && family !== 'landsat') ||
+              (product === 'cloud-mask' && values?.some((v) => v !== 0 && v !== 1 && v !== 255))
+            )
+              issues.push(issue(corpusCase.id, 'invalid satellite analysis layer'));
+          }
+        }
+      }
       for (const region of comparison.regions) {
         const { width, height, displayAxes, fixedIndices, x, y } = region.selection;
         if (
@@ -321,7 +372,7 @@ export async function validateSemantics(
       if (
         !Number.isSafeInteger(pixels) ||
         pixels > limits.maxDecodedPixels ||
-        comparison.regions.length > limits.maxFrames
+        frames > limits.maxFrames
       )
         issues.push(issue(corpusCase.id, 'regions exceed case limits'));
     }

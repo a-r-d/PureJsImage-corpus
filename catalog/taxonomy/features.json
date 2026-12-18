@@ -399,6 +399,7 @@
     "purejsimage.reader.zspy",
     "samples.nan",
     "satellite.aerosol-quality",
+    "satellite.analysis",
     "satellite.cloud-probability",
     "satellite.iw-bursts",
     "satellite.qa-pixel",

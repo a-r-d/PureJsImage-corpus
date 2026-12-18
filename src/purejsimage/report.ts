@@ -83,6 +83,16 @@ export function evaluateResult(
     }
   }
   if (corpusCase.expected.comparison.method === 'regions') {
+    const satellite = corpusCase.expected.comparison.satellite;
+    if (
+      satellite &&
+      (worker.metadata.satelliteWindows !== satellite.windows.length ||
+        worker.metadata.satelliteSamplesSha256 !== satellite.samplesSha256 ||
+        worker.metadata.satelliteRgbaSha256 !== satellite.rgbaSha256 ||
+        worker.metadata.satelliteLayers !==
+          satellite.windows.reduce((sum, w) => sum + w.layers.length, 0))
+    )
+      failures.push('Missing or incorrect satellite analysis results');
     if (
       !worker.regionFailures ||
       worker.metadata.regions !== corpusCase.expected.comparison.regions.length

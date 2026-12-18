@@ -31,6 +31,56 @@ pixels. It reads 1,170 scalar components, counting both parts of a complex
 sample. These checks cover the selected windows and metadata. They do not
 establish whole-scene fidelity. Each example below uses zero-based (x, y).
 
+### Calibrated optical analysis
+
+Revision 2 of the two optical cases keeps the original 64 native windows
+and adds a `satellite-analysis` operation. The commands above replay it.
+The [NumPy calculation](../oracles/optical_analysis.py) uses Rasterio for
+input and coordinates. These cases remain single-oracle because the
+calculations share the same decoder.
+
+| Scene | 7 × 3 crops | 600 × 420 crops | Layer results | Numerical components |
+| --- | ---: | ---: | ---: | ---: |
+| Sentinel-2A | 4 | 1 | 25 | 2,268,756 |
+| Landsat 9 | 5 | 2 | 42 | 5,041,050 |
+
+The reference computes reflectance from the declared coefficients. For
+these files it can use exact integer numerators before division. Sentinel-2
+uses `(DN + band offset) / 10000`. Landsat uses `(11 * DN - 80000) / 400000`.
+The common denominator cancels in [NDVI](https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index)
+and [green and near-infrared NDWI](https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/ndwi/).
+Both use difference divided by sum. NDVI takes near infrared first and red
+second. NDWI takes green first and near infrared second. A zero sum is
+missing. True color uses red, green and blue. False color uses near infrared,
+red and green. A missing channel invalidates the whole RGB sample. Temperature
+uses the ST_B10 scale and offset in kelvin.
+
+The oracle maps each spectral pixel center through world coordinates into
+the quality grid. The mask codes are 0 unflagged, 1 cloud or shadow and 255
+unavailable. Sentinel-2 [classes](https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/scene-classification/)
+3, 8, 9 and 10 give 1. Classes 0 and 1 give 255. Landsat QA_PIXEL bits
+1 through 4 give 1 and fill bit 0 takes precedence. If `maskClouds` is
+true, both 1 and 255 exclude the pixel from the numerical outputs. The
+Sentinel-2 crop at (13, 21) runs both ways to test odd origins and screening.
+
+The small crops store every value, with JSON null for missing float samples.
+Two SHA-256 digests cover **all** crops, concatenated in window order, then
+layer order, then row-major pixel order. Each digest has its own evidence.
+
+- `samplesSha256` covers uint8 masks and little-endian float32 measurements,
+  with interleaved RGB channels. Canonicalize negative zero to positive zero
+  and every NaN to the bits `0x7fc00000`.
+- `rgbaSha256` covers RGBA8 pixels rendered from the float32 arrays and mask
+  codes. Missing pixels are transparent black. Unflagged mask pixels are
+  black and flagged pixels are white. Map RGB linearly from 0 to 0.3.
+  Interpolate the reference's equally spaced display colors over −1 to 1
+  for indices and 270 to 330 K for temperature. Clip to the display range
+  and round halves up. These colors are display choices.
+
+The runner also checks units, dimensions, crop origin, pixel registration,
+affine and EPSG code. Each output layer counts toward the frame and pixel
+limits. No large image bytes or rendered derivatives are stored in Git.
+
 ### Sentinel-2A over California
 
 For [T10SEG](../catalog/cases/geo/geo-sentinel2-t10seg-20240625.json), the

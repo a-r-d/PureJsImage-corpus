@@ -106,6 +106,29 @@ export type Region = {
   sampleType: SampleType;
 } & ({ values: (number | null)[]; tolerance?: number } | { sha256: string });
 
+export interface SatelliteAnalysis {
+  samplesSha256: string;
+  rgbaSha256: string;
+  windows: Array<{
+    region: { x: number; y: number; width: number; height: number };
+    maskClouds: boolean;
+    pixelToWorld: number[];
+    pixelRegistration: 'pixel-is-area' | 'pixel-is-point';
+    epsg: number;
+    layers: Array<{
+      product:
+        | 'ndvi'
+        | 'ndwi'
+        | 'true-color'
+        | 'false-color'
+        | 'cloud-mask'
+        | 'surface-temperature';
+      unit: 'ratio' | 'reflectance' | 'code' | 'K';
+      values?: (number | null)[];
+    }>;
+  }>;
+}
+
 export interface CorpusCase {
   schemaVersion: 1;
   id: string;
@@ -178,11 +201,17 @@ export interface CorpusCase {
       | 'all-frames'
       | 'full-decode'
       | 'region-read'
+      | 'satellite-analysis'
       | 'range-read'
     >;
     comparison:
       | { method: 'structural' }
-      | { method: 'regions'; regions: Region[]; processing?: Processing }
+      | {
+          method: 'regions';
+          regions: Region[];
+          processing?: Processing;
+          satellite?: SatelliteAnalysis;
+        }
       | {
           method: 'exact';
           canonical: 'rgba8-decoder-v1' | 'rgba8-srgb-v1' | 'ndarray-v1' | 'metadata-json-v1';
