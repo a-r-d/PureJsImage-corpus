@@ -91,6 +91,12 @@ checks the stored pixels without fitting a warp. The irregular NetCDF case
 also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to
 4,096 numbers per axis. The length and each value must match exactly.
+For classic NetCDF planes with named `x` and `y` dimensions and no spatial
+coordinate variables, the recipe checks `index` coordinates and raw samples.
+It transposes an X-first plane into rows and keeps fixed dimensions by name.
+The five-dimensional fixture also checks the raw time vector, including its
+uninitialized fill values. A single spatial coordinate never qualifies as an
+index-only pair.
 
 ASCII Grid stores text. For a consistent sample type, the Rasterio recipe
 sets GDAL's `AAIGRID_DATATYPE` to `Float64` for both integer and decimal

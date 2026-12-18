@@ -14057,7 +14057,7 @@
     {
       "schemaVersion": 1,
       "id": "geo/netcdf-classic/netcdf-byte-with-neg-fillvalue-and-unsigned-hint-nc",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "netcdf-classic / byte_with_neg_fillvalue_and_unsigned_hint.nc",
       "description": "netcdf-classic (netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc). Exercise the single file layout from OSGeo/gdal.",
       "domain": "geo",
@@ -14072,6 +14072,7 @@
         "features": [
           "discipline.geo",
           "format.netcdf-classic",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -14146,11 +14147,13 @@
               "axes": [
                 {
                   "id": "x",
-                  "length": 2
+                  "length": 2,
+                  "coordinateType": "index"
                 },
                 {
                   "id": "y",
-                  "length": 2
+                  "length": 2,
+                  "coordinateType": "index"
                 }
               ],
               "sampleType": "int8",
@@ -14188,6 +14191,7 @@
         "features": [
           "discipline.geo",
           "format.netcdf-classic",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -15047,7 +15051,7 @@
     {
       "schemaVersion": 1,
       "id": "geo/netcdf-classic/netcdf-foo-5dimensional-nc",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "netcdf-classic / foo_5dimensional.nc",
       "description": "netcdf-classic (netcdf/foo_5dimensional.nc). Exercise the single file layout from OSGeo/gdal.",
       "domain": "geo",
@@ -15062,6 +15066,7 @@
         "features": [
           "discipline.geo",
           "format.netcdf-classic",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -15136,23 +15141,40 @@
               "axes": [
                 {
                   "id": "x",
-                  "length": 2
+                  "length": 2,
+                  "coordinateType": "index"
                 },
                 {
                   "id": "y",
-                  "length": 2
+                  "length": 2,
+                  "coordinateType": "index"
                 },
                 {
                   "id": "station",
-                  "length": 10
+                  "length": 10,
+                  "coordinateType": "index"
                 },
                 {
                   "id": "time",
-                  "length": 10
+                  "length": 10,
+                  "coordinateType": "lookup",
+                  "lookup": [
+                    1,
+                    2,
+                    -2147483647,
+                    -2147483647,
+                    -2147483647,
+                    -2147483647,
+                    -2147483647,
+                    -2147483647,
+                    -2147483647,
+                    -2147483647
+                  ]
                 },
                 {
                   "id": "z",
-                  "length": 2
+                  "length": 2,
+                  "coordinateType": "index"
                 }
               ],
               "sampleType": "float64",
@@ -15203,6 +15225,7 @@
         "features": [
           "discipline.geo",
           "format.netcdf-classic",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -15546,7 +15569,7 @@
     {
       "schemaVersion": 1,
       "id": "geo/netcdf/classic-int16",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "Classic NetCDF int16 grid",
       "description": "Classic NetCDF int16 grid, written by the transparent generator classic-netcdf.",
       "domain": "geo",
@@ -15564,6 +15587,7 @@
           "endian.big",
           "format.netcdf-classic",
           "frames.single",
+          "geo.pixel-space",
           "image.bit-depth.16",
           "image.color.gray",
           "image.sample.signed",
@@ -15643,11 +15667,13 @@
               "axes": [
                 {
                   "id": "x",
-                  "length": 3
+                  "length": 3,
+                  "coordinateType": "index"
                 },
                 {
                   "id": "y",
-                  "length": 2
+                  "length": 2,
+                  "coordinateType": "index"
                 }
               ],
               "sampleType": "int16",
@@ -15690,6 +15716,7 @@
           "endian.big",
           "format.netcdf-classic",
           "frames.single",
+          "geo.pixel-space",
           "image.bit-depth.16",
           "image.color.gray",
           "image.sample.signed",

@@ -13,6 +13,27 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_netcdf_index_dimensions(self):
+        from netCDF4 import Dataset
+        from containers import netcdf
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "indexed.nc"
+            with Dataset(path, "w", format="NETCDF3_CLASSIC") as ds:
+                for dim, size in (("x", 3), ("y", 2), ("time", 2)):
+                    ds.createDimension(dim, size)
+                ds.createVariable("time", "i4", ("time",))[:] = [6, 18]
+                ds.createVariable("data", "i2", ("x", "y", "time"))[:] = np.arange(12).reshape(3, 2, 2)
+            _, r = netcdf(path, "netcdf-classic", pixel_space=True)
+            self.assertEqual(r["values"], [1, 5, 9, 3, 7, 11])
+            self.assertEqual(r["axes"], [dict(id="x", length=3, coordinateType="index"),
+                                         dict(id="y", length=2, coordinateType="index"),
+                                         dict(id="time", length=2, coordinateType="lookup", lookup=[6, 18])])
+            self.assertNotIn("pixelToWorld", r)
+            with Dataset(path, "a") as ds:
+                ds.createVariable("x", "f4", ("x",))[:] = [1, 2, 3]
+            with self.assertRaisesRegex(ValueError, "two bounded"):
+                netcdf(path, "netcdf-classic", pixel_space=True)
+
     def test_offset_and_order(self):
         cube = np.arange(3*8*12, dtype=">i2").reshape(3, 8, 12)
         r = samples(cube, ["slice", "y", "x"])

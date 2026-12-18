@@ -108,6 +108,20 @@ def netcdf(path, family, *, pixel_space=False):
         if len(xy) == 2:
             (x, dx), (y, dy) = xy
             region.update(pixelRegistration="pixel-is-point", pixelToWorld=[dx, 0, x, 0, dy, y])
+        elif (pixel_space and family == "netcdf-classic" and dimensions[-2:] == ["y", "x"]
+              and not any(dim in v.group().variables for dim in ("x", "y"))
+              and not getattr(v, "coordinates", "")):
+            # Named dimensions allow index reads without a geographic origin.
+            # Never replace a partial or malformed coordinate vector with indices.
+            region = samples(data, dimensions, dataset=key)
+            for axis in region["axes"]:
+                name = axis["id"]
+                coordinate = v.group().variables.get(name)
+                if coordinate is None:
+                    axis["coordinateType"] = "index"
+                elif coordinate.dimensions == (name,) and coordinate.size <= 4096:
+                    coordinate.set_auto_maskandscale(False)
+                    axis.update(coordinateType="lookup", lookup=coordinate[:].tolist())
         elif pixel_space:
             if len(vectors) != 2 or any(len(v) > 4096 for _, v, _ in vectors):
                 raise ValueError("Pixel-space CF checks require two bounded coordinate vectors")

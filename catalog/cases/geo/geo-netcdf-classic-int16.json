@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf/classic-int16",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "Classic NetCDF int16 grid",
   "description": "Classic NetCDF int16 grid, written by the transparent generator classic-netcdf.",
   "domain": "geo",
@@ -15,6 +15,7 @@
       "endian.big",
       "format.netcdf-classic",
       "frames.single",
+      "geo.pixel-space",
       "image.bit-depth.16",
       "image.color.gray",
       "image.sample.signed",
@@ -86,11 +87,13 @@
           "axes": [
             {
               "id": "x",
-              "length": 3
+              "length": 3,
+              "coordinateType": "index"
             },
             {
               "id": "y",
-              "length": 2
+              "length": 2,
+              "coordinateType": "index"
             }
           ],
           "sampleType": "int16",
@@ -123,6 +126,7 @@
       "endian.big",
       "format.netcdf-classic",
       "frames.single",
+      "geo.pixel-space",
       "image.bit-depth.16",
       "image.color.gray",
       "image.sample.signed",

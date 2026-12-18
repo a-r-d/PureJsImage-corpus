@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/netcdf-classic/netcdf-byte-with-neg-fillvalue-and-unsigned-hint-nc",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "netcdf-classic / byte_with_neg_fillvalue_and_unsigned_hint.nc",
   "description": "netcdf-classic (netcdf/byte_with_neg_fillvalue_and_unsigned_hint.nc). Exercise the single file layout from OSGeo/gdal.",
   "domain": "geo",
@@ -12,6 +12,7 @@
     "features": [
       "discipline.geo",
       "format.netcdf-classic",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -78,11 +79,13 @@
           "axes": [
             {
               "id": "x",
-              "length": 2
+              "length": 2,
+              "coordinateType": "index"
             },
             {
               "id": "y",
-              "length": 2
+              "length": 2,
+              "coordinateType": "index"
             }
           ],
           "sampleType": "int8",
@@ -112,6 +115,7 @@
     "features": [
       "discipline.geo",
       "format.netcdf-classic",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
