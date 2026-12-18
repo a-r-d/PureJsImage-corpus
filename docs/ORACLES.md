@@ -124,6 +124,14 @@ segment, physical or scaled samples, mass window or lifetime gate. An event
 window is specific to a region. A spectral reduction uses the stated calibrated
 interval and sum or mean. Compare the resulting arrays before color mapping.
 
+For GTX, NTv2 and point-registered BYN grids the affine starts at the first
+node. Use Rasterio’s `xy(0, 0)` for its location. These GDAL drivers provide
+the outer corner in `transform` and omit the point registration tag. The
+[BYN specification](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/sample_doc_files/NRCan_Geoid_GridFormat_EN_2023.pdf)
+distinguishes point and mean samples at byte offset 76. Preserve the original
+no-data marker for metadata checks. Compare float32 samples to the marker
+rounded to float32, with no tolerance for neighboring values.
+
 ## Replaying the independent measurements
 
 The [offline script](../oracles/regions.py) reads only materialized files.

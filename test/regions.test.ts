@@ -86,6 +86,48 @@ it('normalizes padded planes and out-of-order tiles, releases blocks and respect
   ).toContain('digest mismatch');
 });
 
+it('matches the stored float32 marker exactly while checking the original decimal metadata', async () => {
+  const c = (await loadCatalog()).cases.find((item) => item.id === 'geo/gtx/gtx-hydroc1-gtx');
+  if (!c) throw new Error('Missing GTX case');
+  const marker = -88.8888;
+  const rounded = Math.fround(marker);
+  const adjacent = Math.fround(rounded + 2 ** -17);
+  const tile = {
+    ...block,
+    data: Float32Array.of(rounded, adjacent),
+    sampleType: 'float32',
+    componentCount: 1,
+    rowStrideElements: 2,
+  };
+  const noData = { kind: 'scalar', value: marker };
+  const r: Region = {
+    selection,
+    sampleType: 'float32',
+    values: [rounded, adjacent],
+    noData: marker,
+    validMask: [false, true],
+  };
+  c.expected.comparison = { method: 'regions', regions: [r] };
+  const dataset = {
+    descriptor: {
+      sampleType: 'float32',
+      spatialDimensions: { x: { id: 'x' }, y: { id: 'y' } },
+      primaryLevelId: 'base',
+      axes: [],
+      levels: [{ id: 'base', width: 5, height: 8, geometry: { noData } }],
+    },
+    createView: () => ({ readPixelRegion: () => blocks(tile) }),
+  };
+  const document = { datasets: [{ id: 'sample' }], openDataset: () => dataset };
+  const check = async () => (await runRegions(c, document, 'geo', 'test')).regionFailures;
+  expect(await check()).toEqual([]);
+  noData.value = rounded;
+  expect(await check()).toEqual(['sample region 0 No-data marker mismatch']);
+  noData.value = marker;
+  r.validMask = [false, false];
+  expect(await check()).toEqual(['sample region 0 Validity mask mismatch']);
+});
+
 it('checks native geo samples, affine coordinates and no-data mask separately', async () => {
   const tile = {
     ...block,

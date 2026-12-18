@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/ntv2/ntv2-test-ntv2-be-gsb",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "NTv2 horizontal grid shifts in both byte orders / test_ntv2_be.gsb",
   "description": "NTv2 horizontal grid shifts in both byte orders (ntv2/test_ntv2_be.gsb). Compare float32 samples in a 2 × 2 selection from x=2, y=2.",
   "domain": "geo",
@@ -98,7 +98,10 @@
           "values": [
             -0.3137980103492737, -0.2888669967651367, -0.15988300740718842, 0.07435200363397598
           ],
-          "pixelToWorld": [7.800000000000001, 0, -5.55, 0, -5.550000000000001, 52.05]
+          "pixelToWorld": [
+            7.800000000000001, 0.0, -1.6499999999999995, 0.0, -5.550000000000001, 49.275
+          ],
+          "pixelRegistration": "pixel-is-point"
         }
       ]
     },

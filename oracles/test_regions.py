@@ -8,11 +8,22 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from regions import column_major_wdf, verify
+from regions import column_major_wdf, measure, verify
 from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_gtx_node_and_mask(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "nodes.gtx"
+            path.write_bytes(struct.pack(">4d2i4f", 10, 20, 1, 2, 2, 2, 3, 4, -88.8888, 2))
+            _, r = measure(path, "gtx", "geo")
+            self.assertEqual(r["pixelRegistration"], "pixel-is-point")
+            self.assertEqual(r["pixelToWorld"], [2, 0, 20, 0, -1, 11])
+            self.assertEqual(r["noData"], -88.8888)
+            self.assertEqual(r["values"], [float(np.float32(-88.8888)), 2, 3, 4])
+            self.assertEqual(r["validMask"], [False, True, True, True])
+
     def test_netcdf_index_dimensions(self):
         from netCDF4 import Dataset
         from containers import netcdf

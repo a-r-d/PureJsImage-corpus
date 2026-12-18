@@ -235,7 +235,14 @@ def measure(path, family, domain):
                 reg["noData"] = None if math.isnan(nodata) else nodata
             if domain == "geo" and not ds.transform.is_identity:
                 reg["pixelToWorld"] = list(ds.transform)[:6]
-                if ds.tags().get("AREA_OR_POINT") == "Point":
+                # Shift grids store nodes. GDAL does not label them with AREA_OR_POINT.
+                # In BYN the final header fields distinguish point and mean samples.
+                point = ds.driver in ("GTX", "NTv2")
+                if ds.driver == "BYN":
+                    with path.open("rb") as stream:
+                        stream.seek(76)
+                        point = stream.read(2) == b"\x00\x00"
+                if point or ds.tags().get("AREA_OR_POINT") == "Point":
                     # GDAL supplies the outer corner even for point grids.
                     reg["pixelToWorld"][2], reg["pixelToWorld"][5] = map(float, ds.xy(0, 0))
                     reg["pixelRegistration"] = "pixel-is-point"

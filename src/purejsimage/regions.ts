@@ -259,10 +259,12 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
       failures.push('No-data marker mismatch');
     else {
       const samples = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+      // Compare metadata exactly above. Float32 cells can only hold the rounded marker.
+      const stored = region.sampleType === 'float32' ? Math.fround(value) : value;
       if (
         region.validMask.some((valid, index) => {
           const v = valueAt(samples, region.sampleType, index * sampleBytes[region.sampleType]);
-          return valid === (v === value || (Number.isNaN(v) && Number.isNaN(value)));
+          return valid === (v === stored || (Number.isNaN(v) && Number.isNaN(stored)));
         })
       )
         failures.push('Validity mask mismatch');
