@@ -1,0 +1,52 @@
+oracles/regions.py
+  s_ed89003ae1de69::t_21188350fd4bd8 458-459,490-491,493-494
+  s_ed89003ae1de69::t_220e7cb8b00800 445-449,452-453,462-465,486,489
+  s_ed89003ae1de69::t_87150774fe5c9a 411-444,450-451,454-457,460-461,466,492,495-497
+catalog/taxonomy/features.json
+  s_ed89003ae1de69::t_82959317c3c1af 224
+oracles/test_regions.py
+  s_ed89003ae1de69::t_3e33b2d49da8fd 11,16-36
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_b082b818f00ec1 322-327
+src/validation/semantic.ts
+  s_ed89003ae1de69::t_8cca3e5aa8ef9d 171-177
+  s_ed89003ae1de69::t_8e0539d95f09bf 178-182
+src/purejsimage/worker.ts
+  s_ed89003ae1de69::t_d44894af04fd79 815-837
+  s_ed89003ae1de69::t_a3315af26676cf 838
+docs/ORACLES.md
+  s_ed89003ae1de69::t_56bd243dc4a4c1 113-123
+test/geo-worker.test.ts
+  s_ed89003ae1de69::t_d406c69e3bcbb6 1,40-43,45,47-50,52,56-57,73,102
+  s_ed89003ae1de69::t_df5eb66568633a 46
+  s_ed89003ae1de69::t_f0ceefd5dfb075 44,51,53-55,58-72,74-101,103-107
+  s_ed89003ae1de69::t_907ea05c7ebedb 108-109
+docs/SCIENTIFIC.md
+  s_ed89003ae1de69::t_129706daf087e5 4-7
+catalog/cases/geo/geo-geotiff-byte-rpc-tif.json
+  s_ed89003ae1de69::t_fd935ad743e714 4-6,15-16,62,68-76,83,91-92,96-97,110-157,161-164,168-169,177-178,183,186-188
+generated/cases.jsonl
+  s_ed89003ae1de69::t_a1ce9b9a4f0087 35
+generated/catalog.json
+  s_ed89003ae1de69::t_d65cad60ff928f 8157-8159,8172-8173,8223,8229-8237,8246,8256-8257,8261-8262,8294-8354,8358-8361,8365-8366,8374-8375,8380,8383-8385,112427
+generated/coverage.json
+  s_ed89003ae1de69::t_dd209c1a60edaf 26,429-430
+generated/coverage.md
+  s_ed89003ae1de69::t_ed7443336d1d98 426-427
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0053f67b77e5e5e4ae3b88ae5689146a0c8c0b6f",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
