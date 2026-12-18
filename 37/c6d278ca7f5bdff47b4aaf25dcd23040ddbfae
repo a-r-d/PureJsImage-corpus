@@ -1,0 +1,25 @@
+catalog/cases/geo/geo-bsb-bsb-rgbsmall-index-kap.json
+  s_ed89003ae1de69::t_8c586155768cd7 4,6,15,115
+docs/ORACLES.md
+  s_ed89003ae1de69::t_80dcbed3f789e4 97-103
+generated/cases.jsonl
+  s_ed89003ae1de69::t_ebe880858695d6 6
+generated/catalog.json
+  s_ed89003ae1de69::t_82ccb90df0b5b0 2987,2989,3002,3128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "37c6d278ca7f5bdff47b4aaf25dcd23040ddbfae",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
