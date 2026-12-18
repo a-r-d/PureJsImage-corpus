@@ -1,10 +1,40 @@
 import { createHash } from 'node:crypto';
-import { it, expect, vi } from 'vitest';
-import type { Region } from '../src/catalog/types.js';
+import { expect, it, vi } from 'vitest';
 import { loadCatalog } from '../src/catalog/load.js';
+import type { Region } from '../src/catalog/types.js';
 import { assembleRegion, compareSamples, runRegions } from '../src/purejsimage/regions.js';
 import { verdictFor } from '../src/purejsimage/report.js';
 
+import { planeRequests } from '../src/purejsimage/worker.js';
+
+it('covers all bins in an alternate plane without increasing frame or pixel budgets', () => {
+  const ds = {
+    axes: [
+      { id: 'x', length: 16 },
+      { id: 'y', length: 16 },
+      { id: 'energy', length: 4096 },
+    ],
+    capabilities: {
+      planeReads: {
+        kind: 'ordered-axis-pairs',
+        pairs: [
+          ['x', 'y'],
+          ['energy', 'x'],
+        ],
+      },
+    },
+  };
+  const planes = planeRequests(ds, 1000, 1048576);
+  expect(planes).toHaveLength(16);
+  expect(planes?.[15]).toMatchObject({
+    displayAxes: ['energy', 'x'],
+    width: 4096,
+    height: 16,
+    fixedIndices: [{ axisId: 'y', index: 15 }],
+  });
+  expect(() => planeRequests(ds, 15, 1048576)).toThrow('maxFrames');
+  expect(() => planeRequests(ds, 1000, 1048575)).toThrow('maxDecodedPixels');
+});
 const selection = {
   x: 3,
   y: 4,
