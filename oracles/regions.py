@@ -200,6 +200,25 @@ def measure(path, family, domain):
         import rasterio
         from rasterio.windows import Window
         with rasterio.open(path, "r") as ds:
+            if family == "nitf" and ds.subdatasets:
+                # Test the compressed image independently of the blank first image.
+                regions = []
+                for index in range(len(ds.subdatasets)):
+                    with rasterio.open(f"NITF_IM:{index}:{path}") as image:
+                        if (image.count != 1 or not image.transform.is_identity or
+                                image.nodata is not None or image.dtypes != ("uint8",)):
+                            raise ValueError("Expected unregistered NITF byte images")
+                        width, height = image.width, image.height
+                        w, h = min(5, width), min(3, height)
+                        x, y = (width - w) * 2 // 5, (height - h) * 3 // 7
+                        window = Window(x, y, w, h)
+                        if not image.read_masks(1, window=window).all():
+                            raise ValueError("Unexpected invalid NITF pixels")
+                        region = crop(image.read(1, window=window), ["x", "y"],
+                                      [width, height], dataset=f"image-{index + 1}")
+                        region["selection"].update(x=x, y=y)
+                        regions.append(region)
+                return "rasterio", regions
             width, height = ds.width, ds.height
             w, h = min(5, width), min(3, height)
             x, y = (width - w) * 2 // 5, (height - h) * 3 // 7

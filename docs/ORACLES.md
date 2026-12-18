@@ -94,6 +94,12 @@ checks the stored pixels without fitting a warp. The irregular NetCDF case
 also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to
 4,096 numbers per axis. The length and each value must match exactly.
+For the two multi-image NITF cases, open each image with Rasterio's
+`NITF_IM` selector. The first image is blank. The second checks the JPEG or
+JPEG 2000 payload. Dataset IDs start at `image-1` in file order. The SAR
+case compares interleaved real and imaginary float32 samples in pixel space.
+Its four identical reported corners cannot locate distinct pixels.
+
 For classic NetCDF planes with named `x` and `y` dimensions and no spatial
 coordinate variables, the recipe checks `index` coordinates and raw samples.
 It transposes an X-first plane into rows and keeps fixed dimensions by name.

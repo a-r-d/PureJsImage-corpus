@@ -16059,9 +16059,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/nitf/nitf-sar-sicd-ntf",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "National Imagery Transmission Format images / sar_sicd.ntf",
-      "description": "National Imagery Transmission Format images (nitf/sar_sicd.ntf). Exercise the single file layout from OSGeo/gdal.",
+      "description": "Compare real and imaginary float32 components in an unregistered SAR image.",
       "domain": "geo",
       "format": {
         "family": "nitf",
@@ -16074,6 +16074,7 @@
         "features": [
           "discipline.geo",
           "format.nitf",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -16215,6 +16216,7 @@
         "features": [
           "discipline.geo",
           "format.nitf",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -16227,9 +16229,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/nitf/nitf-two-images-jp2-ntf",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "National Imagery Transmission Format images / two_images_jp2.ntf",
-      "description": "National Imagery Transmission Format images (nitf/two_images_jp2.ntf). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+      "description": "Compare 5 × 3 byte windows at (6, 7) in the blank first image and the JPEG 2000 second image.",
       "domain": "geo",
       "format": {
         "family": "nitf",
@@ -16242,6 +16244,7 @@
         "features": [
           "discipline.geo",
           "format.nitf",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -16350,7 +16353,50 @@
                 0,
                 0,
                 0
-              ]
+              ],
+              "dataset": "image-1"
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 20
+                },
+                {
+                  "id": "y",
+                  "length": 20
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 6,
+                "y": 7,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "uint8",
+              "values": [
+                140,
+                128,
+                104,
+                114,
+                149,
+                107,
+                135,
+                118,
+                143,
+                107,
+                112,
+                112,
+                147,
+                97,
+                126
+              ],
+              "dataset": "image-2"
             }
           ]
         },
@@ -16358,8 +16404,8 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 2243,
-          "maxFrames": 1,
-          "maxDecodedPixels": 15,
+          "maxFrames": 2,
+          "maxDecodedPixels": 30,
           "maxHeapMiB": 512
         }
       },
@@ -16367,11 +16413,12 @@
         "features": [
           "discipline.geo",
           "format.nitf",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
         ],
-        "selectionReason": "Check native values and dimensions for nitf/two_images_jp2.ntf with rasterio.",
+        "selectionReason": "Check both the uncompressed and JPEG 2000 NITF image segments against Rasterio.",
         "priority": "high"
       },
       "notes": []
@@ -16379,9 +16426,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/nitf/nitf-two-images-jpeg-ntf",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "National Imagery Transmission Format images / two_images_jpeg.ntf",
-      "description": "National Imagery Transmission Format images (nitf/two_images_jpeg.ntf). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+      "description": "Compare 5 × 3 byte windows at (6, 7) in the blank first image and the JPEG second image.",
       "domain": "geo",
       "format": {
         "family": "nitf",
@@ -16394,6 +16441,7 @@
         "features": [
           "discipline.geo",
           "format.nitf",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -16502,7 +16550,50 @@
                 0,
                 0,
                 0
-              ]
+              ],
+              "dataset": "image-1"
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 20
+                },
+                {
+                  "id": "y",
+                  "length": 20
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 6,
+                "y": 7,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "uint8",
+              "values": [
+                140,
+                128,
+                104,
+                114,
+                149,
+                107,
+                135,
+                118,
+                143,
+                107,
+                112,
+                112,
+                147,
+                97,
+                126
+              ],
+              "dataset": "image-2"
             }
           ]
         },
@@ -16510,8 +16601,8 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 2178,
-          "maxFrames": 1,
-          "maxDecodedPixels": 15,
+          "maxFrames": 2,
+          "maxDecodedPixels": 30,
           "maxHeapMiB": 512
         }
       },
@@ -16519,11 +16610,12 @@
         "features": [
           "discipline.geo",
           "format.nitf",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
         ],
-        "selectionReason": "Check native values and dimensions for nitf/two_images_jpeg.ntf with rasterio.",
+        "selectionReason": "Check both the uncompressed and JPEG NITF image segments against Rasterio.",
         "priority": "high"
       },
       "notes": []

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "geo/nitf/nitf-sar-sicd-ntf",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "National Imagery Transmission Format images / sar_sicd.ntf",
-  "description": "National Imagery Transmission Format images (nitf/sar_sicd.ntf). Exercise the single file layout from OSGeo/gdal.",
+  "description": "Compare real and imaginary float32 components in an unregistered SAR image.",
   "domain": "geo",
   "format": {
     "family": "nitf",
@@ -12,6 +12,7 @@
     "features": [
       "discipline.geo",
       "format.nitf",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -119,6 +120,7 @@
     "features": [
       "discipline.geo",
       "format.nitf",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
