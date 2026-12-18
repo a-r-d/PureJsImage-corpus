@@ -1,0 +1,23 @@
+catalog/cases/geo/geo-hfa-hfa-i8u-c-i-img.json
+  s_ed89003ae1de69::t_925a2e0850a712 4,15,115
+generated/cases.jsonl
+  s_ed89003ae1de69::t_723925695ef24a 57
+generated/catalog.json
+  s_ed89003ae1de69::t_2804295076ebdc 11798,11813,11939
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57f295b73ed729b4ae3a5c6eae0aaf9948df4876",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
