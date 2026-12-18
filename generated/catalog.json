@@ -2984,9 +2984,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/bsb/bsb-rgbsmall-index-kap",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "BSB nautical charts with indexed colors / rgbsmall_index.kap",
-      "description": "BSB nautical charts with indexed colors (bsb/rgbsmall_index.kap). Compare uint8 samples in a 5 × 3 selection from x=50, y=50.",
+      "description": "BSB nautical charts with indexed colors (bsb/rgbsmall_index.kap). Compare a 5 × 3 window of native palette indices at (18, 20) in the 50 × 50 image. The chart has no control points or map transform.",
       "domain": "geo",
       "format": {
         "family": "bsb",
@@ -2999,6 +2999,7 @@
         "features": [
           "discipline.geo",
           "format.bsb",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -3124,6 +3125,7 @@
         "features": [
           "discipline.geo",
           "format.bsb",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"

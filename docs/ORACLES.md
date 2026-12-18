@@ -94,6 +94,13 @@ checks the stored pixels without fitting a warp. The irregular NetCDF case
 also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to
 4,096 numbers per axis. The length and each value must match exactly.
+
+For BSB charts, compare the zero-based indices from Rasterio’s default RGB
+palette. Check `ds.gcps` and `ds.transform` separately. The two registered
+charts have three or four control points and a fitted affine. The fit can
+be approximate. `rgbsmall_index.kap` has no control points and Rasterio
+returns the identity fallback. Use `geo.pixel-space` for that chart.
+
 For the two multi-image NITF cases, open each image with Rasterio's
 `NITF_IM` selector. The first image is blank. The second checks the JPEG or
 JPEG 2000 payload. Dataset IDs start at `image-1` in file order. The SAR
