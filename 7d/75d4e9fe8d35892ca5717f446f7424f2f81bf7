@@ -1,0 +1,49 @@
+src/validation/semantic.ts
+  s_ed89003ae1de69::t_a3d574cce81753 218-225
+  s_ed89003ae1de69::t_00be8df9617a3c 226-227
+docs/ORACLES.md
+  s_ed89003ae1de69::t_635c8cce768544 149-161
+schemas/case.schema.json
+  s_ed89003ae1de69::t_7d2ace81637121 831-837
+src/catalog/types.ts
+  s_ed89003ae1de69::t_40d841b1a9ad2c 96
+src/purejsimage/worker.ts
+  s_ed89003ae1de69::t_8a0a6079d2ddd9 793
+  s_ed89003ae1de69::t_53b45458332133 794-795
+oracles/containers.py
+  s_ed89003ae1de69::t_49ccae7833b656 191-192,194
+  s_ed89003ae1de69::t_c0b64537797009 183-190,193,195-199
+test/geo-worker.test.ts
+  s_ed89003ae1de69::t_544894221d958b 106-110
+  s_ed89003ae1de69::t_ce336346a04346 111,118
+test/regions.test.ts
+  s_ed89003ae1de69::t_8ecb844044d118 9,90-131,140,146
+  s_ed89003ae1de69::t_437a3679f0bd88 132-139,141-145,147-150
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_5fa66a2a475599 251,261,271,277
+  s_ed89003ae1de69::t_a22d74dee387c0 278-279
+catalog/cases/geo/geo-geotiff-cfloat32-tif.json
+  s_ed89003ae1de69::t_44c58f264f342e 4,96-97,104,130-132
+catalog/cases/geo/geo-geotiff-cint16-tif.json
+  s_ed89003ae1de69::t_216bac729e3c60 4,89,96-97,100-101,103,129-131
+generated/cases.jsonl
+  s_ed89003ae1de69::t_248af491719bd0 39-40
+generated/catalog.json
+  s_ed89003ae1de69::t_bf2418f69b144b 8795,8902-8906,8940,8973-8975,8980,9077,9087-9091,9125,9158-9160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d75d4e9fe8d35892ca5717f446f7424f2f81bf7",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
