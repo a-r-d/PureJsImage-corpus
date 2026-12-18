@@ -430,6 +430,16 @@ def verify(case, root):
         measure_case = reference
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
+    if "geo.unverified-registration" in case["coverage"]["features"]:
+        cross_check = dict(implementation="zarr", version=version("zarr"),
+                           operation="containers.unregistered_zarr", result="success")
+        if cross_check not in case["certification"]["evidence"]:
+            raise ValueError("Zarr cross-check version drift")
+        attrs = json.loads((root / case["layout"]["entrypoint"]).read_text())["attributes"]
+        raw = case["expected"]["metadata"]
+        if (raw["unverifiedCrs"] != attrs["crs"] or
+                json.loads(raw["unverifiedTransform"]) != attrs["transform"]):
+            raise ValueError("Raw georeferencing attributes changed")
     # JSON.stringify can spell a large float as an integer literal (e.g. a
     # float32 netCDF fill value near 1e20). Compare the same binary64 numbers.
     for region in expected:

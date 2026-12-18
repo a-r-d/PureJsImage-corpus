@@ -23,11 +23,11 @@
   "numerical": {
     "cases": 604,
     "families": 166,
-    "regions": 629,
+    "regions": 631,
     "series": 52,
     "calibrated": 99,
     "transforms": 90,
-    "masks": 44,
+    "masks": 46,
     "reductions": 5,
     "missingResearchFamilies": []
   },
@@ -426,7 +426,8 @@
     },
     "certification": {
       "generator-reviewed": 26,
-      "single-oracle": 604,
+      "multi-oracle": 1,
+      "single-oracle": 603,
       "uncertified": 52
     },
     "bitDepth": {

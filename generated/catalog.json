@@ -10305,9 +10305,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/geozarr/int16-2x3",
-      "caseRevision": 2,
-      "title": "GeoZarr v3 directory array",
-      "description": "GeoZarr v3 directory array, written by the transparent generator geozarr.",
+      "caseRevision": 3,
+      "title": "Zarr v3 pixel array with unverified map attributes",
+      "description": "This generated array has y and x index labels and unversioned crs and transform attributes. It declares no GeoZarr conventions.",
       "domain": "geo",
       "format": {
         "family": "geozarr",
@@ -10328,6 +10328,9 @@
           "frames.single",
           "geo.affine",
           "geo.crs",
+          "geo.nodata",
+          "geo.pixel-space",
+          "geo.unverified-registration",
           "image.bit-depth.16",
           "image.color.gray",
           "image.sample.signed",
@@ -10393,12 +10396,18 @@
         ]
       },
       "certification": {
-        "status": "single-oracle",
+        "status": "multi-oracle",
         "evidence": [
           {
             "implementation": "rasterio",
             "version": "1.5.2",
             "operation": "additional.py",
+            "result": "success"
+          },
+          {
+            "implementation": "zarr",
+            "version": "3.4.2",
+            "operation": "containers.unregistered_zarr",
             "result": "success"
           }
         ]
@@ -10418,11 +10427,13 @@
               "axes": [
                 {
                   "id": "x",
-                  "length": 3
+                  "length": 3,
+                  "coordinateType": "index"
                 },
                 {
                   "id": "y",
-                  "length": 2
+                  "length": 2,
+                  "coordinateType": "index"
                 }
               ],
               "sampleType": "int16",
@@ -10437,6 +10448,7 @@
                 "width": 3,
                 "height": 2
               },
+              "dataset": "pixels",
               "values": [
                 7,
                 1,
@@ -10454,10 +10466,86 @@
                 true,
                 true
               ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 3,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "int16",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [],
+                "x": 1,
+                "y": 1,
+                "width": 2,
+                "height": 1
+              },
+              "dataset": "pixels",
+              "values": [
+                -32768,
+                42
+              ],
+              "noData": 0,
+              "validMask": [
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 3,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "y",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "int16",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [],
+                "x": 2,
+                "y": 0,
+                "width": 1,
+                "height": 2
+              },
+              "dataset": "pixels",
+              "values": [
+                -1,
+                42
+              ],
+              "noData": 0,
+              "validMask": [
+                true,
+                true
+              ]
             }
           ]
         },
-        "metadata": {},
+        "metadata": {
+          "pixelSpace": true,
+          "unverifiedCrs": "EPSG:4326",
+          "unverifiedTransform": "[10,0.5,0,20,0,-0.5]"
+        },
         "resourceLimits": {
           "timeoutMs": 5000,
           "maxInputBytes": 667,
@@ -10476,6 +10564,9 @@
           "frames.single",
           "geo.affine",
           "geo.crs",
+          "geo.nodata",
+          "geo.pixel-space",
+          "geo.unverified-registration",
           "image.bit-depth.16",
           "image.color.gray",
           "image.sample.signed",
@@ -10484,11 +10575,12 @@
           "oracle.replay",
           "purejsimage.reader.geozarr"
         ],
-        "selectionReason": "Provides a small independently written geozarr case for geozarr. Compare a 3 × 2 window with rasterio.",
+        "selectionReason": "Compare the full int16 array and two edge windows with Rasterio and Zarr. Preserve the raw map attributes separately from index coordinates.",
         "priority": "high"
       },
       "notes": [
-        "The generator is independent of PureJsImage codec implementations."
+        "The generator is independent of PureJsImage codec implementations.",
+        "The geo.affine and geo.crs tags identify raw claims only. GDAL reports no map transform or CRS. Numeric success does not establish GeoZarr conformance."
       ]
     },
     {
@@ -112251,6 +112343,7 @@
       "geo.filename-location",
       "geo.nodata",
       "geo.pixel-space",
+      "geo.unverified-registration",
       "image.bit-depth.1",
       "image.bit-depth.16",
       "image.bit-depth.32",

@@ -202,6 +202,39 @@ def asdf_image(path):
         return "asdf", samples(np.asarray(doc.tree[name]), ["y", "x"], dataset=name)
 
 
+def unregistered_zarr(path):
+    """Check legacy labels and numeric access separately from registration."""
+    import rasterio
+    import zarr
+    from rasterio.windows import Window
+
+    array = zarr.open_array(str(path.parent), mode="r")
+    labels = array.attrs["_ARRAY_DIMENSIONS"]
+    if (array.metadata.dimension_names is not None or labels != ["y", "x"] or
+            array.shape != (2, 3) or array.dtype != np.dtype("<i2")):
+        raise ValueError("Unexpected legacy Zarr dimensions or type")
+    regions = []
+    with rasterio.open(path) as ds:
+        if (ds.driver != "Zarr" or ds.count != 1 or ds.crs or ds.gcps[0] or ds.rpcs or
+                not ds.transform.is_identity or ds.nodata != array.fill_value):
+            raise ValueError("Review Zarr registration and fill metadata")
+        for x, y, width, height in [(0, 0, 3, 2), (1, 1, 2, 1), (2, 0, 1, 2)]:
+            window = Window(x, y, width, height)
+            data = ds.read(1, window=window)
+            valid = ds.read_masks(1, window=window) != 0
+            raw = array[y:y+height, x:x+width]
+            if (data.dtype != raw.dtype or not np.array_equal(data, raw) or
+                    not np.array_equal(valid, raw != array.fill_value)):
+                raise ValueError("Zarr window disagrees with GDAL")
+            region = samples(data, labels, dataset="pixels")
+            region["selection"].update(x=x, y=y)
+            for axis in region["axes"]:
+                axis.update(length=array.shape[labels.index(axis["id"])], coordinateType="index")
+            region.update(noData=ds.nodata, validMask=valid.ravel().tolist())
+            regions.append(region)
+    return "rasterio", regions
+
+
 def geo(path, family):
     import rasterio
     if path.suffix == ".hdr":

@@ -119,6 +119,17 @@ its zero-based storage axis number to both IDs. The seven selections cover
 five native numeric types. Obtain masks before disabling automatic netCDF4
 masking and compare the raw values with the default fill markers.
 
+The generated `geo/geozarr/int16-2x3` array has no Zarr v3 `dimension_names`
+or GeoZarr convention declarations. Its `_ARRAY_DIMENSIONS` labels are
+`y`, `x` in storage order. GDAL reports no registration. Keep the original
+`geo.crs` and `geo.affine` tags with `geo.unverified-registration` to track
+the raw attributes. Require their exact contents in the report and reject
+any map grid or spatial reference. The explicit `pixelSpaceOnly` reader
+checks the entire array, the last two samples on the bottom row and the last
+column against Rasterio and Zarr. Zero is the GDAL no-data marker here.
+This comparison makes no claim about coefficient order, pixel registration,
+the CRS or draft GeoZarr conformance. Geographic checks never retry as pixels.
+
 The Northwood numeric grid has one measurement per cell. The [GDAL driver](https://gdal.org/en/stable/drivers/raster/nwtgrd.html)
 also produces three display bands. Keep the original red selection in
 `display` and read band 4 in `grid` at the same coordinates. A second

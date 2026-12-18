@@ -319,6 +319,18 @@ export async function runRegions(
     );
     const descriptor = record(dataset.descriptor, 'descriptor');
     const issues: string[] = [];
+    if (c.coverage.features.includes('geo.unverified-registration')) {
+      if (descriptor.spatialReference !== undefined)
+        issues.push('Unverified array has a spatial reference');
+      const axes = arrayValue(descriptor.axes, 'axes').map((a) => record(a, 'axis'));
+      if (
+        axes.length !== 2 ||
+        axes[0]?.id !== 'y' ||
+        axes[1]?.id !== 'x' ||
+        axes.some((a) => a.kind !== 'index' || a.calibration !== undefined || a.unit !== undefined)
+      )
+        issues.push('Expected uncalibrated Zarr index axes in y, x order');
+    }
     if (descriptor.sampleType !== region.sampleType) {
       failures.push(
         id +

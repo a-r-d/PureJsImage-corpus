@@ -36,6 +36,92 @@ it('preserves only the named probe error and requires positive recognition', asy
   ).rejects.toThrow('UNSUPPORTED_FORMAT');
 });
 
+it('checks unverified Zarr attributes separately and refuses geographic results in pixel space', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((entry) => entry.id === 'geo/geozarr/int16-2x3');
+  if (c?.expected.comparison.method !== 'regions') throw Error('Missing unregistered Zarr');
+  const raw = { crs: 'EPSG:4326', transform: [10, 0.5, 0, 20, 0, -0.5] };
+  const values = [7, 1, -1, 32767, -32768, 42];
+  const descriptor = {
+    axes: [
+      { id: 'y', kind: 'index', length: 2, coordinates: { type: 'index' } },
+      { id: 'x', kind: 'index', length: 3, coordinates: { type: 'index' } },
+    ],
+    sampleType: 'int16',
+    components: [{}],
+    noDataValue: 0,
+    capabilities: { planeReads: { kind: 'ordered-axis-pairs', pairs: [['x', 'y']] } },
+  };
+  const pixelSpace = {
+    datasets: [{ id: 'pixels' }],
+    openDataset: () => ({
+      descriptor,
+      async *readPlane({
+        x,
+        y,
+        width,
+        height,
+      }: {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+      }) {
+        const data = new Uint8Array(width * height * 2);
+        const view = new DataView(data.buffer);
+        for (let i = 0; i < height; i++)
+          for (let j = 0; j < width; j++)
+            view.setInt16(2 * (i * width + j), values[(y + i) * 3 + x + j] ?? 0);
+        yield {
+          x,
+          y,
+          width,
+          height,
+          data,
+          stride: width * 2,
+          format: { sampleType: 'int16', channels: 1, planar: false },
+        };
+      },
+    }),
+  };
+  const run = (datasets: unknown[] = []) =>
+    readDocument(
+      { corpusCase: c, libraryPath: '.', materializedDirectory: '.' },
+      { datasets, pixelSpace, metadata: { unverifiedGeoreferencing: raw } },
+      'geo',
+      'test',
+    );
+  const result = await run();
+  expect(result).toMatchObject({
+    kind: 'success',
+    metadata: { regions: 3, pixelSpace: true, decodedPixels: 6 },
+  });
+  expect(verdictFor(c, result)).toBe('pass');
+  raw.transform[0] = 11;
+  expect(verdictFor(c, await run())).toBe('fail');
+  raw.transform[0] = 10;
+  raw.crs = 'EPSG:3857';
+  expect(verdictFor(c, await run())).toBe('fail');
+  raw.crs = 'EPSG:4326';
+  descriptor.axes.reverse();
+  expect(verdictFor(c, await run())).toBe('fail');
+  descriptor.axes.reverse();
+  await expect(run([{}])).resolves.toMatchObject({
+    kind: 'error',
+    error: { message: expect.stringContaining('map grid') },
+  });
+  Object.assign(descriptor, { spatialReference: { crs: raw.crs } });
+  expect(verdictFor(c, await run())).toBe('fail');
+  delete c.expected.metadata.unverifiedCrs;
+  const issues = await validateSemantics(
+    { ...catalog, cases: [c], collections: [] },
+    process.cwd(),
+  );
+  expect(issues.map((i) => i.message)).toContainEqual(
+    expect.stringContaining('raw map attributes'),
+  );
+});
+
 it('keeps the legacy NetCDF-4 samples and names repeated dimensions separately', async () => {
   const { cases } = await loadCatalog();
   const c = cases.find((entry) => entry.id === 'geo/netcdf/netcdf4-grouped');

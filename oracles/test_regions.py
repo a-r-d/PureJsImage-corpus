@@ -13,6 +13,25 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_zarr_index_order_and_zero_mask(self):
+        from containers import unregistered_zarr
+        import zarr
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "sample.zarr"
+            a = zarr.create_array(str(path), shape=(2, 3), chunks=(2, 3), dtype="<i2",
+                                  compressors=None, fill_value=0,
+                                  attributes={"_ARRAY_DIMENSIONS": ["y", "x"],
+                                              "crs": "EPSG:4326", "transform": [10, .5, 0, 20, 0, -.5]})
+            a[:] = np.array([[7, 1, -1], [32767, 0, 42]], dtype="<i2")
+            _, (full, row, column) = unregistered_zarr(path / "zarr.json")
+            self.assertNotIn("pixelToWorld", full)
+            self.assertEqual(row["values"], [0, 42])
+            self.assertEqual(row["validMask"], [False, True])
+            self.assertEqual(column["values"], [-1, 42])
+            a.attrs["_ARRAY_DIMENSIONS"] = ["x", "y"]
+            with self.assertRaisesRegex(ValueError, "dimensions"):
+                unregistered_zarr(path / "zarr.json")
+
     def test_gtx_node_and_mask(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "nodes.gtx"

@@ -168,6 +168,24 @@ export async function validateSemantics(
     const certification = corpusCase.certification;
     const comparison = corpusCase.expected.comparison;
     const pixelSpace = corpusCase.coverage.features.includes('geo.pixel-space');
+    const unverified = corpusCase.coverage.features.includes('geo.unverified-registration');
+    if (unverified || (pixelSpace && corpusCase.format.family === 'geozarr')) {
+      const { metadata } = corpusCase.expected;
+      if (
+        !unverified ||
+        !pixelSpace ||
+        corpusCase.format.family !== 'geozarr' ||
+        metadata.pixelSpace !== true ||
+        typeof metadata.unverifiedCrs !== 'string' ||
+        typeof metadata.unverifiedTransform !== 'string'
+      )
+        issues.push(
+          issue(
+            corpusCase.id,
+            'unregistered Zarr requires explicit pixel space and raw map attributes',
+          ),
+        );
+    }
     if (pixelSpace && (comparison.method !== 'regions' || corpusCase.domain !== 'geo'))
       issues.push(issue(corpusCase.id, 'pixel space requires a geo region comparison'));
     if (comparison.method === 'regions') {

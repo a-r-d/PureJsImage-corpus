@@ -20,6 +20,8 @@ def measure(path, family, domain, *, pixel_space=False):
         return signals.igor(path)
     if family in ("netcdf-classic", "netcdf-cf", "minc1") or (domain == "geo" and family == "netcdf-4"):
         return containers.netcdf(path, family, pixel_space=pixel_space)
+    if domain == "geo" and family == "geozarr" and pixel_space:
+        return containers.unregistered_zarr(path)
     if domain == "geo" or family in ("envi", "vicar"):
         return containers.geo(path, family)
     if family in ("grib1", "grib2"):

@@ -1,7 +1,10 @@
 # Scientific coverage and next measurements
 
 The catalog has 604 scientific and geospatial datasets in 166 format families.
-Each has independent numerical evidence. Start with the 58 offline cases in `numeric-smoke`. For real acquisitions, pick a
+Each has independent numerical evidence. The current catalog has 603 single-oracle
+cases and one [two-oracle Zarr case](ORACLES.md). Its numeric checks do not
+establish geographic registration. The table below records the original expansion.
+Start with the 58 offline cases in `numeric-smoke`. For real acquisitions, pick a
 discipline from the [collection list](../README.md#scientific-collections).
 Review [privacy and rights](LICENSING.md) before downloading medical or slide
 collections. The [preservation plan](PRESERVATION.md) prioritizes rare examples.

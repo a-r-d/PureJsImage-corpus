@@ -736,7 +736,23 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
     ]);
     const node = record(nodeValue, 'scientific Node module');
     const readersModule = record(readersValue, 'geo readers module');
-    const readers = arrayValue(readersModule.geoReaders, 'geoReaders').map((value) => {
+    const c = request.corpusCase;
+    const pixels =
+      c.domain === 'geo' &&
+      c.format.family === 'geozarr' &&
+      c.coverage.features.includes('geo.pixel-space');
+    let candidates = arrayValue(readersModule.geoReaders, 'geoReaders');
+    if (pixels) {
+      // This is an explicit numeric contract. Never retry a failed grid read in pixel space.
+      const module = record(
+        await import(moduleUrl(request.libraryPath, 'geo/readers/geozarr/index.js')),
+        'GeoZarr module',
+      );
+      candidates = [
+        callable(module.createGeoZarrReader, 'createGeoZarrReader')({ pixelSpaceOnly: true }),
+      ];
+    }
+    const readers = candidates.map((value) => {
       const item = record(value, 'geo reader');
       const descriptor = record(item.descriptor, 'geo reader descriptor');
       return {
@@ -749,8 +765,7 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
         open: callable(item.open, 'geo reader open') as Reader['open'],
       };
     });
-    const c = request.corpusCase;
-    const readerId = negativeGeoReaderId(c);
+    const readerId = pixels ? 'purejsimage/geo/geozarr' : negativeGeoReaderId(c);
     const context = await callable(node.createScientificPathContext, 'createScientificPathContext')(
       entrypoint(request),
       { id: c.id, ...(readerId ? { readerId } : {}) },
@@ -796,6 +811,17 @@ export async function readDocument(
     )
       throw new Error('Pixel-space reads cannot verify Geo grid assertions');
     const source = pixelSpace ? record(document.pixelSpace, 'geo pixel-space arrays') : document;
+    const rawMetadata: Record<string, string> = {};
+    if (pixelSpace && c.coverage.features.includes('geo.unverified-registration')) {
+      if (arrayValue(document.datasets, 'map grids').length)
+        throw new Error('Unverified registration exposed a map grid');
+      const raw = record(
+        record(document.metadata, 'document metadata').unverifiedGeoreferencing,
+        'unverified georeferencing',
+      );
+      rawMetadata.unverifiedCrs = stringValue(raw.crs, 'raw CRS');
+      rawMetadata.unverifiedTransform = JSON.stringify(arrayValue(raw.transform, 'raw transform'));
+    }
     const readAdapter = pixelSpace ? 'scientific' : adapter;
     const numerical =
       c.expected.comparison.method === 'regions'
@@ -805,7 +831,11 @@ export async function readDocument(
       return {
         ...numerical,
         adapter,
-        metadata: { ...numerical.metadata, ...(pixelSpace ? { pixelSpace: true } : {}) },
+        metadata: {
+          ...numerical.metadata,
+          ...rawMetadata,
+          ...(pixelSpace ? { pixelSpace: true } : {}),
+        },
       };
 
     operation = numerical ? 'metadata+region-read+full-decode' : 'metadata+full-decode';
@@ -848,6 +878,7 @@ export async function readDocument(
         format: jsonSafe(document.format),
         datasetCount: summaries.length,
         ...(pixelSpace ? { pixelSpace: true } : {}),
+        ...rawMetadata,
         ...(numerical ? { regions: numerical.metadata.regions } : {}),
         decodedDatasets,
         decodedFrames,
