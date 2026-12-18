@@ -1,0 +1,29 @@
+docs/ORACLES.md
+  s_ed89003ae1de69::t_978aed4d57819d 98-103
+oracles/regions.py
+  s_ed89003ae1de69::t_5ab93153098e5a 233-249
+catalog/cases/geo/geo-nwt-grd-nwt-grd-nwt-grd-grd.json
+  s_ed89003ae1de69::t_281d362122230f 4,6,110-208,216-217,231
+generated/cases.jsonl
+  s_ed89003ae1de69::t_01639cab5d0113 90
+generated/catalog.json
+  s_ed89003ae1de69::t_f8cab65ccb0dac 17277,17279,17414,17423-17560,17568-17569,17583
+generated/coverage.json
+  s_ed89003ae1de69::t_3eb26b30ba3e95 26,29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67353540d3e893f694fa816beda87c07c4a1bb97",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
