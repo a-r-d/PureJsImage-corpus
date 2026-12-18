@@ -1,0 +1,47 @@
+README.md
+  s_ed89003ae1de69::t_3c0938343a780b 21,234,368
+catalog/cases/scientific/scientific-grib2-minimum-temperature-spatial.json
+  s_ed89003ae1de69::t_e67fb243e65b0a 1-248
+catalog/collections/climate-windows.json
+  s_ed89003ae1de69::t_d447849fa37cce 5,9-13
+docs/ORACLES.md
+  s_ed89003ae1de69::t_d2b3115e3979f9 539-544
+generated/NOTICE.md
+  s_ed89003ae1de69::t_3cb3728d3738b5 1224,1422
+generated/cases.jsonl
+  s_ed89003ae1de69::t_7814e1a5f8c574 404
+generated/catalog.json
+  s_ed89003ae1de69::t_e4f6e4c00a3af5 85450-85743,133983,133989-133990
+generated/coverage.json
+  s_ed89003ae1de69::t_638fca0c5bec05 3,6,15-16,19-20,24,26,28,30,48,51,56,109,282,418,424,429,434,487,491,495,532
+generated/coverage.md
+  s_ed89003ae1de69::t_3a6e82ee1a23c3 3,21,27,35,91,267,406,415,423,431,516,523,530,570
+generated/preservation.json
+  s_ed89003ae1de69::t_00450c641f0063 5,7-8,11-12,16,18-19,22-23,40-41,8888-8902
+oracles/regions.py
+  s_ed89003ae1de69::t_ccea5aeba219ad 583-584
+oracles/weather.py
+  s_ed89003ae1de69::t_2e0c20abf8713c 9-10,58-106
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_d07199c8def285 409-430
+src/validation/semantic.ts
+  s_ed89003ae1de69::t_0d693199e9d3e1 316-328
+test/regions.test.ts
+  s_ed89003ae1de69::t_63b8bd41b7c8c3 506-525
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1460cefc37dbd82b878f0a6b99b0f764cac58223",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
