@@ -95,6 +95,12 @@ also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to
 4,096 numbers per axis. The length and each value must match exactly.
 
+The Northwood numeric grid has one measurement per cell. The [GDAL driver](https://gdal.org/en/stable/drivers/raster/nwtgrd.html)
+also produces three display bands. Keep the original red selection in
+`display` and read band 4 in `grid` at the same coordinates. A second
+numeric window at the upper left includes both missing and valid cells.
+Compare the float32 samples, band 4 mask, no-data value and grid edges.
+
 For BSB charts, compare the zero-based indices from Rasterio’s default RGB
 palette. Check `ds.gcps` and `ds.transform` separately. The two registered
 charts have three or four control points and a fitted affine. The fit can

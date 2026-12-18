@@ -230,6 +230,23 @@ def measure(path, family, domain):
             # Read the samples, mask and no-data sentinel at the same precision.
             window = Window(x, y, w, h)
             band = 1 + sum(indices)
+            if family == "nwt-grd":
+                if (ds.driver != "NWT_GRD" or ds.dtypes != ("uint8", "uint8", "uint8", "float32")
+                        or ds.nodatavals[3] is None or ds.transform.is_identity):
+                    raise ValueError("Expected three display bands and a registered numeric grid")
+                # Keep the original red selection. Only band 4 holds measurements.
+                regions = []
+                for index, selected in ((1, window), (4, window), (4, Window(0, 0, w, h))):
+                    samples = ds.read(index, window=selected)
+                    reg = crop(samples, ids, sizes, dataset="display" if index == 1 else "grid")
+                    reg["selection"].update(x=selected.col_off, y=selected.row_off)
+                    reg["pixelToWorld"] = list(ds.transform)[:6]
+                    if index == 4:
+                        reg["noData"] = ds.nodatavals[3]
+                        reg["validMask"] = (ds.read_masks(index, window=selected) != 0).ravel().tolist()
+                        reg["pixelRegistration"] = "pixel-is-area"
+                    regions.append(reg)
+                return "rasterio", regions
             # Text grids have no declared storage type. Use the same lossless
             # binary64 interpretation for integer and decimal spellings.
             if ds.driver == "AAIGrid":

@@ -17274,9 +17274,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/nwt-grd/nwt-grd-nwt-grd-grd",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "Northwood numeric grids / nwt_grd.grd",
-      "description": "Northwood numeric grids (nwt_grd/nwt_grd.grd). Compare uint8 samples in a 5 × 3 selection from x=63, y=47.",
+      "description": "Northwood numeric grid. Compare the original red display window and the corresponding float32 measurements, then check the upper-left boundary between missing and valid cells.",
       "domain": "geo",
       "format": {
         "family": "nwt-grd",
@@ -17411,6 +17411,7 @@
                 0,
                 0
               ],
+              "dataset": "display",
               "pixelToWorld": [
                 0.5,
                 0,
@@ -17419,6 +17420,144 @@
                 -0.5,
                 3741040.25
               ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 63
+                },
+                {
+                  "id": "y",
+                  "length": 47
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 23,
+                "y": 18,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "float32",
+              "values": [
+                1087.010498046875,
+                1087.010498046875,
+                1087.010498046875,
+                1087.010498046875,
+                938.8150024414062,
+                1087.010498046875,
+                1087.010498046875,
+                1087.010498046875,
+                534.0662841796875,
+                534.0662841796875,
+                1087.010498046875,
+                1087.010498046875,
+                534.0662841796875,
+                534.0662841796875,
+                534.0662841796875
+              ],
+              "dataset": "grid",
+              "pixelToWorld": [
+                0.5,
+                0,
+                382448.75,
+                0,
+                -0.5,
+                3741040.25
+              ],
+              "noData": -9.999999933815813e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "pixelRegistration": "pixel-is-area"
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 63
+                },
+                {
+                  "id": "y",
+                  "length": 47
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "sampleType": "float32",
+              "values": [
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                -9.999999933815813e+36,
+                1637.0023193359375,
+                1637.0023193359375,
+                1637.0023193359375
+              ],
+              "dataset": "grid",
+              "pixelToWorld": [
+                0.5,
+                0,
+                382448.75,
+                0,
+                -0.5,
+                3741040.25
+              ],
+              "noData": -9.999999933815813e+36,
+              "validMask": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                true
+              ],
+              "pixelRegistration": "pixel-is-area"
             }
           ]
         },
@@ -17426,8 +17565,8 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 7508,
-          "maxFrames": 1,
-          "maxDecodedPixels": 15,
+          "maxFrames": 3,
+          "maxDecodedPixels": 45,
           "maxHeapMiB": 512
         }
       },
@@ -17441,7 +17580,7 @@
           "oracle.region",
           "oracle.replay"
         ],
-        "selectionReason": "Check native values and dimensions for nwt_grd/nwt_grd.grd with rasterio.",
+        "selectionReason": "Distinguish the GDAL red display band from the numeric grid and check both valid and missing measurements.",
         "priority": "high"
       },
       "notes": []

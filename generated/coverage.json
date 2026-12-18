@@ -23,11 +23,11 @@
   "numerical": {
     "cases": 604,
     "families": 166,
-    "regions": 619,
+    "regions": 621,
     "series": 52,
     "calibrated": 99,
-    "transforms": 86,
-    "masks": 33,
+    "transforms": 88,
+    "masks": 35,
     "reductions": 5,
     "missingResearchFamilies": []
   },
