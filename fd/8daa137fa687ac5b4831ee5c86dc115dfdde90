@@ -1,0 +1,31 @@
+oracles/regions.py
+  s_ed89003ae1de69::t_60f565b7eb5363 94-121,231-232
+test/regions.test.ts
+  s_ed89003ae1de69::t_1ea2b65e49c430 90-109
+docs/ORACLES.md
+  s_ed89003ae1de69::t_5f23b0721e18c5 14-28
+catalog/cases/geo/geo-iris-iris-iristest-dat.json
+  s_ed89003ae1de69::t_8ba5649042912e 4,6,74,99-100,102-193,221-222,235,238-240
+generated/cases.jsonl
+  s_ed89003ae1de69::t_eb6fd75ab744e0 59
+generated/catalog.json
+  s_ed89003ae1de69::t_ff4cb98edb527c 12130,12132,12210-12211,12240-12254,12256-12390,12423-12424,12437,12440-12442
+generated/coverage.json
+  s_ed89003ae1de69::t_cbff83bcc34086 26,29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fd8daa137fa687ac5b4831ee5c86dc115dfdde90",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
