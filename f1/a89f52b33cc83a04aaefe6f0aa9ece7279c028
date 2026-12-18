@@ -1,0 +1,51 @@
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_41ed3ff9dc83e9 322-328
+  s_ed89003ae1de69::t_278a7fa61f671a 329-333
+oracles/test_regions.py
+  s_ed89003ae1de69::t_c340693b324b29 11,16-24
+test/geo-worker.test.ts
+  s_ed89003ae1de69::t_485e7d7b2f07c2 40-75,77
+  s_ed89003ae1de69::t_2db3cf41ec8c60 76,78-106
+src/validation/semantic.ts
+  s_ed89003ae1de69::t_9980f824e85b4f 171-173
+  s_ed89003ae1de69::t_2f74824882cbd5 174-177
+docs/ORACLES.md
+  s_ed89003ae1de69::t_5b3fda2d8587f4 156-164
+catalog/taxonomy/features.json
+  s_ed89003ae1de69::t_730c0b934b7db6 9
+oracles/regions.py
+  s_ed89003ae1de69::t_86d9349e6210e6 444-445,473-475,568-569
+  s_ed89003ae1de69::t_ea02fd4ec03e50 411-443,446-472,476-480,532-536,561,564-567
+src/purejsimage/worker.ts
+  s_ed89003ae1de69::t_1dd467420b3de8 815-817
+  s_ed89003ae1de69::t_2fff0d910ce659 818-821
+docs/SCIENTIFIC.md
+  s_ed89003ae1de69::t_3045ccd4fb1075 5
+  s_ed89003ae1de69::t_d754efd81b6575 4,6
+catalog/cases/geo/geo-nitf-nitf-u-1050a-ntf.json
+  s_ed89003ae1de69::t_6d41b61bdeaa12 4-6,13,16-19,65,70,72-86,93,101-102,106-107,119,121-220,224-226,230-231,237,240-243,248,251-253
+generated/cases.jsonl
+  s_ed89003ae1de69::t_0a6c68d3beb914 86
+generated/catalog.json
+  s_ed89003ae1de69::t_51046f9dac815d 17265-17267,17278,17281-17284,17334,17339,17341-17355,17364,17374-17375,17379-17380,17395,17413-17587,17591-17593,17597-17598,17604,17607-17610,17615,17618-17620,112420
+generated/coverage.json
+  s_ed89003ae1de69::t_201e3a52127bd5 26,429-430,434,445,448,457
+generated/coverage.md
+  s_ed89003ae1de69::t_23eaff8caa5913 426-427,434,448,454,466
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1a89f52b33cc83a04aaefe6f0aa9ece7279c028",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
