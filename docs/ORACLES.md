@@ -86,7 +86,10 @@ Use `geo.pixel-space` only for an explicit comparison of native arrays without
 an affine grid. The worker reads the geo document's `pixelSpace` arrays and
 fails if they are missing. It never substitutes a pixel read for a failed
 world-coordinate check. This profile requires named axes and excludes
-registration, transforms, no-data and mask assertions. The GCP-only GeoTIFF
+registration and transforms. A scalar array can carry a no-data marker even
+if the file lacks a map transform. Check its `noDataValue` and compare every
+validity bit to the independent mask. For unregistered RMF files, the first
+native array is the stored palette index or the red channel. The GCP-only GeoTIFF
 checks the stored pixels without fitting a warp. The irregular NetCDF case
 also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to

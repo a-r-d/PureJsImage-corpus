@@ -198,6 +198,30 @@ function compareAxes(region: Region, axes: Fields[], failures: string[]) {
   }
 }
 
+function checkMask(region: Region, pixels: Uint8Array, sentinel: unknown, failures: string[]) {
+  if (!region.validMask) return;
+  if (pixels.byteLength !== region.validMask.length * sampleBytes[region.sampleType])
+    throw new Error('Scalar mask requires one sample per pixel');
+  const value = sentinel === 'NaN' ? Number.NaN : sentinel;
+  if (
+    typeof value !== 'number' ||
+    (region.noData === null ? !Number.isNaN(value) : region.noData !== value)
+  )
+    failures.push('No-data marker mismatch');
+  else {
+    const samples = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+    // Compare metadata exactly above. Float32 cells can only hold the rounded marker.
+    const stored = region.sampleType === 'float32' ? Math.fround(value) : value;
+    if (
+      region.validMask.some((valid, index) => {
+        const v = valueAt(samples, region.sampleType, index * sampleBytes[region.sampleType]);
+        return valid === (v === stored || (Number.isNaN(v) && Number.isNaN(stored)));
+      })
+    )
+      failures.push('Validity mask mismatch');
+  }
+}
+
 async function readGeo(dataset: Fields, descriptor: Fields, region: Region, failures: string[]) {
   const level = arrayValue(descriptor.levels, 'levels')
     .map((v) => record(v, 'level'))
@@ -251,24 +275,7 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     const marker = record(record(level.geometry, 'geometry').noData, 'no data');
     const sentinel =
       marker.kind === 'components' ? arrayValue(marker.values, 'no-data values')[0] : marker.value;
-    const value = sentinel === 'NaN' ? Number.NaN : sentinel;
-    if (
-      typeof value !== 'number' ||
-      (region.noData === null ? !Number.isNaN(value) : region.noData !== value)
-    )
-      failures.push('No-data marker mismatch');
-    else {
-      const samples = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
-      // Compare metadata exactly above. Float32 cells can only hold the rounded marker.
-      const stored = region.sampleType === 'float32' ? Math.fround(value) : value;
-      if (
-        region.validMask.some((valid, index) => {
-          const v = valueAt(samples, region.sampleType, index * sampleBytes[region.sampleType]);
-          return valid === (v === stored || (Number.isNaN(v) && Number.isNaN(stored)));
-        })
-      )
-        failures.push('Validity mask mismatch');
-    }
+    checkMask(region, pixels, sentinel, failures);
   }
   return pixels;
 }
@@ -348,6 +355,8 @@ export async function runRegions(
         false,
       );
     }
+    if (adapter === 'scientific' && region.validMask)
+      checkMask(region, data, descriptor.noDataValue, issues);
     outputBytes += data.byteLength;
     const mismatch = compareSamples(region, data);
     if (mismatch) issues.push(mismatch);

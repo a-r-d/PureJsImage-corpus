@@ -124,3 +124,50 @@ it('checks non-affine coordinates and both records through the same native array
     ]),
   );
 });
+
+it('verifies the native scalar mask on an unregistered raster without accepting an affine', async () => {
+  const { cases } = await loadCatalog();
+  const c = cases.find((c) => c.id === 'geo/rmf/rmf-1bit-rsw');
+  if (!c || c.expected.comparison.method !== 'regions') throw Error('Missing indexed RMF');
+  const r = c.expected.comparison.regions[0];
+  if (!r || !r.validMask) throw Error('Missing independent mask');
+  const { x, y, width, height } = r.selection;
+  const descriptor = { sampleType: 'uint8', axes: r.axes, components: [{}], noDataValue: 1 };
+  const pixelSpace = {
+    datasets: [{ id: 'index' }],
+    openDataset: () => ({
+      descriptor,
+      async *readPlane() {
+        yield {
+          x,
+          y,
+          width,
+          height,
+          data: new Uint8Array(width * height).fill(1),
+          stride: width,
+          format: { sampleType: 'uint8', channels: 1, planar: false },
+        };
+      },
+    }),
+  };
+  const run = () =>
+    readDocument(
+      { corpusCase: c, libraryPath: '.', materializedDirectory: '.' },
+      { datasets: [], pixelSpace },
+      'geo',
+      'test',
+    );
+  expect(verdictFor(c, await run())).toBe('pass');
+  descriptor.noDataValue = 0;
+  expect(await run()).toMatchObject({
+    regionFailures: [expect.stringContaining('marker mismatch')],
+  });
+  descriptor.noDataValue = 1;
+  r.validMask[0] = true;
+  expect(await run()).toMatchObject({ regionFailures: [expect.stringContaining('mask mismatch')] });
+  r.pixelRegistration = 'pixel-is-point';
+  await expect(run()).resolves.toMatchObject({
+    kind: 'error',
+    error: { message: expect.stringContaining('grid assertions') },
+  });
+});

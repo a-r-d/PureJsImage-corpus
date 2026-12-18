@@ -790,9 +790,7 @@ export async function readDocument(
     if (
       pixelSpace &&
       (comparison.method !== 'regions' ||
-        comparison.regions.some(
-          (r) => r.pixelToWorld || r.validMask || r.noData !== undefined || r.pixelRegistration,
-        ))
+        comparison.regions.some((r) => r.pixelToWorld || r.pixelRegistration))
     )
       throw new Error('Pixel-space reads cannot verify Geo grid assertions');
     const source = pixelSpace ? record(document.pixelSpace, 'geo pixel-space arrays') : document;

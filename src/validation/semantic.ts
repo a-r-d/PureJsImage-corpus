@@ -264,8 +264,8 @@ export async function validateSemantics(
                 ? displayAxes.length !== 2 ||
                   !region.axes ||
                   region.pixelToWorld ||
-                  region.validMask ||
-                  region.noData !== undefined
+                  region.pixelRegistration ||
+                  (region.validMask && 'values' in region && region.values.length !== count)
                 : displayAxes.join(',') !== 'x,y')
             : region.pixelToWorld || pixelSpace
         )
