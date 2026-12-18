@@ -1,0 +1,33 @@
+docs/ORACLES.md
+  s_ed89003ae1de69::t_dd05c64c39147e 97-102
+oracles/regions.py
+  s_ed89003ae1de69::t_11f0a29b59deaf 203-221
+catalog/cases/geo/geo-nitf-nitf-sar-sicd-ntf.json
+  s_ed89003ae1de69::t_3485a9de386318 4,6,15,123
+catalog/cases/geo/geo-nitf-nitf-two-images-jp2-ntf.json
+  s_ed89003ae1de69::t_634a1694ee7283 4,6,15,98-122,130-131,139,144
+catalog/cases/geo/geo-nitf-nitf-two-images-jpeg-ntf.json
+  s_ed89003ae1de69::t_8167b5242c2520 4,6,15,98-122,130-131,139,144
+generated/cases.jsonl
+  s_ed89003ae1de69::t_9a2fc62fb0dbc4 83-85
+generated/catalog.json
+  s_ed89003ae1de69::t_1e18ade8a6c009 16062,16064,16077,16219,16232,16234,16247,16356-16399,16407-16408,16416,16421,16429,16431,16444,16553-16596,16604-16605,16613,16618
+generated/coverage.json
+  s_ed89003ae1de69::t_863c2503f9a6f5 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1dc291dc21e0663c51324ba6f8931f1c9165d1b",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
