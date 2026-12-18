@@ -1,0 +1,57 @@
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_d47b2a9b9032a5 322-329
+  s_ed89003ae1de69::t_ac2d6e84f7f6ae 330-333
+oracles/additional.py
+  s_ed89003ae1de69::t_a70aebe55b7ca6 23-24
+catalog/taxonomy/features.json
+  s_ed89003ae1de69::t_096ce8cff73858 224
+src/validation/semantic.ts
+  s_ed89003ae1de69::t_9166675e24fd58 171-178
+  s_ed89003ae1de69::t_9981c149f5b296 179-188
+test/geo-worker.test.ts
+  s_ed89003ae1de69::t_5e1c5bf514fd20 39-40,54,115,123-124
+  s_ed89003ae1de69::t_501fe5bc257a37 47-48,75-83,106-108
+  s_ed89003ae1de69::t_468b01c87f60d1 41-46,49-53,55-74,84-105,109-114,120-122
+  s_ed89003ae1de69::t_e06d2de2ed714b 116-119
+docs/ORACLES.md
+  s_ed89003ae1de69::t_36a9cfeb416dff 122-132
+oracles/regions.py
+  s_ed89003ae1de69::t_c470af3a7b429f 433,438-442
+  s_ed89003ae1de69::t_75dd5f7c69a618 434-437
+oracles/test_regions.py
+  s_ed89003ae1de69::t_1a979257a81e1b 16-34
+docs/SCIENTIFIC.md
+  s_ed89003ae1de69::t_d288f86722154c 4-7
+src/purejsimage/worker.ts
+  s_ed89003ae1de69::t_582415e7068529 739-755,768,814-818
+  s_ed89003ae1de69::t_07c1f094502c55 819-824,834-838,881
+oracles/containers.py
+  s_ed89003ae1de69::t_3c374ef1bc19e5 205-234,236-237
+  s_ed89003ae1de69::t_e2e59862cbc85d 235
+catalog/cases/geo/geo-geozarr-int16-2x3.json
+  s_ed89003ae1de69::t_d5e4393c7dea48 4-6,21-23,84,91-96,111-112,116-117,129,133-186,190-194,213-215,224,227-230
+generated/cases.jsonl
+  s_ed89003ae1de69::t_7d6bc7ab51359e 48
+generated/catalog.json
+  s_ed89003ae1de69::t_40b662c23759d6 10308-10310,10331-10333,10399,10406-10411,10430-10431,10435-10436,10451,10469-10540,10544-10548,10567-10569,10578,10582-10583,112346
+generated/coverage.json
+  s_ed89003ae1de69::t_ffb4b897c59c4c 26,30,429-430
+generated/coverage.md
+  s_ed89003ae1de69::t_99b70a95a9d75f 426-427
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35c2a332c9fe1def91154f9b1d3204021997f0a9",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
