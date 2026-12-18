@@ -1,0 +1,33 @@
+catalog/cases/geo/geo-netcdf-classic-int16.json
+  s_ed89003ae1de69::t_4ce9c18de88ccf 4,18,90-91,95-96,129
+catalog/cases/geo/geo-netcdf-classic-netcdf-byte-with-neg-fillvalue-and-unsigned-hint-nc.json
+  s_ed89003ae1de69::t_f7bb523527bc56 4,15,82-83,87-88,118
+catalog/cases/geo/geo-netcdf-classic-netcdf-foo-5dimensional-nc.json
+  s_ed89003ae1de69::t_02f4093176b2d9 4,15,82-83,87-88,92-93,97-102,106-107,150
+docs/ORACLES.md
+  s_ed89003ae1de69::t_58f1143ac40874 94-99
+generated/cases.jsonl
+  s_ed89003ae1de69::t_b60534afa04b7c 71,77,80
+generated/catalog.json
+  s_ed89003ae1de69::t_42c033b5a85275 14060,14075,14150-14151,14155-14156,14194,15054,15069,15144-15145,15149-15150,15154-15155,15159-15172,15176-15177,15228,15572,15590,15670-15671,15675-15676,15719
+oracles/containers.py
+  s_ed89003ae1de69::t_f0267ddeee51cc 111-124
+oracles/test_regions.py
+  s_ed89003ae1de69::t_a2eaa713d0d297 16-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8985b30a96b8b3e53c1251160d8e4753003115ce",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
