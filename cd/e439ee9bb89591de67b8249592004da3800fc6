@@ -1,0 +1,57 @@
+README.md
+  s_ed89003ae1de69::t_1e0f06904516f5 21,229,368
+catalog/cases/geo/geo-geotiff-s2p-stereo-1.json
+  s_ed89003ae1de69::t_234a705f0a92b6 1-193
+catalog/cases/geo/geo-geotiff-s2p-stereo-2.json
+  s_ed89003ae1de69::t_8daef01bae4f1a 1-193
+catalog/cases/geo/geo-geotiff-worldclim-elevation-10m.json
+  s_ed89003ae1de69::t_9dce3b62ec5ee5 1-292
+catalog/collections/geo-positioning.json
+  s_ed89003ae1de69::t_b8068dcf573dd7 1-17
+catalog/sources/centreborelli-s2p-75ea354.json
+  s_ed89003ae1de69::t_6bc98046e912fd 1-23
+catalog/sources/worldclim-elevation-21.json
+  s_ed89003ae1de69::t_3afab666cb2142 1-22
+catalog/taxonomy/features.json
+  s_ed89003ae1de69::t_058d0874713474 229
+docs/ORACLES.md
+  s_ed89003ae1de69::t_b39caf993bfe9e 502-527
+expectations/geolocation.json
+  s_ed89003ae1de69::t_13aef011f1fdc6 1-294
+generated/NOTICE.md
+  s_ed89003ae1de69::t_a820a6452ffa46 355-368,1807-1818
+generated/cases.jsonl
+  s_ed89003ae1de69::t_7baa064363e626 46-47,51
+generated/catalog.json
+  s_ed89003ae1de69::t_1bcdb0e0e0b851 234-256,2347-2370,11307-11776,12272-12681,132525-132541,133959
+generated/coverage.json
+  s_ed89003ae1de69::t_89d11893cc42f7 3,6,15-16,19-20,24,26,29-30,42,51,56,105,277,418,424,429,433-434,462,487,491,495
+generated/coverage.md
+  s_ed89003ae1de69::t_9d739d5b9e963b 3,15,27,35,87,262,406,415,423,430-431,471,516,523,530
+generated/preservation.json
+  s_ed89003ae1de69::t_4f2ea989642b94 5,7-8,11-12,16,18-19,22-23,40-41,2260-2274,4990-5005,5758-5772
+oracles/geolocation.py
+  s_ed89003ae1de69::t_a4b7232551f8e3 1-98
+oracles/regions.py
+  s_ed89003ae1de69::t_dd91a1bd858f47 506,509,511-512,522,543-554
+src/purejsimage/geolocation.ts
+  s_ed89003ae1de69::t_8147682cdb5c34 1-141
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_d5953ac7048fb7 421-437
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cde439ee9bb89591de67b8249592004da3800fc6",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
