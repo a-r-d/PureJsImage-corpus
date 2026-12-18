@@ -536,3 +536,9 @@ corner. RASM also checks the two-dimensional longitude and latitude planes
 and all 36 time values. NOAA OISST retains ascending rows and 122 daily
 records. Its origin locates the center of the first sample. These checks
 cover native windows without a whole-variable decode in the consumer.
+
+The GRIB2 minimum temperature case uses ecCodes for the full 177 by 129
+field digest, two windows, missing cells and the end of the statistical
+interval. Hash the samples in native scan order as big-endian binary64.
+The file contains a 1970 reference timestamp and an explicit 2008 interval
+end. Preserve both fields. The end time comes directly from template 4.8.

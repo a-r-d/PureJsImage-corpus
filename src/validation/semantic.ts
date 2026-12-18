@@ -313,8 +313,19 @@ export async function validateSemantics(
           (bands && bands.length !== 1 && region.validMask)
         )
           issues.push(issue(corpusCase.id, 'invalid geo source band selection'));
-        if (region.validMask && (corpusCase.domain !== 'geo' || region.validMask.length !== count))
-          issues.push(issue(corpusCase.id, 'invalid geo mask'));
+        if (
+          region.validMask &&
+          (region.validMask.length !== count ||
+            (corpusCase.domain !== 'geo' &&
+              !(
+                corpusCase.domain === 'scientific' &&
+                family === 'grib2' &&
+                displayAxes.length === 2 &&
+                'values' in region &&
+                region.values.length === count
+              )))
+        )
+          issues.push(issue(corpusCase.id, 'invalid scalar mask'));
         pixels += count;
         const ids = [...displayAxes, ...fixedIndices.map((axis) => axis.axisId)];
         if (new Set(ids).size !== ids.length)

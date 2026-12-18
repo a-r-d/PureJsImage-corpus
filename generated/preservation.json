@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "cutoffBytes": 100000000,
   "external": {
-    "references": 810,
+    "references": 811,
     "members": {
-      "objects": 807,
-      "bytes": 12475656108
+      "objects": 808,
+      "bytes": 12475661802
     },
     "transports": {
-      "objects": 782,
-      "bytes": 12256521135
+      "objects": 783,
+      "bytes": 12256526829
     }
   },
   "belowCutoff": {
-    "references": 800,
+    "references": 801,
     "members": {
-      "objects": 797,
-      "bytes": 3934450400
+      "objects": 798,
+      "bytes": 3934456094
     },
     "transports": {
-      "objects": 773,
-      "bytes": 3737453542
+      "objects": 774,
+      "bytes": 3737459236
     }
   },
   "dispositions": {
@@ -37,8 +37,8 @@
       "bytes": 211804671
     },
     "upstream-only": {
-      "objects": 662,
-      "bytes": 9713986547
+      "objects": 663,
+      "bytes": 9713992241
     }
   },
   "soleExternalCases": [
@@ -8878,6 +8878,21 @@
           "caseId": "scientific/mar345/fe3o4-023-101-mar2560",
           "path": "Fe3O4_023_101.mar2560",
           "memberSha256": "ba1b5d9596577e2af4133d0068d62797c51b9e3e82d759b442b47f803c29b054"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "ba2414e9a3e2d086073e49841444094d077ba7de1cbe2a9f6f5794142e9db45d",
+      "bytes": 5694,
+      "references": [
+        {
+          "caseId": "scientific/grib2/minimum-temperature-spatial",
+          "path": "spatial_differencing_order_1.grb2",
+          "memberSha256": "ba2414e9a3e2d086073e49841444094d077ba7de1cbe2a9f6f5794142e9db45d"
         }
       ],
       "reasons": [

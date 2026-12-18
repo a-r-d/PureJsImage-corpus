@@ -1221,6 +1221,7 @@ Attribution:
 - OSGeo/gdal contributors, grib/one_value_and_nodata_points.grb2
 - OSGeo/gdal contributors, grib/png_nbits_zero_decimal_scaled.grb2
 - OSGeo/gdal contributors, grib/polar_stereographic.grb2
+- OSGeo/gdal contributors, grib/spatial_differencing_order_1.grb2
 - OSGeo/gdal contributors, gsc/fakegsc.gsc
 - OSGeo/gdal contributors, gsg/gsg_7binary.grd
 - OSGeo/gdal contributors, gsg/gsg_ascii.grd
@@ -1418,6 +1419,7 @@ Cases:
 - scientific/grib2/grib-one-value-and-nodata-points-grb2
 - scientific/grib2/grib-png-nbits-zero-decimal-scaled-grb2
 - scientific/grib2/grib-polar-stereographic-grb2
+- scientific/grib2/minimum-temperature-spatial
 - scientific/hdf5/hdf5-complex-h5
 - scientific/hdf5/hdf5-deflate-h5
 - scientific/hdf5/hdf5-dummy-hdfeos-swath-chunked-h5

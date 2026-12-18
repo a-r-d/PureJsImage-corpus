@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalCases": 697,
+  "totalCases": 698,
   "families": 187,
   "research": {
-    "cases": 619,
+    "cases": 620,
     "families": 168
   },
   "uniqueStorage": {
@@ -12,22 +12,22 @@
       "bytes": 2919668
     },
     "externalMembers": {
-      "objects": 807,
-      "bytes": 12475656108
+      "objects": 808,
+      "bytes": 12475661802
     },
     "externalDownloads": {
-      "objects": 782,
-      "bytes": 12256521135
+      "objects": 783,
+      "bytes": 12256526829
     }
   },
   "numerical": {
-    "cases": 619,
+    "cases": 620,
     "families": 168,
-    "regions": 819,
+    "regions": 822,
     "series": 52,
-    "calibrated": 110,
+    "calibrated": 113,
     "transforms": 233,
-    "masks": 189,
+    "masks": 191,
     "reductions": 5,
     "missingResearchFamilies": []
   },
@@ -45,15 +45,15 @@
       "planetary": 19,
       "spectroscopy": 52,
       "surfaces": 53,
-      "weather": 20
+      "weather": 21
     },
     "comparison": {
-      "regions": 619,
+      "regions": 620,
       "structural": 78
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 544
+      "replay": 545
     },
     "numericalCasesByFamily": {
       "afni": 2,
@@ -106,7 +106,7 @@
       "geozarr": 1,
       "grass-ascii": 1,
       "grib1": 1,
-      "grib2": 15,
+      "grib2": 16,
       "gsc": 1,
       "gsf": 1,
       "gtx": 1,
@@ -279,7 +279,7 @@
       "gif": 2,
       "grass-ascii": 1,
       "grib1": 1,
-      "grib2": 15,
+      "grib2": 16,
       "gsc": 1,
       "gsf": 1,
       "gtx": 1,
@@ -415,23 +415,23 @@
       "zspy": 4
     },
     "dialect": {
-      "unspecified": 697
+      "unspecified": 698
     },
     "layoutType": {
       "archive": 2,
       "companion-set": 51,
       "directory-tree": 14,
-      "single-file": 630
+      "single-file": 631
     },
     "classification": {
       "invalid": 14,
       "nonconformant": 1,
-      "valid": 682
+      "valid": 683
     },
     "certification": {
       "generator-reviewed": 26,
       "multi-oracle": 6,
-      "single-oracle": 613,
+      "single-oracle": 614,
       "uncertified": 52
     },
     "bitDepth": {
@@ -484,15 +484,15 @@
     "tiling": {},
     "pyramids": {},
     "companionFiles": {
-      "no": 646,
+      "no": 647,
       "yes": 51
     },
     "directoryTrees": {
-      "no": 683,
+      "no": 684,
       "yes": 14
     },
     "httpRange": {
-      "no": 697
+      "no": 698
     },
     "pureJsImageRegistration": {
       "afni": 2,
@@ -529,7 +529,7 @@
       "geotiff": 1,
       "geozarr": 2,
       "gif": 2,
-      "grib2": 15,
+      "grib2": 16,
       "gsf": 1,
       "gwy": 3,
       "h5oina": 1,

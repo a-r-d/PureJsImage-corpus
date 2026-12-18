@@ -580,6 +580,8 @@ def verify(case, root):
         options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
+    if result["evidence"]["operation"] == "weather.py" and result.get("metadata", {}) != case["expected"]["metadata"]:
+        raise ValueError("Climate field metadata drift")
     if result["evidence"]["operation"] == "mission_products.py" and result["metadata"] != case["expected"]["metadata"]:
         raise ValueError("Changed satellite packing or unit")
     if result["evidence"]["operation"] == "satellites.py":

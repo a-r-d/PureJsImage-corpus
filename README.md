@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-697-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-698-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -231,7 +231,7 @@ generated; external files are checksum-checked downloads.
 | **`gif`** | Palette images and animation using GIF/LZW. | 2 | 2 | 0 | 2 | ordinary | single-file |
 | **`grass-ascii`** | GRASS ASCII grid extents and values. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`grib1`** | GRIB edition 1 meteorological grids. | 1 | 1 | 0 | 1 | scientific | single-file |
-| **`grib2`** | GRIB2. | 15 | 15 | 0 | 15 | scientific | single-file |
+| **`grib2`** | GRIB2. | 16 | 16 | 0 | 16 | scientific | single-file |
 | **`gsc`** | GSC binary grids. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`gsf`** | Gwyddion Simple Field surface data. | 1 | 1 | 1 | 0 | scientific | single-file |
 | **`gtx`** | NOAA vertical datum shift grids. | 1 | 1 | 0 | 1 | geo | single-file |
@@ -365,7 +365,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **697** | **908** | **98** | **810** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **698** | **909** | **98** | **811** | — | — |
 
 ## Use the catalog in another tool
 

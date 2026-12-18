@@ -406,6 +406,28 @@ export async function runRegions(
       Object.assign(observations, satelliteMetadata(id, document, descriptor, burst));
       measured.add(id);
     }
+    if (
+      c.format.family === 'grib2' &&
+      c.expected.metadata.orderOfSpatialDifferencing !== undefined &&
+      !measured.has(id)
+    ) {
+      const grib = record(record(descriptor.metadata, 'GRIB2 metadata').grib2, 'forecast');
+      const interval = record(grib.interval, 'GRIB2 interval');
+      const component = record(arrayValue(descriptor.components, 'field components')[0], 'field');
+      for (const key of [
+        'orderOfSpatialDifferencing',
+        'numberOfMissing',
+        'validTime',
+        'referenceTime',
+        'dataRepresentationTemplateNumber',
+        'productDefinitionTemplateNumber',
+      ])
+        observations[key] = grib[key];
+      for (const key of ['statisticalProcess', 'duration', 'durationUnit'])
+        observations[key] = interval[key];
+      observations.unit = component.unit;
+      measured.add(id);
+    }
     const issues: string[] = [];
     if (c.coverage.features.includes('compression.ccitt-2dh')) {
       if (descriptor.spatialReference !== undefined || descriptor.noDataValue !== undefined)

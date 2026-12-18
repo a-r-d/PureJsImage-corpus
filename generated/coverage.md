@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 697
+Total cases: 698
 
 ## discipline
 
@@ -18,13 +18,13 @@ Total cases: 697
 | planetary | 19 |
 | spectroscopy | 52 |
 | surfaces | 53 |
-| weather | 20 |
+| weather | 21 |
 
 ## comparison
 
 | Value | Cases |
 | --- | ---: |
-| regions | 619 |
+| regions | 620 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 697
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 544 |
+| replay | 545 |
 
 ## numericalCasesByFamily
 
@@ -88,7 +88,7 @@ Total cases: 697
 | geozarr | 1 |
 | grass-ascii | 1 |
 | grib1 | 1 |
-| grib2 | 15 |
+| grib2 | 16 |
 | gsc | 1 |
 | gsf | 1 |
 | gtx | 1 |
@@ -264,7 +264,7 @@ Total cases: 697
 | gif | 2 |
 | grass-ascii | 1 |
 | grib1 | 1 |
-| grib2 | 15 |
+| grib2 | 16 |
 | gsc | 1 |
 | gsf | 1 |
 | gtx | 1 |
@@ -403,7 +403,7 @@ Total cases: 697
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 697 |
+| unspecified | 698 |
 
 ## layoutType
 
@@ -412,7 +412,7 @@ Total cases: 697
 | archive | 2 |
 | companion-set | 51 |
 | directory-tree | 14 |
-| single-file | 630 |
+| single-file | 631 |
 
 ## classification
 
@@ -420,7 +420,7 @@ Total cases: 697
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 682 |
+| valid | 683 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 697
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 613 |
+| single-oracle | 614 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -513,21 +513,21 @@ Total cases: 697
 
 | Value | Cases |
 | --- | ---: |
-| no | 646 |
+| no | 647 |
 | yes | 51 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 683 |
+| no | 684 |
 | yes | 14 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 697 |
+| no | 698 |
 
 ## pureJsImageRegistration
 
@@ -567,7 +567,7 @@ Total cases: 697
 | geotiff | 1 |
 | geozarr | 2 |
 | gif | 2 |
-| grib2 | 15 |
+| grib2 | 16 |
 | gsf | 1 |
 | gwy | 3 |
 | h5oina | 1 |
