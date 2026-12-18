@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "opera-rosamond-7668411",
+  "project": "Liang Yu, OPERA COMPASS Rosamond reflector test dataset",
+  "homepage": "https://zenodo.org/records/7668411",
+  "sourceType": "archive",
+  "trackingRef": "https://zenodo.org/records/7668411",
+  "pinnedRevision": "10.5281/zenodo.7668411",
+  "evidence": {
+    "sourceUrls": ["https://zenodo.org/records/7668411", "https://doi.org/10.5281/zenodo.7668411"],
+    "licenseUrls": [
+      "https://zenodo.org/records/7668411",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+    ]
+  },
+  "defaultRedistribution": "allowed",
+  "expectedStability": "release",
+  "updatePolicy": "Check every file hash, source terms and independent measurements before adding a new revision.",
+  "notes": ["External acquisition only. No mirror is published."]
+}

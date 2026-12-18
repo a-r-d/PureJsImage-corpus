@@ -570,7 +570,7 @@
                     "$ref": "#/$defs/region"
                   },
                   "minItems": 1,
-                  "maxItems": 16
+                  "maxItems": 32
                 },
                 "processing": {
                   "oneOf": [

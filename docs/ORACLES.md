@@ -11,6 +11,77 @@ not independent implementation evidence. `single-oracle`, `multi-oracle`,
 `upstream-conformance-vector`, and `spec-derived` require recorded evidence. Exact comparison
 hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
+## Satellite acquisitions
+
+The [collection](../catalog/collections/satellite-acquisitions.json) has 48
+external files in 47 downloads totaling 1,258,756,130 bytes. Use the pinned
+[Python tools](../oracles/environment.txt) and a built library checkout.
+The first command needs the network. The rest work from the verified cache.
+
+```sh
+npm run corpus -- sync --collection satellite-acquisitions
+.cache/oracles/bin/python -B oracles/regions.py --case geo/sentinel2/t10seg-20240625
+.cache/oracles/bin/python -B oracles/regions.py --case geo/landsat/lc09-044034-20240625
+.cache/oracles/bin/python -B oracles/regions.py --case scientific/sentinel1/rosamond-iw2-vv-20221016
+npm run report:purejsimage -- --library ../PureJsImage --offline --collection satellite-acquisitions
+```
+
+[The replay script](../oracles/satellites.py) checks 71 windows of 5 by 3
+pixels. It reads 1,170 scalar components, counting both parts of a complex
+sample. These checks cover the selected windows and metadata. They do not
+establish whole-scene fidelity. Each example below uses zero-based (x, y).
+
+### Sentinel-2A over California
+
+For [T10SEG](../catalog/cases/geo/geo-sentinel2-t10seg-20240625.json), the
+Google Cloud generation pins each object. Rasterio compares GDAL's SAFE
+subdatasets with direct JPEG 2000 reads, including the grid and native type.
+Both paths use GDAL and count as one oracle. The 24 layers include the twelve
+native spectral bands, aerosol optical thickness and water vapor on three
+grids, and classes and cloud and snow probabilities on two grids. The
+[product XML](https://sentiwiki.copernicus.eu/web/s2-products) supplies the
+class labels and quantification values. Keep probability zero valid and use
+the class layer to screen for coverage.
+
+At (13, 21) on the 10 m grid, red and near infrared have raw values 2464 and
+2246. After the offsets and scale, the reflectances are 0.1464 and 0.1246.
+Their normalized difference `(NIR - red) / (NIR + red)` is about -0.08044.
+That is a calibration example without quality screening. The real JP2 files
+use one part per tile. They do not exercise split tile parts.
+
+### Landsat 9 over California
+
+For [path 044, row 034](../catalog/cases/geo/geo-landsat-lc09-044034-20240625.json),
+the initial sync obtains temporary access to public files through the
+[Planetary Computer signing service](https://planetarycomputer.microsoft.com/docs/concepts/sas/).
+The catalog stores unsigned addresses. Rasterio reads all 19 GeoTIFFs and
+compares each corner center with the MTL. Reflectance and temperature use
+the Level-2 parameter groups. See the [Collection 2 band scales](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2)
+and [USGS quality flags](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands).
+
+At (3500, 3200), ST_B10 is 42499, or 294.26243198 K. At (6602, 1199),
+SR_B4 is 10919 while ST_B10 is zero and ST_QA is -9999. The red pixel is
+valid. Both thermal samples are missing. Each thermal layer uses its own mask.
+The two optical acquisitions share a date, June 25, 2024, but use different
+grids. Matching pixel indices across sensors does not identify a location.
+
+### Sentinel-1A IW2 VV burst subset
+
+The [Rosamond case](../catalog/cases/scientific/scientific-sentinel1-rosamond-iw2-vv-20221016.json)
+uses Liang Yu's [OPERA COMPASS test archive](https://doi.org/10.5281/zenodo.7668411).
+The matching XML and nonempty TIFF identify IW2 VV. Keep those two archive
+members together. The archive also has empty measurement files. The selected
+TIFF contains signal in the sixth burst only. Rasterio reads complex64
+windows and tifffile with imagecodecs decodes each corresponding LZW strip
+independently. At (12000, 8294), the stored pair is (38, 5) and its squared
+magnitude is 1469. This is uncalibrated signal power.
+
+ElementTree reads the nine burst times and 13,572 pairs of line bounds.
+The bounds describe the source acquisition. They do not guarantee a nonzero
+sample in this derived subset. X is relative slant range and Y is a stored
+line index. Overlapping bursts have no single continuous azimuth axis here.
+The test makes no claim about stitching, backscatter calibration or geocoding.
+
 ## IRIS reflectivity
 
 For the one-byte CAPPI product in `iristest.dat`, `oracles/regions.py` first checks
@@ -274,7 +345,7 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 529 cases
+original tools for these 75 cases were not rerun here. The other 532 cases
 have local Python replay. A single measurement covers its stated view and
 cannot certify the entire dataset.
 

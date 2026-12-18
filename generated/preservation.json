@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "cutoffBytes": 100000000,
   "external": {
-    "references": 725,
+    "references": 773,
     "members": {
-      "objects": 722,
-      "bytes": 9674978030
+      "objects": 770,
+      "bytes": 10955872275
     },
     "transports": {
-      "objects": 698,
-      "bytes": 9477989176
+      "objects": 745,
+      "bytes": 10736745306
     }
   },
   "belowCutoff": {
-    "references": 719,
+    "references": 764,
     "members": {
-      "objects": 716,
-      "bytes": 1525518290
+      "objects": 761,
+      "bytes": 2575247057
     },
     "transports": {
-      "objects": 692,
-      "bytes": 1328529436
+      "objects": 737,
+      "bytes": 2378258203
     }
   },
   "dispositions": {
@@ -29,16 +29,16 @@
       "bytes": 0
     },
     "candidate": {
-      "objects": 46,
-      "bytes": 35255668
+      "objects": 91,
+      "bytes": 1084984435
     },
     "size-review": {
-      "objects": 1,
-      "bytes": 111643445
+      "objects": 2,
+      "bytes": 211804671
     },
     "upstream-only": {
-      "objects": 651,
-      "bytes": 9331090063
+      "objects": 652,
+      "bytes": 9439956200
     }
   },
   "soleExternalCases": [
@@ -49,11 +49,13 @@
     "geo/iris/iris-iristest-dat",
     "geo/isg/isg-test-isg",
     "geo/jdem/jdem-fakejdem-mem",
+    "geo/landsat/lc09-044034-20240625",
     "geo/lcp/lcp-test-usgs-lfnm-alb83-lcp",
     "geo/leveller/leveller-ter6test-ter",
     "geo/nwt-grc/nwt-grc-nwt-grc-grc",
     "geo/nwt-grd/nwt-grd-nwt-grd-grd",
     "geo/pcraster/pcraster-ldd-map",
+    "geo/sentinel2/t10seg-20240625",
     "geo/terragen/terragen-float32-ter",
     "geo/usgsdem/usgsdem-record-1025-ending-with-linefeed-dem",
     "ordinary/libavif/irot-alpha",
@@ -95,7 +97,6 @@
     "scientific/ptu/flim-testdata-lif-ptu",
     "scientific/scanimage/test-file1-tif",
     "scientific/sdt/tcspc-sdt",
-    "scientific/sentinel1/grdm-safe-manifest-safe",
     "scientific/sfrm/nacl-10-01-0009-sfrm",
     "scientific/smv/mb-lp-1-001-img",
     "scientific/tia-emi/tem-search-pair",
@@ -156,7 +157,6 @@
     "scientific/ptu/flim-testdata-lif-ptu",
     "scientific/scanimage/test-file1-tif",
     "scientific/sdt/tcspc-sdt",
-    "scientific/sentinel1/grdm-safe-manifest-safe",
     "scientific/sfrm/nacl-10-01-0009-sfrm",
     "scientific/smv/mb-lp-1-001-img",
     "scientific/tia-emi/tem-search-pair",
@@ -419,6 +419,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "07da9b69b0d4e74687d7298ac8cd087f7ee70f5fb346e34f7764441e3575eb2c",
+      "bytes": 96417424,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+          "memberSha256": "07da9b69b0d4e74687d7298ac8cd087f7ee70f5fb346e34f7764441e3575eb2c"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "07f1077d3c311eed689c449e8a897ca2efbd985a61f1503c65b813270aab363f",
       "bytes": 401712,
       "references": [
@@ -432,6 +445,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "08373058f770982d157b813f8a8ed405b25e5c10e0919866685d66c62012a6fa",
+      "bytes": 82714004,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+          "memberSha256": "08373058f770982d157b813f8a8ed405b25e5c10e0919866685d66c62012a6fa"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "0858d0afcb2921ded36b05586204f2459d965feb7db54cb083e3cfa059589dd9",
@@ -627,6 +653,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "0e86214961c42a02e5cb6768964def70949a0ff7f1d27dfb05098e733cc846fc",
+      "bytes": 7511335,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B07_20m.jp2",
+          "memberSha256": "0e86214961c42a02e5cb6768964def70949a0ff7f1d27dfb05098e733cc846fc"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "0ea1d40a9fa425edb33cfd6f6bb1c910e1dfc1548e5225a06c5365d599c6a7e0",
       "bytes": 624,
       "references": [
@@ -655,6 +694,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "10185ae0007007de979c90229c5eaa422267f5ce14a34cc7c66c6e0dbd6dd1c1",
+      "bytes": 54700,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_WVP_60m.jp2",
+          "memberSha256": "10185ae0007007de979c90229c5eaa422267f5ce14a34cc7c66c6e0dbd6dd1c1"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "105dca571da6fc8834eff3745ee15790bbcbb8bd580737b2066c8c1bb84cb63e",
@@ -775,6 +827,32 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "136bdd874d86529c31aa1acb7041ba510595b782b30dd9baf046cae4854cc40e",
+      "bytes": 95467216,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+          "memberSha256": "136bdd874d86529c31aa1acb7041ba510595b782b30dd9baf046cae4854cc40e"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
+      "sha256": "1388306d521eac03df15a79c6c2029ba574520d745310014005a08b19dc2c37a",
+      "bytes": 15261,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+          "memberSha256": "1388306d521eac03df15a79c6c2029ba574520d745310014005a08b19dc2c37a"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "13a832361afb3489786beb53ad1f474d4ca51976f5597e01ae6d9691b102bdda",
@@ -1139,6 +1217,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "19decfaed47856bf847dbb1ff0458b2a90fb33f1fb339e488b13aa55f580eec3",
+      "bytes": 94007626,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+          "memberSha256": "19decfaed47856bf847dbb1ff0458b2a90fb33f1fb339e488b13aa55f580eec3"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "1a2828657f43dff0a69308bb4f370701490257a4065f6ce30e000ec40e665a08",
       "bytes": 181760,
       "references": [
@@ -1258,6 +1349,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "1cafa773aa6fb22202c03f57a882a5dadde521b1adf5a124d7f01a5a9f395e03",
+      "bytes": 98874082,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+          "memberSha256": "1cafa773aa6fb22202c03f57a882a5dadde521b1adf5a124d7f01a5a9f395e03"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "1cd5667af569a47ec842fe1355d12f18172b70732896860ce869d316196d50cf",
@@ -1466,6 +1570,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "20e583675d10deb7bcd0763a8f994ea3878dac9f1c1a3d01ce0a5eec1f404091",
+      "bytes": 7044301,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B11_20m.jp2",
+          "memberSha256": "20e583675d10deb7bcd0763a8f994ea3878dac9f1c1a3d01ce0a5eec1f404091"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "21a751d4d6cad3903e4833db726c1b645fc88a1161efffcabaf9ce9c8c8f7084",
@@ -2088,6 +2205,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "31995c93fdc38b1f279044233c1654af0c608dba363df840f60ba336096f43cf",
+      "bytes": 234819,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_WVP_10m.jp2",
+          "memberSha256": "31995c93fdc38b1f279044233c1654af0c608dba363df840f60ba336096f43cf"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "3199bc15b6ba6221f0cf557d4efa1fa63185531cc4cfc73286c2d1437c188815",
       "bytes": 102989,
       "references": [
@@ -2191,6 +2321,32 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "34f0681d66c836c070481533db85cf433cfd9ae30db01f7e40e43663b14acebc",
+      "bytes": 7094180,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B12_20m.jp2",
+          "memberSha256": "34f0681d66c836c070481533db85cf433cfd9ae30db01f7e40e43663b14acebc"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
+      "sha256": "36029f7ba8281679324938a1f365b0f4c65394632cc4973cdf3f3ace68214c20",
+      "bytes": 6058883,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+          "memberSha256": "36029f7ba8281679324938a1f365b0f4c65394632cc4973cdf3f3ace68214c20"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "3668a8b997a4b54a83a440e75769e6cc8c0e2481e1bec80df8747cd4f8634e17",
@@ -3086,6 +3242,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "4bd628eab96732f7a6614d2a619899da91b92a26a53b55abe4e93858a1c64798",
+      "bytes": 373418,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_SCL_20m.jp2",
+          "memberSha256": "4bd628eab96732f7a6614d2a619899da91b92a26a53b55abe4e93858a1c64798"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "4bf49ddecc68ac377cb59e42c43e7f27cbd76df724b0b5b3854418e5bf362fd8",
       "bytes": 213,
       "references": [
@@ -3244,6 +3413,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "4eb8757fae309dfbcf5aa38f69498fe4053050413833d36f33fe0d6d2174e0bd",
+      "bytes": 45059,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_AOT_60m.jp2",
+          "memberSha256": "4eb8757fae309dfbcf5aa38f69498fe4053050413833d36f33fe0d6d2174e0bd"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "4f2ea20c4b12be33b8b7226557794386e188dca99efd10bcb25d4cd41fc84e65",
@@ -3410,6 +3592,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "52ada89ff4ce74ec17c7da5ed199994ca3439df60379e856f88b6edef9dce0bb",
+      "bytes": 101930,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_SCL_60m.jp2",
+          "memberSha256": "52ada89ff4ce74ec17c7da5ed199994ca3439df60379e856f88b6edef9dce0bb"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "52c4ac0101455bf89619ef0785529a813b43a7fcddacfebb3da5d5497bbd7e9a",
@@ -4117,6 +4312,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "62cc5552ea69ec20c7966c30a7f1e64748f253341949951906d1444b9d2eb8e7",
+      "bytes": 4956548,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+          "memberSha256": "62cc5552ea69ec20c7966c30a7f1e64748f253341949951906d1444b9d2eb8e7"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "62e1d1e92b96497c7acbd7f6cea462907d1a5f6d1b7fd5e769082badb4ad2c9f",
       "bytes": 7416320,
       "references": [
@@ -4238,6 +4446,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "64d84db6dc7838dbd710afee14205f574c39049eb335ac9a38977cc53c24f7c9",
+      "bytes": 100161226,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+          "memberSha256": "64d84db6dc7838dbd710afee14205f574c39049eb335ac9a38977cc53c24f7c9"
+        }
+      ],
+      "reasons": [],
+      "disposition": "size-review"
+    },
+    {
       "sha256": "64ea4e8feb75e80284680070b6ff0ae37382171cbfed6fc3dcd309212a66b7d0",
       "bytes": 15501,
       "references": [
@@ -4303,6 +4524,19 @@
           "caseId": "ordinary/migrated/bmpsuite-pal8-v5",
           "path": "bmpsuite-pal8-v5.bmp",
           "memberSha256": "65ac4a579189d2fc30b3499b8246f30127e032f35d6cde90335dafe87a1b23c3"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
+      "sha256": "667be67bb3dc1766a2a3b5cf42a9a7390673c3398e98bcd9883b8f1c021e18e8",
+      "bytes": 98476854,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+          "memberSha256": "667be67bb3dc1766a2a3b5cf42a9a7390673c3398e98bcd9883b8f1c021e18e8"
         }
       ],
       "reasons": [],
@@ -4410,6 +4644,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "69935ed89dc1cebcd93ececc4079fab4cf209650ebf46df74689bec40bec8de6",
+      "bytes": 12474537,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+          "memberSha256": "69935ed89dc1cebcd93ececc4079fab4cf209650ebf46df74689bec40bec8de6"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "699f57bcbe805ef84b941e653035f5b7a8e8191687a1797819215a104c349fda",
@@ -4657,6 +4904,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "6dfd861b4a806aa09a87b3392aa47abb7c573452ca18aa18fb468e7998890226",
+      "bytes": 7573906,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B05_20m.jp2",
+          "memberSha256": "6dfd861b4a806aa09a87b3392aa47abb7c573452ca18aa18fb468e7998890226"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "6eaaade3f8c55483349c84eef59a62bccd459536a23108038a75f9b809e01c60",
       "bytes": 32,
       "references": [
@@ -4773,6 +5033,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "721330315b6a695e4b55a01243d5dd70cb19e55381df8b8977a9c51ec5d219b9",
+      "bytes": 125357,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_AOT_10m.jp2",
+          "memberSha256": "721330315b6a695e4b55a01243d5dd70cb19e55381df8b8977a9c51ec5d219b9"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "72484b2337b9e95676d01b1a6a744a7a82db72af1c58c72ce5b55f07546e49c6",
@@ -5043,6 +5316,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "76948cc92b185870482f42ea38b979c45166aac9bf27a5e1389e2037a3fd2a6a",
+      "bytes": 8726060,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+          "memberSha256": "76948cc92b185870482f42ea38b979c45166aac9bf27a5e1389e2037a3fd2a6a"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "76ee906d4e79f2420abc2627070e599bf34fc31f16038a8ab0baae82b31c63c9",
@@ -5755,6 +6041,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "866e6b73a04499b55813260158728d5bfa5e3ce9c4142449d07ae853befb1e9e",
+      "bytes": 25443780,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B08_10m.jp2",
+          "memberSha256": "866e6b73a04499b55813260158728d5bfa5e3ce9c4142449d07ae853befb1e9e"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "86bc6dacac83e71fe2152e385d05299baf770e2bf4d535cc252f78eb5d281308",
       "bytes": 573,
       "references": [
@@ -5816,6 +6115,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "87af62bc17578d7f7e7e0a009bb17431c0e7135d3f376e417580c6fb17744e17",
+      "bytes": 7549521,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B06_20m.jp2",
+          "memberSha256": "87af62bc17578d7f7e7e0a009bb17431c0e7135d3f376e417580c6fb17744e17"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "87cccf98fe4c17188a8ce59a0f2312ba71597d8c91974035a39ea0ec24e47db8",
       "bytes": 2792690,
       "references": [
@@ -5859,6 +6171,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "893622196037e0a158cbe3b56285eeac7610c7524eaa20ad1b423a882c0ba9a8",
+      "bytes": 99754817,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+          "memberSha256": "893622196037e0a158cbe3b56285eeac7610c7524eaa20ad1b423a882c0ba9a8"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "898c05b901873c577d43e6458a93eaaeacb12d05574dd903dc632a5df5341592",
@@ -5957,6 +6282,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "8ce61ba2a2133bfa7d68ff1b9a75cc0de71dd64754182dfdc5e35b498ca0eb54",
+      "bytes": 13322670,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF",
+          "memberSha256": "8ce61ba2a2133bfa7d68ff1b9a75cc0de71dd64754182dfdc5e35b498ca0eb54"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "8cf8349e387979343022e1474a7238366aa326b686490c6cd61c3c426463bf36",
       "bytes": 2127900,
       "references": [
@@ -6015,6 +6353,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "8e0311c1a880fd3b67eafdf7eeb9a1e5ced3e57b03525f4f014de61fc25b90e1",
+      "bytes": 23157728,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+          "memberSha256": "8e0311c1a880fd3b67eafdf7eeb9a1e5ced3e57b03525f4f014de61fc25b90e1"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "8e23bb594cd18314f9c18e70d736088ae46f8bc696ab7dc047784be416d7a706",
@@ -6343,6 +6694,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "95aba2a2c124c0c16de8990702354869c2914a9be1f2084b72587c73e598088e",
+      "bytes": 40353607,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+          "memberSha256": "95aba2a2c124c0c16de8990702354869c2914a9be1f2084b72587c73e598088e"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "96099a906d02e16938a70402d64d8a5365717455fb8f5a4ccfd6e8c0c676fa20",
@@ -7012,6 +7376,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "a4451b0dae87e23ebd2cb75e50191388b94ab16b219f7d98232c382ecd48fff8",
+      "bytes": 7533664,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B8A_20m.jp2",
+          "memberSha256": "a4451b0dae87e23ebd2cb75e50191388b94ab16b219f7d98232c382ecd48fff8"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "a4bc49b2fb9f1adf3a66872d01e1450db1d898fc7f4d2386aefa28836c2ec419",
       "bytes": 111643445,
       "references": [
@@ -7548,6 +7925,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "afd637b725ed37533540c1ae69c4a70923a03379eebade6eef276b181d9f592b",
+      "bytes": 25163387,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B03_10m.jp2",
+          "memberSha256": "afd637b725ed37533540c1ae69c4a70923a03379eebade6eef276b181d9f592b"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "afe5b20230901d6f42119828d423a630aec865ed4edad6484326dbfc1420364d",
@@ -8433,6 +8823,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "c2b47623b1af484939e710d23db8c9f21593e3480ed2be570d008c43aa4a7b53",
+      "bytes": 1126321,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B09_60m.jp2",
+          "memberSha256": "c2b47623b1af484939e710d23db8c9f21593e3480ed2be570d008c43aa4a7b53"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "c2d409fd7c3f88bf51bf47b496b7974c6645cc9c0447d2a0b4d9e2cd0af1b974",
       "bytes": 116,
       "references": [
@@ -8669,6 +9072,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "ca4e790441e734eea8f22ac7b546a9feb09640ecdd8b5b71f4885fd07fedbf3f",
+      "bytes": 156537,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_WVP_20m.jp2",
+          "memberSha256": "ca4e790441e734eea8f22ac7b546a9feb09640ecdd8b5b71f4885fd07fedbf3f"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "cac50c006181509f3b7662284c024d60bc3bccdfabc3db20ad41831a448bb43e",
       "bytes": 95166,
       "references": [
@@ -8695,6 +9111,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "cc4ec679ae099cc1726833a02d7d0ef0cfc1afdc1f5bc2a01a6aaead536987b5",
+      "bytes": 25610748,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B02_10m.jp2",
+          "memberSha256": "cc4ec679ae099cc1726833a02d7d0ef0cfc1afdc1f5bc2a01a6aaead536987b5"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "cd025111a163cad9ef6fb0331b740ddefa2f7024c3f691723bd5235a313aa12e",
@@ -8875,6 +9304,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "d27c3ebcbaf66114075fda22c076d9d20e6ab2fd6284156095e7a98101295f30",
+      "bytes": 13426,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_60m.jp2",
+          "memberSha256": "d27c3ebcbaf66114075fda22c076d9d20e6ab2fd6284156095e7a98101295f30"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "d2810c8e2a8970b1e0da69bfb2053c41ef5f4794c31e6f01abf23a3dc46f366f",
@@ -9193,6 +9635,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "dbc19666b5119cd761a4316856e541e7f611cb1b32ca27556b266fb13703ee20",
+      "bytes": 12245003,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+          "memberSha256": "dbc19666b5119cd761a4316856e541e7f611cb1b32ca27556b266fb13703ee20"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "dbf39e7093627263961f2bae22683b51e27354e6cf9619991eff2b1b44b7e31c",
       "bytes": 293,
       "references": [
@@ -9358,6 +9813,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "df2fe8a6cf67dd4af5121f1a37008938636bfa7e6100148dbf2ca88b909bbaa3",
+      "bytes": 223982,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+          "memberSha256": "df2fe8a6cf67dd4af5121f1a37008938636bfa7e6100148dbf2ca88b909bbaa3"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "df6cdc7a53c4613de18e57407591d02b04a60bed3b118be532c30cb5a1510b5c",
       "bytes": 592,
       "references": [
@@ -9431,6 +9899,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "e1b863b7490d04c31d416bd6ee9e1b4e9e0add9a06a4fdcb6b7a85f4fa35785e",
+      "bytes": 55063,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "MTD_MSIL2A.xml",
+          "memberSha256": "e1b863b7490d04c31d416bd6ee9e1b4e9e0add9a06a4fdcb6b7a85f4fa35785e"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "e21b728c964db0285f68840acc5c474c0eaec4f7ebfb18bbb35851e5d35771a7",
       "bytes": 33571,
       "references": [
@@ -9489,6 +9970,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "e28d3ed784314ead16da692406d12cb574d4f71ff8e51b309aeec3d5455f70d1",
+      "bytes": 24523,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_20m.jp2",
+          "memberSha256": "e28d3ed784314ead16da692406d12cb574d4f71ff8e51b309aeec3d5455f70d1"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "e2a6d79ab342e7217ed8025c3edd266675112359540bb36a026726bc2513a61a",
@@ -9613,6 +10107,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "e48c5894593f3f7be2d3f085caf88b84fb6674c373a5639a2448a5d03dfd6424",
+      "bytes": 1412570,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_20m.jp2",
+          "memberSha256": "e48c5894593f3f7be2d3f085caf88b84fb6674c373a5639a2448a5d03dfd6424"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "e4c8efe0cd4a34ef45c313760fe5bd92c0d0d61cf444ca99d53519d9d3657608",
       "bytes": 43,
       "references": [
@@ -9654,6 +10161,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "e5f3f65bf12b169b3ea48c3de42f0852031e0300d1d44aeb0027759e245f0c9a",
+      "bytes": 190716,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/MTD_TL.xml",
+          "memberSha256": "e5f3f65bf12b169b3ea48c3de42f0852031e0300d1d44aeb0027759e245f0c9a"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "e5fa13135ea9c1971de7bd208411ecce318ac05e887fe424152932ab7487baa1",
@@ -9729,6 +10249,32 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "e7530d188d276d4fcd3d0d5ee07df8cde86417256e01db35b8ceffb1ae8e6253",
+      "bytes": 13978315,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+          "memberSha256": "e7530d188d276d4fcd3d0d5ee07df8cde86417256e01db35b8ceffb1ae8e6253"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
+      "sha256": "e7e89e714b6cdc87496151978c9156a2a43018466abfbd42fe1b99220655c8b8",
+      "bytes": 308562,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_60m.jp2",
+          "memberSha256": "e7e89e714b6cdc87496151978c9156a2a43018466abfbd42fe1b99220655c8b8"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "e7e8d4574179d617adc8dae1e44176d26ef9bf271b5fa48f0e25a9bd171f2c11",
@@ -10080,6 +10626,39 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "efdb5d4a7d057d4da3f4dc5fd9f22240b68d0cd2f3cffeea6341766edfdbd937",
+      "bytes": 97565767,
+      "references": [
+        {
+          "caseId": "geo/landsat/lc09-044034-20240625",
+          "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+          "memberSha256": "efdb5d4a7d057d4da3f4dc5fd9f22240b68d0cd2f3cffeea6341766edfdbd937"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
+      "sha256": "efe3b900f792d1f29f6185ee882e6fd0d7f7c79cffc7652d206d8ce7c4d5b2b4",
+      "bytes": 108866137,
+      "references": [
+        {
+          "caseId": "scientific/sentinel1/rosamond-iw2-vv-20221016",
+          "path": "s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.xml",
+          "memberSha256": "42d5583a8de2550e4685214be3f0a845f09a58c591a4e2bb93abec6a7c17cd2b"
+        },
+        {
+          "caseId": "scientific/sentinel1/rosamond-iw2-vv-20221016",
+          "path": "s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.tiff",
+          "memberSha256": "9f16c71ffff61a887aee42a10f65a38d0943dba0b3e3becfcb748fdafc4d01e8"
+        }
+      ],
+      "reasons": [
+        "whole-archive-review"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "f00657fc956b9ca9bf415f5513e58d225ef3a63f2f12269a2379475a483c20a4",
       "bytes": 1184246,
       "references": [
@@ -10109,6 +10688,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "f105013209109ff001e3902a368008d65c7e87a54b5e2a0d01e286505ca14863",
+      "bytes": 25007237,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B04_10m.jp2",
+          "memberSha256": "f105013209109ff001e3902a368008d65c7e87a54b5e2a0d01e286505ca14863"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "f22cbcc2e6bcbcc063682c9e8db7d2f0cb1c53da960ee6f7fa9eecf28df41627",
@@ -10427,6 +11019,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "f9d92fcf6251ed431eabdae0d2628edcf77fc5547d384b5768622667c8379c97",
+      "bytes": 115212,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_AOT_20m.jp2",
+          "memberSha256": "f9d92fcf6251ed431eabdae0d2628edcf77fc5547d384b5768622667c8379c97"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "f9e38f114b12b6ba97cb9bff1b4f931cc58796439b8b722b38947d864ff5fcd9",
       "bytes": 9254,
       "references": [
@@ -10601,6 +11206,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "fe678fd3d5ab621f3257f4e47bea46c8da83abdafff05b42342155870f57e4a6",
+      "bytes": 1068111,
+      "references": [
+        {
+          "caseId": "geo/sentinel2/t10seg-20240625",
+          "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B01_60m.jp2",
+          "memberSha256": "fe678fd3d5ab621f3257f4e47bea46c8da83abdafff05b42342155870f57e4a6"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "fee58c7e3a64d54aa7b16cb7d4e60c92353396d31cc80c28e4b4f7722a6a5523",

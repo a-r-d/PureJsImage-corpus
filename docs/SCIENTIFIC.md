@@ -1,8 +1,8 @@
 # Scientific coverage and next measurements
 
-The catalog has 604 scientific and geospatial datasets in 166 format families.
-Each has independent numerical evidence. The current catalog has 601 single-oracle
-cases and three [cases with multiple oracles](ORACLES.md). The Zarr array, the
+The catalog has 607 scientific and geospatial datasets in 168 format families.
+Each has independent numerical evidence. The current catalog has 603 single-oracle
+cases and four [cases with multiple oracles](ORACLES.md). The Zarr array, the
 RPC-only GeoTIFF and the NITF 2DH image have pixel checks without a verified affine grid.
 The table below records the original expansion.
 Start with the 58 offline cases in `numeric-smoke`. For real acquisitions, pick a
@@ -40,11 +40,17 @@ The later [NGFF fixture revision](ORACLES.md#scientific-regions) adds 829 bytes
 of generated metadata. Git now holds 93 distinct fixture objects totaling
 2,919,668 bytes. Case counts, families and external storage are unchanged.
 
-The [oracle instructions](ORACLES.md) separate 529 locally replayed cases from
-75 published-reference cases. Across 166 families there are 617 selections,
-including 52 one-dimensional series, 99 selections with linear calibration,
-86 affine transforms, 33 validity masks and five spectral reductions. Ten masks
-contain invalid pixels. The local script recreates the independent expectation.
+The [satellite acquisitions](ORACLES.md#satellite-acquisitions) add three cases,
+two format families and 47 unique downloads. The catalog now has 685 cases
+in 187 families from 94 sources. The external files take 10,736,745,306 bytes
+to download and 10,955,872,275 bytes after extraction, counting each hash once.
+The satellite cases add no fixture bytes to Git.
+
+The [oracle instructions](ORACLES.md) separate 532 locally replayed cases from
+75 published-reference cases. Across 168 families there are 708 selections,
+including 52 one-dimensional series, 106 selections with linear calibration,
+154 affine transforms, 100 validity masks and five spectral reductions. Of the
+masks, 34 contain invalid pixels. The local script recreates the independent expectation.
 The compatibility worker measures a consumer against it.
 
 ### Closing the numerical backlog

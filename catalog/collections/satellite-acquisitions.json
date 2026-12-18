@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "satellite-acquisitions",
+  "title": "Satellite acquisitions",
+  "description": "Native radar and optical satellite windows with independent numerical references.",
+  "intendedUse": "Offline after initial sync. Compare burst geometry, spectral grids and quality flags.",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 0,
+  "caseIds": [
+    "geo/landsat/lc09-044034-20240625",
+    "geo/sentinel2/t10seg-20240625",
+    "scientific/sentinel1/rosamond-iw2-vv-20221016"
+  ],
+  "selectors": [],
+  "exclusions": []
+}

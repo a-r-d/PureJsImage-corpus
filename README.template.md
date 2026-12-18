@@ -103,6 +103,7 @@ follow [Test PureJsImage](#test-purejsimage).
 | `oracle-replay` | Replay local Python measurements after sync. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
 | `science-benchmarks` | Read bounded regions in large datasets. |
+| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 bursts, Sentinel-2 spectral and quality layers and Landsat 9 reflectance and temperature. |
 | `large-range` | Check the local server from a browser at `/range-check`. |
 
 Choose a discipline with `science-microscopy`, `science-diffraction`,
@@ -111,13 +112,13 @@ Choose a discipline with `science-microscopy`, `science-diffraction`,
 `science-chemistry`, `science-cameras` or `science-arrays`.
 
 Review privacy and storage requirements before syncing collections. The complete
-catalog needs over 9 GB of downloads plus space for extraction and materialization.
+catalog needs over 10 GB of downloads plus space for extraction and materialization.
 The EIGER acquisition uses the system `bzip2` program during sync. Offline CI
 needs neither Python nor bzip2.
 
 ## Test PureJsImage
 
-Build a sibling [PureJsImage checkout](https://github.com/a-r-d/PureJsImage)
+Build a sibling [PureJsImage checkout](https://github.com/PureJsImage/PureJsImage)
 with `npm ci` and `npm run build` there. From the corpus root, first check
 one offline case. Then run the offline numerical collection. Supply
 `--library <path>` if the built checkout is outside `../PureJsImage`.

@@ -1,0 +1,1735 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/landsat/lc09-044034-20240625",
+  "caseRevision": 1,
+  "title": "Landsat 9 Collection 2 Level-2 surface reflectance, temperature and quality, California",
+  "description": "Check seven reflective bands, surface temperature, signed intermediate bands and raw QA words, including the fill transition, cloud shadow, water and point registration. Compare four MTL pixel centers with the TIFF grid.",
+  "domain": "geo",
+  "format": {
+    "family": "landsat",
+    "extensions": ["tif", "txt"],
+    "mediaTypes": ["text/plain"],
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "calibration.linear",
+      "companion-files",
+      "compression.deflate",
+      "discipline.earth",
+      "discipline.geo",
+      "format.landsat",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.landsat",
+      "satellite.aerosol-quality",
+      "satellite.qa-pixel",
+      "satellite.qa-radsat",
+      "satellite.reflectance",
+      "satellite.surface-temperature"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+    "requiredPaths": [
+      "LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF"
+    ]
+  },
+  "assets": [
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "sha256": "1388306d521eac03df15a79c6c2029ba574520d745310014005a08b19dc2c37a",
+      "bytes": 15261,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "primary"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "sha256": "62cc5552ea69ec20c7966c30a7f1e64748f253341949951906d1444b9d2eb8e7",
+      "bytes": 4956548,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "sha256": "136bdd874d86529c31aa1acb7041ba510595b782b30dd9baf046cae4854cc40e",
+      "bytes": 95467216,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "sha256": "07da9b69b0d4e74687d7298ac8cd087f7ee70f5fb346e34f7764441e3575eb2c",
+      "bytes": 96417424,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "sha256": "efdb5d4a7d057d4da3f4dc5fd9f22240b68d0cd2f3cffeea6341766edfdbd937",
+      "bytes": 97565767,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "sha256": "1cafa773aa6fb22202c03f57a882a5dadde521b1adf5a124d7f01a5a9f395e03",
+      "bytes": 98874082,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "sha256": "64d84db6dc7838dbd710afee14205f574c39049eb335ac9a38977cc53c24f7c9",
+      "bytes": 100161226,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "sha256": "893622196037e0a158cbe3b56285eeac7610c7524eaa20ad1b423a882c0ba9a8",
+      "bytes": 99754817,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "sha256": "667be67bb3dc1766a2a3b5cf42a9a7390673c3398e98bcd9883b8f1c021e18e8",
+      "bytes": 98476854,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "bytes": 223982,
+      "sha256": "df2fe8a6cf67dd4af5121f1a37008938636bfa7e6100148dbf2ca88b909bbaa3",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "bytes": 6058883,
+      "sha256": "36029f7ba8281679324938a1f365b0f4c65394632cc4973cdf3f3ace68214c20",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "bytes": 94007626,
+      "sha256": "19decfaed47856bf847dbb1ff0458b2a90fb33f1fb339e488b13aa55f580eec3",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "bytes": 40353607,
+      "sha256": "95aba2a2c124c0c16de8990702354869c2914a9be1f2084b72587c73e598088e",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "bytes": 13978315,
+      "sha256": "e7530d188d276d4fcd3d0d5ee07df8cde86417256e01db35b8ceffb1ae8e6253",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "bytes": 12474537,
+      "sha256": "69935ed89dc1cebcd93ececc4079fab4cf209650ebf46df74689bec40bec8de6",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "bytes": 8726060,
+      "sha256": "76948cc92b185870482f42ea38b979c45166aac9bf27a5e1389e2037a3fd2a6a",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "bytes": 23157728,
+      "sha256": "8e0311c1a880fd3b67eafdf7eeb9a1e5ced3e57b03525f4f014de61fc25b90e1",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "bytes": 12245003,
+      "sha256": "dbc19666b5119cd761a4316856e541e7f611cb1b32ca27556b266fb13703ee20",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "bytes": 82714004,
+      "sha256": "08373058f770982d157b813f8a8ed405b25e5c10e0919866685d66c62012a6fa",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF",
+      "bytes": 13322670,
+      "sha256": "8ce61ba2a2133bfa7d68ff1b9a75cc0de71dd64754182dfdc5e35b498ca0eb54",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    }
+  ],
+  "provenance": {
+    "sourceId": "landsat9-044034-20240625",
+    "originalUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_044034_20240625_02_T1",
+    "resolvedAt": "2026-12-18T15:52:35.998Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "redistribution": "allowed",
+    "licenseName": "USGS public domain data",
+    "evidenceUrl": "https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain",
+    "attribution": "Landsat 9 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer."
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Earth observation. Location and time refer to the public scene."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "satellites.py",
+        "notes": "GDAL 3.12.2. landsat native windows and metadata."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "SR_B1",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 11335, 10228, 10127, 0, 0, 7194, 6764, 7108, 0, 0, 7999, 7151, 7687],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B1",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            7622, 7608, 7521, 7500, 7477, 7573, 7531, 7468, 7436, 7493, 7543, 7447, 7368, 7272, 7391
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B2",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 10319, 8175, 7984, 0, 0, 7529, 6587, 6975, 0, 0, 8598, 7570, 7377],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B2",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            8489, 8533, 8430, 8414, 8421, 8428, 8397, 8322, 8314, 8374, 8376, 8292, 8189, 8139, 8290
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B3",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 16991, 18081, 19608, 0, 0, 13242, 12496, 11758, 0, 0, 9766, 8696, 8879],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B3",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            10023, 10047, 9970, 9937, 9900, 9956, 9878, 9801, 9739, 9852, 9901, 9716, 9609, 9585,
+            9773
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B4",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 15449, 16181, 17325, 0, 0, 11429, 11119, 10631, 0, 0, 9500, 9091, 9546],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B4",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            9544, 9556, 9531, 9474, 9504, 9457, 9382, 9341, 9300, 9426, 9378, 9231, 9118, 9109, 9295
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B4",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6600,
+            "y": 1198,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            11603, 11124, 12567, 12021, 12618, 10833, 10952, 10919, 10698, 12034, 10758, 10652,
+            10657, 10710, 12178
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B5",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            0, 0, 15371, 15859, 16070, 0, 0, 12611, 12621, 12535, 0, 0, 12427, 12031, 12565
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B5",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            7926, 7976, 7910, 7895, 7901, 7895, 7876, 7815, 7806, 7867, 7841, 7758, 7715, 7725, 7817
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B5",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3582,
+            "y": 3327,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            7564, 7570, 7594, 7615, 7603, 7573, 7546, 7655, 7630, 7609, 7608, 7588, 7593, 7617, 7612
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B6",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            0, 0, 16302, 17038, 16994, 0, 0, 14831, 15797, 16231, 0, 0, 12312, 12905, 12538
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B6",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            8190, 8187, 8177, 8165, 8156, 8185, 8138, 8119, 8099, 8128, 8160, 8110, 8059, 8055, 8083
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B7",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            0, 0, 14711, 15500, 15848, 0, 0, 13345, 13953, 13942, 0, 0, 11135, 11373, 11193
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B7",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            8193, 8200, 8188, 8172, 8153, 8184, 8153, 8130, 8112, 8145, 8174, 8114, 8066, 8049, 8098
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_B10",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6600,
+            "y": 1198,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            50829, 50825, 51210, 51284, 51509, 50884, 50912, 0, 0, 0, 50875, 50913, 0, 0, 0
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "ST_B10",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            42499, 42487, 42472, 42454, 42436, 42510, 42501, 42487, 42473, 42465, 42521, 42513,
+            42502, 42492, 42487
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_TRAD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, 4912, 4862, 4827, 4804, -9999, 4896, 4848, 4816, 4794, 4943, 4883, 4837, 4806,
+            4784
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_URAD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, 1440, 1440, 1440, 1440, -9999, 1440, 1440, 1440, 1440, 1440, 1440, 1440, 1440,
+            1440
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_DRAD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [-9999, 714, 714, 714, 714, -9999, 714, 714, 714, 714, 714, 714, 714, 714, 714],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_ATRAN",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, 7927, 7927, 7927, 7927, -9999, 7927, 7927, 7927, 7927, 7927, 7927, 7927, 7927,
+            7927
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_EMIS",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, -9999, 9880, 9880, 9880, -9999, -9999, 9880, 9880, 9880, -9999, -9999, 9880,
+            9880, 9880
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_EMSD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [-9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_CDIST",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [-9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_QA_AEROSOL",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [1, 1, 224, 192, 224, 1, 1, 224, 224, 224, 1, 1, 224, 224, 224],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "ST_QA",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6600,
+            "y": 1198,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            221, 221, 443, 443, 446, 230, 230, -9999, -9999, -9999, 230, 230, -9999, -9999, -9999
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            1, 1, 55052, 55052, 55052, 1, 1, 55052, 55052, 55052, 1, 1, 55052, 55052, 55052
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952,
+            21952, 21952, 21952
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1251,
+            "y": 1280,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            23826, 23826, 22280, 22280, 22280, 23826, 23826, 22280, 22280, 22280, 23826, 24082,
+            22280, 22280, 22280
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 7656,
+            "y": 7788,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_RADSAT",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3572,
+            "y": 709,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 16, 0, 0],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        }
+      ]
+    },
+    "metadata": {
+      "datasetCount": 19,
+      "productId": "LC09_L2SP_044034_20240625_20240626_02_T1",
+      "calibrationApplied": false,
+      "SR_B1.epsg": 32610,
+      "SR_B1.scale": 2.75e-5,
+      "SR_B1.offset": -0.2,
+      "SR_B2.epsg": 32610,
+      "SR_B2.scale": 2.75e-5,
+      "SR_B2.offset": -0.2,
+      "SR_B3.epsg": 32610,
+      "SR_B3.scale": 2.75e-5,
+      "SR_B3.offset": -0.2,
+      "SR_B4.epsg": 32610,
+      "SR_B4.scale": 2.75e-5,
+      "SR_B4.offset": -0.2,
+      "SR_B5.epsg": 32610,
+      "SR_B5.scale": 2.75e-5,
+      "SR_B5.offset": -0.2,
+      "SR_B6.epsg": 32610,
+      "SR_B6.scale": 2.75e-5,
+      "SR_B6.offset": -0.2,
+      "SR_B7.epsg": 32610,
+      "SR_B7.scale": 2.75e-5,
+      "SR_B7.offset": -0.2,
+      "ST_B10.epsg": 32610,
+      "ST_B10.scale": 0.00341802,
+      "ST_B10.offset": 149.0,
+      "ST_B10.unit": "K",
+      "ST_TRAD.epsg": 32610,
+      "ST_TRAD.scale": 0.001,
+      "ST_TRAD.offset": 0,
+      "ST_TRAD.unit": "W/(m² sr µm)",
+      "ST_URAD.epsg": 32610,
+      "ST_URAD.scale": 0.001,
+      "ST_URAD.offset": 0,
+      "ST_URAD.unit": "W/(m² sr µm)",
+      "ST_DRAD.epsg": 32610,
+      "ST_DRAD.scale": 0.001,
+      "ST_DRAD.offset": 0,
+      "ST_DRAD.unit": "W/(m² sr µm)",
+      "ST_ATRAN.epsg": 32610,
+      "ST_ATRAN.scale": 0.0001,
+      "ST_ATRAN.offset": 0,
+      "ST_EMIS.epsg": 32610,
+      "ST_EMIS.scale": 0.0001,
+      "ST_EMIS.offset": 0,
+      "ST_EMSD.epsg": 32610,
+      "ST_EMSD.scale": 0.0001,
+      "ST_EMSD.offset": 0,
+      "ST_CDIST.epsg": 32610,
+      "ST_CDIST.scale": 0.01,
+      "ST_CDIST.offset": 0,
+      "ST_CDIST.unit": "km",
+      "SR_QA_AEROSOL.epsg": 32610,
+      "SR_QA_AEROSOL.categorical": true,
+      "SR_QA_AEROSOL.color": "mask",
+      "SR_QA_AEROSOL.noData": "none",
+      "ST_QA.epsg": 32610,
+      "ST_QA.scale": 0.01,
+      "ST_QA.offset": 0,
+      "ST_QA.unit": "K",
+      "QA_PIXEL.epsg": 32610,
+      "QA_PIXEL.categorical": true,
+      "QA_PIXEL.color": "mask",
+      "QA_PIXEL.noData": "none",
+      "QA_RADSAT.epsg": 32610,
+      "QA_RADSAT.categorical": true,
+      "QA_RADSAT.color": "mask",
+      "QA_RADSAT.noData": "none"
+    },
+    "resourceLimits": {
+      "timeoutMs": 90000,
+      "maxInputBytes": 998951610,
+      "maxFrames": 32,
+      "maxDecodedPixels": 480,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "priority": "high",
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "calibration.linear",
+      "companion-files",
+      "compression.deflate",
+      "discipline.earth",
+      "discipline.geo",
+      "format.landsat",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.landsat",
+      "satellite.aerosol-quality",
+      "satellite.qa-pixel",
+      "satellite.qa-radsat",
+      "satellite.reflectance",
+      "satellite.surface-temperature"
+    ],
+    "selectionReason": "Check seven reflective bands, surface temperature, signed intermediate bands and raw QA words, including the fill transition, cloud shadow, water and point registration. Compare four MTL pixel centers with the TIFF grid."
+  },
+  "notes": [
+    "L2SP path 044 row 034. Use the MTL text and all 19 GeoTIFFs. Unsigned blob URLs are resolved at sync time via the public Planetary Computer signing API."
+  ]
+}

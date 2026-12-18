@@ -552,7 +552,9 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "additional.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "satellites.py" for e in case["certification"]["evidence"]):
+        from satellites import reference as measure_case
+    elif any(e["operation"] == "additional.py" for e in case["certification"]["evidence"]):
         from additional import reference as measure_case
         options["pixel_space"] = "geo.pixel-space" in case["coverage"]["features"]
     else:
@@ -561,6 +563,11 @@ def verify(case, root):
         options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
+    if result["evidence"]["operation"] == "satellites.py":
+        if result["metadata"] != case["expected"]["metadata"]:
+            raise ValueError("Satellite calibration or acquisition metadata changed")
+        if result.get("cross_check") and result["cross_check"] not in case["certification"]["evidence"]:
+            raise ValueError("Missing independent TIFF strip measurement")
     if "compression.ccitt-2dh" in case["coverage"]["features"]:
         if (result.get("cross_check") not in case["certification"]["evidence"] or
                 result.get("metadata") != case["expected"]["metadata"]):
@@ -605,7 +612,7 @@ if __name__ == "__main__":
     for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
         if args.case and args.case != case["id"]:
             continue
-        if not any(e["operation"] in ("regions.py", "additional.py") for e in case["certification"]["evidence"]):
+        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py") for e in case["certification"]["evidence"]):
             continue
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

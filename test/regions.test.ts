@@ -2,11 +2,73 @@ import { createHash } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
 import { loadCatalog } from '../src/catalog/load.js';
 import type { Region } from '../src/catalog/types.js';
-import { assembleRegion, compareSamples, runRegions } from '../src/purejsimage/regions.js';
+import {
+  assembleRegion,
+  compareSamples,
+  runRegions,
+  satelliteMetadata,
+} from '../src/purejsimage/regions.js';
 import { verdictFor } from '../src/purejsimage/report.js';
 
 import { planeRequests } from '../src/purejsimage/worker.js';
 import { validateSemantics } from '../src/validation/semantic.js';
+
+it('separates raw quality codes, missing temperature and calibrated zero probability', () => {
+  const product = { metadata: { calibrationApplied: false, productId: 'scene' } };
+  const grid = { noData: { kind: 'none' } };
+  const spatialReference = { authority: 'EPSG', code: 32610 };
+  const qa = { categorical: true, colorInterpretation: 'mask' };
+  const optical = { grid, spatialReference, bands: [qa] };
+  expect(satelliteMetadata('QA_RADSAT', product, optical, false)).toMatchObject({
+    'QA_RADSAT.epsg': 32610,
+    'QA_RADSAT.noData': 'none',
+    'QA_RADSAT.categorical': true,
+  });
+  expect(() =>
+    satelliteMetadata('QA_PIXEL', product, { ...optical, bands: [{ ...qa, scale: 1 }] }, false),
+  ).toThrow('calibration');
+  expect(() =>
+    satelliteMetadata('ST_QA', product, { ...optical, bands: [{ noData: -9999 }] }, false),
+  ).toThrow('no-data');
+  expect(() =>
+    satelliteMetadata('ST_B10', product, { ...optical, spatialReference: {} }, false),
+  ).toThrow('registered');
+  const prob = { categorical: false, scale: 1, offset: 0, unit: '%' };
+  expect(
+    satelliteMetadata('MSK_CLDPRB_20m', product, { ...optical, bands: [prob] }, false),
+  ).toMatchObject({
+    'MSK_CLDPRB_20m.noData': 'none',
+    'MSK_CLDPRB_20m.offset': 0,
+    'MSK_CLDPRB_20m.unit': '%',
+  });
+});
+
+it('detects shifted IW sample bounds and rejects implied georeferencing', () => {
+  const product = { metadata: { calibrationApplied: false, debursted: false } };
+  function descriptor(first: number) {
+    const burst = {
+      azimuthTime: 't',
+      startLine: 0,
+      firstValidSample: [first],
+      lastValidSample: [8],
+    };
+    return {
+      components: [{ id: 'real' }, { id: 'imaginary' }],
+      metadata: { burstLayout: { linesPerBurst: 1, bursts: [burst] } },
+    };
+  }
+  const result = satelliteMetadata('VV', product, descriptor(2), true);
+  expect(result.componentOrder).toBe('real,imaginary');
+  expect(result.burstLayoutSha256).toBe(
+    createHash('sha256').update('[["t",0,[2],[8]]]').digest('hex'),
+  );
+  expect(satelliteMetadata('VV', product, descriptor(3), true).burstLayoutSha256).not.toBe(
+    result.burstLayoutSha256,
+  );
+  expect(() =>
+    satelliteMetadata('VV', product, { ...descriptor(2), spatialReference: {} }, true),
+  ).toThrow('unregistered');
+});
 
 it('covers all bins in an alternate plane without increasing frame or pixel budgets', () => {
   const ds = {

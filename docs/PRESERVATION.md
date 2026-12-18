@@ -20,22 +20,24 @@ It has no record of historical release uploads.
 
 | December 2026 inventory | Count | Bytes |
 | --- | ---: | ---: |
-| External file references | 725 | |
-| Unique external files after extraction | 722 | 9,674,978,030 |
-| Unique downloads | 698 | 9,477,989,176 |
-| Downloads below 100,000,000 bytes | 692 | 1,328,529,436 |
-| Eligible for review as mirrors | 46 | 35,255,668 |
-| Larger files requiring an exception | 1 | 111,643,445 |
-| Upstream only | 651 | 9,331,090,063 |
+| External file references | 773 | |
+| Unique external files after extraction | 770 | 10,955,872,275 |
+| Unique downloads | 745 | 10,736,745,306 |
+| Downloads below 100,000,000 bytes | 737 | 2,378,258,203 |
+| Eligible for review as mirrors | 91 | 1,084,984,435 |
+| Larger files requiring an exception | 2 | 211,804,671 |
+| Upstream only | 652 | 9,439,956,200 |
 
 The threshold applies to each **transport**, including a compressed archive.
-Below it, 719 references resolve to 716 different member hashes. All 46 current
-candidates are ordinary images. The size exception is Peter Zentis's
+Below it, 764 references resolve to 761 different member hashes. Candidates
+include 46 ordinary images and 45 optical satellite files. The Rosamond
+archive stays upstream pending review of all its members. Size exceptions
+cover the Landsat 9 SR_B5 band and Peter Zentis's
 [Leica acquisition](https://zenodo.org/records/6606445). Review its embedded
 metadata before public hosting. A CC0 label on a human slide does not clear
 the privacy requirement.
 
-Start rights research with `soleRightsReviewBelowCutoff`. It lists 58 cases
+Start rights research with `soleRightsReviewBelowCutoff`. It lists 57 cases
 including ordinary formats. They have unknown rights, one dataset in the family,
 no pending privacy review and only small transports. A single case indicates
 limited coverage. Establish actual risk from broken links, abandoned instruments,

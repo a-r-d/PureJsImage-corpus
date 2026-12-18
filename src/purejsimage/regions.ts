@@ -282,6 +282,82 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
   return pixels;
 }
 
+// Keep acquisition metadata separate from display pixels. The report
+// compares these observations against the independently measured fields.
+export function satelliteMetadata(
+  id: string,
+  document: Fields,
+  descriptor: Fields,
+  burst: boolean,
+): Fields {
+  const product = record(document.metadata, 'satellite product');
+  const { calibrationApplied } = product;
+  if (burst) {
+    const info = record(descriptor.metadata, 'IW annotation');
+    const timing = record(info.burstLayout, 'burst layout');
+    const bounds = arrayValue(timing.bursts, 'bursts').map((value) => {
+      const b = record(value, 'burst');
+      return [b.azimuthTime, b.startLine, b.firstValidSample, b.lastValidSample];
+    });
+    if (
+      descriptor.spatialReference !== undefined ||
+      descriptor.noDataValue !== undefined ||
+      product.debursted !== false
+    )
+      throw new Error('Expected unstitched, unregistered IW samples');
+    return {
+      calibrationApplied,
+      swath: info.swath,
+      linesPerBurst: timing.linesPerBurst,
+      burstCount: bounds.length,
+      azimuthTimeInterval: info.azimuthTimeInterval,
+      azimuthPixelSpacing: info.azimuthPixelSpacing,
+      componentOrder: arrayValue(descriptor.components, 'components')
+        .map((c) => record(c, 'component').id)
+        .join(','),
+      burstLayoutSha256: createHash('sha256').update(JSON.stringify(bounds)).digest('hex'),
+    };
+  }
+  const spatial = record(descriptor.spatialReference, 'satellite CRS');
+  const bands = arrayValue(descriptor.bands, 'satellite bands');
+  if (spatial.authority !== 'EPSG' || bands.length !== 1)
+    throw new Error('Expected one registered optical band');
+  const band = record(bands[0], 'band');
+  const grid = record(descriptor.grid, 'satellite grid');
+  const marker = record(grid.noData, 'satellite no-data');
+  if (
+    marker.kind === 'none'
+      ? band.noData !== undefined
+      : marker.kind !== 'scalar' || marker.value !== band.noData
+  )
+    throw new Error('Inconsistent satellite no-data marker');
+  if (
+    band.categorical === true &&
+    (band.scale !== undefined || band.offset !== undefined || band.unit !== undefined)
+  )
+    throw new Error('Unexpected calibration on categorical satellite band');
+  const classes =
+    band.categories === undefined
+      ? undefined
+      : arrayValue(band.categories, 'classes').map((value) => {
+          const item = record(value, 'class');
+          return [item.value, item.label];
+        });
+  return {
+    calibrationApplied,
+    productId: product.productId,
+    [`${id}.epsg`]: spatial.code,
+    [`${id}.noData`]: marker.kind,
+    [`${id}.color`]: band.colorInterpretation,
+    [`${id}.categorical`]: band.categorical,
+    ...(band.scale === undefined
+      ? {}
+      : { [`${id}.scale`]: band.scale, [`${id}.offset`]: band.offset }),
+    ...(band.unit === undefined ? {} : { [`${id}.unit`]: band.unit }),
+    ...(classes ? { [`${id}.classes`]: JSON.stringify(classes) } : {}),
+  };
+}
+
 export async function runRegions(
   c: CorpusCase,
   document: Fields,
@@ -293,6 +369,10 @@ export async function runRegions(
   const comparison = c.expected.comparison;
   if (comparison.method !== 'regions') throw new Error('Expected regions');
   const summaries = arrayValue(document.datasets, 'datasets');
+  const observations: Fields = {};
+  const measured = new Set<string>();
+  const burst = c.coverage.features.includes('satellite.iw-bursts');
+  const optical = c.coverage.features.includes('satellite.reflectance');
   const failures: string[] = [];
   let outputBytes = 0,
     decodedPixels = 0;
@@ -318,6 +398,10 @@ export async function runRegions(
       'dataset',
     );
     const descriptor = record(dataset.descriptor, 'descriptor');
+    if ((burst || optical) && !measured.has(id)) {
+      Object.assign(observations, satelliteMetadata(id, document, descriptor, burst));
+      measured.add(id);
+    }
     const issues: string[] = [];
     if (c.coverage.features.includes('compression.ccitt-2dh')) {
       if (descriptor.spatialReference !== undefined || descriptor.noDataValue !== undefined)
@@ -402,6 +486,11 @@ export async function runRegions(
     executedOperations: ['metadata', 'region-read'],
     outputBytes,
     regionFailures: failures,
-    metadata: { datasetCount: summaries.length, decodedPixels, regions: comparison.regions.length },
+    metadata: {
+      ...observations,
+      datasetCount: summaries.length,
+      decodedPixels,
+      regions: comparison.regions.length,
+    },
   };
 }

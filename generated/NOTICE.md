@@ -1898,6 +1898,18 @@ Cases:
 
 - scientific/ndpi/hamamatsu-1
 
+## Copernicus Sentinel Data Legal Notice
+
+Evidence: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+
+Attribution:
+
+- Copernicus Sentinel data 2024. Contains modified Copernicus Sentinel data 2024 for the numerical extracts.
+
+Cases:
+
+- geo/sentinel2/t10seg-20240625
+
 ## Creative Commons Attribution 4.0 International
 
 Evidence: https://github.com/google/libultrahdr/tree/main/tests/data
@@ -1924,6 +1936,18 @@ Attribution:
 Cases:
 
 - scientific/lif/project007-lif
+
+## Creative Commons Attribution 4.0 International
+
+Evidence: https://zenodo.org/records/7668411
+
+Attribution:
+
+- Yu, Liang (2023). OPERA COMPASS reflector test dataset over Rosamond, CA, USA. Zenodo. https://doi.org/10.5281/zenodo.7668411. Contains modified Copernicus Sentinel data 2022. Members unchanged.
+
+Cases:
+
+- scientific/sentinel1/rosamond-iw2-vv-20221016
 
 ## Creative Commons Attribution-ShareAlike 3.0 Unported
 
@@ -2172,3 +2196,15 @@ Attribution:
 Cases:
 
 - ordinary/migrated/webp-fbi-portrait-1600x2000
+
+## USGS public domain data
+
+Evidence: https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain
+
+Attribution:
+
+- Landsat 9 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
+
+Cases:
+
+- geo/landsat/lc09-044034-20240625

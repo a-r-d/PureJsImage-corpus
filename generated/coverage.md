@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 682
+Total cases: 685
 
 ## discipline
 
@@ -11,8 +11,8 @@ Total cases: 682
 | cameras | 6 |
 | chemistry | 7 |
 | diffraction | 31 |
-| earth | 3 |
-| geo | 97 |
+| earth | 6 |
+| geo | 99 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
@@ -24,7 +24,7 @@ Total cases: 682
 
 | Value | Cases |
 | --- | ---: |
-| regions | 604 |
+| regions | 607 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 682
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 529 |
+| replay | 532 |
 
 ## numericalCasesByFamily
 
@@ -111,6 +111,7 @@ Total cases: 682
 | jpk | 2 |
 | kcd | 1 |
 | lan | 2 |
+| landsat | 1 |
 | lcp | 1 |
 | leveller | 1 |
 | lext | 2 |
@@ -179,7 +180,8 @@ Total cases: 682
 | sdt | 1 |
 | segy | 2 |
 | semper | 9 |
-| sentinel1 | 1 |
+| sentinel1 | 2 |
+| sentinel2 | 1 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -290,6 +292,7 @@ Total cases: 682
 | jpk | 2 |
 | kcd | 1 |
 | lan | 2 |
+| landsat | 1 |
 | lcp | 1 |
 | leveller | 1 |
 | lext | 2 |
@@ -366,7 +369,8 @@ Total cases: 682
 | sdt | 1 |
 | segy | 2 |
 | semper | 9 |
-| sentinel1 | 1 |
+| sentinel1 | 2 |
+| sentinel2 | 1 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -399,15 +403,15 @@ Total cases: 682
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 682 |
+| unspecified | 685 |
 
 ## layoutType
 
 | Value | Cases |
 | --- | ---: |
 | archive | 2 |
-| companion-set | 45 |
-| directory-tree | 13 |
+| companion-set | 47 |
+| directory-tree | 14 |
 | single-file | 622 |
 
 ## classification
@@ -416,15 +420,15 @@ Total cases: 682
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 667 |
+| valid | 670 |
 
 ## certification
 
 | Value | Cases |
 | --- | ---: |
 | generator-reviewed | 26 |
-| multi-oracle | 3 |
-| single-oracle | 601 |
+| multi-oracle | 4 |
+| single-oracle | 603 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -464,8 +468,10 @@ Total cases: 682
 | Value | Cases |
 | --- | ---: |
 | ccitt-2dh | 1 |
-| deflate | 3 |
+| deflate | 4 |
 | gzip | 8 |
+| jpeg2000 | 1 |
+| lzw | 1 |
 | none | 63 |
 | qoi | 8 |
 | rle | 1 |
@@ -490,7 +496,7 @@ Total cases: 682
 
 | Value | Cases |
 | --- | ---: |
-| xy | 116 |
+| xy | 119 |
 | xyz | 35 |
 
 ## tiling
@@ -507,21 +513,21 @@ Total cases: 682
 
 | Value | Cases |
 | --- | ---: |
-| no | 637 |
-| yes | 45 |
+| no | 638 |
+| yes | 47 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 669 |
-| yes | 13 |
+| no | 671 |
+| yes | 14 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 682 |
+| no | 685 |
 
 ## pureJsImageRegistration
 
@@ -578,6 +584,7 @@ Total cases: 682
 | jpeg | 11 |
 | jpeg-xl | 1 |
 | jpk | 2 |
+| landsat | 1 |
 | lif | 3 |
 | lsm | 2 |
 | mar345 | 3 |
@@ -627,7 +634,8 @@ Total cases: 682
 | scn | 2 |
 | sdt | 1 |
 | segy | 2 |
-| sentinel1 | 1 |
+| sentinel1 | 2 |
+| sentinel2 | 1 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
