@@ -277,7 +277,7 @@
                 "bytes": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 33554432
+                  "maximum": 134217728
                 },
                 "sha256": {
                   "type": "string",
@@ -496,6 +496,7 @@
               "all-frames",
               "full-decode",
               "region-read",
+              "satellite-analysis",
               "range-read"
             ]
           }
@@ -570,8 +571,9 @@
                     "$ref": "#/$defs/region"
                   },
                   "minItems": 1,
-                  "maxItems": 16
+                  "maxItems": 32
                 },
+                "satellite": { "$ref": "#/$defs/satellite" },
                 "processing": {
                   "oneOf": [
                     {
@@ -764,6 +766,83 @@
         }
       }
     },
+    "satellite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["windows", "samplesSha256", "rgbaSha256"],
+      "properties": {
+        "samplesSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "rgbaSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "windows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "region",
+              "maskClouds",
+              "pixelToWorld",
+              "pixelRegistration",
+              "epsg",
+              "layers"
+            ],
+            "properties": {
+              "region": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y", "width", "height"],
+                "properties": {
+                  "x": { "type": "integer", "minimum": 0 },
+                  "y": { "type": "integer", "minimum": 0 },
+                  "width": { "type": "integer", "minimum": 1, "maximum": 1024 },
+                  "height": { "type": "integer", "minimum": 1, "maximum": 1024 }
+                }
+              },
+              "maskClouds": { "type": "boolean" },
+              "epsg": { "type": "integer", "minimum": 1 },
+              "pixelToWorld": {
+                "type": "array",
+                "minItems": 6,
+                "maxItems": 6,
+                "items": { "type": "number" }
+              },
+              "pixelRegistration": { "enum": ["pixel-is-point", "pixel-is-area"] },
+              "layers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["product", "unit"],
+                  "properties": {
+                    "product": {
+                      "enum": [
+                        "ndvi",
+                        "ndwi",
+                        "cloud-mask",
+                        "true-color",
+                        "false-color",
+                        "surface-temperature"
+                      ]
+                    },
+                    "unit": { "enum": ["ratio", "reflectance", "code", "K"] },
+                    "values": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 3072,
+                      "items": { "type": ["number", "null"] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "region": {
       "type": "object",
       "additionalProperties": false,
@@ -828,6 +907,13 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "sourceBands": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 0 },
+              "minItems": 1,
+              "maxItems": 65535,
+              "uniqueItems": true
+            },
             "x": {
               "type": "integer",
               "minimum": 0,

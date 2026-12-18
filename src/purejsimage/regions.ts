@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { CorpusCase, Region, SampleType } from '../catalog/types.js';
 import type { PureJsImageWorkerSuccess } from './types.js';
 import { record, callable, numberValue, arrayValue, stringValue } from './guards.js';
+import { compareSatelliteAnalysis } from './satellite.js';
 
 type Fields = Record<string, unknown>;
 const sampleBytes: Record<SampleType, number> = {
@@ -160,7 +161,7 @@ export function compareSamples(region: Region, pixels: Uint8Array): string | und
   }
 }
 
-function compareAxes(region: Region, axes: Fields[], failures: string[]) {
+function compareAxes(region: Region, axes: Fields[], failures: string[], geo = false) {
   for (const expected of region.axes ?? []) {
     const axis = axes.find((a) => a.id === expected.id);
     if (!axis) {
@@ -168,9 +169,10 @@ function compareAxes(region: Region, axes: Fields[], failures: string[]) {
       continue;
     }
     const coordinates = axis.coordinates ? record(axis.coordinates, 'coordinates') : {};
-    if (expected.coordinateType !== undefined && coordinates.type !== expected.coordinateType) {
+    const coordinateType = geo ? coordinates.kind : coordinates.type;
+    if (expected.coordinateType !== undefined && coordinateType !== expected.coordinateType) {
       failures.push(
-        `${expected.id}.coordinateType expected ${expected.coordinateType}, received ${String(coordinates.type)}`,
+        `${expected.id}.coordinateType expected ${expected.coordinateType}, received ${String(coordinateType)}`,
       );
     }
     if (expected.lookup) {
@@ -198,16 +200,45 @@ function compareAxes(region: Region, axes: Fields[], failures: string[]) {
   }
 }
 
+function checkMask(region: Region, pixels: Uint8Array, sentinel: unknown, failures: string[]) {
+  if (!region.validMask) return;
+  if (pixels.byteLength !== region.validMask.length * sampleBytes[region.sampleType])
+    throw new Error('Scalar mask requires one sample per pixel');
+  const value = sentinel === 'NaN' ? Number.NaN : sentinel;
+  if (
+    typeof value !== 'number' ||
+    (region.noData === null ? !Number.isNaN(value) : region.noData !== value)
+  )
+    failures.push('No-data marker mismatch');
+  else {
+    const samples = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
+    // Compare metadata exactly above. Float32 cells can only hold the rounded marker.
+    const stored = region.sampleType === 'float32' ? Math.fround(value) : value;
+    if (
+      region.validMask.some((valid, index) => {
+        const v = valueAt(samples, region.sampleType, index * sampleBytes[region.sampleType]);
+        return valid === (v === stored || (Number.isNaN(v) && Number.isNaN(stored)));
+      })
+    )
+      failures.push('Validity mask mismatch');
+  }
+}
+
 async function readGeo(dataset: Fields, descriptor: Fields, region: Region, failures: string[]) {
   const level = arrayValue(descriptor.levels, 'levels')
     .map((v) => record(v, 'level'))
-    .find((l) => l.id === descriptor.primaryLevelId);
-  if (!level) throw new Error('Missing primary level');
+    .find((l) =>
+      region.selection.resolutionLevel === undefined
+        ? l.id === descriptor.primaryLevelId
+        : l.sourceResolutionLevel === region.selection.resolutionLevel,
+    );
+  if (!level) throw new Error('Missing requested grid level');
   const axes = arrayValue(descriptor.axes, 'axes').map((v) => record(v, 'axis'));
   compareAxes(
     region,
     [{ id: 'x', length: level.width }, { id: 'y', length: level.height }, ...axes],
     failures,
+    true,
   );
   if (region.pixelToWorld) {
     const geometry = record(level.geometry, 'geometry');
@@ -224,7 +255,7 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     )
       failures.push(`Pixel-to-world transform mismatch, observed ${JSON.stringify(actual)}`);
   }
-  const { x, y, width, height, fixedIndices } = region.selection;
+  const { x, y, width, height, fixedIndices, sourceBands = [0] } = region.selection;
   // The catalog uses canonical X/Y roles. CF datasets may name them lon/lat.
   const spatial = record(descriptor.spatialDimensions, 'geo spatial dimensions');
   const displayAxes = ['x', 'y'].map((role) =>
@@ -234,7 +265,7 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     await callable(dataset.createView, 'createView').call(dataset, {
       spatialDimensions: displayAxes,
       nonSpatial: fixedIndices.map((a) => ({ kind: 'index', ...a })),
-      sourceBands: [0],
+      sourceBands,
       levelId: level.id,
     }),
     'view',
@@ -244,31 +275,94 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     await callable(view.readPixelRegion, 'readPixelRegion').call(view, {
       region: { x, y, width, height },
     }),
-    'values' in region ? region.values.length / (width * height) : 1,
+    sourceBands.length,
     true,
   );
   if (region.validMask) {
     const marker = record(record(level.geometry, 'geometry').noData, 'no data');
     const sentinel =
-      marker.kind === 'components' ? arrayValue(marker.values, 'no-data values')[0] : marker.value;
-    const value = sentinel === 'NaN' ? Number.NaN : sentinel;
-    if (
-      typeof value !== 'number' ||
-      (region.noData === null ? !Number.isNaN(value) : region.noData !== value)
-    )
-      failures.push('No-data marker mismatch');
-    else {
-      const samples = new DataView(pixels.buffer, pixels.byteOffset, pixels.byteLength);
-      if (
-        region.validMask.some((valid, index) => {
-          const v = valueAt(samples, region.sampleType, index * sampleBytes[region.sampleType]);
-          return valid === (v === value || (Number.isNaN(v) && Number.isNaN(value)));
-        })
-      )
-        failures.push('Validity mask mismatch');
-    }
+      marker.kind === 'components'
+        ? arrayValue(marker.values, 'no-data values')[sourceBands[0] ?? 0]
+        : marker.value;
+    checkMask(region, pixels, sentinel, failures);
   }
   return pixels;
+}
+
+// Keep acquisition metadata separate from display pixels. The report
+// compares these observations against the independently measured fields.
+export function satelliteMetadata(
+  id: string,
+  document: Fields,
+  descriptor: Fields,
+  burst: boolean,
+): Fields {
+  const product = record(document.metadata, 'satellite product');
+  const { calibrationApplied } = product;
+  if (burst) {
+    const info = record(descriptor.metadata, 'IW annotation');
+    const timing = record(info.burstLayout, 'burst layout');
+    const bounds = arrayValue(timing.bursts, 'bursts').map((value) => {
+      const b = record(value, 'burst');
+      return [b.azimuthTime, b.startLine, b.firstValidSample, b.lastValidSample];
+    });
+    if (
+      descriptor.spatialReference !== undefined ||
+      descriptor.noDataValue !== undefined ||
+      product.debursted !== false
+    )
+      throw new Error('Expected unstitched, unregistered IW samples');
+    return {
+      calibrationApplied,
+      swath: info.swath,
+      linesPerBurst: timing.linesPerBurst,
+      burstCount: bounds.length,
+      azimuthTimeInterval: info.azimuthTimeInterval,
+      azimuthPixelSpacing: info.azimuthPixelSpacing,
+      componentOrder: arrayValue(descriptor.components, 'components')
+        .map((c) => record(c, 'component').id)
+        .join(','),
+      burstLayoutSha256: createHash('sha256').update(JSON.stringify(bounds)).digest('hex'),
+    };
+  }
+  const spatial = record(descriptor.spatialReference, 'satellite CRS');
+  const bands = arrayValue(descriptor.bands, 'satellite bands');
+  if (spatial.authority !== 'EPSG' || bands.length !== 1)
+    throw new Error('Expected one registered optical band');
+  const band = record(bands[0], 'band');
+  const grid = record(descriptor.grid, 'satellite grid');
+  const marker = record(grid.noData, 'satellite no-data');
+  if (
+    marker.kind === 'none'
+      ? band.noData !== undefined
+      : marker.kind !== 'scalar' || marker.value !== band.noData
+  )
+    throw new Error('Inconsistent satellite no-data marker');
+  if (
+    band.categorical === true &&
+    (band.scale !== undefined || band.offset !== undefined || band.unit !== undefined)
+  )
+    throw new Error('Unexpected calibration on categorical satellite band');
+  const classes =
+    band.categories === undefined
+      ? undefined
+      : arrayValue(band.categories, 'classes').map((value) => {
+          const item = record(value, 'class');
+          return [item.value, item.label];
+        });
+  return {
+    calibrationApplied,
+    productId: product.productId,
+    [`${id}.epsg`]: spatial.code,
+    [`${id}.noData`]: marker.kind,
+    [`${id}.color`]: band.colorInterpretation,
+    [`${id}.categorical`]: band.categorical,
+    ...(band.scale === undefined
+      ? {}
+      : { [`${id}.scale`]: band.scale, [`${id}.offset`]: band.offset }),
+    ...(band.unit === undefined ? {} : { [`${id}.unit`]: band.unit }),
+    ...(classes ? { [`${id}.classes`]: JSON.stringify(classes) } : {}),
+  };
 }
 
 export async function runRegions(
@@ -278,10 +372,15 @@ export async function runRegions(
   implementation: string,
   scientific?: Fields,
   readers?: Fields,
+  geo?: Fields,
 ): Promise<PureJsImageWorkerSuccess> {
   const comparison = c.expected.comparison;
   if (comparison.method !== 'regions') throw new Error('Expected regions');
   const summaries = arrayValue(document.datasets, 'datasets');
+  const observations: Fields = {};
+  const measured = new Set<string>();
+  const burst = c.coverage.features.includes('satellite.iw-bursts');
+  const optical = c.coverage.features.includes('satellite.reflectance');
   const failures: string[] = [];
   let outputBytes = 0,
     decodedPixels = 0;
@@ -307,7 +406,135 @@ export async function runRegions(
       'dataset',
     );
     const descriptor = record(dataset.descriptor, 'descriptor');
+    if (
+      (c.coverage.features.includes('geo.zarr-pyramid') ||
+        c.coverage.features.includes('geo.zarr-cf')) &&
+      !measured.has(id)
+    ) {
+      const fields: Fields = {
+        unit: record(arrayValue(descriptor.bands, 'bands')[0], 'band').unit,
+      };
+      const reference = record(descriptor.spatialReference, 'spatial reference');
+      if (c.coverage.features.includes('geo.zarr-pyramid')) {
+        fields.crs = `${String(reference.authority)}:${String(reference.code)}`;
+        fields.levelAssets = arrayValue(descriptor.levels, 'levels')
+          .map((value) => {
+            const path = stringValue(record(value, 'level').arrayPath, 'array path');
+            const [group, variable] = path.split('/');
+            if (variable !== id) throw new Error('Wrong Zarr variable');
+            return group;
+          })
+          .join(',');
+      } else if (reference.code !== undefined) failures.push('Unexpected assigned CRS on CF grid');
+      const times = new Set<number>();
+      for (const r of comparison.regions) {
+        if (r.dataset !== id) continue;
+        for (const fixed of r.selection.fixedIndices)
+          if (fixed.axisId === 'time') times.add(fixed.index);
+      }
+      if (times.size) {
+        const coordinates = [];
+        for (const start of times) {
+          const axis = record(
+            await callable(dataset.readAxisCoordinates, 'readAxisCoordinates').call(dataset, {
+              axisId: 'time',
+              start,
+              length: 1,
+            }),
+            'time coordinates',
+          );
+          const values = arrayValue(axis.values, 'time values');
+          if (
+            axis.axisId !== 'time' ||
+            axis.start !== start ||
+            values.length !== 1 ||
+            !(typeof values[0] === 'string' || Number.isSafeInteger(values[0]))
+          )
+            throw new Error('Invalid or imprecise time coordinate');
+          coordinates.push(String(values[0]));
+        }
+        fields.timeCoordinates = coordinates.join(',');
+      }
+      for (const [key, value] of Object.entries(fields)) {
+        if (key in observations && observations[key] !== value)
+          failures.push(`Inconsistent Zarr ${key}`);
+        observations[key] = value;
+      }
+      measured.add(id);
+    }
+    if ((burst || optical) && !measured.has(id)) {
+      Object.assign(observations, satelliteMetadata(id, document, descriptor, burst));
+      measured.add(id);
+    }
+    if (
+      c.format.family === 'grib2' &&
+      c.expected.metadata.orderOfSpatialDifferencing !== undefined &&
+      !measured.has(id)
+    ) {
+      const grib = record(record(descriptor.metadata, 'GRIB2 metadata').grib2, 'forecast');
+      const interval = record(grib.interval, 'GRIB2 interval');
+      const component = record(arrayValue(descriptor.components, 'field components')[0], 'field');
+      for (const key of [
+        'orderOfSpatialDifferencing',
+        'numberOfMissing',
+        'validTime',
+        'referenceTime',
+        'dataRepresentationTemplateNumber',
+        'productDefinitionTemplateNumber',
+      ])
+        observations[key] = grib[key];
+      for (const key of ['statisticalProcess', 'duration', 'durationUnit'])
+        observations[key] = interval[key];
+      observations.unit = component.unit;
+      measured.add(id);
+    }
     const issues: string[] = [];
+    if (c.coverage.features.includes('compression.ccitt-2dh')) {
+      if (descriptor.spatialReference !== undefined || descriptor.noDataValue !== undefined)
+        issues.push('Expected unregistered C1 pixels with both codes valid');
+      const info = record(descriptor.metadata, 'C1 metadata');
+      if (
+        info.compression !== 'C1' ||
+        info.coding !== '2DH' ||
+        info.bitsPerSample !== 1 ||
+        info.mode !== 'B'
+      )
+        issues.push('Expected one-bit NITF C1 2DH in block mode');
+    }
+    if (c.coverage.features.includes('geo.rpc-only')) {
+      if (c.coverage.features.includes('geo.rpc-gml')) {
+        const reference = record(descriptor.spatialReference, 'GML container');
+        const profile = record(
+          record(reference.metadata, 'TIFF metadata')['purejsimage:geotiff'],
+          'GeoTIFF',
+        );
+        const items = arrayValue(profile.gdalMetadata, 'GDAL metadata');
+        if (
+          record(reference.crs, 'CRS').kind !== 'unknown' ||
+          reference.pixelInterpretation !== 'unspecified' ||
+          reference.pixelToModel !== undefined ||
+          reference.modelToPixel !== undefined ||
+          reference.bounds !== undefined ||
+          !items.some((item) => record(item, 'metadata item').name === 'gml.root-instance')
+        )
+          issues.push('Expected unregistered RPC pixels with embedded GML');
+      } else if (descriptor.spatialReference !== undefined)
+        issues.push('RPC-only TIFF has a spatial reference');
+      if (descriptor.noDataValue !== undefined)
+        issues.push('Expected all-valid TIFF pixels without a missing value');
+    }
+    if (c.coverage.features.includes('geo.unverified-registration')) {
+      if (descriptor.spatialReference !== undefined)
+        issues.push('Unverified array has a spatial reference');
+      const axes = arrayValue(descriptor.axes, 'axes').map((a) => record(a, 'axis'));
+      if (
+        axes.length !== 2 ||
+        axes[0]?.id !== 'y' ||
+        axes[1]?.id !== 'x' ||
+        axes.some((a) => a.kind !== 'index' || a.calibration !== undefined || a.unit !== undefined)
+      )
+        issues.push('Expected uncalibrated Zarr index axes in y, x order');
+    }
     if (descriptor.sampleType !== region.sampleType) {
       failures.push(
         id +
@@ -346,19 +573,46 @@ export async function runRegions(
         false,
       );
     }
+    if (adapter === 'scientific' && region.validMask)
+      checkMask(region, data, descriptor.noDataValue, issues);
     outputBytes += data.byteLength;
     const mismatch = compareSamples(region, data);
     if (mismatch) issues.push(mismatch);
     for (const issue of issues) failures.push(`${id} region ${index} ${issue}`);
   }
+  const executedOperations: PureJsImageWorkerSuccess['executedOperations'] = [
+    'metadata',
+    'region-read',
+  ];
+  if (comparison.satellite) {
+    if (!geo || adapter !== 'geo') throw new Error('Satellite comparison requires the geo API');
+    const limits = c.expected.resourceLimits;
+    const analysis = await compareSatelliteAnalysis(
+      comparison.satellite,
+      document,
+      geo,
+      limits.maxFrames - comparison.regions.length,
+      limits.maxDecodedPixels - decodedPixels,
+    );
+    failures.push(...analysis.failures);
+    Object.assign(observations, analysis.metadata);
+    decodedPixels += analysis.pixels;
+    outputBytes += analysis.bytes;
+    executedOperations.push('satellite-analysis');
+  }
   return {
     kind: 'success',
     adapter,
     implementation,
-    operation: 'metadata+region-read',
-    executedOperations: ['metadata', 'region-read'],
+    operation: executedOperations.join('+'),
+    executedOperations,
     outputBytes,
     regionFailures: failures,
-    metadata: { datasetCount: summaries.length, decodedPixels, regions: comparison.regions.length },
+    metadata: {
+      ...observations,
+      datasetCount: summaries.length,
+      decodedPixels,
+      regions: comparison.regions.length,
+    },
   };
 }

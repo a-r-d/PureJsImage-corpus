@@ -168,8 +168,82 @@ export async function validateSemantics(
     const certification = corpusCase.certification;
     const comparison = corpusCase.expected.comparison;
     const pixelSpace = corpusCase.coverage.features.includes('geo.pixel-space');
+    if (
+      corpusCase.coverage.features.includes('compression.ccitt-2dh') &&
+      (!pixelSpace ||
+        corpusCase.format.family !== 'nitf' ||
+        corpusCase.expected.metadata.pixelSpace !== true)
+    )
+      issues.push(issue(corpusCase.id, 'NITF 2DH requires pixel space'));
+    const pyramid = corpusCase.coverage.features.includes('geo.zarr-pyramid');
+    const cfZarr = corpusCase.coverage.features.includes('geo.zarr-cf');
+    const levelNames = corpusCase.expected.metadata.levelAssets;
+    const levels = typeof levelNames === 'string' ? levelNames.split(',') : [];
+    if (
+      (pyramid || cfZarr) &&
+      (pyramid === cfZarr ||
+        pixelSpace ||
+        corpusCase.domain !== 'geo' ||
+        corpusCase.format.family !== 'geozarr' ||
+        comparison.method !== 'regions' ||
+        (pyramid &&
+          (!levels.length ||
+            new Set(levels).size !== levels.length ||
+            levels.some((name) => !/^[a-zA-Z0-9_-]+$/.test(name)))) ||
+        comparison.regions.some(
+          (r) =>
+            !r.dataset ||
+            !r.pixelToWorld ||
+            !r.pixelRegistration ||
+            (pyramid &&
+              (r.selection.resolutionLevel === undefined ||
+                r.selection.resolutionLevel >= levels.length)),
+        ))
+    )
+      issues.push(issue(corpusCase.id, 'invalid cloud Zarr grid or level selection'));
+    const rpc = corpusCase.coverage.features.includes('geo.rpc-only');
+    const rpcHash = corpusCase.expected.metadata.rpcTagSha256;
+    if (
+      (rpc || rpcHash !== undefined) &&
+      (!rpc ||
+        !pixelSpace ||
+        corpusCase.format.family !== 'geotiff' ||
+        corpusCase.expected.metadata.pixelSpace !== true ||
+        typeof rpcHash !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(rpcHash))
+    )
+      issues.push(issue(corpusCase.id, 'RPC-only TIFF requires pixel space and a tag digest'));
+    const unverified = corpusCase.coverage.features.includes('geo.unverified-registration');
+    if (unverified || (pixelSpace && corpusCase.format.family === 'geozarr')) {
+      const { metadata } = corpusCase.expected;
+      if (
+        !unverified ||
+        !pixelSpace ||
+        corpusCase.format.family !== 'geozarr' ||
+        metadata.pixelSpace !== true ||
+        typeof metadata.unverifiedCrs !== 'string' ||
+        typeof metadata.unverifiedTransform !== 'string'
+      )
+        issues.push(
+          issue(
+            corpusCase.id,
+            'unregistered Zarr requires explicit pixel space and raw map attributes',
+          ),
+        );
+    }
     if (pixelSpace && (comparison.method !== 'regions' || corpusCase.domain !== 'geo'))
       issues.push(issue(corpusCase.id, 'pixel space requires a geo region comparison'));
+    const analysis = comparison.method === 'regions' ? comparison.satellite : undefined;
+    if (
+      Boolean(analysis) !== corpusCase.expected.operations.includes('satellite-analysis') ||
+      Boolean(analysis) !== corpusCase.coverage.features.includes('satellite.analysis')
+    )
+      issues.push(
+        issue(
+          corpusCase.id,
+          'satellite analysis requires matching feature, operation and references',
+        ),
+      );
     if (comparison.method === 'regions') {
       const limits = corpusCase.expected.resourceLimits;
       if (
@@ -205,6 +279,46 @@ export async function validateSemantics(
           issues.push(issue(corpusCase.id, 'invalid processing for format'));
       }
       let pixels = 0;
+      let frames = comparison.regions.length;
+      if (analysis) {
+        if (
+          corpusCase.domain !== 'geo' ||
+          !['sentinel2', 'landsat'].includes(family) ||
+          pixelSpace ||
+          !corpusCase.coverage.features.includes('satellite.reflectance') ||
+          ![analysis.samplesSha256, analysis.rgbaSha256].every((hash) =>
+            certification.evidence.some(
+              (e) => e.result === 'success' && e.canonicalOutputSha256 === hash,
+            ),
+          )
+        )
+          issues.push(issue(corpusCase.id, 'invalid optical analysis or missing digest evidence'));
+        for (const { region, layers } of analysis.windows) {
+          const count = region.width * region.height;
+          pixels += count * layers.length;
+          frames += layers.length;
+          if (new Set(layers.map((l) => l.product)).size !== layers.length)
+            issues.push(issue(corpusCase.id, 'duplicate satellite analysis layer'));
+          for (const { product, unit, values } of layers) {
+            const rgb = product === 'true-color' || product === 'false-color';
+            const expectedUnit = rgb
+              ? 'reflectance'
+              : product === 'cloud-mask'
+                ? 'code'
+                : product === 'surface-temperature'
+                  ? 'K'
+                  : 'ratio';
+            if (
+              unit !== expectedUnit ||
+              (count <= 1024 && !values) ||
+              (values && values.length !== count * (rgb ? 3 : 1)) ||
+              (product === 'surface-temperature' && family !== 'landsat') ||
+              (product === 'cloud-mask' && values?.some((v) => v !== 0 && v !== 1 && v !== 255))
+            )
+              issues.push(issue(corpusCase.id, 'invalid satellite analysis layer'));
+          }
+        }
+      }
       for (const region of comparison.regions) {
         const { width, height, displayAxes, fixedIndices, x, y } = region.selection;
         if (
@@ -215,8 +329,29 @@ export async function validateSemantics(
         if (displayAxes.length === 1 && (height !== 1 || y !== 0 || region.reduction))
           issues.push(issue(corpusCase.id, 'invalid one-dimensional series selection'));
         const count = width * height;
-        if (region.validMask && (corpusCase.domain !== 'geo' || region.validMask.length !== count))
-          issues.push(issue(corpusCase.id, 'invalid geo mask'));
+        const bands = region.selection.sourceBands;
+        const registered = corpusCase.domain === 'geo' && !pixelSpace;
+        if (
+          (bands && !registered) ||
+          (registered &&
+            'values' in region &&
+            region.values.length !== count * (bands?.length ?? 1)) ||
+          (bands && bands.length !== 1 && region.validMask)
+        )
+          issues.push(issue(corpusCase.id, 'invalid geo source band selection'));
+        if (
+          region.validMask &&
+          (region.validMask.length !== count ||
+            (corpusCase.domain !== 'geo' &&
+              !(
+                corpusCase.domain === 'scientific' &&
+                family === 'grib2' &&
+                displayAxes.length === 2 &&
+                'values' in region &&
+                region.values.length === count
+              )))
+        )
+          issues.push(issue(corpusCase.id, 'invalid scalar mask'));
         pixels += count;
         const ids = [...displayAxes, ...fixedIndices.map((axis) => axis.axisId)];
         if (new Set(ids).size !== ids.length)
@@ -259,13 +394,13 @@ export async function validateSemantics(
         if (
           corpusCase.domain === 'geo'
             ? region.reduction ||
-              region.selection.resolutionLevel !== undefined ||
+              (!pyramid && region.selection.resolutionLevel !== undefined) ||
               (pixelSpace
                 ? displayAxes.length !== 2 ||
                   !region.axes ||
                   region.pixelToWorld ||
-                  region.validMask ||
-                  region.noData !== undefined
+                  region.pixelRegistration ||
+                  (region.validMask && 'values' in region && region.values.length !== count)
                 : displayAxes.join(',') !== 'x,y')
             : region.pixelToWorld || pixelSpace
         )
@@ -274,7 +409,7 @@ export async function validateSemantics(
       if (
         !Number.isSafeInteger(pixels) ||
         pixels > limits.maxDecodedPixels ||
-        comparison.regions.length > limits.maxFrames
+        frames > limits.maxFrames
       )
         issues.push(issue(corpusCase.id, 'regions exceed case limits'));
     }
@@ -319,7 +454,11 @@ export async function validateSemantics(
         asset.archive &&
         (asset.storage !== 'external' ||
           Math.max(asset.archive.bytes, asset.bytes) >
-            (asset.archive.kind === 'bzip2' ? 268435456 : 33554432) ||
+            (asset.archive.kind === 'bzip2'
+              ? 268435456
+              : asset.archive.kind === 'zip'
+                ? 134217728
+                : 33554432) ||
           asset.archive.sha256 === asset.sha256 ||
           (asset.archive.kind === 'zip' && !isSafeRelativePath(asset.archive.member)))
       )

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "eo-noaa20-viirs-20260918",
+  "project": "NOAA-20 VIIRS land surface temperature swath",
+  "homepage": "https://www.star.nesdis.noaa.gov/jpss/lst.php",
+  "sourceType": "object-tree",
+  "trackingRef": "https://www.star.nesdis.noaa.gov/jpss/lst.php",
+  "pinnedRevision": "LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+  "evidence": {
+    "sourceUrls": [
+      "https://noaa-nesdis-n20-pds.s3.amazonaws.com/JPSSRR_LST/2026/09/18/LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+      "https://www.star.nesdis.noaa.gov/jpss/lst.php"
+    ],
+    "licenseUrls": ["https://www.noaa.gov/disclaimer"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Review product metadata, source terms, SHA-256 and independent windows before revising.",
+  "notes": ["Keep upstream-only pending asset-level rights review."]
+}

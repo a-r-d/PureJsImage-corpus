@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { CorpusCase, Domain } from '../catalog/types.js';
 import { arrayValue, callable, numberValue, record, stringValue } from './guards.js';
+import { runMissionWindows } from './mission-products.js';
 import { runRegions } from './regions.js';
 import type {
   PureJsImageAdapter,
@@ -736,7 +737,85 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
     ]);
     const node = record(nodeValue, 'scientific Node module');
     const readersModule = record(readersValue, 'geo readers module');
-    const readers = arrayValue(readersModule.geoReaders, 'geoReaders').map((value) => {
+    const c = request.corpusCase;
+    const pyramid = c.coverage.features.includes('geo.zarr-pyramid');
+    if (c.format.family === 'geozarr' && (pyramid || c.coverage.features.includes('geo.zarr-cf'))) {
+      const api = record(
+        await import(moduleUrl(request.libraryPath, 'geo/readers/geozarr/node.js')),
+        'GeoZarr Node module',
+      );
+      const comparison = c.expected.comparison;
+      if (comparison.method !== 'regions') throw new Error('Expected Zarr regions');
+      const variables = [
+        ...new Set(comparison.regions.map((r) => stringValue(r.dataset, 'Zarr variable'))),
+      ];
+      const selection = pyramid
+        ? {
+            kind: 'group-pyramid',
+            variables,
+            levels: stringValue(c.expected.metadata.levelAssets, 'pyramid levels').split(','),
+          }
+        : { kind: 'cf-latlon', variables };
+      operation = 'open';
+      const document = record(
+        await callable(api.openGeoZarrDirectory, 'openGeoZarrDirectory')(
+          request.materializedDirectory,
+          { conventionMode: 'compatibility', selection },
+        ),
+        'GeoZarr document',
+      );
+      return await readDocument(
+        request,
+        document,
+        adapter,
+        'purejsimage/geo/readers/geozarr/node#openGeoZarrDirectory',
+      );
+    }
+    if (c.coverage.features.includes('satellite.packed-product')) {
+      const modis = c.format.family === 'geotiff';
+      const file = modis ? 'geotiff' : 'netcdf4';
+      const fn = modis ? 'readModisVegetation' : 'readSatelliteTemperature';
+      const api = record(
+        await import(moduleUrl(request.libraryPath, `geo/readers/${file}.js`)),
+        file,
+      );
+      if (typeof api[fn] !== 'function')
+        return {
+          kind: 'error',
+          adapter,
+          operation: 'open',
+          error: { name: 'ImageError', code: 'UNSUPPORTED_OPERATION', message: `Missing ${fn}` },
+        };
+      const read = callable(api[fn], fn);
+      operation = 'region-read';
+      return await runMissionWindows(
+        c,
+        `purejsimage/geo/readers/${file}#${fn}`,
+        async (path, selection) => {
+          const context = await callable(
+            node.createScientificPathContext,
+            'createScientificPathContext',
+          )(join(request.materializedDirectory, ...path.split('/')));
+          return read(context, selection);
+        },
+      );
+    }
+    const pixels =
+      c.domain === 'geo' &&
+      c.format.family === 'geozarr' &&
+      c.coverage.features.includes('geo.pixel-space');
+    let candidates = arrayValue(readersModule.geoReaders, 'geoReaders');
+    if (pixels) {
+      // This is an explicit numeric contract. Never retry a failed grid read in pixel space.
+      const module = record(
+        await import(moduleUrl(request.libraryPath, 'geo/readers/geozarr/index.js')),
+        'GeoZarr module',
+      );
+      candidates = [
+        callable(module.createGeoZarrReader, 'createGeoZarrReader')({ pixelSpaceOnly: true }),
+      ];
+    }
+    const readers = candidates.map((value) => {
       const item = record(value, 'geo reader');
       const descriptor = record(item.descriptor, 'geo reader descriptor');
       return {
@@ -749,8 +828,7 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
         open: callable(item.open, 'geo reader open') as Reader['open'],
       };
     });
-    const c = request.corpusCase;
-    const readerId = negativeGeoReaderId(c);
+    const readerId = pixels ? 'purejsimage/geo/geozarr' : negativeGeoReaderId(c);
     const context = await callable(node.createScientificPathContext, 'createScientificPathContext')(
       entrypoint(request),
       { id: c.id, ...(readerId ? { readerId } : {}) },
@@ -791,24 +869,77 @@ export async function readDocument(
       pixelSpace &&
       (comparison.method !== 'regions' ||
         comparison.regions.some(
-          (r) => r.pixelToWorld || r.validMask || r.noData !== undefined || r.pixelRegistration,
+          (r) => r.pixelToWorld || r.pixelRegistration || r.selection.sourceBands,
         ))
     )
       throw new Error('Pixel-space reads cannot verify Geo grid assertions');
     const source = pixelSpace ? record(document.pixelSpace, 'geo pixel-space arrays') : document;
+    const rawMetadata: Record<string, string> = {};
+    if (
+      pixelSpace &&
+      c.coverage.features.includes('compression.ccitt-2dh') &&
+      (arrayValue(document.datasets, 'map grids').length ||
+        arrayValue(source.datasets, 'NITF images').length !== 1)
+    )
+      throw new Error('Expected a single C1 image without map grids');
+    if (pixelSpace && c.coverage.features.includes('geo.rpc-only')) {
+      if (arrayValue(document.datasets, 'map grids').length)
+        throw new Error('RPC-only TIFF exposed a map grid');
+      const report = record(
+        await callable(document.inspectStructure, 'inspectStructure').call(document),
+        'GeoTIFF report',
+      );
+      const profiles = arrayValue(report.geospatialMetadata, 'GeoTIFF metadata');
+      if (profiles.length !== 1) throw new Error('Expected one RPC directory');
+      const profile = record(profiles[0], 'RPC directory');
+      if (
+        profile.affine !== undefined ||
+        profile.bounds !== undefined ||
+        profile.projectedCrs !== undefined ||
+        profile.geographicCrs !== undefined
+      )
+        throw new Error('Unexpected geographic registration on RPC-only TIFF');
+      const tag = arrayValue(profile.rpcTag, 'RPC tag');
+      if (tag.length !== 92) throw new Error('Expected 92 RPC values');
+      const bytes = new Uint8Array(92 * 8);
+      const view = new DataView(bytes.buffer);
+      for (let i = 0; i < tag.length; i++) view.setFloat64(i * 8, numberValue(tag[i], 'RPC value'));
+      rawMetadata.rpcTagSha256 = createHash('sha256').update(bytes).digest('hex');
+    }
+    if (pixelSpace && c.coverage.features.includes('geo.unverified-registration')) {
+      if (arrayValue(document.datasets, 'map grids').length)
+        throw new Error('Unverified registration exposed a map grid');
+      const raw = record(
+        record(document.metadata, 'document metadata').unverifiedGeoreferencing,
+        'unverified georeferencing',
+      );
+      rawMetadata.unverifiedCrs = stringValue(raw.crs, 'raw CRS');
+      rawMetadata.unverifiedTransform = JSON.stringify(arrayValue(raw.transform, 'raw transform'));
+    }
     const readAdapter = pixelSpace ? 'scientific' : adapter;
+    const geo =
+      comparison.method === 'regions' && comparison.satellite
+        ? record(
+            await import(moduleUrl(request.libraryPath, 'geo/index.js')),
+            'geo analysis module',
+          )
+        : undefined;
     const numerical =
       c.expected.comparison.method === 'regions'
-        ? await runRegions(c, source, readAdapter, implementation, scientific, readers)
+        ? await runRegions(c, source, readAdapter, implementation, scientific, readers, geo)
         : undefined;
     if (numerical && !c.expected.operations.includes('full-decode'))
       return {
         ...numerical,
         adapter,
-        metadata: { ...numerical.metadata, ...(pixelSpace ? { pixelSpace: true } : {}) },
+        metadata: {
+          ...numerical.metadata,
+          ...rawMetadata,
+          ...(pixelSpace ? { pixelSpace: true } : {}),
+        },
       };
 
-    operation = numerical ? 'metadata+region-read+full-decode' : 'metadata+full-decode';
+    operation = numerical ? `${numerical.operation}+full-decode` : 'metadata+full-decode';
     const summaries = arrayValue(source.datasets, 'dataset summaries');
     const { maxFrames, maxDecodedPixels } = c.expected.resourceLimits;
     const decode = readAdapter === 'geo' ? decodeGeoDataset : decodeScientificDataset;
@@ -838,7 +969,7 @@ export async function readDocument(
       implementation,
       executedOperations: [
         'metadata',
-        ...(numerical ? ['region-read' as const] : []),
+        ...(numerical?.executedOperations.filter((op) => op !== 'metadata') ?? []),
         ...(outputBytes > 0 ? ['full-decode' as const] : []),
       ],
       ...(numerical?.regionFailures ? { regionFailures: numerical.regionFailures } : {}),
@@ -848,7 +979,8 @@ export async function readDocument(
         format: jsonSafe(document.format),
         datasetCount: summaries.length,
         ...(pixelSpace ? { pixelSpace: true } : {}),
-        ...(numerical ? { regions: numerical.metadata.regions } : {}),
+        ...rawMetadata,
+        ...(numerical ? numerical.metadata : {}),
         decodedDatasets,
         decodedFrames,
         decodedPixels,

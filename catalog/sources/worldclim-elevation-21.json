@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "worldclim-elevation-21",
+  "project": "WorldClim 2.1 elevation",
+  "homepage": "https://www.worldclim.org/data/worldclim21.html",
+  "sourceType": "archive",
+  "trackingRef": "https://www.worldclim.org/data/worldclim21.html",
+  "pinnedRevision": "wc2.1_10m_elev.zip",
+  "evidence": {
+    "sourceUrls": [
+      "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_elev.zip",
+      "https://www.worldclim.org/data/worldclim21.html"
+    ],
+    "licenseUrls": ["https://www.worldclim.org/data/worldclim21.html"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

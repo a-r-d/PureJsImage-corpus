@@ -8,11 +8,92 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from regions import column_major_wdf, verify
+from regions import column_major_wdf, measure, rpc_reference, unpack_c1, verify
 from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_c1_bit_order_and_restart(self):
+        # Hand-coded 16 by 8 control. Two 1D rows with runs (4, 12) and (9, 7)
+        # followed by three vertical-mode rows each. No corpus asset required.
+        block = bytes.fromhex("001d8700128009c005800e83001600270012800c006003001800c0060030")
+        starts = np.array([4, 3, 4, 4, 9, 9, 10, 9])
+        np.testing.assert_array_equal(unpack_c1(block, 16, 8), np.arange(16) >= starts[:, None])
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            unpack_c1(block, 2048, 8)
+
+    def test_rpc_native_tag_and_crops(self):
+        import tifffile
+        image = np.arange(400, dtype=np.uint8).reshape(20, 20)
+        tag = [-1., -1., 10., 10., 5., 6., 7., 10., 10., .2, .3, 12.] + [0.] * 80
+        for i in [14, 32, 53, 72]:
+            tag[i] = 1.
+        tag[-1] = 1 / 300
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "test.tif"
+            for order in ("<", ">"):
+                tifffile.imwrite(path, image, byteorder=order, extratags=[(50844, "d", 92, tag, False)])
+                ref = rpc_reference(path)
+                self.assertEqual(ref["metadata"]["rpcTagSha256"],
+                                 hashlib.sha256(struct.pack(">92d", *tag)).hexdigest())
+                self.assertEqual(ref["regions"][0]["values"], image[7:10, 6:11].ravel().tolist())
+                self.assertEqual(ref["regions"][1]["values"], image[18:, 17:].ravel().tolist())
+                self.assertEqual(ref["regions"][2]["sha256"], hashlib.sha256(image.tobytes()).hexdigest())
+            tifffile.imwrite(path, image)
+            with self.assertRaisesRegex(ValueError, "RPC-only"):
+                rpc_reference(path)
+
+    def test_zarr_index_order_and_zero_mask(self):
+        from containers import unregistered_zarr
+        import zarr
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "sample.zarr"
+            a = zarr.create_array(str(path), shape=(2, 3), chunks=(2, 3), dtype="<i2",
+                                  compressors=None, fill_value=0,
+                                  attributes={"_ARRAY_DIMENSIONS": ["y", "x"],
+                                              "crs": "EPSG:4326", "transform": [10, .5, 0, 20, 0, -.5]})
+            a[:] = np.array([[7, 1, -1], [32767, 0, 42]], dtype="<i2")
+            _, (full, row, column) = unregistered_zarr(path / "zarr.json")
+            self.assertNotIn("pixelToWorld", full)
+            self.assertEqual(row["values"], [0, 42])
+            self.assertEqual(row["validMask"], [False, True])
+            self.assertEqual(column["values"], [-1, 42])
+            a.attrs["_ARRAY_DIMENSIONS"] = ["x", "y"]
+            with self.assertRaisesRegex(ValueError, "dimensions"):
+                unregistered_zarr(path / "zarr.json")
+
+    def test_gtx_node_and_mask(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "nodes.gtx"
+            path.write_bytes(struct.pack(">4d2i4f", 10, 20, 1, 2, 2, 2, 3, 4, -88.8888, 2))
+            _, r = measure(path, "gtx", "geo")
+            self.assertEqual(r["pixelRegistration"], "pixel-is-point")
+            self.assertEqual(r["pixelToWorld"], [2, 0, 20, 0, -1, 11])
+            self.assertEqual(r["noData"], -88.8888)
+            self.assertEqual(r["values"], [float(np.float32(-88.8888)), 2, 3, 4])
+            self.assertEqual(r["validMask"], [False, True, True, True])
+
+    def test_netcdf_index_dimensions(self):
+        from netCDF4 import Dataset
+        from containers import netcdf
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "indexed.nc"
+            with Dataset(path, "w", format="NETCDF3_CLASSIC") as ds:
+                for dim, size in (("x", 3), ("y", 2), ("time", 2)):
+                    ds.createDimension(dim, size)
+                ds.createVariable("time", "i4", ("time",))[:] = [6, 18]
+                ds.createVariable("data", "i2", ("x", "y", "time"))[:] = np.arange(12).reshape(3, 2, 2)
+            _, r = netcdf(path, "netcdf-classic", pixel_space=True)
+            self.assertEqual(r["values"], [1, 5, 9, 3, 7, 11])
+            self.assertEqual(r["axes"], [dict(id="x", length=3, coordinateType="index"),
+                                         dict(id="y", length=2, coordinateType="index"),
+                                         dict(id="time", length=2, coordinateType="lookup", lookup=[6, 18])])
+            self.assertNotIn("pixelToWorld", r)
+            with Dataset(path, "a") as ds:
+                ds.createVariable("x", "f4", ("x",))[:] = [1, 2, 3]
+            with self.assertRaisesRegex(ValueError, "two bounded"):
+                netcdf(path, "netcdf-classic", pixel_space=True)
+
     def test_offset_and_order(self):
         cube = np.arange(3*8*12, dtype=">i2").reshape(3, 8, 12)
         r = samples(cube, ["slice", "y", "x"])

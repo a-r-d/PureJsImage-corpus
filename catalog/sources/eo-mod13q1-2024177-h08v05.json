@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "eo-mod13q1-2024177-h08v05",
+  "project": "MODIS Terra MOD13Q1.061 vegetation indices, tile h08v05",
+  "homepage": "https://doi.org/10.5067/MODIS/MOD13Q1.061",
+  "sourceType": "object-tree",
+  "trackingRef": "https://doi.org/10.5067/MODIS/MOD13Q1.061",
+  "pinnedRevision": "MOD13Q1.A2024177.h08v05.061.2024195021251",
+  "evidence": {
+    "sourceUrls": [
+      "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-13Q1-061/items/MOD13Q1.A2024177.h08v05.061.2024195021251",
+      "https://doi.org/10.5067/MODIS/MOD13Q1.061"
+    ],
+    "licenseUrls": [
+      "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Review product metadata, source terms, SHA-256 and independent windows before revising.",
+  "notes": ["Keep upstream-only pending asset-level rights review."]
+}

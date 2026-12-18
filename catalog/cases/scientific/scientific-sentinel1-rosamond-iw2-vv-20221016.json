@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/sentinel1/rosamond-iw2-vv-20221016",
+  "caseRevision": 1,
+  "title": "Sentinel-1A IW2 VV burst subset over Rosamond, California",
+  "description": "Compare stored float32 I/Q pairs across burst and sample-validity boundaries. Check nine burst times, 13,572 pairs of line bounds and slant range spacing.",
+  "domain": "scientific",
+  "format": {
+    "family": "sentinel1",
+    "extensions": ["tiff", "xml"],
+    "mediaTypes": ["application/xml"],
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "companion-files",
+      "compression.lzw",
+      "discipline.earth",
+      "format.sentinel1",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.sentinel1",
+      "satellite.iw-bursts"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.xml",
+    "requiredPaths": [
+      "s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.xml",
+      "s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.tiff"
+    ]
+  },
+  "assets": [
+    {
+      "path": "s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.xml",
+      "resolvedUrl": "https://zenodo.org/api/records/7668411/files/S1A_IW_SLC__1SDV_20221016T015043_20221016T015111_045461_056FC0_6681.zip/content",
+      "sourcePath": "S1A_IW_SLC__1SDV_20221016T015043_20221016T015111_045461_056FC0_6681.zip",
+      "archive": {
+        "kind": "zip",
+        "member": "S1A_IW_SLC__1SDV_20221016T015043_20221016T015111_045461_056FC0_6681.SAFE/annotation/s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.xml",
+        "sha256": "efe3b900f792d1f29f6185ee882e6fd0d7f7c79cffc7652d206d8ce7c4d5b2b4",
+        "bytes": 108866137
+      },
+      "sha256": "42d5583a8de2550e4685214be3f0a845f09a58c591a4e2bb93abec6a7c17cd2b",
+      "bytes": 878736,
+      "storage": "external",
+      "sourceId": "opera-rosamond-7668411",
+      "role": "primary"
+    },
+    {
+      "path": "s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.tiff",
+      "resolvedUrl": "https://zenodo.org/api/records/7668411/files/S1A_IW_SLC__1SDV_20221016T015043_20221016T015111_045461_056FC0_6681.zip/content",
+      "sourcePath": "S1A_IW_SLC__1SDV_20221016T015043_20221016T015111_045461_056FC0_6681.zip",
+      "archive": {
+        "kind": "zip",
+        "member": "S1A_IW_SLC__1SDV_20221016T015043_20221016T015111_045461_056FC0_6681.SAFE/measurement/s1a-iw2-slc-vv-20221016t015044-20221016t015109-045461-056fc0-005.tiff",
+        "sha256": "efe3b900f792d1f29f6185ee882e6fd0d7f7c79cffc7652d206d8ce7c4d5b2b4",
+        "bytes": 108866137
+      },
+      "sha256": "9f16c71ffff61a887aee42a10f65a38d0943dba0b3e3becfcb748fdafc4d01e8",
+      "bytes": 130125516,
+      "storage": "external",
+      "sourceId": "opera-rosamond-7668411",
+      "role": "payload"
+    }
+  ],
+  "provenance": {
+    "sourceId": "opera-rosamond-7668411",
+    "originalUrl": "https://zenodo.org/records/7668411",
+    "resolvedAt": "2026-12-18T15:53:09.547Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "redistribution": "allowed",
+    "spdx": "CC-BY-4.0",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "evidenceUrl": "https://zenodo.org/records/7668411",
+    "attribution": "Yu, Liang (2023). OPERA COMPASS reflector test dataset over Rosamond, CA, USA. Zenodo. https://doi.org/10.5281/zenodo.7668411. Contains modified Copernicus Sentinel data 2022. Members unchanged."
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Earth observation. Location and time refer to the public scene."]
+  },
+  "certification": {
+    "status": "multi-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "satellites.py",
+        "notes": "GDAL 3.12.2. sentinel1 native windows and metadata."
+      },
+      {
+        "implementation": "tifffile",
+        "version": "2026.12.12",
+        "operation": "satellites.sentinel1",
+        "result": "success",
+        "notes": "Independent strip reads with imagecodecs 2026.11.11."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "VV",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 12000,
+            "y": 8294,
+            "width": 5,
+            "height": 3
+          },
+          "sampleType": "float32",
+          "values": [
+            38.0, 5.0, 50.0, 1.0, -5.0, 6.0, -30.0, -9.0, 6.0, -11.0, 43.0, -12.0, 48.0, -6.0,
+            -14.0, -6.0, -39.0, -18.0, 0.0, 19.0, 5.0, 2.0, 17.0, -2.0, 5.0, -32.0, -30.0, -18.0,
+            -12.0, 40.0
+          ],
+          "axes": [
+            {
+              "id": "x",
+              "length": 25470,
+              "origin": 0,
+              "unit": "m",
+              "coordinateType": "linear",
+              "step": 2.329562
+            },
+            {
+              "id": "y",
+              "length": 13572,
+              "coordinateType": "index"
+            }
+          ]
+        },
+        {
+          "dataset": "VV",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 125,
+            "y": 8294,
+            "width": 5,
+            "height": 3
+          },
+          "sampleType": "float32",
+          "values": [
+            0.0, 0.0, 0.0, 0.0, 19.0, -14.0, 29.0, -13.0, 22.0, -4.0, 0.0, 0.0, 0.0, 0.0, -15.0,
+            -4.0, 12.0, -6.0, 23.0, 0.0, 0.0, 0.0, 0.0, 0.0, -17.0, -8.0, -12.0, 1.0, 8.0, 26.0
+          ],
+          "axes": [
+            {
+              "id": "x",
+              "length": 25470,
+              "origin": 0,
+              "unit": "m",
+              "coordinateType": "linear",
+              "step": 2.329562
+            },
+            {
+              "id": "y",
+              "length": 13572,
+              "coordinateType": "index"
+            }
+          ]
+        },
+        {
+          "dataset": "VV",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 24568,
+            "y": 8294,
+            "width": 5,
+            "height": 3
+          },
+          "sampleType": "float32",
+          "values": [
+            45.0, -14.0, -132.0, 107.0, -511.0, 118.0, 0.0, 0.0, 0.0, 0.0, 140.0, 19.0, 23.0, -41.0,
+            -225.0, -28.0, 0.0, 0.0, 0.0, 0.0, 107.0, 63.0, 50.0, -2.0, 34.0, 13.0, 0.0, 0.0, 0.0,
+            0.0
+          ],
+          "axes": [
+            {
+              "id": "x",
+              "length": 25470,
+              "origin": 0,
+              "unit": "m",
+              "coordinateType": "linear",
+              "step": 2.329562
+            },
+            {
+              "id": "y",
+              "length": 13572,
+              "coordinateType": "index"
+            }
+          ]
+        },
+        {
+          "dataset": "VV",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 12000,
+            "y": 7539,
+            "width": 5,
+            "height": 3
+          },
+          "sampleType": "float32",
+          "values": [
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+          ],
+          "axes": [
+            {
+              "id": "x",
+              "length": 25470,
+              "origin": 0,
+              "unit": "m",
+              "coordinateType": "linear",
+              "step": 2.329562
+            },
+            {
+              "id": "y",
+              "length": 13572,
+              "coordinateType": "index"
+            }
+          ]
+        },
+        {
+          "dataset": "VV",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 12000,
+            "y": 9047,
+            "width": 5,
+            "height": 3
+          },
+          "sampleType": "float32",
+          "values": [
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+          ],
+          "axes": [
+            {
+              "id": "x",
+              "length": 25470,
+              "origin": 0,
+              "unit": "m",
+              "coordinateType": "linear",
+              "step": 2.329562
+            },
+            {
+              "id": "y",
+              "length": 13572,
+              "coordinateType": "index"
+            }
+          ]
+        },
+        {
+          "dataset": "VV",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          },
+          "sampleType": "float32",
+          "values": [
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+          ],
+          "axes": [
+            {
+              "id": "x",
+              "length": 25470,
+              "origin": 0,
+              "unit": "m",
+              "coordinateType": "linear",
+              "step": 2.329562
+            },
+            {
+              "id": "y",
+              "length": 13572,
+              "coordinateType": "index"
+            }
+          ]
+        },
+        {
+          "dataset": "VV",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 25465,
+            "y": 13569,
+            "width": 5,
+            "height": 3
+          },
+          "sampleType": "float32",
+          "values": [
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+          ],
+          "axes": [
+            {
+              "id": "x",
+              "length": 25470,
+              "origin": 0,
+              "unit": "m",
+              "coordinateType": "linear",
+              "step": 2.329562
+            },
+            {
+              "id": "y",
+              "length": 13572,
+              "coordinateType": "index"
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "datasetCount": 1,
+      "calibrationApplied": false,
+      "swath": "IW2",
+      "linesPerBurst": 1508,
+      "burstCount": 9,
+      "componentOrder": "real,imaginary",
+      "azimuthTimeInterval": 0.002055556299999998,
+      "azimuthPixelSpacing": 13.94281,
+      "burstLayoutSha256": "769d654fbe4053f9f2e038f21b431edf85c72458bd253b3e40a480dd59782002"
+    },
+    "resourceLimits": {
+      "timeoutMs": 90000,
+      "maxInputBytes": 131004252,
+      "maxFrames": 7,
+      "maxDecodedPixels": 105,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "priority": "high",
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "companion-files",
+      "compression.lzw",
+      "discipline.earth",
+      "format.sentinel1",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.sentinel1",
+      "satellite.iw-bursts"
+    ],
+    "selectionReason": "Compare stored float32 I/Q pairs across burst and sample-validity boundaries. Check nine burst times, 13,572 pairs of line bounds and slant range spacing."
+  },
+  "notes": [
+    "Liang Yu, OPERA COMPASS reflector test dataset, DOI 10.5281/zenodo.7668411. The nonempty TIFF and matching XML identify IW2 VV. The repository description misidentifies the swath.",
+    "Keep the two exact archive members side by side. The full manifest references empty measurement files. The TIFF is a derived LZW complex64 subset. Burst six contains signal. Annotation bounds describe the original acquisition, not the subset. No debursting or Earth registration."
+  ]
+}

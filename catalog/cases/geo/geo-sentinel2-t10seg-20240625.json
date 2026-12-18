@@ -1,0 +1,2509 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/sentinel2/t10seg-20240625",
+  "caseRevision": 2,
+  "title": "Sentinel-2A T10SEG Level-2A native bands, California",
+  "description": "Read all twelve spectral bands on the native 10, 20 and 60 m grids. Check 15-bit values, tile corners, fill transitions, reflectance coefficients and twelve atmospheric and quality planes.",
+  "domain": "geo",
+  "format": {
+    "family": "sentinel2",
+    "extensions": ["jp2", "xml"],
+    "mediaTypes": ["application/xml"],
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "calibration.linear",
+      "compression.jpeg2000",
+      "directory-tree",
+      "discipline.earth",
+      "discipline.geo",
+      "format.sentinel2",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.sentinel2",
+      "satellite.analysis",
+      "satellite.cloud-probability",
+      "satellite.reflectance",
+      "satellite.scene-classification",
+      "satellite.water-vapor"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "MTD_MSIL2A.xml",
+    "requiredPaths": [
+      "MTD_MSIL2A.xml",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B02_10m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B03_10m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B04_10m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B08_10m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B05_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B06_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B07_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B11_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B12_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B8A_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B01_60m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B09_60m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/MTD_TL.xml",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_AOT_10m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_WVP_10m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_AOT_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_SCL_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_WVP_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_AOT_60m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_SCL_60m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_WVP_60m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_60m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_20m.jp2",
+      "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_60m.jp2"
+    ]
+  },
+  "assets": [
+    {
+      "path": "MTD_MSIL2A.xml",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/MTD_MSIL2A.xml?generation=1719371310972135",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/MTD_MSIL2A.xml",
+      "sha256": "e1b863b7490d04c31d416bd6ee9e1b4e9e0add9a06a4fdcb6b7a85f4fa35785e",
+      "bytes": 55063,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B02_10m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B02_10m.jp2?generation=1719371210560930",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B02_10m.jp2",
+      "sha256": "cc4ec679ae099cc1726833a02d7d0ef0cfc1afdc1f5bc2a01a6aaead536987b5",
+      "bytes": 25610748,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B03_10m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B03_10m.jp2?generation=1719371212489473",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B03_10m.jp2",
+      "sha256": "afd637b725ed37533540c1ae69c4a70923a03379eebade6eef276b181d9f592b",
+      "bytes": 25163387,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B04_10m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B04_10m.jp2?generation=1719371215247093",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B04_10m.jp2",
+      "sha256": "f105013209109ff001e3902a368008d65c7e87a54b5e2a0d01e286505ca14863",
+      "bytes": 25007237,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B08_10m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B08_10m.jp2?generation=1719371217092666",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_B08_10m.jp2",
+      "sha256": "866e6b73a04499b55813260158728d5bfa5e3ce9c4142449d07ae853befb1e9e",
+      "bytes": 25443780,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B05_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B05_20m.jp2?generation=1719371224790057",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B05_20m.jp2",
+      "sha256": "6dfd861b4a806aa09a87b3392aa47abb7c573452ca18aa18fb468e7998890226",
+      "bytes": 7573906,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B06_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B06_20m.jp2?generation=1719371225785797",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B06_20m.jp2",
+      "sha256": "87af62bc17578d7f7e7e0a009bb17431c0e7135d3f376e417580c6fb17744e17",
+      "bytes": 7549521,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B07_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B07_20m.jp2?generation=1719371226812673",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B07_20m.jp2",
+      "sha256": "0e86214961c42a02e5cb6768964def70949a0ff7f1d27dfb05098e733cc846fc",
+      "bytes": 7511335,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B11_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B11_20m.jp2?generation=1719371227826054",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B11_20m.jp2",
+      "sha256": "20e583675d10deb7bcd0763a8f994ea3878dac9f1c1a3d01ce0a5eec1f404091",
+      "bytes": 7044301,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B12_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B12_20m.jp2?generation=1719371228807486",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B12_20m.jp2",
+      "sha256": "34f0681d66c836c070481533db85cf433cfd9ae30db01f7e40e43663b14acebc",
+      "bytes": 7094180,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B8A_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B8A_20m.jp2?generation=1719371229802068",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_B8A_20m.jp2",
+      "sha256": "a4451b0dae87e23ebd2cb75e50191388b94ab16b219f7d98232c382ecd48fff8",
+      "bytes": 7533664,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B01_60m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B01_60m.jp2?generation=1719371233515889",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B01_60m.jp2",
+      "sha256": "fe678fd3d5ab621f3257f4e47bea46c8da83abdafff05b42342155870f57e4a6",
+      "bytes": 1068111,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B09_60m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B09_60m.jp2?generation=1719371238964898",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_B09_60m.jp2",
+      "sha256": "c2b47623b1af484939e710d23db8c9f21593e3480ed2be570d008c43aa4a7b53",
+      "bytes": 1126321,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/MTD_TL.xml",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/MTD_TL.xml?generation=1719371246519026",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/MTD_TL.xml",
+      "sha256": "e5f3f65bf12b169b3ea48c3de42f0852031e0300d1d44aeb0027759e245f0c9a",
+      "bytes": 190716,
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_AOT_10m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_AOT_10m.jp2?generation=1719371208586975",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_AOT_10m.jp2",
+      "bytes": 125357,
+      "sha256": "721330315b6a695e4b55a01243d5dd70cb19e55381df8b8977a9c51ec5d219b9",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_WVP_10m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_WVP_10m.jp2?generation=1719371219001529",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R10m/T10SEG_20240625T185941_WVP_10m.jp2",
+      "bytes": 234819,
+      "sha256": "31995c93fdc38b1f279044233c1654af0c608dba363df840f60ba336096f43cf",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_AOT_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_AOT_20m.jp2?generation=1719371219722303",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_AOT_20m.jp2",
+      "bytes": 115212,
+      "sha256": "f9d92fcf6251ed431eabdae0d2628edcf77fc5547d384b5768622667c8379c97",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_SCL_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_SCL_20m.jp2?generation=1719371230544929",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_SCL_20m.jp2",
+      "bytes": 373418,
+      "sha256": "4bd628eab96732f7a6614d2a619899da91b92a26a53b55abe4e93858a1c64798",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_WVP_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_WVP_20m.jp2?generation=1719371232016179",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R20m/T10SEG_20240625T185941_WVP_20m.jp2",
+      "bytes": 156537,
+      "sha256": "ca4e790441e734eea8f22ac7b546a9feb09640ecdd8b5b71f4885fd07fedbf3f",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_AOT_60m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_AOT_60m.jp2?generation=1719371232759675",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_AOT_60m.jp2",
+      "bytes": 45059,
+      "sha256": "4eb8757fae309dfbcf5aa38f69498fe4053050413833d36f33fe0d6d2174e0bd",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_SCL_60m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_SCL_60m.jp2?generation=1719371244247534",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_SCL_60m.jp2",
+      "bytes": 101930,
+      "sha256": "52ada89ff4ce74ec17c7da5ed199994ca3439df60379e856f88b6edef9dce0bb",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_WVP_60m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_WVP_60m.jp2?generation=1719371245785643",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/IMG_DATA/R60m/T10SEG_20240625T185941_WVP_60m.jp2",
+      "bytes": 54700,
+      "sha256": "10185ae0007007de979c90229c5eaa422267f5ce14a34cc7c66c6e0dbd6dd1c1",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_20m.jp2?generation=1719371251119342",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_20m.jp2",
+      "bytes": 1412570,
+      "sha256": "e48c5894593f3f7be2d3f085caf88b84fb6674c373a5639a2448a5d03dfd6424",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_60m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_60m.jp2?generation=1719371251832826",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_CLDPRB_60m.jp2",
+      "bytes": 308562,
+      "sha256": "e7e89e714b6cdc87496151978c9156a2a43018466abfbd42fe1b99220655c8b8",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_20m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_20m.jp2?generation=1719371272201272",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_20m.jp2",
+      "bytes": 24523,
+      "sha256": "e28d3ed784314ead16da692406d12cb574d4f71ff8e51b309aeec3d5455f70d1",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    },
+    {
+      "path": "GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_60m.jp2",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_60m.jp2?generation=1719371272912617",
+      "sourcePath": "gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/GRANULE/L2A_T10SEG_A047057_20240625T190720/QI_DATA/MSK_SNWPRB_60m.jp2",
+      "bytes": 13426,
+      "sha256": "d27c3ebcbaf66114075fda22c076d9d20e6ab2fd6284156095e7a98101295f30",
+      "storage": "external",
+      "sourceId": "sentinel2-t10seg-20240625",
+      "role": "directory-object"
+    }
+  ],
+  "provenance": {
+    "sourceId": "sentinel2-t10seg-20240625",
+    "originalUrl": "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/MTD_MSIL2A.xml?generation=1719371310972135",
+    "resolvedAt": "2026-12-18T15:51:17.761Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "redistribution": "allowed",
+    "licenseName": "Copernicus Sentinel Data Legal Notice",
+    "evidenceUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+    "attribution": "Copernicus Sentinel data 2024. Contains modified Copernicus Sentinel data 2024 for the numerical extracts."
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Earth observation. Location and time refer to the public scene."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "satellites.py",
+        "notes": "GDAL 3.12.2. sentinel2 native windows and metadata."
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "optical_analysis.py",
+        "canonicalOutputSha256": "8b0620e00f337916f0df5e919934d22adc2fdafd4785bb841c2897fec847afae",
+        "notes": "Rasterio native samples. Little-endian float32 measurements and uint8 masks in window and layer order."
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "optical_analysis.py",
+        "canonicalOutputSha256": "cf70e8a20cb66d4ed565f7a470778e0430c95bfe6556b0ed8df31f4873a0090e",
+        "notes": "Rasterio native samples. Concatenated RGBA8 display pixels in window and layer order."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read", "satellite-analysis"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "B04",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [
+            2464, 2152, 2130, 2222, 2378, 2218, 2122, 2408, 2346, 2298, 2220, 2258, 2404, 2288, 2294
+          ],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B03",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [
+            2494, 2246, 2272, 2424, 2466, 2290, 2280, 2576, 2406, 2336, 2410, 2324, 2510, 2358, 2394
+          ],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B02",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [
+            2428, 2214, 2510, 2538, 2538, 2240, 2402, 2624, 2340, 2388, 2346, 2480, 2470, 2260, 2522
+          ],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B08",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [
+            2246, 2106, 2208, 2340, 2348, 2130, 2266, 2390, 2250, 2240, 2224, 2286, 2288, 2232, 2332
+          ],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B08",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1022,
+            "y": 1023,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [
+            6712, 6324, 6112, 5880, 5576, 6592, 6288, 6048, 5796, 5544, 6464, 6204, 5940, 5764, 5588
+          ],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B08",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 2403,
+            "y": 5490,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [4016, 4288, 4300, 0, 0, 4244, 4488, 4536, 0, 0, 4676, 4740, 4656, 0, 0],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "B08",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 10975,
+            "y": 10977,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "AOT_10m",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "WVP_10m",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 10980
+            },
+            {
+              "id": "y",
+              "length": 10980
+            }
+          ],
+          "values": [
+            1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454
+          ],
+          "pixelToWorld": [10.0, 0.0, 499980.0, 0.0, -10.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B05",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            2149, 2146, 2313, 2441, 2314, 2356, 2338, 2342, 2363, 2243, 2473, 2230, 2490, 2518, 2111
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B06",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            2004, 2161, 2126, 2386, 2312, 2275, 2296, 2257, 2267, 2184, 2481, 2128, 2424, 2389, 2162
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B07",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            1955, 2113, 2105, 2358, 2332, 2199, 2282, 2228, 2209, 2194, 2439, 2172, 2307, 2474, 2122
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B8A",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            1925, 2079, 2018, 2314, 2321, 2108, 2281, 2192, 2254, 2198, 2466, 2169, 2252, 2334, 2186
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B11",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            1953, 2030, 2043, 2202, 2185, 2126, 2147, 2120, 2167, 2090, 2271, 2126, 2277, 2237, 2071
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B11",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 638,
+            "y": 639,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            6019, 6086, 6126, 6136, 6121, 6033, 6047, 6042, 6055, 6032, 6008, 6014, 5974, 6028, 6032
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B11",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1200,
+            "y": 2745,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [3921, 3745, 3780, 0, 0, 3701, 3564, 3614, 0, 0, 3575, 3561, 3679, 0, 0],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "B12",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            1813, 1881, 1887, 2002, 2093, 1937, 2017, 1957, 2001, 1989, 2161, 2030, 1983, 2156, 1971
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "AOT_20m",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "MSK_CLDPRB_20m",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 20, 0, 27, 23, 0],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area"
+        },
+        {
+          "dataset": "SCL_20m",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [6, 6, 6, 6, 6, 6, 8, 6, 6, 6, 8, 6, 8, 8, 6],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SCL_20m",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1200,
+            "y": 2745,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [9, 9, 9, 0, 0, 9, 9, 9, 0, 0, 9, 9, 9, 0, 0],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "MSK_SNWPRB_20m",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1754,
+            "y": 354,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [0, 0, 0, 0, 0, 8, 0, 11, 7, 6, 0, 0, 0, 0, 0],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area"
+        },
+        {
+          "dataset": "WVP_20m",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 5490
+            },
+            {
+              "id": "y",
+              "length": 5490
+            }
+          ],
+          "values": [
+            1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454
+          ],
+          "pixelToWorld": [20.0, 0.0, 499980.0, 0.0, -20.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B01",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [
+            2277, 2334, 2271, 2181, 2142, 2348, 2447, 2369, 2217, 2117, 2431, 2498, 2382, 2251, 2261
+          ],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B01",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 190,
+            "y": 191,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [
+            7287, 7000, 6801, 6593, 6301, 7407, 7213, 7065, 6967, 6774, 7307, 7192, 7165, 7165, 7080
+          ],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "B01",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 398,
+            "y": 915,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [5823, 5701, 5137, 0, 0, 5258, 4713, 2193, 0, 0, 4523, 4406, 1482, 0, 0],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "B09",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [
+            1939, 2029, 2020, 1953, 1910, 2027, 2148, 2088, 1916, 1833, 2135, 2214, 2095, 1948, 1979
+          ],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "AOT_60m",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "MSK_CLDPRB_60m",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [0, 0, 0, 0, 0, 3, 0, 7, 0, 0, 0, 0, 0, 0, 0],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area"
+        },
+        {
+          "dataset": "SCL_60m",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "MSK_SNWPRB_60m",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 582,
+            "y": 117,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 0, 0, 0, 0, 0],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area"
+        },
+        {
+          "dataset": "WVP_60m",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 13,
+            "y": 21,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 1830
+            },
+            {
+              "id": "y",
+              "length": 1830
+            }
+          ],
+          "values": [
+            1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454, 1454
+          ],
+          "pixelToWorld": [60.0, 0.0, 499980.0, 0.0, -60.0, 4200000.0],
+          "pixelRegistration": "pixel-is-area",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "satellite": {
+        "windows": [
+          {
+            "region": {
+              "x": 13,
+              "y": 21,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": false,
+            "pixelToWorld": [10.0, 0.0, 500110.0, 0.0, -10.0, 4199790.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-area",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  -0.08044280111789703, -0.02037201076745987, 0.03336184844374657,
+                  0.046057768166065216, -0.01100513618439436, -0.027406886219978333,
+                  -0.08571428805589676, -0.03747870400547981, 0.060301508754491806,
+                  -0.006433166563510895, -0.03697996959090233, -0.022852640599012375,
+                  0.0036576443817466497, -0.03300076723098755, 0.001636661239899695,
+                  0.011006289161741734, -0.043090637773275375, -0.02222222276031971,
+                  0.014470677822828293, 0.0058139534667134285, -0.045636508613824844
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  0.09051094949245453, 0.0595238097012043, 0.025806451216340065,
+                  0.03039073757827282, 0.04193319007754326, 0.06989247351884842,
+                  0.07500000298023224, 0.06611569970846176, 0.005498821847140789,
+                  0.0627107247710228, 0.05873493850231171, 0.03726708143949509, 0.066031314432621,
+                  0.05191873759031296, 0.07061503082513809, 0.014559387229382992,
+                  0.07934238761663437, 0.0486486479640007, 0.02274394780397415, 0.0648648664355278,
+                  0.04792332276701927
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.14640000462532043, 0.149399995803833, 0.1428000032901764, 0.1151999980211258,
+                  0.12460000067949295, 0.12139999866485596, 0.11299999803304672,
+                  0.12720000743865967, 0.1509999930858612, 0.12219999730587006, 0.14239999651908875,
+                  0.15379999577999115, 0.13779999315738678, 0.14659999310970306,
+                  0.15379999577999115, 0.1462000012397766, 0.15919999778270721, 0.14720000326633453,
+                  0.14059999585151672, 0.13760000467300415, 0.13019999861717224, 0.121799997985363,
+                  0.1289999932050705, 0.12399999797344208, 0.11219999939203262, 0.12800000607967377,
+                  0.14020000398159027, 0.14079999923706055, 0.15760000050067902, 0.1624000072479248,
+                  0.13459999859333038, 0.14059999585151672, 0.1340000033378601, 0.1298000067472458,
+                  0.13359999656677246, 0.1387999951839447, 0.13619999587535858, 0.1565999984741211,
+                  0.15360000729560852, 0.13459999859333038, 0.13979999721050262,
+                  0.13279999792575836, 0.12200000137090683, 0.14100000262260437,
+                  0.13459999859333038, 0.1257999986410141, 0.1324000060558319, 0.14800000190734863,
+                  0.1404000073671341, 0.1509999930858612, 0.1469999998807907, 0.12880000472068787,
+                  0.13580000400543213, 0.12600000202655792, 0.12939999997615814,
+                  0.13940000534057617, 0.15219999849796295, 0.13680000603199005,
+                  0.15760000050067902, 0.15600000321865082, 0.1306000053882599, 0.13120000064373016,
+                  0.133200004696846
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.12460000067949295, 0.14640000462532043, 0.149399995803833, 0.11060000211000443,
+                  0.1151999980211258, 0.12460000067949295, 0.12080000340938568, 0.11299999803304672,
+                  0.12720000743865967, 0.1340000033378601, 0.12219999730587006, 0.14239999651908875,
+                  0.1348000019788742, 0.13779999315738678, 0.14659999310970306, 0.13840000331401825,
+                  0.1462000012397766, 0.15919999778270721, 0.11840000003576279, 0.14059999585151672,
+                  0.13760000467300415, 0.11299999803304672, 0.121799997985363, 0.1289999932050705,
+                  0.1265999972820282, 0.11219999939203262, 0.12800000607967377, 0.13899999856948853,
+                  0.14079999923706055, 0.15760000050067902, 0.125, 0.13459999859333038,
+                  0.14059999585151672, 0.12399999797344208, 0.1298000067472458, 0.13359999656677246,
+                  0.1371999979019165, 0.13619999587535858, 0.1565999984741211, 0.12600000202655792,
+                  0.13459999859333038, 0.13979999721050262, 0.12240000069141388,
+                  0.12200000137090683, 0.14100000262260437, 0.12860000133514404, 0.1257999986410141,
+                  0.1324000060558319, 0.12880000472068787, 0.1404000073671341, 0.1509999930858612,
+                  0.12319999933242798, 0.12880000472068787, 0.13580000400543213, 0.133200004696846,
+                  0.12939999997615814, 0.13940000534057617, 0.13840000331401825,
+                  0.13680000603199005, 0.15760000050067902, 0.11919999867677689, 0.1306000053882599,
+                  0.13120000064373016
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 13,
+              "y": 21,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": true,
+            "pixelToWorld": [10.0, 0.0, 500110.0, 0.0, -10.0, 4199790.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-area",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  -0.08044280111789703,
+                  -0.02037201076745987,
+                  0.03336184844374657,
+                  0.046057768166065216,
+                  -0.01100513618439436,
+                  null,
+                  null,
+                  -0.03747870400547981,
+                  0.060301508754491806,
+                  -0.006433166563510895,
+                  -0.03697996959090233,
+                  -0.022852640599012375,
+                  0.0036576443817466497,
+                  -0.03300076723098755,
+                  0.001636661239899695,
+                  0.011006289161741734,
+                  -0.043090637773275375,
+                  -0.02222222276031971,
+                  0.014470677822828293,
+                  0.0058139534667134285,
+                  -0.045636508613824844
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  0.09051094949245453,
+                  0.0595238097012043,
+                  0.025806451216340065,
+                  0.03039073757827282,
+                  0.04193319007754326,
+                  null,
+                  null,
+                  0.06611569970846176,
+                  0.005498821847140789,
+                  0.0627107247710228,
+                  0.05873493850231171,
+                  0.03726708143949509,
+                  0.066031314432621,
+                  0.05191873759031296,
+                  0.07061503082513809,
+                  0.014559387229382992,
+                  0.07934238761663437,
+                  0.0486486479640007,
+                  0.02274394780397415,
+                  0.0648648664355278,
+                  0.04792332276701927
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.14640000462532043,
+                  0.149399995803833,
+                  0.1428000032901764,
+                  0.1151999980211258,
+                  0.12460000067949295,
+                  0.12139999866485596,
+                  0.11299999803304672,
+                  0.12720000743865967,
+                  0.1509999930858612,
+                  0.12219999730587006,
+                  0.14239999651908875,
+                  0.15379999577999115,
+                  0.13779999315738678,
+                  0.14659999310970306,
+                  0.15379999577999115,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.121799997985363,
+                  0.1289999932050705,
+                  0.12399999797344208,
+                  0.11219999939203262,
+                  0.12800000607967377,
+                  0.14020000398159027,
+                  0.14079999923706055,
+                  0.15760000050067902,
+                  0.1624000072479248,
+                  0.13459999859333038,
+                  0.14059999585151672,
+                  0.1340000033378601,
+                  0.1298000067472458,
+                  0.13359999656677246,
+                  0.1387999951839447,
+                  0.13619999587535858,
+                  0.1565999984741211,
+                  0.15360000729560852,
+                  0.13459999859333038,
+                  0.13979999721050262,
+                  0.13279999792575836,
+                  0.12200000137090683,
+                  0.14100000262260437,
+                  0.13459999859333038,
+                  0.1257999986410141,
+                  0.1324000060558319,
+                  0.14800000190734863,
+                  0.1404000073671341,
+                  0.1509999930858612,
+                  0.1469999998807907,
+                  0.12880000472068787,
+                  0.13580000400543213,
+                  0.12600000202655792,
+                  0.12939999997615814,
+                  0.13940000534057617,
+                  0.15219999849796295,
+                  0.13680000603199005,
+                  0.15760000050067902,
+                  0.15600000321865082,
+                  0.1306000053882599,
+                  0.13120000064373016,
+                  0.133200004696846
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.12460000067949295,
+                  0.14640000462532043,
+                  0.149399995803833,
+                  0.11060000211000443,
+                  0.1151999980211258,
+                  0.12460000067949295,
+                  0.12080000340938568,
+                  0.11299999803304672,
+                  0.12720000743865967,
+                  0.1340000033378601,
+                  0.12219999730587006,
+                  0.14239999651908875,
+                  0.1348000019788742,
+                  0.13779999315738678,
+                  0.14659999310970306,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.11299999803304672,
+                  0.121799997985363,
+                  0.1289999932050705,
+                  0.1265999972820282,
+                  0.11219999939203262,
+                  0.12800000607967377,
+                  0.13899999856948853,
+                  0.14079999923706055,
+                  0.15760000050067902,
+                  0.125,
+                  0.13459999859333038,
+                  0.14059999585151672,
+                  0.12399999797344208,
+                  0.1298000067472458,
+                  0.13359999656677246,
+                  0.1371999979019165,
+                  0.13619999587535858,
+                  0.1565999984741211,
+                  0.12600000202655792,
+                  0.13459999859333038,
+                  0.13979999721050262,
+                  0.12240000069141388,
+                  0.12200000137090683,
+                  0.14100000262260437,
+                  0.12860000133514404,
+                  0.1257999986410141,
+                  0.1324000060558319,
+                  0.12880000472068787,
+                  0.1404000073671341,
+                  0.1509999930858612,
+                  0.12319999933242798,
+                  0.12880000472068787,
+                  0.13580000400543213,
+                  0.133200004696846,
+                  0.12939999997615814,
+                  0.13940000534057617,
+                  0.13840000331401825,
+                  0.13680000603199005,
+                  0.15760000050067902,
+                  0.11919999867677689,
+                  0.1306000053882599,
+                  0.13120000064373016
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 2469,
+              "y": 71,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": false,
+            "pixelToWorld": [10.0, 0.0, 524670.0, 0.0, -10.0, 4199290.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-area",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  0.7239999771118164, 0.702349841594696, 0.6710424423217773, 0.6306513547897339,
+                  0.6542810797691345, 0.6837209463119507, 0.7257717251777649, 0.7368420958518982,
+                  0.7060322761535645, 0.6898396015167236, 0.6435495615005493, 0.6793437600135803,
+                  0.694915235042572, 0.7311058044433594, 0.693401038646698, 0.6907037496566772,
+                  0.7647939920425415, 0.7978883981704712, 0.7547324895858765, 0.7535211443901062,
+                  0.7767441868782043
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  -0.6218250393867493, -0.6534234881401062, -0.6945967078208923,
+                  -0.6782334446907043, -0.6463022232055664, -0.6330826878547668,
+                  -0.6454483270645142, -0.6452540755271912, -0.6391837000846863,
+                  -0.6783004403114319, -0.6435495615005493, -0.6413994431495667,
+                  -0.6241299510002136, -0.6484848260879517, -0.6069363951683044,
+                  -0.6284518837928772, -0.6661952137947083, -0.6373626589775085,
+                  -0.6054216623306274, -0.6168830990791321, -0.6406585574150085
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.013799999840557575, 0.020099999383091927, 0.014800000004470348,
+                  0.017100000753998756, 0.020500000566244125, 0.01489999983459711,
+                  0.021299999207258224, 0.019500000402331352, 0.01590000092983246,
+                  0.02410000003874302, 0.020400000736117363, 0.01590000092983246,
+                  0.021400000900030136, 0.02199999988079071, 0.01600000075995922,
+                  0.020400000736117363, 0.024399999529123306, 0.018300000578165054,
+                  0.019099999219179153, 0.02590000070631504, 0.017400000244379044,
+                  0.013000000268220901, 0.01850000023841858, 0.014000000432133675,
+                  0.01730000041425228, 0.022099999710917473, 0.014600000344216824,
+                  0.0203000009059906, 0.021199999377131462, 0.016100000590085983,
+                  0.023900000378489494, 0.023900000378489494, 0.01640000008046627,
+                  0.0215000007301569, 0.02459999918937683, 0.016300000250339508,
+                  0.01889999955892563, 0.024299999698996544, 0.01769999973475933,
+                  0.016899999231100082, 0.02319999970495701, 0.017500000074505806,
+                  0.01510000042617321, 0.020400000736117363, 0.014999999664723873,
+                  0.017799999564886093, 0.022199999541044235, 0.016499999910593033,
+                  0.015699999406933784, 0.023600000888109207, 0.017000000923871994,
+                  0.013399999588727951, 0.026399999856948853, 0.016899999231100082,
+                  0.01489999983459711, 0.026200000196695328, 0.01590000092983246,
+                  0.014000000432133675, 0.023600000888109207, 0.01730000041425228,
+                  0.014399999752640724, 0.025100000202655792, 0.01720000058412552
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.08619999885559082, 0.013799999840557575, 0.020099999383091927,
+                  0.09780000150203705, 0.017100000753998756, 0.020500000566244125,
+                  0.10819999873638153, 0.021299999207258224, 0.019500000402331352,
+                  0.10639999806880951, 0.02410000003874302, 0.020400000736117363,
+                  0.10239999741315842, 0.021400000900030136, 0.02199999988079071,
+                  0.10859999805688858, 0.020400000736117363, 0.024399999529123306,
+                  0.12020000070333481, 0.019099999219179153, 0.02590000070631504,
+                  0.08579999953508377, 0.013000000268220901, 0.01850000023841858,
+                  0.10040000081062317, 0.01730000041425228, 0.022099999710917473,
+                  0.11060000211000443, 0.0203000009059906, 0.021199999377131462,
+                  0.11020000278949738, 0.023900000378489494, 0.023900000378489494,
+                  0.11259999871253967, 0.0215000007301569, 0.02459999918937683, 0.10499999672174454,
+                  0.01889999955892563, 0.024299999698996544, 0.1088000014424324,
+                  0.016899999231100082, 0.02319999970495701, 0.08340000361204147,
+                  0.01510000042617321, 0.020400000736117363, 0.09730000048875809,
+                  0.017799999564886093, 0.022199999541044235, 0.11779999732971191,
+                  0.015699999406933784, 0.023600000888109207, 0.11919999867677689,
+                  0.013399999588727951, 0.026399999856948853, 0.10660000145435333,
+                  0.01489999983459711, 0.026200000196695328, 0.09960000216960907,
+                  0.014000000432133675, 0.023600000888109207, 0.11460000276565552,
+                  0.014399999752640724, 0.025100000202655792
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 2403,
+              "y": 5490,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": false,
+            "pixelToWorld": [10.0, 0.0, 524010.0, 0.0, -10.0, 4145100.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-area",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  0.03287671133875847,
+                  0.088381327688694,
+                  0.08409986644983292,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.05461638420820236,
+                  0.0958215519785881,
+                  0.09881914407014847,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.10125824064016342,
+                  0.12076715379953384,
+                  0.10186859220266342,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  -0.020642977207899094,
+                  -0.04314720630645752,
+                  -0.051625240594148636,
+                  null,
+                  null,
+                  null,
+                  null,
+                  -0.05495934933423996,
+                  -0.08054523169994354,
+                  -0.08934072405099869,
+                  null,
+                  null,
+                  null,
+                  null,
+                  -0.08693081140518188,
+                  -0.07409534603357315,
+                  -0.07276995480060577,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.2824000120162964,
+                  0.28940001130104065,
+                  0.3691999912261963,
+                  0.2754000127315521,
+                  0.30160000920295715,
+                  0.38040000200271606,
+                  0.27880001068115234,
+                  0.29760000109672546,
+                  0.3783999979496002,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.290800005197525,
+                  0.2906000018119812,
+                  0.4092000126838684,
+                  0.28780001401901245,
+                  0.29679998755455017,
+                  0.40959998965263367,
+                  0.28999999165534973,
+                  0.2955999970436096,
+                  0.3935999870300293,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.30000001192092896,
+                  0.30880001187324524,
+                  0.41119998693466187,
+                  0.29339998960494995,
+                  0.3224000036716461,
+                  0.4131999909877777,
+                  0.2980000078678131,
+                  0.3160000145435333,
+                  0.4027999937534332,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.30160000920295715,
+                  0.2824000120162964,
+                  0.28940001130104065,
+                  0.3287999927997589,
+                  0.2754000127315521,
+                  0.30160000920295715,
+                  0.33000001311302185,
+                  0.27880001068115234,
+                  0.29760000109672546,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.32440000772476196,
+                  0.290800005197525,
+                  0.2906000018119812,
+                  0.34880000352859497,
+                  0.28780001401901245,
+                  0.29679998755455017,
+                  0.35359999537467957,
+                  0.28999999165534973,
+                  0.2955999970436096,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.3675999939441681,
+                  0.30000001192092896,
+                  0.30880001187324524,
+                  0.37400001287460327,
+                  0.29339998960494995,
+                  0.3224000036716461,
+                  0.36559998989105225,
+                  0.2980000078678131,
+                  0.3160000145435333,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [
+                  1, 1, 1, 255, 255, 255, 255, 1, 1, 1, 255, 255, 255, 255, 1, 1, 1, 255, 255, 255,
+                  255
+                ]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 2048,
+              "y": 0,
+              "width": 600,
+              "height": 420
+            },
+            "maskClouds": false,
+            "pixelToWorld": [10.0, 0.0, 520460.0, 0.0, -10.0, 4200000.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-area",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio"
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio"
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance"
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance"
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code"
+              }
+            ]
+          }
+        ],
+        "samplesSha256": "8b0620e00f337916f0df5e919934d22adc2fdafd4785bb841c2897fec847afae",
+        "rgbaSha256": "cf70e8a20cb66d4ed565f7a470778e0430c95bfe6556b0ed8df31f4873a0090e"
+      }
+    },
+    "metadata": {
+      "datasetCount": 24,
+      "productId": "S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE",
+      "calibrationApplied": false,
+      "B04.scale": 0.0001,
+      "B04.offset": -0.1,
+      "B04.epsg": 32610,
+      "B03.scale": 0.0001,
+      "B03.offset": -0.1,
+      "B03.epsg": 32610,
+      "B02.scale": 0.0001,
+      "B02.offset": -0.1,
+      "B02.epsg": 32610,
+      "B08.scale": 0.0001,
+      "B08.offset": -0.1,
+      "B08.epsg": 32610,
+      "AOT_10m.scale": 0.001,
+      "AOT_10m.offset": 0,
+      "AOT_10m.epsg": 32610,
+      "WVP_10m.scale": 0.001,
+      "WVP_10m.offset": 0,
+      "WVP_10m.unit": "cm",
+      "WVP_10m.epsg": 32610,
+      "B05.scale": 0.0001,
+      "B05.offset": -0.1,
+      "B05.epsg": 32610,
+      "B06.scale": 0.0001,
+      "B06.offset": -0.1,
+      "B06.epsg": 32610,
+      "B07.scale": 0.0001,
+      "B07.offset": -0.1,
+      "B07.epsg": 32610,
+      "B8A.scale": 0.0001,
+      "B8A.offset": -0.1,
+      "B8A.epsg": 32610,
+      "B11.scale": 0.0001,
+      "B11.offset": -0.1,
+      "B11.epsg": 32610,
+      "B12.scale": 0.0001,
+      "B12.offset": -0.1,
+      "B12.epsg": 32610,
+      "AOT_20m.scale": 0.001,
+      "AOT_20m.offset": 0,
+      "AOT_20m.epsg": 32610,
+      "MSK_CLDPRB_20m.scale": 1,
+      "MSK_CLDPRB_20m.offset": 0,
+      "MSK_CLDPRB_20m.unit": "%",
+      "MSK_CLDPRB_20m.noData": "none",
+      "MSK_CLDPRB_20m.epsg": 32610,
+      "SCL_20m.classes": "[[0,\"SC_NODATA\"],[1,\"SC_SATURATED_DEFECTIVE\"],[2,\"SC_DARK_FEATURE_SHADOW\"],[3,\"SC_CLOUD_SHADOW\"],[4,\"SC_VEGETATION\"],[5,\"SC_NOT_VEGETATED\"],[6,\"SC_WATER\"],[7,\"SC_UNCLASSIFIED\"],[8,\"SC_CLOUD_MEDIUM_PROBA\"],[9,\"SC_CLOUD_HIGH_PROBA\"],[10,\"SC_THIN_CIRRUS\"],[11,\"SC_SNOW_ICE\"]]",
+      "SCL_20m.categorical": true,
+      "SCL_20m.epsg": 32610,
+      "MSK_SNWPRB_20m.scale": 1,
+      "MSK_SNWPRB_20m.offset": 0,
+      "MSK_SNWPRB_20m.unit": "%",
+      "MSK_SNWPRB_20m.noData": "none",
+      "MSK_SNWPRB_20m.epsg": 32610,
+      "WVP_20m.scale": 0.001,
+      "WVP_20m.offset": 0,
+      "WVP_20m.unit": "cm",
+      "WVP_20m.epsg": 32610,
+      "B01.scale": 0.0001,
+      "B01.offset": -0.1,
+      "B01.epsg": 32610,
+      "B09.scale": 0.0001,
+      "B09.offset": -0.1,
+      "B09.epsg": 32610,
+      "AOT_60m.scale": 0.001,
+      "AOT_60m.offset": 0,
+      "AOT_60m.epsg": 32610,
+      "MSK_CLDPRB_60m.scale": 1,
+      "MSK_CLDPRB_60m.offset": 0,
+      "MSK_CLDPRB_60m.unit": "%",
+      "MSK_CLDPRB_60m.noData": "none",
+      "MSK_CLDPRB_60m.epsg": 32610,
+      "SCL_60m.classes": "[[0,\"SC_NODATA\"],[1,\"SC_SATURATED_DEFECTIVE\"],[2,\"SC_DARK_FEATURE_SHADOW\"],[3,\"SC_CLOUD_SHADOW\"],[4,\"SC_VEGETATION\"],[5,\"SC_NOT_VEGETATED\"],[6,\"SC_WATER\"],[7,\"SC_UNCLASSIFIED\"],[8,\"SC_CLOUD_MEDIUM_PROBA\"],[9,\"SC_CLOUD_HIGH_PROBA\"],[10,\"SC_THIN_CIRRUS\"],[11,\"SC_SNOW_ICE\"]]",
+      "SCL_60m.categorical": true,
+      "SCL_60m.epsg": 32610,
+      "MSK_SNWPRB_60m.scale": 1,
+      "MSK_SNWPRB_60m.offset": 0,
+      "MSK_SNWPRB_60m.unit": "%",
+      "MSK_SNWPRB_60m.noData": "none",
+      "MSK_SNWPRB_60m.epsg": 32610,
+      "WVP_60m.scale": 0.001,
+      "WVP_60m.offset": 0,
+      "WVP_60m.unit": "cm",
+      "WVP_60m.epsg": 32610
+    },
+    "resourceLimits": {
+      "timeoutMs": 90000,
+      "maxInputBytes": 150938383,
+      "maxFrames": 57,
+      "maxDecodedPixels": 1260900,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "priority": "high",
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "calibration.linear",
+      "compression.jpeg2000",
+      "directory-tree",
+      "discipline.earth",
+      "discipline.geo",
+      "format.sentinel2",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.sentinel2",
+      "satellite.analysis",
+      "satellite.cloud-probability",
+      "satellite.reflectance",
+      "satellite.scene-classification",
+      "satellite.water-vapor"
+    ],
+    "selectionReason": "Read all twelve spectral bands on the native 10, 20 and 60 m grids. Check 15-bit values, tile corners, fill transitions, reflectance coefficients and twelve atmospheric and quality planes."
+  },
+  "notes": [
+    "The product and tile XML and 24 JP2 files form a single-granule subset. Each URL pins a Google Cloud object generation. One part per tile. Includes AOT, WVP, scene classification and cloud and snow probability masks. No resampled spectral copies.",
+    "Analysis windows compare calibrated vegetation and water indices, true and false color, cloud masks. The two digests cover native analysis results and rendered RGBA8 in stored order."
+  ]
+}

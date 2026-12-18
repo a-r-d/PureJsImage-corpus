@@ -1,0 +1,2646 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/landsat/lc09-044034-20240625",
+  "caseRevision": 2,
+  "title": "Landsat 9 Collection 2 Level-2 surface reflectance, temperature and quality, California",
+  "description": "Check seven reflective bands, surface temperature, signed intermediate bands and raw QA words, including the fill transition, cloud shadow, water and point registration. Compare four MTL pixel centers with the TIFF grid.",
+  "domain": "geo",
+  "format": {
+    "family": "landsat",
+    "extensions": ["tif", "txt"],
+    "mediaTypes": ["text/plain"],
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "calibration.linear",
+      "companion-files",
+      "compression.deflate",
+      "discipline.earth",
+      "discipline.geo",
+      "format.landsat",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.landsat",
+      "satellite.aerosol-quality",
+      "satellite.analysis",
+      "satellite.qa-pixel",
+      "satellite.qa-radsat",
+      "satellite.reflectance",
+      "satellite.surface-temperature"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+    "requiredPaths": [
+      "LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF"
+    ]
+  },
+  "assets": [
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_MTL.txt",
+      "sha256": "1388306d521eac03df15a79c6c2029ba574520d745310014005a08b19dc2c37a",
+      "bytes": 15261,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "primary"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_PIXEL.TIF",
+      "sha256": "62cc5552ea69ec20c7966c30a7f1e64748f253341949951906d1444b9d2eb8e7",
+      "bytes": 4956548,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B1.TIF",
+      "sha256": "136bdd874d86529c31aa1acb7041ba510595b782b30dd9baf046cae4854cc40e",
+      "bytes": 95467216,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B2.TIF",
+      "sha256": "07da9b69b0d4e74687d7298ac8cd087f7ee70f5fb346e34f7764441e3575eb2c",
+      "bytes": 96417424,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B3.TIF",
+      "sha256": "efdb5d4a7d057d4da3f4dc5fd9f22240b68d0cd2f3cffeea6341766edfdbd937",
+      "bytes": 97565767,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B4.TIF",
+      "sha256": "1cafa773aa6fb22202c03f57a882a5dadde521b1adf5a124d7f01a5a9f395e03",
+      "bytes": 98874082,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B5.TIF",
+      "sha256": "64d84db6dc7838dbd710afee14205f574c39049eb335ac9a38977cc53c24f7c9",
+      "bytes": 100161226,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B6.TIF",
+      "sha256": "893622196037e0a158cbe3b56285eeac7610c7524eaa20ad1b423a882c0ba9a8",
+      "bytes": 99754817,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_B7.TIF",
+      "sha256": "667be67bb3dc1766a2a3b5cf42a9a7390673c3398e98bcd9883b8f1c021e18e8",
+      "bytes": 98476854,
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_QA_RADSAT.TIF",
+      "bytes": 223982,
+      "sha256": "df2fe8a6cf67dd4af5121f1a37008938636bfa7e6100148dbf2ca88b909bbaa3",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_SR_QA_AEROSOL.TIF",
+      "bytes": 6058883,
+      "sha256": "36029f7ba8281679324938a1f365b0f4c65394632cc4973cdf3f3ace68214c20",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_B10.TIF",
+      "bytes": 94007626,
+      "sha256": "19decfaed47856bf847dbb1ff0458b2a90fb33f1fb339e488b13aa55f580eec3",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_QA.TIF",
+      "bytes": 40353607,
+      "sha256": "95aba2a2c124c0c16de8990702354869c2914a9be1f2084b72587c73e598088e",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_ATRAN.TIF",
+      "bytes": 13978315,
+      "sha256": "e7530d188d276d4fcd3d0d5ee07df8cde86417256e01db35b8ceffb1ae8e6253",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_CDIST.TIF",
+      "bytes": 12474537,
+      "sha256": "69935ed89dc1cebcd93ececc4079fab4cf209650ebf46df74689bec40bec8de6",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_DRAD.TIF",
+      "bytes": 8726060,
+      "sha256": "76948cc92b185870482f42ea38b979c45166aac9bf27a5e1389e2037a3fd2a6a",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMIS.TIF",
+      "bytes": 23157728,
+      "sha256": "8e0311c1a880fd3b67eafdf7eeb9a1e5ced3e57b03525f4f014de61fc25b90e1",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_EMSD.TIF",
+      "bytes": 12245003,
+      "sha256": "dbc19666b5119cd761a4316856e541e7f611cb1b32ca27556b266fb13703ee20",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_TRAD.TIF",
+      "bytes": 82714004,
+      "sha256": "08373058f770982d157b813f8a8ed405b25e5c10e0919866685d66c62012a6fa",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    },
+    {
+      "path": "LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF",
+      "resolvedUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF",
+      "sourcePath": "landsat-c2/level-2/standard/oli-tirs/2024/044/034/LC09_L2SP_044034_20240625_20240626_02_T1/LC09_L2SP_044034_20240625_20240626_02_T1_ST_URAD.TIF",
+      "bytes": 13322670,
+      "sha256": "8ce61ba2a2133bfa7d68ff1b9a75cc0de71dd64754182dfdc5e35b498ca0eb54",
+      "storage": "external",
+      "sourceId": "landsat9-044034-20240625",
+      "role": "payload"
+    }
+  ],
+  "provenance": {
+    "sourceId": "landsat9-044034-20240625",
+    "originalUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC09_L2SP_044034_20240625_02_T1",
+    "resolvedAt": "2026-12-18T15:52:35.998Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "redistribution": "allowed",
+    "licenseName": "USGS public domain data",
+    "evidenceUrl": "https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain",
+    "attribution": "Landsat 9 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer."
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Earth observation. Location and time refer to the public scene."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "result": "success",
+        "operation": "satellites.py",
+        "notes": "GDAL 3.12.2. landsat native windows and metadata."
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "optical_analysis.py",
+        "canonicalOutputSha256": "e9d47f968231c816a3d9fabb7060d4573754d16cacd0bfd6d18710b868865984",
+        "notes": "Rasterio native samples. Little-endian float32 measurements and uint8 masks in window and layer order."
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "result": "success",
+        "operation": "optical_analysis.py",
+        "canonicalOutputSha256": "cf8e01ebfabc47951566133f9d85a7adcd33d4c416b633bc6dc963760011a4d4",
+        "notes": "Rasterio native samples. Concatenated RGBA8 display pixels in window and layer order."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read", "satellite-analysis"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "SR_B1",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 11335, 10228, 10127, 0, 0, 7194, 6764, 7108, 0, 0, 7999, 7151, 7687],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B1",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            7622, 7608, 7521, 7500, 7477, 7573, 7531, 7468, 7436, 7493, 7543, 7447, 7368, 7272, 7391
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B2",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 10319, 8175, 7984, 0, 0, 7529, 6587, 6975, 0, 0, 8598, 7570, 7377],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B2",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            8489, 8533, 8430, 8414, 8421, 8428, 8397, 8322, 8314, 8374, 8376, 8292, 8189, 8139, 8290
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B3",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 16991, 18081, 19608, 0, 0, 13242, 12496, 11758, 0, 0, 9766, 8696, 8879],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B3",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            10023, 10047, 9970, 9937, 9900, 9956, 9878, 9801, 9739, 9852, 9901, 9716, 9609, 9585,
+            9773
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B4",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 15449, 16181, 17325, 0, 0, 11429, 11119, 10631, 0, 0, 9500, 9091, 9546],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B4",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            9544, 9556, 9531, 9474, 9504, 9457, 9382, 9341, 9300, 9426, 9378, 9231, 9118, 9109, 9295
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B4",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6600,
+            "y": 1198,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            11603, 11124, 12567, 12021, 12618, 10833, 10952, 10919, 10698, 12034, 10758, 10652,
+            10657, 10710, 12178
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B5",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            0, 0, 15371, 15859, 16070, 0, 0, 12611, 12621, 12535, 0, 0, 12427, 12031, 12565
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B5",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            7926, 7976, 7910, 7895, 7901, 7895, 7876, 7815, 7806, 7867, 7841, 7758, 7715, 7725, 7817
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B5",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3582,
+            "y": 3327,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            7564, 7570, 7594, 7615, 7603, 7573, 7546, 7655, 7630, 7609, 7608, 7588, 7593, 7617, 7612
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B6",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            0, 0, 16302, 17038, 16994, 0, 0, 14831, 15797, 16231, 0, 0, 12312, 12905, 12538
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B6",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            8190, 8187, 8177, 8165, 8156, 8185, 8138, 8119, 8099, 8128, 8160, 8110, 8059, 8055, 8083
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B7",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            0, 0, 14711, 15500, 15848, 0, 0, 13345, 13953, 13942, 0, 0, 11135, 11373, 11193
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_B7",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            8193, 8200, 8188, 8172, 8153, 8184, 8153, 8130, 8112, 8145, 8174, 8114, 8066, 8049, 8098
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_B10",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6600,
+            "y": 1198,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            50829, 50825, 51210, 51284, 51509, 50884, 50912, 0, 0, 0, 50875, 50913, 0, 0, 0
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "ST_B10",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            42499, 42487, 42472, 42454, 42436, 42510, 42501, 42487, 42473, 42465, 42521, 42513,
+            42502, 42492, 42487
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": 0,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_TRAD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, 4912, 4862, 4827, 4804, -9999, 4896, 4848, 4816, 4794, 4943, 4883, 4837, 4806,
+            4784
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_URAD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, 1440, 1440, 1440, 1440, -9999, 1440, 1440, 1440, 1440, 1440, 1440, 1440, 1440,
+            1440
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_DRAD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [-9999, 714, 714, 714, 714, -9999, 714, 714, 714, 714, 714, 714, 714, 714, 714],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_ATRAN",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, 7927, 7927, 7927, 7927, -9999, 7927, 7927, 7927, 7927, 7927, 7927, 7927, 7927,
+            7927
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_EMIS",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            -9999, -9999, 9880, 9880, 9880, -9999, -9999, 9880, 9880, 9880, -9999, -9999, 9880,
+            9880, 9880
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_EMSD",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [-9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "ST_CDIST",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [-9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0, -9999, -9999, 0, 0, 0],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "dataset": "SR_QA_AEROSOL",
+          "sampleType": "uint8",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [1, 1, 224, 192, 224, 1, 1, 224, 224, 224, 1, 1, 224, 224, 224],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "ST_QA",
+          "sampleType": "int16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 6600,
+            "y": 1198,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            221, 221, 443, 443, 446, 230, 230, -9999, -9999, -9999, 230, 230, -9999, -9999, -9999
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point",
+          "noData": -9999,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1294,
+            "y": 1024,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            1, 1, 55052, 55052, 55052, 1, 1, 55052, 55052, 55052, 1, 1, 55052, 55052, 55052
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3500,
+            "y": 3200,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952, 21952,
+            21952, 21952, 21952
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 1251,
+            "y": 1280,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [
+            23826, 23826, 22280, 22280, 22280, 23826, 23826, 22280, 22280, 22280, 23826, 24082,
+            22280, 22280, 22280
+          ],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_PIXEL",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 7656,
+            "y": 7788,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        },
+        {
+          "dataset": "QA_RADSAT",
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 3572,
+            "y": 709,
+            "width": 5,
+            "height": 3
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 7661
+            },
+            {
+              "id": "y",
+              "length": 7791
+            }
+          ],
+          "values": [0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 16, 0, 0],
+          "pixelToWorld": [30.0, 0.0, 461700.0, 0.0, -30.0, 4264200.0],
+          "pixelRegistration": "pixel-is-point"
+        }
+      ],
+      "satellite": {
+        "windows": [
+          {
+            "region": {
+              "x": 3500,
+              "y": 3200,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": false,
+            "pixelToWorld": [30.0, 0.0, 566700.0, 0.0, -30.0, 4168200.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-point",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  -0.5532483458518982, -0.5290393233299255, -0.5598254203796387,
+                  -0.5592259764671326, -0.5605785846710205, -0.5895659327507019,
+                  -0.5731005668640137, -0.5565561056137085, -0.555198073387146, -0.5845521688461304,
+                  -0.5834694504737854, -0.5674155354499817, -0.5752739310264587,
+                  -0.5646123886108398, -0.5748920440673828, -0.6028125882148743,
+                  -0.6133211255073547, -0.60475093126297, -0.5758713483810425, -0.5672366619110107,
+                  -0.5967027544975281
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  0.6161222457885742, 0.5955349802970886, 0.6177753806114197, 0.6213210821151733,
+                  0.6140292286872864, 0.6464909315109253, 0.6238767504692078, 0.623497724533081,
+                  0.6239587664604187, 0.646790623664856, 0.6444309949874878, 0.6254833936691284,
+                  0.6303339004516602, 0.6247280836105347, 0.6444457173347473, 0.668591320514679,
+                  0.6816515922546387, 0.6728050112724304, 0.6424604654312134, 0.6330399513244629,
+                  0.654677152633667
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.062460001558065414, 0.0756324976682663, 0.0334475003182888, 0.06278999894857407,
+                  0.0762924998998642, 0.03465750068426132, 0.06210250034928322, 0.07417500019073486,
+                  0.031824998557567596, 0.0605349987745285, 0.07326749712228775,
+                  0.03138500079512596, 0.06136000156402588, 0.07225000113248825,
+                  0.03157750144600868, 0.05849999934434891, 0.07035250216722488, 0.0281125009059906,
+                  0.05880250036716461, 0.06889499723911285, 0.028304999694228172,
+                  0.06006750091910362, 0.07378999888896942, 0.031769998371601105,
+                  0.05800500139594078, 0.07164499908685684, 0.030917499214410782, 0.056877501308918,
+                  0.06952749937772751, 0.02885499969124794, 0.05575000122189522,
+                  0.06782250106334686, 0.028635000810027122, 0.0592150017619133,
+                  0.07092999666929245, 0.030285000801086426, 0.06020500138401985,
+                  0.07158999890089035, 0.030367499217391014, 0.05734499916434288,
+                  0.06908749788999557, 0.028085000813007355, 0.0578950010240078, 0.0722775012254715,
+                  0.030339999124407768, 0.05385249853134155, 0.06718999892473221,
+                  0.028030000627040863, 0.05074499920010567, 0.0642474964261055,
+                  0.025197500362992287, 0.050497498363256454, 0.0635875016450882,
+                  0.023822499439120293, 0.05561250075697899, 0.06875749677419662,
+                  0.02797500044107437, 0.05888500064611435, 0.07236000150442123,
+                  0.030615000054240227, 0.055447500199079514, 0.06710749864578247,
+                  0.02703999914228916
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.017965000122785568, 0.062460001558065414, 0.0756324976682663,
+                  0.019339999184012413, 0.06278999894857407, 0.0762924998998642,
+                  0.017525000497698784, 0.06210250034928322, 0.07417500019073486,
+                  0.017112499102950096, 0.0605349987745285, 0.07326749712228775,
+                  0.01727749966084957, 0.06136000156402588, 0.07225000113248825,
+                  0.015104999765753746, 0.05849999934434891, 0.07035250216722488,
+                  0.015957500785589218, 0.05880250036716461, 0.06889499723911285,
+                  0.017112499102950096, 0.06006750091910362, 0.07378999888896942,
+                  0.016589999198913574, 0.05800500139594078, 0.07164499908685684,
+                  0.0149125000461936, 0.056877501308918, 0.06952749937772751, 0.014665000140666962,
+                  0.05575000122189522, 0.06782250106334686, 0.01634250022470951, 0.0592150017619133,
+                  0.07092999666929245, 0.016232499852776527, 0.06020500138401985,
+                  0.07158999890089035, 0.015957500785589218, 0.05734499916434288,
+                  0.06908749788999557, 0.015627499669790268, 0.0578950010240078, 0.0722775012254715,
+                  0.013345000334084034, 0.05385249853134155, 0.06718999892473221,
+                  0.012162500061094761, 0.05074499920010567, 0.0642474964261055,
+                  0.012437500059604645, 0.050497498363256454, 0.0635875016450882,
+                  0.014967500232160091, 0.05561250075697899, 0.06875749677419662,
+                  0.016259999945759773, 0.05888500064611435, 0.07236000150442123,
+                  0.01400499977171421, 0.055447500199079514, 0.06710749864578247
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+              },
+              {
+                "product": "surface-temperature",
+                "unit": "K",
+                "values": [
+                  294.2624206542969, 294.2214050292969, 294.1701354980469, 294.1086120605469,
+                  294.0470886230469, 294.0265808105469, 294.1120300292969, 294.3000183105469,
+                  294.2692565917969, 294.2214050292969, 294.1735534667969, 294.1462097167969,
+                  294.1598815917969, 294.2179870605469, 294.3376159667969, 294.3102722167969,
+                  294.2726745605469, 294.2384948730469, 294.2214050292969, 294.2248229980469,
+                  294.2384948730469
+                ]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 6600,
+              "y": 1198,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": true,
+            "pixelToWorld": [30.0, 0.0, 659700.0, 0.0, -30.0, 4228260.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-point",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  0.4632629156112671, 0.48510831594467163, 0.40074601769447327, 0.4230722486972809,
+                  0.3529330790042877, 0.2739776074886322, 0.23701529204845428, 0.5257568359375,
+                  0.5099055171012878, 0.5210951566696167, 0.5400016903877258, 0.4275784194469452,
+                  0.27482137084007263, 0.2088880091905594, 0.549751341342926, 0.5638113021850586,
+                  0.5605567097663879, 0.5485454201698303, 0.44193407893180847, 0.24454757571220398,
+                  0.20686987042427063
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  -0.5509229302406311, -0.555503249168396, -0.501986026763916, -0.5112078189849854,
+                  -0.4683842062950134, -0.41547754406929016, -0.37420180439949036,
+                  -0.5616397857666016, -0.5529317855834961, -0.559605062007904, -0.5583131909370422,
+                  -0.5305304527282715, -0.4126541018486023, -0.3478647470474243,
+                  -0.5760156512260437, -0.5837428569793701, -0.5832739472389221,
+                  -0.5733427405357361, -0.5373427271842957, -0.3782148063182831,
+                  -0.34736713767051697
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.1190825030207634, 0.09400250017642975, 0.05814250186085701, 0.10591000318527222,
+                  0.08729249984025955, 0.056299999356269836, 0.14559249579906464,
+                  0.11283999681472778, 0.07092999666929245, 0.13057750463485718,
+                  0.10417749732732773, 0.06501749902963638, 0.14699499309062958,
+                  0.11127249896526337, 0.07098499685525894, 0.1933324933052063, 0.14009250700473785,
+                  0.09347999840974808, 0.19462500512599945, 0.14369499683380127, 0.0946350023150444,
+                  0.09790749847888947, 0.08842000365257263, 0.05420999974012375,
+                  0.10118000209331512, 0.08974000066518784, 0.055364999920129776,
+                  0.10027249902486801, 0.08993250131607056, 0.05511749908328056,
+                  0.09419500082731247, 0.08938249945640564, 0.05473250150680542,
+                  0.13093499839305878, 0.10016249865293503, 0.06267999857664108,
+                  0.18282750248908997, 0.13362999260425568, 0.087677501142025, 0.19960249960422516,
+                  0.14757250249385834, 0.09925500303506851, 0.09584499895572662,
+                  0.08874999731779099, 0.05275249853730202, 0.09292999655008316,
+                  0.08756750077009201, 0.05214750021696091, 0.09306749701499939,
+                  0.08698999881744385, 0.052560001611709595, 0.09452500194311142,
+                  0.0879250019788742, 0.0538799986243248, 0.13489499688148499, 0.10489249974489212,
+                  0.06427499651908875, 0.19696250557899475, 0.14639000594615936, 0.0963125005364418,
+                  0.20111499726772308, 0.14823250472545624, 0.09985999763011932
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.3246450126171112, 0.1190825030207634, 0.09400250017642975, 0.305477499961853,
+                  0.10591000318527222, 0.08729249984025955, 0.34031999111175537,
+                  0.14559249579906464, 0.11283999681472778, 0.32208749651908875,
+                  0.13057750463485718, 0.10417749732732773, 0.30734750628471375,
+                  0.14699499309062958, 0.11127249896526337, 0.3392474949359894, 0.1933324933052063,
+                  0.14009250700473785, 0.3155424892902374, 0.19462500512599945, 0.14369499683380127,
+                  0.3149924874305725, 0.09790749847888947, 0.08842000365257263, 0.31172001361846924,
+                  0.10118000209331512, 0.08974000066518784, 0.31848499178886414,
+                  0.10027249902486801, 0.08993250131607056, 0.3153499960899353, 0.09419500082731247,
+                  0.08938249945640564, 0.3265424966812134, 0.13093499839305878, 0.10016249865293503,
+                  0.321399986743927, 0.18282750248908997, 0.13362999260425568, 0.30500999093055725,
+                  0.19960249960422516, 0.14757250249385834, 0.3298974931240082, 0.09584499895572662,
+                  0.08874999731779099, 0.33316999673843384, 0.09292999655008316,
+                  0.08756750077009201, 0.3305025100708008, 0.09306749701499939, 0.08698999881744385,
+                  0.3242324888706207, 0.09452500194311142, 0.0879250019788742, 0.3485425114631653,
+                  0.13489499688148499, 0.10489249974489212, 0.32447999715805054,
+                  0.19696250557899475, 0.14639000594615936, 0.30602750182151794,
+                  0.20111499726772308, 0.14823250472545624
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+              },
+              {
+                "product": "surface-temperature",
+                "unit": "K",
+                "values": [
+                  322.7345275878906,
+                  322.7208557128906,
+                  324.03680419921875,
+                  324.28973388671875,
+                  325.0588073730469,
+                  324.92889404296875,
+                  325.6227722167969,
+                  322.9225158691406,
+                  323.0182189941406,
+                  null,
+                  null,
+                  null,
+                  325.7663269042969,
+                  326.6994323730469,
+                  322.8917541503906,
+                  323.02166748046875,
+                  null,
+                  null,
+                  null,
+                  326.4567565917969,
+                  327.543701171875
+                ]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 2363,
+              "y": 263,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": true,
+            "pixelToWorld": [30.0, 0.0, 532590.0, 0.0, -30.0, 4256310.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-point",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  0.4109710156917572,
+                  0.4959412217140198,
+                  null,
+                  0.3484741151332855,
+                  0.4171135425567627,
+                  0.4451434314250946,
+                  null,
+                  0.4643791615962982,
+                  0.5013139843940735,
+                  0.41797712445259094,
+                  0.5537559390068054,
+                  0.6806490421295166,
+                  0.5486770272254944,
+                  null,
+                  0.48253512382507324,
+                  0.5457879900932312,
+                  0.5658361911773682,
+                  0.5633286833763123,
+                  0.6153993606567383,
+                  0.5743122696876526,
+                  0.4474618434906006
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  -0.44037336111068726,
+                  -0.5250712037086487,
+                  null,
+                  -0.4978097081184387,
+                  -0.5188106894493103,
+                  -0.4894099533557892,
+                  null,
+                  -0.5068561434745789,
+                  -0.5792709589004517,
+                  -0.5213807821273804,
+                  -0.6284282207489014,
+                  -0.6939678192138672,
+                  -0.6219647526741028,
+                  null,
+                  -0.5318071246147156,
+                  -0.6000211834907532,
+                  -0.6129581332206726,
+                  -0.6200248003005981,
+                  -0.6661943793296814,
+                  -0.6890409588813782,
+                  -0.5712108612060547
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.15235750377178192,
+                  0.1417974978685379,
+                  0.05632749944925308,
+                  0.1328050047159195,
+                  0.1227400004863739,
+                  0.00996250007301569,
+                  null,
+                  null,
+                  null,
+                  0.22157500684261322,
+                  0.15376000106334686,
+                  -0.006785000208765268,
+                  0.15285250544548035,
+                  0.11773499846458435,
+                  -0.010387499816715717,
+                  0.1368200033903122,
+                  0.12216249853372574,
+                  0.00547999981790781,
+                  null,
+                  null,
+                  null,
+                  0.1489199995994568,
+                  0.13324500620365143,
+                  0.04719749838113785,
+                  0.1525225043296814,
+                  0.12232749909162521,
+                  0.018707500770688057,
+                  0.2037000060081482,
+                  0.1561249941587448,
+                  0.0015200000489130616,
+                  0.12832249701023102,
+                  0.10194999724626541,
+                  -0.04069250077009201,
+                  0.07651250064373016,
+                  0.07274500280618668,
+                  -0.030489999800920486,
+                  0.11234500259160995,
+                  0.08985000103712082,
+                  0.013977499678730965,
+                  null,
+                  null,
+                  null,
+                  0.15329250693321228,
+                  0.13423499464988708,
+                  0.054622501134872437,
+                  0.14427250623703003,
+                  0.1227400004863739,
+                  0.025527499616146088,
+                  0.1287350058555603,
+                  0.1114099994301796,
+                  -0.005602499935775995,
+                  0.12095250189304352,
+                  0.10156500339508057,
+                  -0.017510000616312027,
+                  0.10043749958276749,
+                  0.08451499789953232,
+                  -0.004530000034719706,
+                  0.10926499962806702,
+                  0.07439500093460083,
+                  0.0197525005787611,
+                  0.14710499346256256,
+                  0.10516750067472458,
+                  0.041807498782873154
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.3649600148200989,
+                  0.15235750377178192,
+                  0.1417974978685379,
+                  0.39413750171661377,
+                  0.1328050047159195,
+                  0.1227400004863739,
+                  null,
+                  null,
+                  null,
+                  0.4585975110530853,
+                  0.22157500684261322,
+                  0.15376000106334686,
+                  0.3716149926185608,
+                  0.15285250544548035,
+                  0.11773499846458435,
+                  0.3563525080680847,
+                  0.1368200033903122,
+                  0.12216249853372574,
+                  null,
+                  null,
+                  null,
+                  0.4071449935436249,
+                  0.1489199995994568,
+                  0.13324500620365143,
+                  0.4591749906539917,
+                  0.1525225043296814,
+                  0.12232749909162521,
+                  0.4962725043296814,
+                  0.2037000060081482,
+                  0.1561249941587448,
+                  0.44679999351501465,
+                  0.12832249701023102,
+                  0.10194999724626541,
+                  0.4026624858379364,
+                  0.07651250064373016,
+                  0.07274500280618668,
+                  0.38550248742103577,
+                  0.11234500259160995,
+                  0.08985000103712082,
+                  null,
+                  null,
+                  null,
+                  0.43918249011039734,
+                  0.15329250693321228,
+                  0.13423499464988708,
+                  0.4909924864768982,
+                  0.14427250623703003,
+                  0.1227400004863739,
+                  0.46428999304771423,
+                  0.1287350058555603,
+                  0.1114099994301796,
+                  0.43302249908447266,
+                  0.12095250189304352,
+                  0.10156500339508057,
+                  0.4218575060367584,
+                  0.10043749958276749,
+                  0.08451499789953232,
+                  0.4040924906730652,
+                  0.10926499962806702,
+                  0.07439500093460083,
+                  0.38536500930786133,
+                  0.14710499346256256,
+                  0.10516750067472458
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+              },
+              {
+                "product": "surface-temperature",
+                "unit": "K",
+                "values": [
+                  302.0042419433594,
+                  302.0931091308594,
+                  null,
+                  302.6331481933594,
+                  302.9989013671875,
+                  303.4910888671875,
+                  null,
+                  302.1409606933594,
+                  302.2981872558594,
+                  302.5135192871094,
+                  302.7596435546875,
+                  303.0296630859375,
+                  303.4090576171875,
+                  null,
+                  302.6502380371094,
+                  303.0091552734375,
+                  303.3509521484375,
+                  303.5218505859375,
+                  303.7440185546875,
+                  303.9866943359375,
+                  304.2327880859375
+                ]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 1294,
+              "y": 1024,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": false,
+            "pixelToWorld": [30.0, 0.0, 500520.0, 0.0, -30.0, 4233480.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-point",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  null,
+                  null,
+                  -0.004792760591953993,
+                  -0.018405737355351448,
+                  -0.06657985597848892,
+                  -0.062016844749450684,
+                  -0.06623420119285583,
+                  null,
+                  null,
+                  0.12449253350496292,
+                  0.1633577197790146,
+                  0.22086769342422485,
+                  0.13249151408672333,
+                  -0.010244574397802353,
+                  null,
+                  null,
+                  0.3965294361114502,
+                  0.44704321026802063,
+                  0.3990459144115448,
+                  0.341111958026886,
+                  0.3288271725177765
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  null,
+                  null,
+                  0.09092671424150467,
+                  0.11456829309463501,
+                  0.16741949319839478,
+                  0.15045952796936035,
+                  0.12804268300533295,
+                  null,
+                  null,
+                  0.05580344423651695,
+                  -0.01182419341057539,
+                  -0.07971237599849701,
+                  0.06998617202043533,
+                  0.20877662301063538,
+                  null,
+                  null,
+                  -0.34795477986335754,
+                  -0.539509117603302,
+                  -0.5343155264854431,
+                  -0.3908858895301819,
+                  -0.20935457944869995
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.22484749555587769,
+                  0.26725250482559204,
+                  0.08377250283956528,
+                  0.24497750401496887,
+                  0.29722750186920166,
+                  0.024812500923871994,
+                  0.2764374911785126,
+                  0.33921998739242554,
+                  0.01955999992787838,
+                  0.30704501271247864,
+                  0.3672424852848053,
+                  0.024015000090003014,
+                  0.4035150110721588,
+                  0.45716750621795654,
+                  0.07918000221252441,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.11429750174283981,
+                  0.1641550064086914,
+                  0.007047499995678663,
+                  0.10577250272035599,
+                  0.14363999664783478,
+                  -0.018857499584555626,
+                  0.0923525020480156,
+                  0.12334500253200531,
+                  -0.008187499828636646,
+                  0.11911000311374664,
+                  0.1788949966430664,
+                  0.019037500023841858,
+                  0.18711750209331512,
+                  0.280067503452301,
+                  0.014170000329613686,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.061250001192092896,
+                  0.0685650035738945,
+                  0.036444999277591705,
+                  0.05000250041484833,
+                  0.0391400009393692,
+                  0.008174999617040157,
+                  0.06251499801874161,
+                  0.0441724993288517,
+                  0.002867500064894557,
+                  0.0789875015616417,
+                  0.07040750235319138,
+                  0.06328500062227249,
+                  0.07136999815702438,
+                  0.09238000214099884,
+                  0.03633499890565872
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.2227025032043457,
+                  0.22484749555587769,
+                  0.26725250482559204,
+                  0.2361225038766861,
+                  0.24497750401496887,
+                  0.29722750186920166,
+                  0.24192500114440918,
+                  0.2764374911785126,
+                  0.33921998739242554,
+                  0.2711850106716156,
+                  0.30704501271247864,
+                  0.3672424852848053,
+                  0.35338249802589417,
+                  0.4035150110721588,
+                  0.45716750621795654,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.14680249989032745,
+                  0.11429750174283981,
+                  0.1641550064086914,
+                  0.1470775008201599,
+                  0.10577250272035599,
+                  0.14363999664783478,
+                  0.14471249282360077,
+                  0.0923525020480156,
+                  0.12334500253200531,
+                  0.15549249947071075,
+                  0.11911000311374664,
+                  0.1788949966430664,
+                  0.1833225041627884,
+                  0.18711750209331512,
+                  0.280067503452301,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0.1417424976825714,
+                  0.061250001192092896,
+                  0.0685650035738945,
+                  0.13085250556468964,
+                  0.05000250041484833,
+                  0.0391400009393692,
+                  0.14553749561309814,
+                  0.06251499801874161,
+                  0.0441724993288517,
+                  0.16077250242233276,
+                  0.0789875015616417,
+                  0.07040750235319138,
+                  0.14130249619483948,
+                  0.07136999815702438,
+                  0.09238000214099884
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [
+                  255, 255, 1, 1, 1, 1, 1, 255, 255, 1, 1, 1, 1, 1, 255, 255, 1, 1, 1, 1, 1
+                ]
+              },
+              {
+                "product": "surface-temperature",
+                "unit": "K",
+                "values": [
+                  null,
+                  null,
+                  254.7364501953125,
+                  254.23741149902344,
+                  253.90586853027344,
+                  253.62217712402344,
+                  253.38633728027344,
+                  null,
+                  null,
+                  254.5484619140625,
+                  254.08018493652344,
+                  253.76231384277344,
+                  253.48204040527344,
+                  253.27011108398438,
+                  null,
+                  null,
+                  254.3843994140625,
+                  253.93321228027344,
+                  253.62217712402344,
+                  253.33506774902344,
+                  253.15390014648438
+                ]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 5901,
+              "y": 1419,
+              "width": 7,
+              "height": 3
+            },
+            "maskClouds": false,
+            "pixelToWorld": [30.0, 0.0, 638730.0, 0.0, -30.0, 4221630.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-point",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio",
+                "values": [
+                  0.29654765129089355, 0.3518199324607849, 0.39686739444732666, 0.45218977332115173,
+                  0.3866879940032959, 0.3759365677833557, 0.4065253436565399, 0.2889755666255951,
+                  0.3214223384857178, 0.37861230969429016, 0.5357034206390381, 0.4223517179489136,
+                  0.39972737431526184, 0.4107629060745239, 0.2874111533164978, 0.29329341650009155,
+                  0.36236459016799927, 0.480415940284729, 0.46611398458480835, 0.41904422640800476,
+                  0.3996385335922241
+                ]
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio",
+                "values": [
+                  -0.4658280313014984, -0.46131235361099243, -0.46508222818374634,
+                  -0.5563318133354187, -0.5184899568557739, -0.5038691759109497,
+                  -0.5102145671844482, -0.4665548801422119, -0.45072612166404724,
+                  -0.46642863750457764, -0.6008262634277344, -0.5382677912712097,
+                  -0.5242390632629395, -0.5092592835426331, -0.46804627776145935,
+                  -0.453747034072876, -0.43628862500190735, -0.5687035322189331,
+                  -0.5710837841033936, -0.5286579132080078, -0.5202031135559082
+                ]
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance",
+                "values": [
+                  0.18761250376701355, 0.12601250410079956, 0.07439500093460083,
+                  0.11561749875545502, 0.08888749778270721, 0.05739999935030937, 0.0826449990272522,
+                  0.0698850005865097, 0.03933250159025192, 0.11009000241756439, 0.08319500088691711,
+                  0.04568500071763992, 0.127470001578331, 0.09138999879360199, 0.054760001599788666,
+                  0.12296000123023987, 0.08943749964237213, 0.05239500105381012,
+                  0.10827499628067017, 0.08322250097990036, 0.04799500107765198,
+                  0.19781500101089478, 0.13043999671936035, 0.07714500278234482,
+                  0.15524500608444214, 0.11446250230073929, 0.07123249769210815,
+                  0.09116999804973602, 0.0735974982380867, 0.046482499688863754,
+                  0.08756750077009201, 0.072222501039505, 0.04010250046849251, 0.12216249853372574,
+                  0.09029000252485275, 0.04992000013589859, 0.11558999866247177,
+                  0.08412999659776688, 0.04958999902009964, 0.10552500188350677,
+                  0.08214999735355377, 0.0471699982881546, 0.2020224928855896, 0.13225500285625458,
+                  0.07634750008583069, 0.18497249484062195, 0.12719500064849854,
+                  0.07733750343322754, 0.10101500153541565, 0.08470749855041504,
+                  0.049892500042915344, 0.08619250357151031, 0.06752000004053116,
+                  0.03608750179409981, 0.1114099994301796, 0.08352500200271606, 0.04983749985694885,
+                  0.1120700016617775, 0.08440499752759933, 0.04692250117659569, 0.11460000276565552,
+                  0.0843224972486496, 0.04799500107765198
+                ]
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance",
+                "values": [
+                  0.3457925021648407, 0.18761250376701355, 0.12601250410079956, 0.24112750589847565,
+                  0.11561749875545502, 0.08888749778270721, 0.19140750169754028, 0.0826449990272522,
+                  0.0698850005865097, 0.29183751344680786, 0.11009000241756439, 0.08319500088691711,
+                  0.2882075011730194, 0.127470001578331, 0.09138999879360199, 0.2711024880409241,
+                  0.12296000123023987, 0.08943749964237213, 0.2566100060939789, 0.10827499628067017,
+                  0.08322250097990036, 0.3586075007915497, 0.19781500101089478, 0.13043999671936035,
+                  0.30231499671936035, 0.15524500608444214, 0.11446250230073929, 0.2022700011730194,
+                  0.09116999804973602, 0.0735974982380867, 0.2896375060081482, 0.08756750077009201,
+                  0.072222501039505, 0.3008024990558624, 0.12216249853372574, 0.09029000252485275,
+                  0.26953500509262085, 0.11558999866247177, 0.08412999659776688, 0.2526499927043915,
+                  0.10552500188350677, 0.08214999735355377, 0.36498749256134033, 0.2020224928855896,
+                  0.13225500285625458, 0.33850499987602234, 0.18497249484062195,
+                  0.12719500064849854, 0.21582749485969543, 0.10101500153541565,
+                  0.08470749855041504, 0.24558250606060028, 0.08619250357151031,
+                  0.06752000004053116, 0.3059450089931488, 0.1114099994301796, 0.08352500200271606,
+                  0.2737424969673157, 0.1120700016617775, 0.08440499752759933, 0.2671700119972229,
+                  0.11460000276565552, 0.0843224972486496
+                ]
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code",
+                "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+              },
+              {
+                "product": "surface-temperature",
+                "unit": "K",
+                "values": [
+                  311.44140625, 312.603515625, 313.5845031738281, 314.2851867675781,
+                  318.0347595214844, 318.4585876464844, 318.4073181152344, 311.83447265625,
+                  312.7060546875, 313.4956359863281, 313.8921203613281, 317.7886657714844,
+                  318.3628845214844, 318.5782165527344, 312.1318359375, 312.740234375,
+                  313.3213195800781, 313.7109680175781, 317.3682556152344, 318.2705993652344,
+                  318.6226501464844
+                ]
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 3700,
+              "y": 1860,
+              "width": 600,
+              "height": 420
+            },
+            "maskClouds": false,
+            "pixelToWorld": [30.0, 0.0, 572700.0, 0.0, -30.0, 4208400.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-point",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio"
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio"
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance"
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance"
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code"
+              },
+              {
+                "product": "surface-temperature",
+                "unit": "K"
+              }
+            ]
+          },
+          {
+            "region": {
+              "x": 5380,
+              "y": 1410,
+              "width": 600,
+              "height": 420
+            },
+            "maskClouds": false,
+            "pixelToWorld": [30.0, 0.0, 623100.0, 0.0, -30.0, 4221900.0],
+            "epsg": 32610,
+            "pixelRegistration": "pixel-is-point",
+            "layers": [
+              {
+                "product": "ndvi",
+                "unit": "ratio"
+              },
+              {
+                "product": "ndwi",
+                "unit": "ratio"
+              },
+              {
+                "product": "true-color",
+                "unit": "reflectance"
+              },
+              {
+                "product": "false-color",
+                "unit": "reflectance"
+              },
+              {
+                "product": "cloud-mask",
+                "unit": "code"
+              },
+              {
+                "product": "surface-temperature",
+                "unit": "K"
+              }
+            ]
+          }
+        ],
+        "samplesSha256": "e9d47f968231c816a3d9fabb7060d4573754d16cacd0bfd6d18710b868865984",
+        "rgbaSha256": "cf8e01ebfabc47951566133f9d85a7adcd33d4c416b633bc6dc963760011a4d4"
+      }
+    },
+    "metadata": {
+      "datasetCount": 19,
+      "productId": "LC09_L2SP_044034_20240625_20240626_02_T1",
+      "calibrationApplied": false,
+      "SR_B1.epsg": 32610,
+      "SR_B1.scale": 2.75e-5,
+      "SR_B1.offset": -0.2,
+      "SR_B2.epsg": 32610,
+      "SR_B2.scale": 2.75e-5,
+      "SR_B2.offset": -0.2,
+      "SR_B3.epsg": 32610,
+      "SR_B3.scale": 2.75e-5,
+      "SR_B3.offset": -0.2,
+      "SR_B4.epsg": 32610,
+      "SR_B4.scale": 2.75e-5,
+      "SR_B4.offset": -0.2,
+      "SR_B5.epsg": 32610,
+      "SR_B5.scale": 2.75e-5,
+      "SR_B5.offset": -0.2,
+      "SR_B6.epsg": 32610,
+      "SR_B6.scale": 2.75e-5,
+      "SR_B6.offset": -0.2,
+      "SR_B7.epsg": 32610,
+      "SR_B7.scale": 2.75e-5,
+      "SR_B7.offset": -0.2,
+      "ST_B10.epsg": 32610,
+      "ST_B10.scale": 0.00341802,
+      "ST_B10.offset": 149.0,
+      "ST_B10.unit": "K",
+      "ST_TRAD.epsg": 32610,
+      "ST_TRAD.scale": 0.001,
+      "ST_TRAD.offset": 0,
+      "ST_TRAD.unit": "W/(m² sr µm)",
+      "ST_URAD.epsg": 32610,
+      "ST_URAD.scale": 0.001,
+      "ST_URAD.offset": 0,
+      "ST_URAD.unit": "W/(m² sr µm)",
+      "ST_DRAD.epsg": 32610,
+      "ST_DRAD.scale": 0.001,
+      "ST_DRAD.offset": 0,
+      "ST_DRAD.unit": "W/(m² sr µm)",
+      "ST_ATRAN.epsg": 32610,
+      "ST_ATRAN.scale": 0.0001,
+      "ST_ATRAN.offset": 0,
+      "ST_EMIS.epsg": 32610,
+      "ST_EMIS.scale": 0.0001,
+      "ST_EMIS.offset": 0,
+      "ST_EMSD.epsg": 32610,
+      "ST_EMSD.scale": 0.0001,
+      "ST_EMSD.offset": 0,
+      "ST_CDIST.epsg": 32610,
+      "ST_CDIST.scale": 0.01,
+      "ST_CDIST.offset": 0,
+      "ST_CDIST.unit": "km",
+      "SR_QA_AEROSOL.epsg": 32610,
+      "SR_QA_AEROSOL.categorical": true,
+      "SR_QA_AEROSOL.color": "mask",
+      "SR_QA_AEROSOL.noData": "none",
+      "ST_QA.epsg": 32610,
+      "ST_QA.scale": 0.01,
+      "ST_QA.offset": 0,
+      "ST_QA.unit": "K",
+      "QA_PIXEL.epsg": 32610,
+      "QA_PIXEL.categorical": true,
+      "QA_PIXEL.color": "mask",
+      "QA_PIXEL.noData": "none",
+      "QA_RADSAT.epsg": 32610,
+      "QA_RADSAT.categorical": true,
+      "QA_RADSAT.color": "mask",
+      "QA_RADSAT.noData": "none"
+    },
+    "resourceLimits": {
+      "timeoutMs": 90000,
+      "maxInputBytes": 998951610,
+      "maxFrames": 74,
+      "maxDecodedPixels": 3025110,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "priority": "high",
+    "features": [
+      "axes.xy",
+      "benchmark.large",
+      "calibration.linear",
+      "companion-files",
+      "compression.deflate",
+      "discipline.earth",
+      "discipline.geo",
+      "format.landsat",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.landsat",
+      "satellite.aerosol-quality",
+      "satellite.analysis",
+      "satellite.qa-pixel",
+      "satellite.qa-radsat",
+      "satellite.reflectance",
+      "satellite.surface-temperature"
+    ],
+    "selectionReason": "Check seven reflective bands, surface temperature, signed intermediate bands and raw QA words, including the fill transition, cloud shadow, water and point registration. Compare four MTL pixel centers with the TIFF grid."
+  },
+  "notes": [
+    "L2SP path 044 row 034. Use the MTL text and all 19 GeoTIFFs. Unsigned blob URLs are resolved at sync time via the public Planetary Computer signing API.",
+    "Analysis windows compare calibrated vegetation and water indices, true and false color, cloud masks and surface temperature. The two digests cover native analysis results and rendered RGBA8 in stored order."
+  ]
+}

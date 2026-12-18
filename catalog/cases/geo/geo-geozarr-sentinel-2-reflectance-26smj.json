@@ -1,0 +1,1275 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geozarr/sentinel-2-reflectance-26smj",
+  "caseRevision": 1,
+  "title": "Sentinel-2 surface reflectance over tile 26SMJ",
+  "description": "Compare red and near-infrared samples on three grids from 10 August 2026, including chunk seams and shifted grid origins.",
+  "domain": "geo",
+  "format": {
+    "family": "geozarr",
+    "extensions": ["json"],
+    "mediaTypes": ["application/json", "application/octet-stream"],
+    "features": [
+      "axes.xy",
+      "directory-tree",
+      "discipline.geo",
+      "format.geozarr",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "geo.zarr-pyramid",
+      "image.sample.float",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.geozarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "zarr.json",
+    "requiredPaths": [
+      "r120m/b04/c/0/0",
+      "r120m/b04/zarr.json",
+      "r120m/b08/c/0/0",
+      "r120m/b08/zarr.json",
+      "r120m/x/c/0",
+      "r120m/x/zarr.json",
+      "r120m/y/c/0",
+      "r120m/y/zarr.json",
+      "r120m/zarr.json",
+      "r360m/b04/c/0/0",
+      "r360m/b04/c/0/1",
+      "r360m/b04/c/1/0",
+      "r360m/b04/c/1/1",
+      "r360m/b04/zarr.json",
+      "r360m/b08/c/0/0",
+      "r360m/b08/c/0/1",
+      "r360m/b08/c/1/0",
+      "r360m/b08/c/1/1",
+      "r360m/b08/zarr.json",
+      "r360m/x/c/0",
+      "r360m/x/zarr.json",
+      "r360m/y/c/0",
+      "r360m/y/zarr.json",
+      "r360m/zarr.json",
+      "r720m/b04/c/0/0",
+      "r720m/b04/zarr.json",
+      "r720m/b08/c/0/0",
+      "r720m/b08/zarr.json",
+      "r720m/x/c/0",
+      "r720m/x/zarr.json",
+      "r720m/y/c/0",
+      "r720m/y/zarr.json",
+      "r720m/zarr.json",
+      "zarr.json"
+    ]
+  },
+  "assets": [
+    {
+      "role": "directory-object",
+      "path": "r120m/b04/c/0/0",
+      "sourcePath": "r120m/b04/c/0/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/b04/c/0/0",
+      "bytes": 2493324,
+      "sha256": "8fa1045f2d0f7fa17b6e31ac2a585dfea3dd00b5bc0efac3fa1554477f3b056b",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/b04/zarr.json",
+      "sourcePath": "r120m/b04/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/b04/zarr.json",
+      "bytes": 1465,
+      "sha256": "f2513b66489bb929773a924d4950d80608b727a14a4092db650028d566e379e1",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/b08/c/0/0",
+      "sourcePath": "r120m/b08/c/0/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/b08/c/0/0",
+      "bytes": 2503528,
+      "sha256": "c5c9facee36ff3c14249e4ade599013e7bb86d65e66a195a342319a72082fc3f",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/b08/zarr.json",
+      "sourcePath": "r120m/b08/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/b08/zarr.json",
+      "bytes": 1465,
+      "sha256": "b38da106ad086c1776dbe432dd8350d1c16260ae6246672ce3360463a0be240d",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/x/c/0",
+      "sourcePath": "r120m/x/c/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/x/c/0",
+      "bytes": 3660,
+      "sha256": "acae8730b68efbc556145b866f84f12844a4e0445487d66911b6fafaa09d1852",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/x/zarr.json",
+      "sourcePath": "r120m/x/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/x/zarr.json",
+      "bytes": 739,
+      "sha256": "4855a12eec3d422ab326ecc3b9c945262d92d3fbd1323766e6e30cce96e8537b",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/y/c/0",
+      "sourcePath": "r120m/y/c/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/y/c/0",
+      "bytes": 3660,
+      "sha256": "4ab016284ba318932fe8057baae2243f9f5c82dd7b98e2ded5b4842286676ba7",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/y/zarr.json",
+      "sourcePath": "r120m/y/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/y/zarr.json",
+      "bytes": 739,
+      "sha256": "a029cec72a73f7a6b5e88d34d21c8b74eb8151462487b249af9082f47e5e8fc7",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/zarr.json",
+      "sourcePath": "r120m/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r120m/zarr.json",
+      "bytes": 1373,
+      "sha256": "bac52e9fd47200e68a062abbb86b87270168440c4ff9e8a7fe3f32478248162d",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b04/c/0/0",
+      "sourcePath": "r360m/b04/c/0/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b04/c/0/0",
+      "bytes": 201688,
+      "sha256": "34645db037d887dbe6203c6570c1793048615c9653ec3aa31c90a2acb3e163d9",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b04/c/0/1",
+      "sourcePath": "r360m/b04/c/0/1",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b04/c/0/1",
+      "bytes": 38962,
+      "sha256": "191a54a976c5467cd66884a9c2a38b353f95148c8213d139647cab40a514f49d",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b04/c/1/0",
+      "sourcePath": "r360m/b04/c/1/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b04/c/1/0",
+      "bytes": 38771,
+      "sha256": "32bd12ed0ffbaffe0f7a6747a08418a70b55f3e6ba5755d73f0d3e8849af07b9",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b04/c/1/1",
+      "sourcePath": "r360m/b04/c/1/1",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b04/c/1/1",
+      "bytes": 8256,
+      "sha256": "dde7d4c77577e605f66cd4b2dff9ec725d8ec684195e691fedf78fe315347736",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b04/zarr.json",
+      "sourcePath": "r360m/b04/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b04/zarr.json",
+      "bytes": 1465,
+      "sha256": "30bae23e7bd6f85469112e2c27c9fbdb615ef60f37e65be5480f5bb7b6aa136e",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b08/c/0/0",
+      "sourcePath": "r360m/b08/c/0/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b08/c/0/0",
+      "bytes": 201655,
+      "sha256": "096bf2926b1ceda8431f2bb8a29e4a6fc1e75ea385d25a2960e42b66363780d0",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b08/c/0/1",
+      "sourcePath": "r360m/b08/c/0/1",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b08/c/0/1",
+      "bytes": 39054,
+      "sha256": "8f47b3e323236d4a36d83bd590d734e1c4283105165d56e9a41986bda29b2e10",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b08/c/1/0",
+      "sourcePath": "r360m/b08/c/1/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b08/c/1/0",
+      "bytes": 38739,
+      "sha256": "15b7a84f0904cec05b8ecc2031a0828a05841e94802c73bec8b8f742ddfb8f14",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b08/c/1/1",
+      "sourcePath": "r360m/b08/c/1/1",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b08/c/1/1",
+      "bytes": 8203,
+      "sha256": "13949d4d742bb34c8e5269444edca477c13b5eb3fe1ef378079e84189236bfca",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/b08/zarr.json",
+      "sourcePath": "r360m/b08/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/b08/zarr.json",
+      "bytes": 1465,
+      "sha256": "9f1e2ffe64d916d7dbfed0254ee5a1e5ebb9a3314811ae7abfafc4e369a47303",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/x/c/0",
+      "sourcePath": "r360m/x/c/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/x/c/0",
+      "bytes": 1220,
+      "sha256": "2576e737636982354e04a6af2b1f0fff31198c51ac572a049ad655e0e3030b2c",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/x/zarr.json",
+      "sourcePath": "r360m/x/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/x/zarr.json",
+      "bytes": 739,
+      "sha256": "b9da8cec9d0228a51f447378127c063bb50b8f7fcea5c9b619169a2c6a690cab",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/y/c/0",
+      "sourcePath": "r360m/y/c/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/y/c/0",
+      "bytes": 1220,
+      "sha256": "400435d67b5cb0e37c89a49970ec261a47fd8681fcf296c029a3e3671d6e41e2",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/y/zarr.json",
+      "sourcePath": "r360m/y/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/y/zarr.json",
+      "bytes": 739,
+      "sha256": "086c94cb5444d7608eab88f134a8359822940cec3065d5633656776ad413a51e",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/zarr.json",
+      "sourcePath": "r360m/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r360m/zarr.json",
+      "bytes": 1373,
+      "sha256": "e651816ed8a9b84b076ebd9715c6417a05cbe74c90da84a1dabb8ffbecbef1dc",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/b04/c/0/0",
+      "sourcePath": "r720m/b04/c/0/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/b04/c/0/0",
+      "bytes": 71160,
+      "sha256": "9e9995920d522c838f8afaac0d3b2301e6307682ca29be6da43e0a912d76bea9",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/b04/zarr.json",
+      "sourcePath": "r720m/b04/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/b04/zarr.json",
+      "bytes": 1465,
+      "sha256": "f2d25326e61a5cd98ba5230aaba75d6662e3998c0ffb55b9ca78c98cb6d372c0",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/b08/c/0/0",
+      "sourcePath": "r720m/b08/c/0/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/b08/c/0/0",
+      "bytes": 71132,
+      "sha256": "1301b1a317920db82cbb4e695aa11f7db2275a56297daed4384672f7bc89a4f2",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/b08/zarr.json",
+      "sourcePath": "r720m/b08/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/b08/zarr.json",
+      "bytes": 1465,
+      "sha256": "5e2a2a170a10c07375e42c4a2bdb9b5b5eec2c6c123c8ee47de80a4dcda5d93d",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/x/c/0",
+      "sourcePath": "r720m/x/c/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/x/c/0",
+      "bytes": 608,
+      "sha256": "1c641f024182eca87278d797f9603733b07e66dd3cd43ed29a2cbed1ac7537ad",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/x/zarr.json",
+      "sourcePath": "r720m/x/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/x/zarr.json",
+      "bytes": 739,
+      "sha256": "1f73f7cc540e764d135d68b6681920e77a939a45d01fb814c7918340a35d4d8a",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/y/c/0",
+      "sourcePath": "r720m/y/c/0",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/y/c/0",
+      "bytes": 608,
+      "sha256": "d9311c4b678ae30a6ce3011e5ce2dd52ecdd91e005b33883c64484973f90c2f7",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/y/zarr.json",
+      "sourcePath": "r720m/y/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/y/zarr.json",
+      "bytes": 739,
+      "sha256": "c801bdab1149e7e78d6a14d8bd5a75ea6a62c7477ca8df3cef97805018cdf428",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/zarr.json",
+      "sourcePath": "r720m/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/r720m/zarr.json",
+      "bytes": 1373,
+      "sha256": "4f311c7bad043d0e3287fd0114757eee2240287704fc4d136ef44c916f2a4d01",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "zarr.json",
+      "sourcePath": "zarr.json",
+      "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/zarr.json",
+      "bytes": 165918,
+      "sha256": "728f51035b87182dcaba8cc4a7357bfd83d5ca2c201b12da4eb91ddc9cd5c9f5",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "cloud-zarr-sentinel-2-reflectance-26smj",
+    "originalUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/S2C_MSIL2A_20260810T125031_N0512_R095_T26SMJ_20260810T155917.zarr/measurements/reflectance/zarr.json",
+    "resolvedAt": "2026-12-18T18:22:30.004Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/",
+    "attribution": "Contains modified Copernicus Sentinel-2 data (2026) via titiler-benchmark-public.",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Environmental observations without human data. Keep upstream-only pending rights review."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "cloud_zarr.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "b04",
+          "values": [
+            0.030574999749660492, 0.030899999663233757, 0.03212499991059303, 0.03032499924302101,
+            0.03099999949336052, 0.028200000524520874, 0.02969999983906746, 0.03125,
+            0.03280000016093254, 0.030124999582767487, 0.01785000041127205, 0.013624999672174454,
+            0.025575000792741776, 0.03294999897480011, 0.03167499974370003
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 400020.0, 0.0, -120.0, 4399980.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 181,
+            "y": 182,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "b04",
+          "values": [
+            0.033799998462200165, 0.061774998903274536, 0.04152499884366989, 0.03582499921321869,
+            0.036024998873472214, 0.0424249991774559, 0.05590000003576279, 0.03932499885559082,
+            0.04032500088214874, 0.03842499852180481, 0.07867500185966492, 0.04155000299215317,
+            0.035750001668930054, 0.03344999998807907, 0.03617500141263008
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 400020.0, 0.0, -120.0, 4399980.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 910,
+            "y": 912,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "b04",
+          "values": [
+            0.19272500276565552, 0.15467500686645508, 0.06975000351667404, 0.05757500231266022,
+            0.07730000466108322, 0.11407499760389328, 0.0934000015258789, 0.06542500108480453,
+            0.07175000011920929, 0.08027499914169312, 0.0870250016450882, 0.07160000503063202,
+            0.07247500121593475, 0.07942500710487366, 0.09552500396966934
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 400020.0, 0.0, -120.0, 4399980.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "b08",
+          "values": [
+            0.028977083042263985, 0.028892360627651215, 0.03046249970793724, 0.02860138937830925,
+            0.029021527618169785, 0.02698402851819992, 0.02825208380818367, 0.029590971767902374,
+            0.030925694853067398, 0.028464583680033684, 0.0166263896971941, 0.014121527783572674,
+            0.025218749418854713, 0.031093057245016098, 0.03001180663704872
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 400020.0, 0.0, -120.0, 4399980.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 181,
+            "y": 182,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "b08",
+          "values": [
+            0.03351180627942085, 0.05998888611793518, 0.03852222114801407, 0.033730555325746536,
+            0.03330346941947937, 0.03848611190915108, 0.05284097045660019, 0.03627152740955353,
+            0.0401555560529232, 0.03613611310720444, 0.0673472210764885, 0.04167777672410011,
+            0.03288194537162781, 0.03231319785118103, 0.03593958169221878
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 400020.0, 0.0, -120.0, 4399980.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 910,
+            "y": 912,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "b08",
+          "values": [
+            0.18460139632225037, 0.1483854055404663, 0.06681180000305176, 0.05204514041543007,
+            0.0715361088514328, 0.1042499989271164, 0.08520694822072983, 0.0628138855099678,
+            0.06725972145795822, 0.07549653202295303, 0.0822611078619957, 0.06705138832330704,
+            0.06546735763549805, 0.07300138473510742, 0.0893416702747345
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 400020.0, 0.0, -120.0, 4399980.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "b04",
+          "values": [
+            0.04011110961437225, 0.1026972234249115, 0.1922277808189392, 0.061408333480358124,
+            0.18228334188461304, 0.03919166699051857, 0.04322222247719765, 0.09511944651603699,
+            0.08540277928113937, 0.045258332043886185, 0.03776944428682327, 0.042419444769620895,
+            0.040908332914114, 0.040105558931827545, 0.04064999893307686
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 400140.0, 0.0, -360.0, 4399860.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 254,
+            "y": 255,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "b04",
+          "values": [
+            0.043594442307949066, 0.04249722510576248, 0.0445166677236557, 0.042686112225055695,
+            0.04140833392739296, 0.04268333315849304, 0.04185277968645096, 0.03881110996007919,
+            0.04275833070278168, 0.044672224670648575, 0.04329722374677658, 0.044191665947437286,
+            0.046772222965955734, 0.04339166358113289, 0.041030555963516235
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 400140.0, 0.0, -360.0, 4399860.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 300,
+            "y": 302,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "b04",
+          "values": [
+            0.16818611323833466, 0.12192777544260025, 0.33389443159103394, 0.1963638812303543,
+            0.18682777881622314, 0.4298750162124634, 0.16503888368606567, 0.32402774691581726,
+            0.26693055033683777, 0.12311388552188873, 0.48924997448921204, 0.2523472011089325,
+            0.20254166424274445, 0.1332833170890808, 0.07438889145851135
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 400140.0, 0.0, -360.0, 4399860.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "b08",
+          "values": [
+            0.036407485604286194, 0.09149119257926941, 0.1882714480161667, 0.05743217468261719,
+            0.1618632674217224, 0.03580748289823532, 0.03951388970017433, 0.08545038104057312,
+            0.07972847670316696, 0.04119143262505531, 0.03463387489318848, 0.039004549384117126,
+            0.0372740775346756, 0.03699837625026703, 0.03729552775621414
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 400140.0, 0.0, -360.0, 4399860.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 254,
+            "y": 255,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "b08",
+          "values": [
+            0.04384390637278557, 0.04324359446763992, 0.044698458164930344, 0.04320254549384117,
+            0.04170478507876396, 0.04300408810377121, 0.042372990399599075, 0.039423227310180664,
+            0.04320400953292847, 0.04483611509203911, 0.04374367371201515, 0.0445498488843441,
+            0.046724461019039154, 0.0435979925096035, 0.04168626666069031
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 400140.0, 0.0, -360.0, 4399860.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 300,
+            "y": 302,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "b08",
+          "values": [
+            0.1661835014820099, 0.11027385294437408, 0.3249419629573822, 0.18983881175518036,
+            0.18181318044662476, 0.43873581290245056, 0.1616831123828888, 0.31243905425071716,
+            0.26878494024276733, 0.1134834811091423, 0.4767400026321411, 0.24816496670246124,
+            0.19017021358013153, 0.12537646293640137, 0.06930817663669586
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 400140.0, 0.0, -360.0, 4399860.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 152
+            },
+            {
+              "id": "y",
+              "length": 152
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "b04",
+          "values": [
+            0.05072013661265373, 0.05028610676527023, 0.04968194663524628, 0.049751389771699905,
+            0.04914861172437668, 0.05139097198843956, 0.05004861205816269, 0.04911249876022339,
+            0.04868055507540703, 0.048779167234897614, 0.05135555565357208, 0.05057638883590698,
+            0.04945138841867447, 0.0486895851790905, 0.04898402839899063
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 400320.0, 0.0, -720.0, 4399680.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 152
+            },
+            {
+              "id": "y",
+              "length": 152
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 147,
+            "y": 149,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "b04",
+          "values": [
+            0.23805487155914307, 0.39734095335006714, 0.31483402848243713, 0.2352479100227356,
+            0.11741944402456284, 0.3911416530609131, 0.447050005197525, 0.1819312572479248,
+            0.34515485167503357, 0.35550764203071594, 0.47823193669319153, 0.639579176902771,
+            0.3912409842014313, 0.22125694155693054, 0.2803041338920593
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 400320.0, 0.0, -720.0, 4399680.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 152
+            },
+            {
+              "id": "y",
+              "length": 152
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "b08",
+          "values": [
+            0.048081174492836, 0.047529321163892746, 0.046969328075647354, 0.0469469353556633,
+            0.04630403220653534, 0.0487242266535759, 0.04747646674513817, 0.04649652913212776,
+            0.04606203734874725, 0.04603859782218933, 0.04869965463876724, 0.04793839156627655,
+            0.04687120020389557, 0.04612665995955467, 0.046153031289577484
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 400320.0, 0.0, -720.0, 4399680.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 152
+            },
+            {
+              "id": "y",
+              "length": 152
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 147,
+            "y": 149,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "b08",
+          "values": [
+            0.2368125319480896, 0.3943357467651367, 0.30349647998809814, 0.22970502078533173,
+            0.1144786849617958, 0.38256388902664185, 0.43820035457611084, 0.1722162812948227,
+            0.3323996961116791, 0.356778085231781, 0.4713139235973358, 0.6260370016098022,
+            0.38948261737823486, 0.21921907365322113, 0.27400118112564087
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 400320.0, 0.0, -720.0, 4399680.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "levelAssets": "r120m,r360m,r720m",
+      "crs": "EPSG:32626",
+      "unit": "1"
+    },
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 5908709,
+      "maxFrames": 16,
+      "maxDecodedPixels": 240,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "axes.xy",
+      "directory-tree",
+      "discipline.geo",
+      "format.geozarr",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "geo.zarr-pyramid",
+      "image.sample.float",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.geozarr"
+    ],
+    "selectionReason": "Compare red and near-infrared samples on three grids from 10 August 2026, including chunk seams and shifted grid origins.",
+    "priority": "medium"
+  },
+  "notes": [
+    "Compare red and near-infrared samples on three grids from 10 August 2026, including chunk seams and shifted grid origins.",
+    "Only the selected arrays and chunks are pinned. Do not treat unselected paths as missing observations.",
+    "Use the selected level transforms and coordinate vectors. Do not infer geometry from bounding boxes or infer strict convention compliance."
+  ]
+}

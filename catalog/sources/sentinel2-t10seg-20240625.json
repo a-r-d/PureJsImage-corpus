@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "sentinel2-t10seg-20240625",
+  "project": "Copernicus Sentinel-2 on Google Cloud",
+  "homepage": "https://cloud.google.com/storage/docs/public-datasets/sentinel-2",
+  "sourceType": "object-tree",
+  "trackingRef": "https://cloud.google.com/storage/docs/public-datasets/sentinel-2",
+  "pinnedRevision": "S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE",
+  "evidence": {
+    "sourceUrls": [
+      "https://storage.googleapis.com/gcp-public-data-sentinel-2/L2/tiles/10/S/EG/S2A_MSIL2A_20240625T185941_N0510_R013_T10SEG_20240626T012349.SAFE/MTD_MSIL2A.xml?generation=1719371310972135",
+      "https://sentiwiki.copernicus.eu/web/s2-products"
+    ],
+    "licenseUrls": [
+      "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+    ]
+  },
+  "defaultRedistribution": "allowed",
+  "expectedStability": "unstable",
+  "updatePolicy": "Check every file hash, source terms and independent measurements before adding a new revision.",
+  "notes": ["External acquisition only. No mirror is published."]
+}

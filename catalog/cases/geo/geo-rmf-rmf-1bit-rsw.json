@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/rmf/rmf-1bit-rsw",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Raster Matrix Format maps and elevations / 1bit.rsw",
   "description": "Raster Matrix Format maps and elevations (rmf/1bit.rsw). Compare uint8 samples in a 5 × 3 selection from x=248, y=231.",
   "domain": "geo",
@@ -12,6 +12,7 @@
     "features": [
       "discipline.geo",
       "format.rmf",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -129,6 +130,7 @@
     "features": [
       "discipline.geo",
       "format.rmf",
+      "geo.pixel-space",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"

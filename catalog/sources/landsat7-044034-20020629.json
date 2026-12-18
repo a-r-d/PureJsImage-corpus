@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "landsat7-044034-20020629",
+  "project": "USGS Landsat Collection 2 Level-2 on Microsoft Planetary Computer",
+  "homepage": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+  "sourceType": "object-tree",
+  "trackingRef": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+  "pinnedRevision": "LE07_L2SP_044034_20020629_20200916_02_T1",
+  "evidence": {
+    "sourceUrls": [
+      "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LE07_L2SP_044034_20020629_02_T1",
+      "https://planetarycomputer.microsoft.com/docs/concepts/sas/",
+      "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+      "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature"
+    ],
+    "licenseUrls": [
+      "https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain"
+    ]
+  },
+  "defaultRedistribution": "allowed",
+  "expectedStability": "unstable",
+  "updatePolicy": "Check every file hash, source terms and independent measurements before adding a new revision.",
+  "notes": ["External acquisition only. No mirror is published."]
+}

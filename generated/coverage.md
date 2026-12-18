@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 682
+Total cases: 701
 
 ## discipline
 
@@ -11,20 +11,20 @@ Total cases: 682
 | cameras | 6 |
 | chemistry | 7 |
 | diffraction | 31 |
-| earth | 3 |
-| geo | 96 |
+| earth | 13 |
+| geo | 114 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
 | spectroscopy | 52 |
 | surfaces | 53 |
-| weather | 18 |
+| weather | 22 |
 
 ## comparison
 
 | Value | Cases |
 | --- | ---: |
-| regions | 604 |
+| regions | 623 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 682
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 529 |
+| replay | 548 |
 
 ## numericalCasesByFamily
 
@@ -84,11 +84,11 @@ Total cases: 682
 | gaussian-cube | 2 |
 | ge-detector | 1 |
 | geo-envi | 9 |
-| geotiff | 17 |
-| geozarr | 1 |
+| geotiff | 21 |
+| geozarr | 4 |
 | grass-ascii | 1 |
 | grib1 | 1 |
-| grib2 | 15 |
+| grib2 | 16 |
 | gsc | 1 |
 | gsf | 1 |
 | gtx | 1 |
@@ -111,6 +111,7 @@ Total cases: 682
 | jpk | 2 |
 | kcd | 1 |
 | lan | 2 |
+| landsat | 4 |
 | lcp | 1 |
 | leveller | 1 |
 | lext | 2 |
@@ -139,9 +140,9 @@ Total cases: 682
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-4 | 8 |
+| netcdf-4 | 12 |
 | netcdf-cf | 1 |
-| netcdf-classic | 9 |
+| netcdf-classic | 10 |
 | neuroglancer | 1 |
 | nexrad-level2 | 1 |
 | nexus | 6 |
@@ -179,7 +180,8 @@ Total cases: 682
 | sdt | 1 |
 | segy | 2 |
 | semper | 9 |
-| sentinel1 | 1 |
+| sentinel1 | 2 |
+| sentinel2 | 1 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -257,12 +259,12 @@ Total cases: 682
 | gaussian-cube | 2 |
 | ge-detector | 1 |
 | geo-envi | 9 |
-| geotiff | 17 |
-| geozarr | 2 |
+| geotiff | 21 |
+| geozarr | 5 |
 | gif | 2 |
 | grass-ascii | 1 |
 | grib1 | 1 |
-| grib2 | 15 |
+| grib2 | 16 |
 | gsc | 1 |
 | gsf | 1 |
 | gtx | 1 |
@@ -290,6 +292,7 @@ Total cases: 682
 | jpk | 2 |
 | kcd | 1 |
 | lan | 2 |
+| landsat | 4 |
 | lcp | 1 |
 | leveller | 1 |
 | lext | 2 |
@@ -318,9 +321,9 @@ Total cases: 682
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-4 | 8 |
+| netcdf-4 | 12 |
 | netcdf-cf | 1 |
-| netcdf-classic | 9 |
+| netcdf-classic | 10 |
 | neuroglancer | 1 |
 | nexrad-level2 | 1 |
 | nexus | 6 |
@@ -366,7 +369,8 @@ Total cases: 682
 | sdt | 1 |
 | segy | 2 |
 | semper | 9 |
-| sentinel1 | 1 |
+| sentinel1 | 2 |
+| sentinel2 | 1 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -399,16 +403,16 @@ Total cases: 682
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 682 |
+| unspecified | 701 |
 
 ## layoutType
 
 | Value | Cases |
 | --- | ---: |
 | archive | 2 |
-| companion-set | 45 |
-| directory-tree | 13 |
-| single-file | 622 |
+| companion-set | 51 |
+| directory-tree | 17 |
+| single-file | 631 |
 
 ## classification
 
@@ -416,58 +420,62 @@ Total cases: 682
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 667 |
+| valid | 686 |
 
 ## certification
 
 | Value | Cases |
 | --- | ---: |
 | generator-reviewed | 26 |
-| single-oracle | 604 |
+| multi-oracle | 6 |
+| single-oracle | 617 |
 | uncertified | 52 |
 
 ## bitDepth
 
 | Value | Cases |
 | --- | ---: |
-| 1 | 1 |
+| 1 | 2 |
 | 8 | 22 |
 | 16 | 21 |
 | 32 | 6 |
 | text | 1 |
-| unknown | 66 |
+| unknown | 65 |
 
 ## sampleType
 
 | Value | Cases |
 | --- | ---: |
-| float | 6 |
-| signed | 21 |
-| unknown | 66 |
-| unsigned | 24 |
+| float | 10 |
+| signed | 22 |
+| unknown | 65 |
+| unsigned | 25 |
 
 ## colorModel
 
 | Value | Cases |
 | --- | ---: |
-| bilevel | 1 |
+| bilevel | 2 |
 | gray | 28 |
 | multiband | 4 |
 | rgb | 4 |
 | rgba | 13 |
 | rgbe | 1 |
-| unknown | 66 |
+| unknown | 65 |
 
 ## compression
 
 | Value | Cases |
 | --- | ---: |
-| deflate | 3 |
+| ccitt-2dh | 1 |
+| deflate | 8 |
 | gzip | 8 |
-| none | 62 |
+| jpeg2000 | 1 |
+| lzw | 1 |
+| none | 63 |
 | qoi | 8 |
 | rle | 1 |
-| unknown | 65 |
+| unknown | 64 |
 | zip | 2 |
 
 ## endianness
@@ -475,20 +483,20 @@ Total cases: 682
 | Value | Cases |
 | --- | ---: |
 | big | 23 |
-| little | 41 |
+| little | 42 |
 
 ## frameCount
 
 | Value | Cases |
 | --- | ---: |
-| multiple | 2 |
-| single | 115 |
+| multiple | 3 |
+| single | 114 |
 
 ## dimensionalityAndAxes
 
 | Value | Cases |
 | --- | ---: |
-| xy | 117 |
+| xy | 129 |
 | xyz | 35 |
 
 ## tiling
@@ -505,21 +513,21 @@ Total cases: 682
 
 | Value | Cases |
 | --- | ---: |
-| no | 637 |
-| yes | 45 |
+| no | 650 |
+| yes | 51 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 669 |
-| yes | 13 |
+| no | 684 |
+| yes | 17 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 682 |
+| no | 701 |
 
 ## pureJsImageRegistration
 
@@ -557,9 +565,9 @@ Total cases: 682
 | gaussian-cube | 2 |
 | geo-envi | 3 |
 | geotiff | 1 |
-| geozarr | 2 |
+| geozarr | 5 |
 | gif | 2 |
-| grib2 | 15 |
+| grib2 | 16 |
 | gsf | 1 |
 | gwy | 3 |
 | h5oina | 1 |
@@ -576,6 +584,7 @@ Total cases: 682
 | jpeg | 11 |
 | jpeg-xl | 1 |
 | jpk | 2 |
+| landsat | 4 |
 | lif | 3 |
 | lsm | 2 |
 | mar345 | 3 |
@@ -596,8 +605,8 @@ Total cases: 682
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-cf | 3 |
-| netcdf4 | 2 |
+| netcdf-cf | 2 |
+| netcdf4 | 3 |
 | netpbm | 7 |
 | neuroglancer | 1 |
 | nexrad-level2 | 1 |
@@ -625,7 +634,8 @@ Total cases: 682
 | scn | 2 |
 | sdt | 1 |
 | segy | 2 |
-| sentinel1 | 1 |
+| sentinel1 | 2 |
+| sentinel2 | 1 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |

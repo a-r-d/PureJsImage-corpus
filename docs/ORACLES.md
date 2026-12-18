@@ -11,6 +11,198 @@ not independent implementation evidence. `single-oracle`, `multi-oracle`,
 `upstream-conformance-vector`, and `spec-derived` require recorded evidence. Exact comparison
 hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
+## Satellite acquisitions
+
+The [collection](../catalog/collections/satellite-acquisitions.json) has 80
+external files in 79 downloads totaling 2,595,087,272 bytes. Use the pinned
+[Python tools](../oracles/environment.txt) and a built library checkout.
+The first command needs the network. The rest work from the verified cache.
+
+```sh
+npm run corpus -- sync --collection satellite-acquisitions
+.cache/oracles/bin/python -B oracles/regions.py --case geo/sentinel2/t10seg-20240625
+.cache/oracles/bin/python -B oracles/regions.py --case geo/landsat/lc09-044034-20240625
+.cache/oracles/bin/python -B oracles/regions.py --case scientific/sentinel1/rosamond-iw2-vv-20221016
+npm run report:purejsimage -- --library ../PureJsImage --offline --collection satellite-acquisitions
+```
+
+[The replay script](../oracles/satellites.py) checks 131 windows of 5 by 3
+pixels. It reads 2,070 scalar components, counting both parts of a complex
+sample. These checks cover the selected windows and metadata. They do not
+establish whole-scene fidelity. Each example below uses zero-based (x, y).
+
+### Calibrated optical analysis
+
+Revision 2 of the two optical cases keeps the original 64 native windows
+and adds a `satellite-analysis` operation. The commands above replay it.
+The [NumPy calculation](../oracles/optical_analysis.py) uses Rasterio for
+input and coordinates. These cases remain single-oracle because the
+calculations share the same decoder.
+
+| Scene | 7 × 3 crops | 600 × 420 crops | Layer results | Numerical components |
+| --- | ---: | ---: | ---: | ---: |
+| Sentinel-2A | 4 | 1 | 25 | 2,268,756 |
+| Landsat 4, 5 or 7 (each) | 5 | 2 | 42 | 5,041,050 |
+| Landsat 9 | 5 | 2 | 42 | 5,041,050 |
+
+The reference computes reflectance from the declared coefficients. For
+these files it can use exact integer numerators before division. Sentinel-2
+uses `(DN + band offset) / 10000`. Landsat uses `(11 * DN - 80000) / 400000`.
+The common denominator cancels in [NDVI](https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index)
+and [green and near-infrared NDWI](https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/ndwi/).
+Both use difference divided by sum. NDVI takes near infrared first and red
+second. NDWI takes green first and near infrared second. A zero sum is
+missing. True color uses red, green and blue. False color uses near infrared,
+red and green. A missing channel invalidates the whole RGB sample. Temperature
+uses the ST_B6 (TM/ETM+) or ST_B10 (OLI/TIRS) scale and offset in kelvin.
+
+The oracle maps each spectral pixel center through world coordinates into
+the quality grid. The mask codes are 0 unflagged, 1 cloud or shadow and 255
+unavailable. Sentinel-2 [classes](https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/scene-classification/)
+3, 8, 9 and 10 give 1. Classes 0 and 1 give 255. Landsat QA_PIXEL bits
+1, 3 and 4 give 1. OLI also checks bit 2. Fill bit 0 takes precedence. If `maskClouds` is
+true, both 1 and 255 exclude the pixel from the numerical outputs. The
+Sentinel-2 crop at (13, 21) runs both ways to test odd origins and screening.
+
+The small crops store every value, with JSON null for missing float samples.
+Two SHA-256 digests cover **all** crops, concatenated in window order, then
+layer order, then row-major pixel order. Each digest has its own evidence.
+
+- `samplesSha256` covers uint8 masks and little-endian float32 measurements,
+  with interleaved RGB channels. Canonicalize negative zero to positive zero
+  and every NaN to the bits `0x7fc00000`.
+- `rgbaSha256` covers RGBA8 pixels rendered from the float32 arrays and mask
+  codes. Missing pixels are transparent black. Unflagged mask pixels are
+  black and flagged pixels are white. Map RGB linearly from 0 to 0.3.
+  Interpolate the reference's equally spaced display colors over −1 to 1
+  for indices and 270 to 330 K for temperature. Clip to the display range
+  and round halves up. These colors are display choices.
+
+The runner also checks units, dimensions, crop origin, pixel registration,
+affine and EPSG code. Each output layer counts toward the frame and pixel
+limits. No large image bytes or rendered derivatives are stored in Git.
+
+### Sentinel-2A over California
+
+For [T10SEG](../catalog/cases/geo/geo-sentinel2-t10seg-20240625.json), the
+Google Cloud generation pins each object. Rasterio compares GDAL's SAFE
+subdatasets with direct JPEG 2000 reads, including the grid and native type.
+Both paths use GDAL and count as one oracle. The 24 layers include the twelve
+native spectral bands, aerosol optical thickness and water vapor on three
+grids, and classes and cloud and snow probabilities on two grids. The
+[product XML](https://sentiwiki.copernicus.eu/web/s2-products) supplies the
+class labels and quantification values. Keep probability zero valid and use
+the class layer to screen for coverage.
+
+At (13, 21) on the 10 m grid, red and near infrared have raw values 2464 and
+2246. After the offsets and scale, the reflectances are 0.1464 and 0.1246.
+Their normalized difference `(NIR - red) / (NIR + red)` is about -0.08044.
+That is a calibration example without quality screening. The real JP2 files
+use one part per tile. They do not exercise split tile parts.
+
+### Packed vegetation and thermal products
+
+The [packed product oracle](../oracles/mission_products.py) checks five
+files in four cases. Each array has three 7 × 3 selections, including a
+validity transition and the bottom right edge. Each selection checks raw
+int16, unpacked Float32, validity and dimensions. Pass the case ID to
+`oracles/regions.py --case` after sync. These cases complement the
+131 optical and radar windows above.
+
+| Case | Reference |
+| --- | --- |
+| `geo/geotiff/mod13q1-2024177-h08v05` | Rasterio reads both NDVI and EVI grids. The [MOD13Q1 product](https://doi.org/10.5067/MODIS/MOD13Q1.061) uses a divisor of 10000. Check the full affine and retain negative indices down to −0.2. |
+| `geo/netcdf-4/slstr-s3b-20240630` | Sentinel-3B SLSTR nadir land surface temperature from LST_in.nc. |
+| `geo/netcdf-4/noaa20-viirs-20260918` | NOAA-20 VIIRS land surface temperature from JPSSRR_LST, including valid_range exclusions. |
+| `geo/netcdf-4/goes16-c13-2024177` | GOES-16 ABI CONUS channel 13 top-of-atmosphere brightness temperature. Signed storage retains −1 for the unsigned fill code. |
+
+The thermal cases use netCDF4's automatic masks and compare its unpacked
+values with the file's scale and offset evaluated in double precision.
+Physical samples round once to Float32. The adapter uses the library's
+explicit measurement functions. No navigation, cloud filtering or
+affine grid is assumed for these three products. All four cases remain
+upstream-only pending asset rights review. Planetary Computer access
+signatures are temporary and never form part of a pinned URL.
+
+### Landsat 4, 5 and 7 over California
+
+The three path 044 row 034 scenes use the TM or ETM+ layouts. The
+selection includes the MTL, six reflectance bands, QA_PIXEL and ST_B6.
+The reference checks all four pixel centers, six reflectance masks
+against QA fill, and the Level-2 coefficients. Bit 2 carries no cirrus
+flag here. The local cache keys use the SHA-256 of each original file.
+Signing follows the same rules as Landsat 9.
+
+### Landsat 9 over California
+
+For [path 044, row 034](../catalog/cases/geo/geo-landsat-lc09-044034-20240625.json),
+the initial sync obtains temporary access to public files through the
+[Planetary Computer signing service](https://planetarycomputer.microsoft.com/docs/concepts/sas/).
+The catalog stores unsigned addresses. Rasterio reads all 19 GeoTIFFs and
+compares each corner center with the MTL. Reflectance and temperature use
+the Level-2 parameter groups. See the [Collection 2 band scales](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2)
+and [USGS quality flags](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands).
+
+At (3500, 3200), ST_B10 is 42499, or 294.26243198 K. At (6602, 1199),
+SR_B4 is 10919 while ST_B10 is zero and ST_QA is -9999. The red pixel is
+valid. Both thermal samples are missing. Each thermal layer uses its own mask.
+The two optical acquisitions share a date, June 25, 2024, but use different
+grids. Matching pixel indices across sensors does not identify a location.
+
+### Sentinel-1 IW swath seams
+
+An extra [Rasterio and NumPy check](../oracles/sentinel1_iw.py) uses
+[the German SLC archive](https://registry.opendata.aws/sentinel1-slc/).
+The acquisition is
+`2021/06/01/S1A_IW_SLC__1SDV_20210601T051639_20210601T051706_038142_048071_006F.SAFE`
+in `sentinel1-slc.s3.eu-west-1.amazonaws.com`. Contains modified Copernicus
+Sentinel data 2021. Keep the original manifest, product and calibration
+XML files and six signed complex TIFFs in their SAFE paths. Run
+`.cache/oracles/bin/python oracles/sentinel1_iw.py path/to/product.SAFE > iw.json`.
+With the pinned Python tools the JSON SHA-256 is
+`b52283b0367b5604984616ef044c984c53b6bd2824e1fcf9f2eb206e3fcdfe23`.
+
+For each of 48 windows, open the named swath and polarization. Compare
+`readSentinel1IwRegion(dataset, region)` with all six arrays in `expected`.
+JSON null represents missing power. Source lines use the nearest burst
+center, with earlier ties. Power uses the squared magnitude of the
+complex sample divided by the squared gain, interpolated in range and
+azimuth time. The mask uses the original annotation bounds. Only the
+required ranges were verified, so this acquisition stays outside the
+full-file catalog and its totals.
+
+### Sentinel-1A IW2 VV burst subset
+
+The [Rosamond case](../catalog/cases/scientific/scientific-sentinel1-rosamond-iw2-vv-20221016.json)
+uses Liang Yu's [OPERA COMPASS test archive](https://doi.org/10.5281/zenodo.7668411).
+The matching XML and nonempty TIFF identify IW2 VV. Keep those two archive
+members together. The archive also has empty measurement files. The selected
+TIFF contains signal in the sixth burst only. Rasterio reads complex64
+windows and tifffile with imagecodecs decodes each corresponding LZW strip
+independently. At (12000, 8294), the stored pair is (38, 5) and its squared
+magnitude is 1469. This is uncalibrated signal power.
+
+ElementTree reads the nine burst times and 13,572 pairs of line bounds.
+The bounds describe the source acquisition. They do not guarantee a nonzero
+sample in this derived subset. X is relative slant range and Y is a stored
+line index. Overlapping bursts have no single continuous azimuth axis here.
+The test makes no claim about stitching, backscatter calibration or geocoding.
+
+## IRIS reflectivity
+
+For the one-byte CAPPI product in `iristest.dat`, `oracles/regions.py` first checks
+all 68,120 Rasterio samples and mask bits against the stored south-first bytes.
+Rasterio 1.5.2 with GDAL 3.12.2 marks code 255 as invalid and converts 0 to
+−32 dBZ. The original 5 × 3 window at (102, 111) contains only code 0.
+
+The [Vaisala IRIS Programming Guide, section 4.4.31](https://ftp.sigmet.vaisala.com/files/manuals/10.3.0/IRIS-Programming-Guide.pdf#page=82)
+distinguishes product data from ingest data. Code 0 means missing and 255 means
+unscanned. Both become −9999 with a false validity bit. Codes 1 through 254 give
+`(code - 64) / 2` dBZ, with 254 indicating at least 95 dBZ. Revision 2 keeps the
+original window and adds windows containing the weakest and strongest returns.
+The affine comes from the GDAL IRIS driver. The source does not declare point or
+area registration. The input hash and redistribution policy are unchanged.
+
 ## `rgba8-decoder-v1`
 
 Row-major, top-left-origin RGBA bytes normalized directly from the decoder's pixel blocks. Gray is
@@ -86,11 +278,79 @@ Use `geo.pixel-space` only for an explicit comparison of native arrays without
 an affine grid. The worker reads the geo document's `pixelSpace` arrays and
 fails if they are missing. It never substitutes a pixel read for a failed
 world-coordinate check. This profile requires named axes and excludes
-registration, transforms, no-data and mask assertions. The GCP-only GeoTIFF
+registration and transforms. A scalar array can carry a no-data marker even
+if the file lacks a map transform. Check its `noDataValue` and compare every
+validity bit to the independent mask. For unregistered RMF files, the first
+native array is the stored palette index or the red channel. The GCP-only GeoTIFF
 checks the stored pixels without fitting a warp. The irregular NetCDF case
 also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to
 4,096 numbers per axis. The length and each value must match exactly.
+
+For `geo/geotiff/byte-rpc-tif`, compare the original 5 × 3 window at (6, 7),
+the lower right corner and all 400 native bytes against Rasterio and tifffile.
+GDAL reports all pixels valid with no no-data marker. Check that the reader
+adds no marker. Require `geo.pixel-space` and `geo.rpc-only`. The expected
+`rpcTagSha256` hashes the 92 original doubles from TIFF tag 50844 in
+big-endian binary64 order. Compare them separately with the decimal fields
+from [GDAL's RPC domain](https://gdal.org/en/stable/development/rfc/rfc22_rpc.html)
+at relative tolerance 1e-14. The consumer digest must match exactly.
+The file has no affine tags or CRS. Treat GDAL's identity as a placeholder.
+The check does not evaluate the rational polynomials or verify reprojection.
+
+The historical ID `geo/netcdf/netcdf4-grouped` identifies Unidata's NetCDF-4.0
+record test. It contains root variables only. netCDF4 reports two records on
+the unlimited `Dr` dimension. The HDF5 placeholder has length zero. Keep the
+original `br2` samples, use index coordinates and compare the second record
+of the rank-three selections. When a dimension occurs twice, append `#` and
+its zero-based storage axis number to both IDs. The seven selections cover
+five native numeric types. Obtain masks before disabling automatic netCDF4
+masking and compare the raw values with the default fill markers.
+
+The generated `geo/geozarr/int16-2x3` array has no Zarr v3 `dimension_names`
+or GeoZarr convention declarations. Its `_ARRAY_DIMENSIONS` labels are
+`y`, `x` in storage order. GDAL reports no registration. Keep the original
+`geo.crs` and `geo.affine` tags with `geo.unverified-registration` to track
+the raw attributes. Require their exact contents in the report and reject
+any map grid or spatial reference. The explicit `pixelSpaceOnly` reader
+checks the entire array, the last two samples on the bottom row and the last
+column against Rasterio and Zarr. Zero is the GDAL no-data marker here.
+This comparison makes no claim about coefficient order, pixel registration,
+the CRS or draft GeoZarr conformance. Geographic checks never retry as pixels.
+
+The Northwood numeric grid has one measurement per cell. The [GDAL driver](https://gdal.org/en/stable/drivers/raster/nwtgrd.html)
+also produces three display bands. Keep the original red selection in
+`display` and read band 4 in `grid` at the same coordinates. A second
+numeric window at the upper left includes both missing and valid cells.
+Compare the float32 samples, band 4 mask, no-data value and grid edges.
+
+For BSB charts, compare the zero-based indices from Rasterio’s default RGB
+palette. Check `ds.gcps` and `ds.transform` separately. The two registered
+charts have three or four control points and a fitted affine. The fit can
+be approximate. `rgbsmall_index.kap` has no control points and Rasterio
+returns the identity fallback. Use `geo.pixel-space` for that chart.
+
+For the single-block NITF 2.0 C1 image `U_1050A.NTF`, Rasterio checks the
+one-bit metadata, all 1,048,576 mask entries, four crops and the complete
+array. Both 0 and 1 are valid. Pillow reads the same compressed bytes in
+a temporary in-memory TIFF with Group 3 two-dimensional coding and MSB
+first. GDAL and Pillow can share libtiff. As a separate check, the expected
+code at zero-based column x and row y is 1 when x + y ≥ 1024 and 0 elsewhere.
+The stored SHA-256 covers one byte per code, in row order. The file has no
+map registration.
+
+For the two multi-image NITF cases, open each image with Rasterio's
+`NITF_IM` selector. The first image is blank. The second checks the JPEG or
+JPEG 2000 payload. Dataset IDs start at `image-1` in file order. The SAR
+case compares interleaved real and imaginary float32 samples in pixel space.
+Its four identical reported corners cannot locate distinct pixels.
+
+For classic NetCDF planes with named `x` and `y` dimensions and no spatial
+coordinate variables, the recipe checks `index` coordinates and raw samples.
+It transposes an X-first plane into rows and keeps fixed dimensions by name.
+The five-dimensional fixture also checks the raw time vector, including its
+uninitialized fill values. A single spatial coordinate never qualifies as an
+index-only pair.
 
 ASCII Grid stores text. For a consistent sample type, the Rasterio recipe
 sets GDAL's `AAIGRID_DATATYPE` to `Float64` for both integer and decimal
@@ -117,6 +377,27 @@ out-of-window blocks. Optional processing selects a DICOM series, detector
 segment, physical or scaled samples, mass window or lifetime gate. An event
 window is specific to a region. A spectral reduction uses the stated calibrated
 interval and sum or mean. Compare the resulting arrays before color mapping.
+
+For registered grids, `selection.sourceBands` lists zero-based bands in
+output order and defaults to `[0]`. Store one value per selected band per
+pixel. A scalar validity mask requires a single selected band.
+
+The GDAL files `cint16.tif` and `cfloat32.tif` each contain one complex
+sample per pixel. Select `[0, 1]` to check the real component followed by
+the imaginary component. Rasterio 1.5.2 reads both files as complex64.
+For `cint16.tif`, the stored type in `ds.dtypes[0]` is `complex_int16`.
+Revision 3 restores signed 16-bit components after an exact round trip.
+For `cfloat32.tif`, keep float32. The replay also checks that all cells
+are valid. Both files have zero imaginary values throughout. They cannot
+detect a decoder that replaces imaginary components with zero.
+
+For GTX, NTv2 and point-registered BYN grids the affine starts at the first
+node. Use Rasterio’s `xy(0, 0)` for its location. These GDAL drivers provide
+the outer corner in `transform` and omit the point registration tag. The
+[BYN specification](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/sample_doc_files/NRCan_Geoid_GridFormat_EN_2023.pdf)
+distinguishes point and mean samples at byte offset 76. Preserve the original
+no-data marker for metadata checks. Compare float32 samples to the marker
+rounded to float32, with no tolerance for neighboring values.
 
 ## Replaying the independent measurements
 
@@ -170,7 +451,7 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 529 cases
+original tools for these 75 cases were not rerun here. The other 539 cases
 have local Python replay. A single measurement covers its stated view and
 cannot certify the entire dataset.
 
@@ -218,3 +499,83 @@ the numeric arrays. Keep the logs local.
   the file's own header. These recipes only handle the pinned layouts.
   NumPy supplies array and arithmetic operations. It does not provide a
   general vendor format reader. No expected sample comes from PureJsImage.
+
+## Positioning and the antimeridian
+
+Run the full corpus or select `--collection geo-positioning` to cache the files.
+Then run these offline checks from the corpus root with the built library checkout.
+
+```sh
+.cache/oracles/bin/python oracles/geolocation.py > /tmp/geolocation.json
+.cache/oracles/bin/python -c "import json; assert json.load(open('/tmp/geolocation.json')) == json.load(open('expectations/geolocation.json'))"
+node --import tsx src/purejsimage/geolocation.ts ../PureJsImage
+```
+
+[Coordinate expectations](../expectations/geolocation.json) bind five TIFFs to
+SHA-256 identities. GDAL supplies RPC transforms for both [s2p stereo images](https://github.com/centreborelli/s2p/tree/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair).
+Four heights and four pixel locations per image check both directions. Coordinates
+use the top left corner as (0, 0). Each Sentinel-1 GRDM polarization has 147 control
+points. NumPy fits each direction independently at orders 1, 2 and 3. Rasterio's
+GDAL transformer also checks order 2. Compare maximum residuals and four
+locations at each order within 1e-9 degrees and 1e-6 pixels. These tolerances
+measure agreement with the reference implementations, not ground accuracy.
+
+The [WorldClim elevation grid](https://www.worldclim.org/data/worldclim21.html)
+covers the globe at ten arc minutes. At Fiji the last six columns precede the
+first six columns. The reference selects centers on each side separately and
+reads the GDAL mask. The library has a 72-pixel source limit for this 12 by 6
+window. A read spanning all 2160 columns would exceed that limit.
+
+### Climate grids
+
+Materialize the `climate-windows` collection using the compatibility command.
+Run `oracles/regions.py` in the oracle environment to replay the checks.
+`oracles/weather.py` uses netCDF4 with automatic scaling and masking disabled.
+It compares raw coastal fill values and masks at three dates plus the last
+corner. RASM also checks the two-dimensional longitude and latitude planes
+and all 36 time values. NOAA OISST retains ascending rows and 122 daily
+records. Its origin locates the center of the first sample. These checks
+cover native windows without a whole-variable decode in the consumer.
+
+The GRIB2 minimum temperature case uses ecCodes for the full 177 by 129
+field digest, two windows, missing cells and the end of the statistical
+interval. Hash the samples in native scan order as big-endian binary64.
+The file contains a 1970 reference timestamp and an explicit 2008 interval
+end. Preserve both fields. The end time comes directly from template 4.8.
+
+## Cloud Zarr windows
+
+The [cloud-zarr collection](../catalog/collections/cloud-zarr.json) pins 95
+object paths with 88 distinct SHA-256 hashes (28,454,105 bytes). The files
+stay external. Each tree contains the original metadata and the chunks needed
+to reproduce the selections. A missing chunk elsewhere in these sparse trees
+can read as fill. Do not use these subsets for other dates or bands.
+
+[Zarr Python](../oracles/cloud_zarr.py) reads 52 windows of five by three
+float32 samples. The comparison checks each value exactly, including NaNs,
+validity masks, array dimensions, grid registration, physical units and time
+coordinates. The reference derives the grid from the coordinate vectors and
+checks all nodes. Resolution indices start at zero in the selected level list.
+
+- The Sentinel-1 ascending RTC tree supplies VV and VH on three dates.
+  Keep the nanoseconds as decimal strings. Some windows cross missing data.
+- The Sentinel-2 reflectance tree supplies B04 and B08. Both satellite trees
+  cover 120, 360 and 720 metre levels. Check the per-level transforms and
+  EPSG codes. The spatial bounds of the optical product differ from the
+  grid edges. Matching the declared transform does not establish the absolute
+  positioning accuracy of the product.
+- ARCO-ERA5 uses Zarr v2 with CF-style coordinates. Check hours 701280
+  and 701304 since 1900, descending latitude, 0 to 359.75 degree longitude
+  and two metre temperature in kelvin. No datum is inferred. Google object
+  generation numbers pin each download. If a generation expires, keep the
+  original hashes and review a new revision separately.
+
+Sync once, then use the pinned Python environment and a built library.
+
+```sh
+npm run corpus -- sync --collection cloud-zarr
+.cache/oracles/bin/python -B oracles/regions.py --case geo/geozarr/sentinel-1-rtc-32upb
+.cache/oracles/bin/python -B oracles/regions.py --case geo/geozarr/sentinel-2-reflectance-26smj
+.cache/oracles/bin/python -B oracles/regions.py --case geo/geozarr/arco-era5-temperature
+npm run report:purejsimage -- --library ../PureJsImage --collection cloud-zarr --offline
+```

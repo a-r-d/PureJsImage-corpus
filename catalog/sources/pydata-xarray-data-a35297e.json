@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pydata-xarray-data-a35297e",
+  "project": "pydata/xarray-data",
+  "homepage": "https://github.com/pydata/xarray-data",
+  "sourceType": "github-tree",
+  "trackingRef": "HEAD",
+  "pinnedRevision": "a35297e9da2cc99c811014f0c8a4297345a5c28d",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/pydata/xarray-data/tree/a35297e9da2cc99c811014f0c8a4297345a5c28d"
+    ],
+    "licenseUrls": [
+      "https://github.com/pydata/xarray-data/tree/a35297e9da2cc99c811014f0c8a4297345a5c28d"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

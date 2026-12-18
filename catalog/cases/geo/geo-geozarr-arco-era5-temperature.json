@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geozarr/arco-era5-temperature",
+  "caseRevision": 1,
+  "title": "ERA5 two metre air temperature in January 2020",
+  "description": "Compare hourly temperature in kelvin at midnight UTC on 1 and 2 January, including the southern edge on a 0 to 360 degree longitude grid.",
+  "domain": "geo",
+  "format": {
+    "family": "geozarr",
+    "extensions": ["json"],
+    "mediaTypes": ["application/json", "application/octet-stream"],
+    "features": [
+      "axes.xy",
+      "directory-tree",
+      "discipline.geo",
+      "discipline.weather",
+      "format.geozarr",
+      "geo.affine",
+      "geo.nodata",
+      "geo.zarr-cf",
+      "image.sample.float",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.geozarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": ".zgroup",
+    "requiredPaths": [
+      ".zattrs",
+      ".zgroup",
+      "2m_temperature/.zarray",
+      "2m_temperature/.zattrs",
+      "2m_temperature/701280.0.0",
+      "2m_temperature/701304.0.0",
+      "latitude/.zarray",
+      "latitude/.zattrs",
+      "latitude/0",
+      "longitude/.zarray",
+      "longitude/.zattrs",
+      "longitude/0",
+      "time/.zarray",
+      "time/.zattrs",
+      "time/10"
+    ]
+  },
+  "assets": [
+    {
+      "role": "directory-object",
+      "path": ".zattrs",
+      "sourcePath": ".zattrs",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zattrs?generation=1797562714602837",
+      "bytes": 176,
+      "sha256": "8c4f8f1c6022966e632e4d63d3dc35149595a13307f8cd7f7053c87e94e9f8a2",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": ".zgroup",
+      "sourcePath": ".zgroup",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zgroup?generation=1695105246219391",
+      "bytes": 24,
+      "sha256": "2383746e67b4bcc2762b3f100f06c3fa2d5f149ab5a8e5da5d33521464a01959",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "2m_temperature/.zarray",
+      "sourcePath": "2m_temperature/.zarray",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/2m_temperature/.zarray?generation=1724221386921857",
+      "bytes": 373,
+      "sha256": "1e97549514364c3270a42a3af331173226d8f23a57c2378be9db14b924580800",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "2m_temperature/.zattrs",
+      "sourcePath": "2m_temperature/.zattrs",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/2m_temperature/.zattrs?generation=1695105956544439",
+      "bytes": 175,
+      "sha256": "643f8f6f05dd0a0bff51bb6d0d8904514eaa4d19833077e4fabde1fe9d0df404",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "2m_temperature/701280.0.0",
+      "sourcePath": "2m_temperature/701280.0.0",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/2m_temperature/701280.0.0?generation=1695218849135357",
+      "bytes": 2349149,
+      "sha256": "c0978152b825476ee72a19c6bd0668cb2e430804dc489cd8a68bd1c31167cf1f",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "2m_temperature/701304.0.0",
+      "sourcePath": "2m_temperature/701304.0.0",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/2m_temperature/701304.0.0?generation=1695265921120468",
+      "bytes": 2349067,
+      "sha256": "3648260946a840a881fb2cdf8ab471a60116b5e08f8efccaceeb9c18b76c1463",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "latitude/.zarray",
+      "sourcePath": "latitude/.zarray",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/latitude/.zarray?generation=1695106089356351",
+      "bytes": 317,
+      "sha256": "aad0eee7c8a71375b715bf39cc2372e6e5f329ce0199f39ae82571a383aea41d",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "latitude/.zattrs",
+      "sourcePath": "latitude/.zattrs",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/latitude/.zattrs?generation=1695106090611276",
+      "bytes": 114,
+      "sha256": "a2fdfd5ffee6de34b664b9f1a83b053d362388553e93060b747cf8da872ccdfb",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "latitude/0",
+      "sourcePath": "latitude/0",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/latitude/0?generation=1695106090869994",
+      "bytes": 844,
+      "sha256": "ad2559188f8603a7a136eb4b81c1e96a4a78549a184b6e09def2a60a78631c25",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "longitude/.zarray",
+      "sourcePath": "longitude/.zarray",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/longitude/.zarray?generation=1695107130251608",
+      "bytes": 319,
+      "sha256": "c5337a85069fa0fc78a930ecd2c9596325fabaa4df4b291f9b387639198baf56",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "longitude/.zattrs",
+      "sourcePath": "longitude/.zattrs",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/longitude/.zattrs?generation=1695107131468806",
+      "bytes": 115,
+      "sha256": "52e4e24692ad6658e99892bb3f46aabbfde9e035fccf78ecd5e4270361a89f4f",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "longitude/0",
+      "sourcePath": "longitude/0",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/longitude/0?generation=1695107131734434",
+      "bytes": 1587,
+      "sha256": "7942ebac63ba4e69e05575019aaebe2b2ebb927b316590cac1dcfc7eb08f09ee",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "time/.zarray",
+      "sourcePath": "time/.zarray",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/time/.zarray?generation=1724220934797593",
+      "bytes": 322,
+      "sha256": "78fbb0c14db1c7084fe8572fcb75de5f26457df949b66c4b825d0ca63f27d8e8",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "time/.zattrs",
+      "sourcePath": "time/.zattrs",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/time/.zattrs?generation=1695107260438784",
+      "bytes": 138,
+      "sha256": "4eabfc6fc738ca3b3a2fb72aa93ec42e18746a98e063bc72aa18a721a93c1fd6",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "time/10",
+      "sourcePath": "time/10",
+      "sourceId": "cloud-zarr-arco-era5-temperature",
+      "resolvedUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/time/10?generation=1695107261987420",
+      "bytes": 3581,
+      "sha256": "b059c547738d47e39dd27d48b3850be5d1034ab248c02d3893d9b721e999aa69",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "cloud-zarr-arco-era5-temperature",
+    "originalUrl": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zgroup?generation=1695105246219391",
+    "resolvedAt": "2026-12-18T18:22:30.731Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/google-research/arco-era5",
+    "attribution": "Contains modified Copernicus Climate Change Service information (2020) from ECMWF ERA5 via Google Research ARCO-ERA5.",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Environmental observations without human data. Keep upstream-only pending rights review."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "cloud_zarr.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 721
+            },
+            {
+              "id": "time",
+              "length": 1323648,
+              "unit": "hours since 1900-01-01 00:00:00"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 701280
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "2m_temperature",
+          "values": [
+            265.75537109375, 265.9561767578125, 266.15081787109375, 266.0941162109375,
+            265.969970703125, 265.8274230957031, 265.7569274902344, 265.7139892578125,
+            265.65728759765625, 265.58831787109375, 266.1140441894531, 265.9623107910156,
+            265.80902099609375, 265.69866943359375, 265.617431640625
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0.0, 0.0, 0.0, -0.25, 90.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 721
+            },
+            {
+              "id": "time",
+              "length": 1323648,
+              "unit": "hours since 1900-01-01 00:00:00"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 701280
+              }
+            ],
+            "x": 1435,
+            "y": 718,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "2m_temperature",
+          "values": [
+            243.5920867919922, 243.5920867919922, 243.59054565429688, 243.59054565429688,
+            243.59054565429688, 243.513916015625, 243.5123748779297, 243.5123748779297,
+            243.5123748779297, 243.5123748779297, 244.031982421875, 244.031982421875,
+            244.031982421875, 244.031982421875, 244.031982421875
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0.0, 0.0, 0.0, -0.25, 90.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 721
+            },
+            {
+              "id": "time",
+              "length": 1323648,
+              "unit": "hours since 1900-01-01 00:00:00"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 701304
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "2m_temperature",
+          "values": [
+            266.0372009277344, 266.4271545410156, 266.80914306640625, 266.9258117675781,
+            266.9737548828125, 266.0004577636719, 266.1219177246094, 266.2881164550781,
+            266.4064025878906, 266.4767150878906, 266.1315002441406, 266.12030029296875,
+            266.1075134277344, 266.0947265625, 266.0627746582031
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0.0, 0.0, 0.0, -0.25, 90.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 721
+            },
+            {
+              "id": "time",
+              "length": 1323648,
+              "unit": "hours since 1900-01-01 00:00:00"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 701304
+              }
+            ],
+            "x": 1435,
+            "y": 718,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "2m_temperature",
+          "values": [
+            243.13351440429688, 243.13511657714844, 243.13671875, 243.13990783691406,
+            243.14151000976562, 242.5565643310547, 242.5565643310547, 242.5597686767578,
+            242.5597686767578, 242.56137084960938, 242.87620544433594, 242.87620544433594,
+            242.87620544433594, 242.87620544433594, 242.87620544433594
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0.0, 0.0, 0.0, -0.25, 90.0],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "timeCoordinates": "701280,701304",
+      "unit": "K"
+    },
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 4706301,
+      "maxFrames": 4,
+      "maxDecodedPixels": 60,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "axes.xy",
+      "directory-tree",
+      "discipline.geo",
+      "discipline.weather",
+      "format.geozarr",
+      "geo.affine",
+      "geo.nodata",
+      "geo.zarr-cf",
+      "image.sample.float",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.geozarr"
+    ],
+    "selectionReason": "Compare hourly temperature in kelvin at midnight UTC on 1 and 2 January, including the southern edge on a 0 to 360 degree longitude grid.",
+    "priority": "medium"
+  },
+  "notes": [
+    "Compare hourly temperature in kelvin at midnight UTC on 1 and 2 January, including the southern edge on a 0 to 360 degree longitude grid.",
+    "Only the selected arrays and chunks are pinned. Do not treat unselected paths as missing observations.",
+    "This is a regular CF-style Zarr v2 grid. No EPSG datum is assumed."
+  ]
+}

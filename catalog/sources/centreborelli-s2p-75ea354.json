@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "centreborelli-s2p-75ea354",
+  "project": "centreborelli/s2p",
+  "homepage": "https://github.com/centreborelli/s2p",
+  "sourceType": "github-tree",
+  "trackingRef": "master",
+  "pinnedRevision": "75ea354dc7de658bf696eabf11944e92c65412c5",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/centreborelli/s2p/tree/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair"
+    ],
+    "licenseUrls": [
+      "https://github.com/centreborelli/s2p/blob/75ea354dc7de658bf696eabf11944e92c65412c5/LICENSE.txt"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "geo/geotiff/byte-rpc-tif",
-  "caseRevision": 1,
-  "title": "geotiff / byte_rpc.tif",
-  "description": "geotiff (byte_rpc.tif). Compare uint8 samples in a 5 × 3 selection from x=20, y=20.",
+  "caseRevision": 2,
+  "title": "GeoTIFF with RPC metadata and no affine grid",
+  "description": "Read a 20 × 20 byte image by pixel index and retain the original 92 doubles in tag 50844. The pinned 5 × 3 crop starts at (6, 7).",
   "domain": "geo",
   "format": {
     "family": "geotiff",
@@ -12,6 +12,8 @@
     "features": [
       "discipline.geo",
       "format.geotiff",
+      "geo.pixel-space",
+      "geo.rpc-only",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -57,20 +59,28 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "single-oracle",
+    "status": "multi-oracle",
     "evidence": [
       {
         "implementation": "rasterio",
         "version": "1.5.2",
         "result": "success",
-        "operation": "regions.py"
+        "operation": "regions.py",
+        "canonicalOutputSha256": "b55a841b7b95be907f6bb0d358b8d10c9dce6e485381eb9accb71e653597d9a1"
+      },
+      {
+        "implementation": "tifffile",
+        "version": "2026.12.12",
+        "operation": "regions.rpc_reference",
+        "result": "success",
+        "canonicalOutputSha256": "b55a841b7b95be907f6bb0d358b8d10c9dce6e485381eb9accb71e653597d9a1"
       }
     ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "region-read"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
       "method": "regions",
       "regions": [
@@ -78,11 +88,13 @@
           "axes": [
             {
               "id": "x",
-              "length": 20
+              "length": 20,
+              "coordinateType": "index"
             },
             {
               "id": "y",
-              "length": 20
+              "length": 20,
+              "coordinateType": "index"
             }
           ],
           "selection": {
@@ -95,15 +107,66 @@
           },
           "sampleType": "uint8",
           "values": [140, 123, 107, 115, 132, 115, 132, 132, 123, 123, 123, 107, 132, 107, 115]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 20,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 17,
+            "y": 18,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "values": [123, 107, 123, 115, 99, 107]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 20,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 20,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 20,
+            "height": 20,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "sha256": "b55a841b7b95be907f6bb0d358b8d10c9dce6e485381eb9accb71e653597d9a1"
         }
       ]
     },
-    "metadata": {},
+    "metadata": {
+      "pixelSpace": true,
+      "rpcTagSha256": "3385657a66b9e9db5ff870db635d166c44d27921f222c201bd82d48501ed4d22"
+    },
     "resourceLimits": {
       "timeoutMs": 10000,
       "maxInputBytes": 1294,
-      "maxFrames": 1,
-      "maxDecodedPixels": 15,
+      "maxFrames": 3,
+      "maxDecodedPixels": 421,
       "maxHeapMiB": 512
     }
   },
@@ -111,12 +174,16 @@
     "features": [
       "discipline.geo",
       "format.geotiff",
+      "geo.pixel-space",
+      "geo.rpc-only",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
     ],
-    "selectionReason": "Check native values and dimensions for byte_rpc.tif with rasterio.",
+    "selectionReason": "Check the signed error sentinels and every RPC term, the full uint8 plane, an interior crop and the lower right edge without inferring an affine grid.",
     "priority": "high"
   },
-  "notes": []
+  "notes": [
+    "GDAL and tifffile agree on all 400 pixels. GDAL reports all valid with no missing value. The tag digest uses 92 big-endian binary64 values in storage order. RPC localization and reprojection are outside this check."
+  ]
 }

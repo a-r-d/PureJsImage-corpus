@@ -1,0 +1,2578 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geozarr/sentinel-1-rtc-32upb",
+  "caseRevision": 1,
+  "title": "Sentinel-1 ascending radar over tile 32UPB",
+  "description": "Read VV and VH backscatter at three times across 120, 360 and 720 metre grids. Check NaN boundaries and nanosecond time values.",
+  "domain": "geo",
+  "format": {
+    "family": "geozarr",
+    "extensions": ["json"],
+    "mediaTypes": ["application/json", "application/octet-stream"],
+    "features": [
+      "axes.xy",
+      "directory-tree",
+      "discipline.geo",
+      "format.geozarr",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "geo.zarr-pyramid",
+      "image.sample.float",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.geozarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": "zarr.json",
+    "requiredPaths": [
+      "r120m/time/c/0",
+      "r120m/time/zarr.json",
+      "r120m/vh/c/0/0/0",
+      "r120m/vh/c/1/0/0",
+      "r120m/vh/c/2/0/0",
+      "r120m/vh/zarr.json",
+      "r120m/vv/c/0/0/0",
+      "r120m/vv/c/1/0/0",
+      "r120m/vv/c/2/0/0",
+      "r120m/vv/zarr.json",
+      "r120m/x/c/0",
+      "r120m/x/zarr.json",
+      "r120m/y/c/0",
+      "r120m/y/zarr.json",
+      "r120m/zarr.json",
+      "r360m/time/c/0",
+      "r360m/time/zarr.json",
+      "r360m/vh/c/0/0/0",
+      "r360m/vh/c/1/0/0",
+      "r360m/vh/c/2/0/0",
+      "r360m/vh/zarr.json",
+      "r360m/vv/c/0/0/0",
+      "r360m/vv/c/1/0/0",
+      "r360m/vv/c/2/0/0",
+      "r360m/vv/zarr.json",
+      "r360m/x/c/0",
+      "r360m/x/zarr.json",
+      "r360m/y/c/0",
+      "r360m/y/zarr.json",
+      "r360m/zarr.json",
+      "r720m/time/c/0",
+      "r720m/time/zarr.json",
+      "r720m/vh/c/0/0/0",
+      "r720m/vh/c/1/0/0",
+      "r720m/vh/c/2/0/0",
+      "r720m/vh/zarr.json",
+      "r720m/vv/c/0/0/0",
+      "r720m/vv/c/1/0/0",
+      "r720m/vv/c/2/0/0",
+      "r720m/vv/zarr.json",
+      "r720m/x/c/0",
+      "r720m/x/zarr.json",
+      "r720m/y/c/0",
+      "r720m/y/zarr.json",
+      "r720m/zarr.json",
+      "zarr.json"
+    ]
+  },
+  "assets": [
+    {
+      "role": "directory-object",
+      "path": "r120m/time/c/0",
+      "sourcePath": "r120m/time/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/time/c/0",
+      "bytes": 42,
+      "sha256": "151969aed065f3a305df6035a25922c034403435d6ffc6dcf682541e4a3afd04",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/time/zarr.json",
+      "sourcePath": "r120m/time/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/time/zarr.json",
+      "bytes": 816,
+      "sha256": "e6eff4c22913da69d52eef34f3a44088377e1500b173e5ebe81d36513164b662",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vh/c/0/0/0",
+      "sourcePath": "r120m/vh/c/0/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vh/c/0/0/0",
+      "bytes": 2572872,
+      "sha256": "ebeaa03fac299537c5840ad16a8b189036d5683da05ccde6833da19ba6c63b4c",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vh/c/1/0/0",
+      "sourcePath": "r120m/vh/c/1/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vh/c/1/0/0",
+      "bytes": 2567143,
+      "sha256": "3b5b5386f1587a4a8b7790edcede2bf9a0898329c1f3399ad3341b8233bc90fb",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vh/c/2/0/0",
+      "sourcePath": "r120m/vh/c/2/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vh/c/2/0/0",
+      "bytes": 2624845,
+      "sha256": "3c729f7bd7fe027ba0319815385432f902f2a0d014e72edd83a1c977b364219f",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vh/zarr.json",
+      "sourcePath": "r120m/vh/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vh/zarr.json",
+      "bytes": 1503,
+      "sha256": "7da388f61790b3430b8dc60ef75e7c85dde521a02453f26b988daf208b97a2fe",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vv/c/0/0/0",
+      "sourcePath": "r120m/vv/c/0/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vv/c/0/0/0",
+      "bytes": 2572716,
+      "sha256": "24ed43b9c3f252bd1c6fcbbf916c7b64566a97610a793f621bb416cdbc7dc492",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vv/c/1/0/0",
+      "sourcePath": "r120m/vv/c/1/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vv/c/1/0/0",
+      "bytes": 2569225,
+      "sha256": "bed2a6f327faca7e4fd8d536e3a22fa64a969155201d1251dce30c76ff7e7c9c",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vv/c/2/0/0",
+      "sourcePath": "r120m/vv/c/2/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vv/c/2/0/0",
+      "bytes": 2626800,
+      "sha256": "eeafb660b71fe182cbc8e16262b6e22ca0b4da025c9b88dd962656c1d26a80be",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/vv/zarr.json",
+      "sourcePath": "r120m/vv/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/vv/zarr.json",
+      "bytes": 1503,
+      "sha256": "7da388f61790b3430b8dc60ef75e7c85dde521a02453f26b988daf208b97a2fe",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/x/c/0",
+      "sourcePath": "r120m/x/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/x/c/0",
+      "bytes": 1675,
+      "sha256": "a358053cacacbee0dad0fa7c7cb62db5c2960b21932bb9c04e5b49d3a991089f",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/x/zarr.json",
+      "sourcePath": "r120m/x/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/x/zarr.json",
+      "bytes": 818,
+      "sha256": "043745b8e13a96d03d00be3339f9d5e55db4646042c6be005393411b9e6bb84d",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/y/c/0",
+      "sourcePath": "r120m/y/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/y/c/0",
+      "bytes": 1190,
+      "sha256": "82663b3bf615fcc53cf49ad44e1461bc079296404dda266306e8e5eacb13c7fb",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/y/zarr.json",
+      "sourcePath": "r120m/y/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/y/zarr.json",
+      "bytes": 818,
+      "sha256": "186351b86b8714e6cff3145c67e75d3f613039a60d9c01f2b777982c52023e26",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r120m/zarr.json",
+      "sourcePath": "r120m/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r120m/zarr.json",
+      "bytes": 282,
+      "sha256": "6e4dc1dc7d5f334dfb9334ed53639155cb7cfbe1fd00abf6e6ae2c2f99ec3499",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/time/c/0",
+      "sourcePath": "r360m/time/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/time/c/0",
+      "bytes": 42,
+      "sha256": "151969aed065f3a305df6035a25922c034403435d6ffc6dcf682541e4a3afd04",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/time/zarr.json",
+      "sourcePath": "r360m/time/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/time/zarr.json",
+      "bytes": 816,
+      "sha256": "e6eff4c22913da69d52eef34f3a44088377e1500b173e5ebe81d36513164b662",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vh/c/0/0/0",
+      "sourcePath": "r360m/vh/c/0/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vh/c/0/0/0",
+      "bytes": 288048,
+      "sha256": "0cdd54fe9794f302db66d1e1cd3656cd4da5c208b81d8a0014a4a0cd17e315bb",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vh/c/1/0/0",
+      "sourcePath": "r360m/vh/c/1/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vh/c/1/0/0",
+      "bytes": 287631,
+      "sha256": "55a1c4dc9ddc2ce2cdb6ae47bc7187c64093ffdabc45fa938d1c755980fadd92",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vh/c/2/0/0",
+      "sourcePath": "r360m/vh/c/2/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vh/c/2/0/0",
+      "bytes": 292436,
+      "sha256": "cb1e93712a78aa47e85872e17aa86c7a6fbf3c5e4ad5ba5a7324490064761bc9",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vh/zarr.json",
+      "sourcePath": "r360m/vh/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vh/zarr.json",
+      "bytes": 1503,
+      "sha256": "bfb87d119bb8f45992d2f20a8a498f477e58777b3cfb36b14fe7804e01eb912c",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vv/c/0/0/0",
+      "sourcePath": "r360m/vv/c/0/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vv/c/0/0/0",
+      "bytes": 288920,
+      "sha256": "4e616bbaad6528f1b40173f65abe29f229f897e9075ef89f8c35df35c63b3ea2",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vv/c/1/0/0",
+      "sourcePath": "r360m/vv/c/1/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vv/c/1/0/0",
+      "bytes": 288919,
+      "sha256": "e4246c532d837a828dc8a5c6b596b0b23c6bf84e8d00e36e0e2ca1ed5dc705b9",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vv/c/2/0/0",
+      "sourcePath": "r360m/vv/c/2/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vv/c/2/0/0",
+      "bytes": 293691,
+      "sha256": "b1b48ca409c9cb721f9ae8d021f76287f8460570fa6da2dcc6e04a4b5178f4d9",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/vv/zarr.json",
+      "sourcePath": "r360m/vv/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/vv/zarr.json",
+      "bytes": 1503,
+      "sha256": "bfb87d119bb8f45992d2f20a8a498f477e58777b3cfb36b14fe7804e01eb912c",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/x/c/0",
+      "sourcePath": "r360m/x/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/x/c/0",
+      "bytes": 599,
+      "sha256": "546a93fbd43fcabdd831d7a7219dea52676ca833ec68ea5e4dd28a98c14ddfeb",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/x/zarr.json",
+      "sourcePath": "r360m/x/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/x/zarr.json",
+      "bytes": 818,
+      "sha256": "202bbcedf14394486bf4f0aeb40d2be4a3fd39bc1273920e9318893ade90e0f5",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/y/c/0",
+      "sourcePath": "r360m/y/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/y/c/0",
+      "bytes": 531,
+      "sha256": "6a277bee65e6afa183fe62c6bfd63c46bbc1bd66bb16f8007e3f6e623ece92ee",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/y/zarr.json",
+      "sourcePath": "r360m/y/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/y/zarr.json",
+      "bytes": 818,
+      "sha256": "3f59f5ab97d3514e921912cb96c681bc388520774354afa3a1d33d137622747a",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r360m/zarr.json",
+      "sourcePath": "r360m/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r360m/zarr.json",
+      "bytes": 282,
+      "sha256": "2dbf1dbc6b6c8750c62b2ed6dffa57fb1d55d2cb961ed700ae328d245f79e1e5",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/time/c/0",
+      "sourcePath": "r720m/time/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/time/c/0",
+      "bytes": 42,
+      "sha256": "151969aed065f3a305df6035a25922c034403435d6ffc6dcf682541e4a3afd04",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/time/zarr.json",
+      "sourcePath": "r720m/time/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/time/zarr.json",
+      "bytes": 816,
+      "sha256": "e6eff4c22913da69d52eef34f3a44088377e1500b173e5ebe81d36513164b662",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vh/c/0/0/0",
+      "sourcePath": "r720m/vh/c/0/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vh/c/0/0/0",
+      "bytes": 73063,
+      "sha256": "a1881497e846e8bae53d6cc149e9933de6b37a3a842118191d5eec6edcf6a3cc",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vh/c/1/0/0",
+      "sourcePath": "r720m/vh/c/1/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vh/c/1/0/0",
+      "bytes": 73171,
+      "sha256": "69d1733edb3c5c9da769b0aa46961fad3c9bca170797e415fad1bfa714282980",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vh/c/2/0/0",
+      "sourcePath": "r720m/vh/c/2/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vh/c/2/0/0",
+      "bytes": 74362,
+      "sha256": "54317ce6ed2d83b6b35e6373379ed437f51961fe3e7cfe97b8bbea11411eb8be",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vh/zarr.json",
+      "sourcePath": "r720m/vh/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vh/zarr.json",
+      "bytes": 1503,
+      "sha256": "707af766e46e246929650ced33638b4c9688541a94abc8190539b99a43942a5f",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vv/c/0/0/0",
+      "sourcePath": "r720m/vv/c/0/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vv/c/0/0/0",
+      "bytes": 73507,
+      "sha256": "6c40401e7aae188da73aed2017469943b22b774f118d5ab10acf7617b3df8302",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vv/c/1/0/0",
+      "sourcePath": "r720m/vv/c/1/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vv/c/1/0/0",
+      "bytes": 73415,
+      "sha256": "fcd8ac2c495a1da06354e798733823cc1ff374dd5b2c6a945a5dbe30cd06a01a",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vv/c/2/0/0",
+      "sourcePath": "r720m/vv/c/2/0/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vv/c/2/0/0",
+      "bytes": 76070,
+      "sha256": "a2d8372fa8ff5dbfea5449598f1cdf7d5e9289a532b10c3525c6c6d0eb37ac16",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/vv/zarr.json",
+      "sourcePath": "r720m/vv/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/vv/zarr.json",
+      "bytes": 1503,
+      "sha256": "707af766e46e246929650ced33638b4c9688541a94abc8190539b99a43942a5f",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/x/c/0",
+      "sourcePath": "r720m/x/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/x/c/0",
+      "bytes": 337,
+      "sha256": "f77b18422f3055a5d2af8c6455da5a68f703bb13a5e8946ddd5cb003aff10b06",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/x/zarr.json",
+      "sourcePath": "r720m/x/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/x/zarr.json",
+      "bytes": 818,
+      "sha256": "2fc472bf2cb49d98c368ab1247c803625ab0cf510ca5b387f1fa10ecf547eff7",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/y/c/0",
+      "sourcePath": "r720m/y/c/0",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/y/c/0",
+      "bytes": 337,
+      "sha256": "78c296283ead10014673d54a764bf85bc2085da7456d7843a61026598c38e767",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/y/zarr.json",
+      "sourcePath": "r720m/y/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/y/zarr.json",
+      "bytes": 818,
+      "sha256": "52274d60f1fc1b2385663756bc78702660ee68fa1ad41476fc5294345f4ab02b",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "r720m/zarr.json",
+      "sourcePath": "r720m/zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/r720m/zarr.json",
+      "bytes": 282,
+      "sha256": "e9b182e661f8a745e15f4696716f0e309bb857f1bc720b8146ddbe2be17b5785",
+      "storage": "external"
+    },
+    {
+      "role": "directory-object",
+      "path": "zarr.json",
+      "sourcePath": "zarr.json",
+      "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+      "resolvedUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/zarr.json",
+      "bytes": 106471,
+      "sha256": "43151ff13af8dbfdebb2047087569ff73dda8343e45d92f69e0366788f6128ac",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "cloud-zarr-sentinel-1-rtc-32upb",
+    "originalUrl": "https://titiler-benchmark-public.s3.us-east-1.amazonaws.com/geozarrs/s1-rtc-32UPB.zarr/ascending/zarr.json",
+    "resolvedAt": "2026-12-18T18:22:28.791Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/",
+    "attribution": "Contains modified Copernicus Sentinel-1 data (2026) via titiler-benchmark-public.",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Environmental observations without human data. Keep upstream-only pending rights review."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "cloud_zarr.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vv",
+          "values": [
+            0.2785881757736206, 0.27919456362724304, 0.23103362321853638, 0.0838988721370697,
+            0.2825334370136261, 0.36789005994796753, 0.2987290620803833, 0.1951412856578827,
+            0.10930652916431427, 0.07591541111469269, 0.3414415121078491, 0.4148685932159424,
+            0.42107516527175903, 0.26980718970298767, 0.12098314613103867
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vv",
+          "values": [
+            0.257586270570755, 0.24674606323242188, 0.21569916605949402, 0.0801936462521553,
+            0.33516204357147217, 0.33013713359832764, 0.2888792157173157, 0.20652654767036438,
+            0.10943190008401871, 0.09145529568195343, 0.3303394317626953, 0.42020487785339355,
+            0.36972182989120483, 0.2538885772228241, 0.11334635317325592
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 303,
+            "y": 304,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vv",
+          "values": [
+            0.20503616333007812, 0.15176543593406677, 0.11638782918453217, 0.15371431410312653,
+            0.18601128458976746, 0.11911772191524506, 0.2580347955226898, 1.3975613117218018,
+            0.34267327189445496, 0.22834712266921997, 0.07994908839464188, 0.2098577618598938,
+            0.7036275863647461, 2.9177427291870117, 0.6349377036094666
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 910,
+            "y": 912,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vv",
+          "values": [
+            0.19229817390441895, 0.28473812341690063, 0.19871823489665985, 0.060806646943092346,
+            0.06222223490476608, 0.22066766023635864, 0.2631250023841858, 0.2579028606414795,
+            0.07181046903133392, 0.10074163973331451, 0.0752374529838562, 0.25545454025268555,
+            0.16787046194076538, 0.14724396169185638, 0.15395832061767578
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 802,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vv",
+          "values": [
+            0.07508769631385803,
+            0.07448817789554596,
+            0.052323441952466965,
+            null,
+            null,
+            0.08668261021375656,
+            0.09015814960002899,
+            0.05878151208162308,
+            -0.002121658530086279,
+            null,
+            0.06922527402639389,
+            0.0690058171749115,
+            0.07190043479204178,
+            0.011393420398235321,
+            null
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 2
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vv",
+          "values": [
+            0.21505148708820343, 0.16988512873649597, 0.1640254259109497, 0.08804996311664581,
+            0.14540481567382812, 0.26535046100616455, 0.21616703271865845, 0.16311298310756683,
+            0.11612924188375473, 0.10144378244876862, 0.33028778433799744, 0.30191731452941895,
+            0.3427713215351105, 0.301435649394989, 0.21291205286979675
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vh",
+          "values": [
+            0.12368705868721008, 0.08681856095790863, 0.09808571636676788, 0.019375737756490707,
+            0.021042872220277786, 0.12786829471588135, 0.09712077677249908, 0.06619273871183395,
+            0.027611060068011284, 0.019155075773596764, 0.1377740204334259, 0.14135953783988953,
+            0.08926908671855927, 0.06432081758975983, 0.035523220896720886
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vh",
+          "values": [
+            0.12176193296909332, 0.08747228980064392, 0.11423628777265549, 0.022485550493001938,
+            0.03410354629158974, 0.11890242993831635, 0.10292643308639526, 0.06993453204631805,
+            0.033821120858192444, 0.019153200089931488, 0.13910195231437683, 0.13342462480068207,
+            0.09793522953987122, 0.07517518848180771, 0.04138050973415375
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 303,
+            "y": 304,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vh",
+          "values": [
+            0.04232635349035263, 0.02817852981388569, 0.03769765794277191, 0.040014058351516724,
+            0.026360874995589256, 0.030301135033369064, 0.04675893858075142, 0.05299420654773712,
+            0.06636283546686172, 0.038909584283828735, 0.024177951738238335, 0.031432636082172394,
+            0.042082443833351135, 0.06315920501947403, 0.042454734444618225
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 910,
+            "y": 912,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vh",
+          "values": [
+            0.07037319242954254, 0.10913705080747604, 0.06329283118247986, 0.014051694422960281,
+            0.014412423595786095, 0.09720467031002045, 0.09163980185985565, 0.08776229619979858,
+            0.02457084320485592, 0.026025747880339622, 0.029139121994376183, 0.0706436038017273,
+            0.06573382019996643, 0.05139632150530815, 0.05136338248848915
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 802,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vh",
+          "values": [
+            0.015081328339874744,
+            0.016281384974718094,
+            0.011397046037018299,
+            null,
+            null,
+            0.01780852861702442,
+            0.01522753108292818,
+            0.013973942957818508,
+            -0.00013629083696287125,
+            null,
+            0.014943096786737442,
+            0.017562638968229294,
+            0.013847801834344864,
+            0.001455645076930523,
+            null
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 915
+            },
+            {
+              "id": "y",
+              "length": 915
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 2
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 0
+          },
+          "dataset": "vh",
+          "values": [
+            0.08695554733276367, 0.053174905478954315, 0.050805024802684784, 0.018725624307990074,
+            0.016857195645570755, 0.11371126025915146, 0.07919865846633911, 0.06718986481428146,
+            0.052518781274557114, 0.03261411190032959, 0.11825942993164062, 0.12292023748159409,
+            0.1067425012588501, 0.08656594902276993, 0.06388919055461884
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [120.0, 0.0, 600000.0000002288, 0.0, -120.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vv",
+          "values": [
+            0.09195486456155777, 0.15363894402980804, 0.1628069132566452, 0.09412696957588196,
+            0.19915778934955597, 0.12233427911996841, 0.15019576251506805, 0.09030987322330475,
+            0.09137923270463943, 0.1479128748178482, 0.09998562932014465, 0.08905503153800964,
+            0.046026185154914856, 0.06573318690061569, 0.16881388425827026
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vv",
+          "values": [
+            0.08256276696920395, 0.13579849898815155, 0.13922758400440216, 0.07746240496635437,
+            0.15866392850875854, 0.1157650426030159, 0.13740608096122742, 0.0815034806728363,
+            0.07293380796909332, 0.1172783225774765, 0.08889469504356384, 0.09110831469297409,
+            0.04021359980106354, 0.05953484773635864, 0.1636752486228943
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 300,
+            "y": 302,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vv",
+          "values": [
+            0.11454755812883377, 0.08050107955932617, 0.04681461304426193, 0.15678733587265015,
+            0.06136634573340416, 0.16794535517692566, 0.08802404999732971, 0.15921302139759064,
+            0.20515994727611542, 0.07712935656309128, 0.2028523087501526, 0.08023864030838013,
+            0.061579976230859756, 0.15839582681655884, 0.13569720089435577
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 266,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vv",
+          "values": [
+            0.057528018951416016,
+            0.07517188787460327,
+            0.038455430418252945,
+            null,
+            null,
+            0.06330292671918869,
+            0.08664079010486603,
+            0.056186556816101074,
+            null,
+            null,
+            0.043037593364715576,
+            0.0802941620349884,
+            0.059893764555454254,
+            null,
+            null
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 2
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vv",
+          "values": [
+            0.11034362763166428, 0.15950697660446167, 0.16166764497756958, 0.10873259603977203,
+            0.08767223358154297, 0.1284373551607132, 0.152870312333107, 0.09025589376688004,
+            0.08428189158439636, 0.05270092189311981, 0.10692068934440613, 0.10761865228414536,
+            0.07532321661710739, 0.10291002690792084, 0.1628352850675583
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vh",
+          "values": [
+            0.025789590552449226, 0.04816887155175209, 0.051292069256305695, 0.022485317662358284,
+            0.05854348465800285, 0.03095712885260582, 0.03783310949802399, 0.024304213002324104,
+            0.02396240085363388, 0.04532863199710846, 0.02298814244568348, 0.020588716492056847,
+            0.010786552913486958, 0.019086958840489388, 0.05855529010295868
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vh",
+          "values": [
+            0.02572047710418701, 0.04796342924237251, 0.052880868315696716, 0.020626865327358246,
+            0.04735206440091133, 0.031239841133356094, 0.03597213327884674, 0.024370448663830757,
+            0.020382318645715714, 0.03725830093026161, 0.022728461772203445, 0.020069357007741928,
+            0.01014366839081049, 0.01723749190568924, 0.05214860662817955
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 300,
+            "y": 302,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vh",
+          "values": [
+            0.028543327003717422, 0.020676003769040108, 0.012463468126952648, 0.02886068820953369,
+            0.01599806360900402, 0.04657424986362457, 0.025210199877619743, 0.028374863788485527,
+            0.05407143011689186, 0.016814999282360077, 0.04951241612434387, 0.021815240383148193,
+            0.014714358374476433, 0.055956218391656876, 0.044289927929639816
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 266,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vh",
+          "values": [
+            0.007867231033742428,
+            0.015660038217902184,
+            0.008107629604637623,
+            null,
+            null,
+            0.008566788397729397,
+            0.018250225111842155,
+            0.012964323163032532,
+            null,
+            null,
+            0.007153903599828482,
+            0.011661872267723083,
+            0.01365673914551735,
+            null,
+            null
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 305
+            },
+            {
+              "id": "y",
+              "length": 305
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 2
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 1
+          },
+          "dataset": "vh",
+          "values": [
+            0.029491344466805458, 0.052644796669483185, 0.05507532134652138, 0.02304592728614807,
+            0.02158934623003006, 0.034184593707323074, 0.03891146928071976, 0.024333219975233078,
+            0.017536034807562828, 0.013502405025064945, 0.02445109374821186, 0.025139596313238144,
+            0.02338201180100441, 0.032859623432159424, 0.05108366161584854
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [360.0, 0.0, 600000.0000002288, 0.0, -360.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vv",
+          "values": [
+            0.17744380235671997, 0.1789621263742447, 0.16983182728290558, 0.16907386481761932,
+            0.1759202480316162, 0.17986077070236206, 0.16415101289749146, 0.17201584577560425,
+            0.17373590171337128, 0.1995995044708252, 0.1840621680021286, 0.16392697393894196,
+            0.17653398215770721, 0.17589133977890015, 0.2220965176820755
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vv",
+          "values": [
+            0.17603003978729248, 0.18701498210430145, 0.1799405813217163, 0.1714087873697281,
+            0.1860446333885193, 0.17673146724700928, 0.16952866315841675, 0.17010855674743652,
+            0.17274333536624908, 0.20380356907844543, 0.17844605445861816, 0.16452723741531372,
+            0.18274517357349396, 0.17327547073364258, 0.22210660576820374
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 148,
+            "y": 150,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vv",
+          "values": [
+            0.15578621625900269, 0.13173216581344604, 0.1436043232679367, 0.0898408591747284,
+            0.1430036574602127, 0.12257745862007141, 0.13927684724330902, 0.11275450885295868,
+            0.14199373126029968, 0.06924784928560257, 0.0886191576719284, 0.11343483626842499,
+            0.14154547452926636, 0.10998789966106415, 0.13569720089435577
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 132,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vv",
+          "values": [
+            0.09659956395626068,
+            0.07066090404987335,
+            0.04732099175453186,
+            null,
+            null,
+            0.14257794618606567,
+            0.07061764597892761,
+            0.06180393695831299,
+            null,
+            null,
+            0.17717990279197693,
+            0.17601139843463898,
+            0.08661815524101257,
+            null,
+            null
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 2
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vv",
+          "values": [
+            0.17782795429229736, 0.18655698001384735, 0.18449413776397705, 0.17396759986877441,
+            0.18642476201057434, 0.18450580537319183, 0.1723974049091339, 0.18049468100070953,
+            0.17647704482078552, 0.19336086511611938, 0.19041866064071655, 0.17911365628242493,
+            0.18713296949863434, 0.17653940618038177, 0.19667978584766388
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vh",
+          "values": [
+            0.0531240850687027, 0.05719534680247307, 0.05429557338356972, 0.05185354873538017,
+            0.05398593470454216, 0.05412103980779648, 0.05067494511604309, 0.05609849840402603,
+            0.05467960983514786, 0.07136216014623642, 0.051371365785598755, 0.05104256048798561,
+            0.05297356843948364, 0.054433971643447876, 0.07874114066362381
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vh",
+          "values": [
+            0.05295460671186447, 0.05598725005984306, 0.05490880459547043, 0.05238349735736847,
+            0.056147024035453796, 0.05318615585565567, 0.0533515140414238, 0.05500281974673271,
+            0.05504229664802551, 0.06691677123308182, 0.0516803078353405, 0.05061635375022888,
+            0.054592471569776535, 0.055551160126924515, 0.07459058612585068
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 148,
+            "y": 150,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vh",
+          "values": [
+            0.05089753121137619, 0.03234126791357994, 0.037018608301877975, 0.022670568898320198,
+            0.04270942509174347, 0.03508349135518074, 0.0350048691034317, 0.030250946059823036,
+            0.030942611396312714, 0.016406532377004623, 0.021771177649497986, 0.02551070787012577,
+            0.03566382825374603, 0.03533528745174408, 0.044289927929639816
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 1
+              }
+            ],
+            "x": 132,
+            "y": 0,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vh",
+          "values": [
+            0.024885836988687515,
+            0.012586070224642754,
+            0.01053597591817379,
+            null,
+            null,
+            0.041508711874485016,
+            0.011646397411823273,
+            0.01218348741531372,
+            null,
+            null,
+            0.051047906279563904,
+            0.048356927931308746,
+            0.024475250393152237,
+            null,
+            null
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 153
+            },
+            {
+              "id": "y",
+              "length": 153
+            },
+            {
+              "id": "time",
+              "length": 3,
+              "unit": "nanoseconds since 1970-01-01"
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 2
+              }
+            ],
+            "x": 120,
+            "y": 100,
+            "width": 5,
+            "height": 3,
+            "resolutionLevel": 2
+          },
+          "dataset": "vh",
+          "values": [
+            0.055342867970466614, 0.05504261329770088, 0.0538046658039093, 0.05488096922636032,
+            0.05471183359622955, 0.052001096308231354, 0.0533495731651783, 0.05584557726979256,
+            0.05444753170013428, 0.06347605586051941, 0.05208856239914894, 0.051569171249866486,
+            0.056935813277959824, 0.05479590594768524, 0.06580443680286407
+          ],
+          "pixelRegistration": "pixel-is-area",
+          "pixelToWorld": [720.0, 0.0, 600000.0000002288, 0.0, -720.0, 5700000.000002797],
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "levelAssets": "r120m,r360m,r720m",
+      "crs": "EPSG:32632",
+      "timeCoordinates": "1782320896000000000,1782407230000000000,1783011536000000000",
+      "unit": "1"
+    },
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 17845320,
+      "maxFrames": 32,
+      "maxDecodedPixels": 480,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "axes.xy",
+      "directory-tree",
+      "discipline.geo",
+      "format.geozarr",
+      "geo.affine",
+      "geo.crs",
+      "geo.nodata",
+      "geo.zarr-pyramid",
+      "image.sample.float",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.geozarr"
+    ],
+    "selectionReason": "Read VV and VH backscatter at three times across 120, 360 and 720 metre grids. Check NaN boundaries and nanosecond time values.",
+    "priority": "medium"
+  },
+  "notes": [
+    "Read VV and VH backscatter at three times across 120, 360 and 720 metre grids. Check NaN boundaries and nanosecond time values.",
+    "Only the selected arrays and chunks are pinned. Do not treat unselected paths as missing observations.",
+    "Use the selected level transforms and coordinate vectors. Do not infer geometry from bounding boxes or infer strict convention compliance."
+  ]
+}

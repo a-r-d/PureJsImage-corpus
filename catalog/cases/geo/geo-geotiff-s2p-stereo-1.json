@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/geotiff/s2p-stereo-1",
+  "caseRevision": 1,
+  "title": "S2P stereo satellite image 1",
+  "description": "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL.",
+  "domain": "geo",
+  "format": {
+    "family": "geotiff",
+    "extensions": ["tif"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.pixel-space",
+      "geo.rpc-gml",
+      "geo.rpc-only",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "img_01.tif",
+    "requiredPaths": ["img_01.tif"]
+  },
+  "assets": [
+    {
+      "sha256": "791d9bc7ffa12555bcc29d76879020a13d72506b6b6169bc25984e387571a51f",
+      "bytes": 2107464,
+      "path": "img_01.tif",
+      "resolvedUrl": "https://raw.githubusercontent.com/centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_01.tif",
+      "sourceId": "centreborelli-s2p-75ea354",
+      "sourcePath": "centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_01.tif",
+      "role": "primary",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "centreborelli-s2p-75ea354",
+    "originalUrl": "https://raw.githubusercontent.com/centreborelli/s2p/75ea354dc7de658bf696eabf11944e92c65412c5/tests/data/input_pair/img_01.tif",
+    "resolvedAt": "2026-12-18T17:49:05.763Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/centreborelli/s2p/blob/75ea354dc7de658bf696eabf11944e92c65412c5/LICENSE.txt",
+    "attribution": "Centre Borelli s2p stereo test pair, img_01.tif",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Earth observation raster. No clinical data. Keep upstream-only pending redistribution review."
+    ]
+  },
+  "certification": {
+    "status": "multi-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "regions.py",
+        "result": "success",
+        "canonicalOutputSha256": "9e480bfca3c0d5a501e17a7d295db66e15517a59b0cb1a46feddb2e9f0a56db3"
+      },
+      {
+        "implementation": "tifffile",
+        "version": "2026.12.12",
+        "operation": "regions.rpc_reference",
+        "result": "success",
+        "canonicalOutputSha256": "9e480bfca3c0d5a501e17a7d295db66e15517a59b0cb1a46feddb2e9f0a56db3"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "full-decode", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 1024,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 6,
+            "y": 7,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint16",
+          "values": [249, 252, 261, 268, 241, 223, 228, 236, 247, 238, 194, 218, 243, 263, 280]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 1024,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 1021,
+            "y": 1022,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "sampleType": "uint16",
+          "values": [225, 255, 273, 233, 251, 244]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 1024,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 1024,
+            "fixedIndices": []
+          },
+          "sampleType": "uint16",
+          "sha256": "9e480bfca3c0d5a501e17a7d295db66e15517a59b0cb1a46feddb2e9f0a56db3"
+        }
+      ]
+    },
+    "metadata": {
+      "pixelSpace": true,
+      "rpcTagSha256": "755d382542a1fbddbb48c7464a1bc3a4df99362696b3f1b3a9525f5270f03ea6"
+    },
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2107464,
+      "maxFrames": 3,
+      "maxDecodedPixels": 1048597,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "format.geotiff",
+      "geo.pixel-space",
+      "geo.rpc-gml",
+      "geo.rpc-only",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL.",
+    "priority": "high"
+  },
+  "notes": [
+    "Compare the full unsigned 16-bit image, asymmetric windows and 92 RPC coefficients. Test height-dependent localization separately with GDAL."
+  ]
+}

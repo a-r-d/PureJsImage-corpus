@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "noaa-psl-oisst-1981",
+  "project": "NOAA PSL daily OISST",
+  "homepage": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+  "sourceType": "http-file",
+  "trackingRef": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+  "pinnedRevision": "sha256:7c630e8afce60cfc9fb558aa5342403c659ec6342962ae548abead639b29322c",
+  "evidence": {
+    "sourceUrls": [
+      "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.mean.1981.nc"
+    ],
+    "licenseUrls": ["https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+  ]
+}

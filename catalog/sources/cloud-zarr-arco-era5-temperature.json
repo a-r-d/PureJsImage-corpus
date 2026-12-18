@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "cloud-zarr-arco-era5-temperature",
+  "project": "ERA5 two metre air temperature in January 2020",
+  "homepage": "https://github.com/google-research/arco-era5",
+  "sourceType": "object-tree",
+  "trackingRef": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zgroup",
+  "pinnedRevision": "sha256:302c774de89df3cdda0503bff4a6ef62ee008347074cba5e62d9ea4a393ba82c",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/google-research/arco-era5",
+      "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zgroup?generation=1695105246219391"
+    ],
+    "licenseUrls": ["https://github.com/google-research/arco-era5"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+  "notes": [
+    "Subset revision hashes UTF-8 lines sorted by relative path. Each line contains the object SHA-256, two spaces, the path and a newline.",
+    "An upstream dataset license alone does not establish redistribution rights for these derived objects."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "climate-windows",
+  "title": "Climate grid windows",
+  "description": "Curvilinear Arctic air temperatures, daily NOAA sea surface temperatures and a GRIB2 minimum temperature forecast.",
+  "intendedUse": "Compare coastal masks, time slices and coordinate data with independent libraries.",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 0,
+  "caseIds": [
+    "geo/netcdf-4/noaa-oisst-1981",
+    "geo/netcdf-classic/rasm-arctic",
+    "scientific/grib2/minimum-temperature-spatial"
+  ],
+  "selectors": [],
+  "exclusions": []
+}

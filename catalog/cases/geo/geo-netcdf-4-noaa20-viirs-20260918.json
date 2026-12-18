@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/noaa20-viirs-20260918",
+  "caseRevision": 1,
+  "title": "NOAA-20 VIIRS land surface temperature swath",
+  "description": "Compare stored codes and physical values with packed-range and fill masks at a validity transition and the last column and row. Preserve native axis order in pixel space. No affine assumed.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/x-netcdf"],
+    "features": [
+      "axes.xy",
+      "calibration.linear",
+      "discipline.earth",
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.nodata",
+      "geo.pixel-space",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "satellite.packed-product"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+    "requiredPaths": ["LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc"]
+  },
+  "assets": [
+    {
+      "path": "LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+      "role": "primary",
+      "sourceId": "eo-noaa20-viirs-20260918",
+      "sourcePath": "JPSSRR_LST/2026/09/18/LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+      "resolvedUrl": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/JPSSRR_LST/2026/09/18/LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+      "sha256": "b5894d30e9940e81c84e725344404bda8bec928c2d4bad9c212ee6e16909f9a6",
+      "bytes": 8491134,
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "eo-noaa20-viirs-20260918",
+    "originalUrl": "https://noaa-nesdis-n20-pds.s3.amazonaws.com/JPSSRR_LST/2026/09/18/LST_v2r2_j01_s202609182238583_e202609182240229_c202609190006423.nc",
+    "resolvedAt": "2026-12-18T17:23:02.827Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://www.noaa.gov/disclaimer",
+    "attribution": "NOAA NESDIS JPSS, NOAA Open Data Dissemination",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Earth observation. Location and time refer to the public scene."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "result": "success",
+        "operation": "mission_products.py",
+        "notes": "Stored int16, validity and unpacked float32 windows with NumPy 2.5.5."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "metadata": {
+      "viirs-lst.scale": 0.004999999888241291,
+      "viirs-lst.offset": 200.0,
+      "viirs-lst.unit": "K"
+    },
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "viirs-lst.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 1096,
+            "y": 131,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 3200
+            },
+            {
+              "id": "y",
+              "length": 768
+            }
+          ],
+          "values": [
+            -32768, -32768, -32768, -32768, -32768, 10032, 10243, -32768, -32768, -32768, -32768,
+            9587, 10193, 10128, -32768, -32768, -32768, 10579, 10105, 10265, 10153
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": -32768
+        },
+        {
+          "dataset": "viirs-lst.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 1096,
+            "y": 131,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 3200
+            },
+            {
+              "id": "y",
+              "length": 768
+            }
+          ],
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            250.16000366210938,
+            251.21499633789062,
+            null,
+            null,
+            null,
+            null,
+            247.93499755859375,
+            250.96499633789062,
+            250.63999938964844,
+            null,
+            null,
+            null,
+            252.89500427246094,
+            250.52499389648438,
+            251.3249969482422,
+            250.76499938964844
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "noData": null
+        },
+        {
+          "dataset": "viirs-lst.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 997,
+            "y": 499,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 3200
+            },
+            {
+              "id": "y",
+              "length": 768
+            }
+          ],
+          "values": [
+            -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768,
+            -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -32768
+        },
+        {
+          "dataset": "viirs-lst.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 997,
+            "y": 499,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 3200
+            },
+            {
+              "id": "y",
+              "length": 768
+            }
+          ],
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": null
+        },
+        {
+          "dataset": "viirs-lst.raw",
+          "sampleType": "int16",
+          "selection": {
+            "x": 3193,
+            "y": 765,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 3200
+            },
+            {
+              "id": "y",
+              "length": 768
+            }
+          ],
+          "values": [
+            -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768,
+            -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": -32768
+        },
+        {
+          "dataset": "viirs-lst.values",
+          "sampleType": "float32",
+          "selection": {
+            "x": 3193,
+            "y": 765,
+            "width": 7,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": []
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 3200
+            },
+            {
+              "id": "y",
+              "length": 768
+            }
+          ],
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "validMask": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "noData": null
+        }
+      ]
+    },
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 8491134,
+      "maxFrames": 6,
+      "maxDecodedPixels": 126,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "priority": "high",
+    "features": [
+      "axes.xy",
+      "calibration.linear",
+      "discipline.earth",
+      "discipline.geo",
+      "format.netcdf-4",
+      "geo.nodata",
+      "geo.pixel-space",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "satellite.packed-product"
+    ],
+    "selectionReason": "Compare stored codes and physical values with packed-range and fill masks at a validity transition and the last column and row. Preserve native axis order in pixel space. No affine assumed."
+  },
+  "notes": [
+    "External only. Validity checks exclude fill and out-of-range codes. No quality filtering."
+  ]
+}

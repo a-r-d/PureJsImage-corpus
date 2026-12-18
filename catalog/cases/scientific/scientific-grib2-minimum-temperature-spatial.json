@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/grib2/minimum-temperature-spatial",
+  "caseRevision": 1,
+  "title": "GRIB2 interval minimum temperature",
+  "description": "Test first-order spatial differencing on a Mercator grid, including internal missing codes, a complete binary64 field digest and a 12-hour statistical interval.",
+  "domain": "scientific",
+  "format": {
+    "family": "grib2",
+    "extensions": ["grb2"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.grib2"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "spatial_differencing_order_1.grb2",
+    "requiredPaths": ["spatial_differencing_order_1.grb2"]
+  },
+  "assets": [
+    {
+      "sha256": "ba2414e9a3e2d086073e49841444094d077ba7de1cbe2a9f6f5794142e9db45d",
+      "bytes": 5694,
+      "path": "spatial_differencing_order_1.grb2",
+      "resolvedUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/spatial_differencing_order_1.grb2",
+      "sourceId": "osgeo-gdal-37d8fb7",
+      "sourcePath": "OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/spatial_differencing_order_1.grb2",
+      "role": "primary",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "osgeo-gdal-37d8fb7",
+    "originalUrl": "https://raw.githubusercontent.com/OSGeo/gdal/37d8fb785f6ca88b78460462942f328f1f60aeab/autotest/gdrivers/data/grib/spatial_differencing_order_1.grb2",
+    "resolvedAt": "2026-12-18T17:59:20.580Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/OSGeo/gdal/tree/37d8fb785f6ca88b78460462942f328f1f60aeab",
+    "attribution": "OSGeo/gdal contributors, grib/spatial_differencing_order_1.grb2",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Weather grids without human data. Keep upstream-only pending redistribution review."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "eccodes",
+        "version": "2.50.1",
+        "operation": "weather.py",
+        "result": "success",
+        "canonicalOutputSha256": "53db0642cf8b85e594643a1430dbcb224ba2adf5132d0e57d46c4df1c7702b1e"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 177,
+              "coordinateType": "linear",
+              "unit": "m",
+              "origin": 0,
+              "step": 2500.0
+            },
+            {
+              "id": "y",
+              "length": 129,
+              "coordinateType": "linear",
+              "unit": "m",
+              "origin": 0,
+              "step": 2500.0
+            }
+          ],
+          "sampleType": "float64",
+          "sha256": "53db0642cf8b85e594643a1430dbcb224ba2adf5132d0e57d46c4df1c7702b1e",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 0,
+            "y": 0,
+            "width": 177,
+            "height": 129
+          }
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 177,
+              "coordinateType": "linear",
+              "unit": "m",
+              "origin": 0,
+              "step": 2500.0
+            },
+            {
+              "id": "y",
+              "length": 129,
+              "coordinateType": "linear",
+              "unit": "m",
+              "origin": 0,
+              "step": 2500.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 172,
+            "y": 74,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            297.5, 297.5, 297.5, 297.5, 9999.0, 297.5, 297.5, 297.5, 297.5, 9999.0, 297.5, 297.5,
+            297.5, 297.5, 9999.0
+          ],
+          "noData": 9999,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 177,
+              "coordinateType": "linear",
+              "unit": "m",
+              "origin": 0,
+              "step": 2500.0
+            },
+            {
+              "id": "y",
+              "length": 129,
+              "coordinateType": "linear",
+              "unit": "m",
+              "origin": 0,
+              "step": 2500.0
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [],
+            "x": 65,
+            "y": 55,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            290.3, 290.3, 290.3, 290.3, 290.3, 288.7, 289.2, 290.3, 290.3, 290.3, 287.5, 288.7,
+            288.7, 288.7, 287.5
+          ],
+          "noData": 9999,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "orderOfSpatialDifferencing": 1,
+      "numberOfMissing": 3756,
+      "statisticalProcess": 3,
+      "duration": 12,
+      "durationUnit": 1,
+      "unit": "K",
+      "validTime": "2008-02-23T12:00:00.000Z",
+      "referenceTime": "1970-01-01T00:00:00.000Z",
+      "dataRepresentationTemplateNumber": 3,
+      "productDefinitionTemplateNumber": 8
+    },
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 5694,
+      "maxFrames": 3,
+      "maxDecodedPixels": 22863,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.weather",
+      "format.grib2",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.grib2"
+    ],
+    "selectionReason": "Test first-order spatial differencing on a Mercator grid, including internal missing codes, a complete binary64 field digest and a 12-hour statistical interval.",
+    "priority": "medium"
+  },
+  "notes": [
+    "Test first-order spatial differencing on a Mercator grid, including internal missing codes, a complete binary64 field digest and a 12-hour statistical interval."
+  ]
+}

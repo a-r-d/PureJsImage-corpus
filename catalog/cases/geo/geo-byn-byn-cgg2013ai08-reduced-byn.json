@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "geo/byn/byn-cgg2013ai08-reduced-byn",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Canadian geoid grids / cgg2013ai08_reduced.byn",
   "description": "Canadian geoid grids (byn/cgg2013ai08_reduced.byn). Compare int32 samples in a 5 × 3 selection from x=48, y=24.",
   "domain": "geo",
@@ -117,7 +117,11 @@
             true
           ],
           "noData": 9999000.0,
-          "pixelToWorld": [3.3333333333333335, 0.0, -170.0, 0.0, -3.3333333333333335, 90.0]
+          "pixelToWorld": [
+            3.3333333333333335, 0.0, -168.33333333333334, 0.0, -3.3333333333333335,
+            88.33333333333333
+          ],
+          "pixelRegistration": "pixel-is-point"
         }
       ]
     },

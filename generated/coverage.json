@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "totalCases": 682,
-  "families": 185,
+  "totalCases": 701,
+  "families": 187,
   "research": {
-    "cases": 604,
-    "families": 166
+    "cases": 623,
+    "families": 168
   },
   "uniqueStorage": {
     "inGit": {
@@ -12,22 +12,22 @@
       "bytes": 2919668
     },
     "externalMembers": {
-      "objects": 722,
-      "bytes": 9674978030
+      "objects": 896,
+      "bytes": 12504115907
     },
     "externalDownloads": {
-      "objects": 698,
-      "bytes": 9477989176
+      "objects": 871,
+      "bytes": 12284980934
     }
   },
   "numerical": {
-    "cases": 604,
-    "families": 166,
-    "regions": 617,
+    "cases": 623,
+    "families": 168,
+    "regions": 874,
     "series": 52,
-    "calibrated": 99,
-    "transforms": 86,
-    "masks": 33,
+    "calibrated": 113,
+    "transforms": 285,
+    "masks": 243,
     "reductions": 5,
     "missingResearchFamilies": []
   },
@@ -38,22 +38,22 @@
       "cameras": 6,
       "chemistry": 7,
       "diffraction": 31,
-      "earth": 3,
-      "geo": 96,
+      "earth": 13,
+      "geo": 114,
       "medical": 21,
       "microscopy": 171,
       "planetary": 19,
       "spectroscopy": 52,
       "surfaces": 53,
-      "weather": 18
+      "weather": 22
     },
     "comparison": {
-      "regions": 604,
+      "regions": 623,
       "structural": 78
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 529
+      "replay": 548
     },
     "numericalCasesByFamily": {
       "afni": 2,
@@ -102,11 +102,11 @@
       "gaussian-cube": 2,
       "ge-detector": 1,
       "geo-envi": 9,
-      "geotiff": 17,
-      "geozarr": 1,
+      "geotiff": 21,
+      "geozarr": 4,
       "grass-ascii": 1,
       "grib1": 1,
-      "grib2": 15,
+      "grib2": 16,
       "gsc": 1,
       "gsf": 1,
       "gtx": 1,
@@ -129,6 +129,7 @@
       "jpk": 2,
       "kcd": 1,
       "lan": 2,
+      "landsat": 4,
       "lcp": 1,
       "leveller": 1,
       "lext": 2,
@@ -157,9 +158,9 @@
       "ncem-emd": 11,
       "nd2": 3,
       "ndpi": 2,
-      "netcdf-4": 8,
+      "netcdf-4": 12,
       "netcdf-cf": 1,
-      "netcdf-classic": 9,
+      "netcdf-classic": 10,
       "neuroglancer": 1,
       "nexrad-level2": 1,
       "nexus": 6,
@@ -197,7 +198,8 @@
       "sdt": 1,
       "segy": 2,
       "semper": 9,
-      "sentinel1": 1,
+      "sentinel1": 2,
+      "sentinel2": 1,
       "sfrm": 1,
       "sif": 2,
       "smv": 1,
@@ -272,12 +274,12 @@
       "gaussian-cube": 2,
       "ge-detector": 1,
       "geo-envi": 9,
-      "geotiff": 17,
-      "geozarr": 2,
+      "geotiff": 21,
+      "geozarr": 5,
       "gif": 2,
       "grass-ascii": 1,
       "grib1": 1,
-      "grib2": 15,
+      "grib2": 16,
       "gsc": 1,
       "gsf": 1,
       "gtx": 1,
@@ -305,6 +307,7 @@
       "jpk": 2,
       "kcd": 1,
       "lan": 2,
+      "landsat": 4,
       "lcp": 1,
       "leveller": 1,
       "lext": 2,
@@ -333,9 +336,9 @@
       "ncem-emd": 11,
       "nd2": 3,
       "ndpi": 2,
-      "netcdf-4": 8,
+      "netcdf-4": 12,
       "netcdf-cf": 1,
-      "netcdf-classic": 9,
+      "netcdf-classic": 10,
       "neuroglancer": 1,
       "nexrad-level2": 1,
       "nexus": 6,
@@ -381,7 +384,8 @@
       "sdt": 1,
       "segy": 2,
       "semper": 9,
-      "sentinel1": 1,
+      "sentinel1": 2,
+      "sentinel2": 1,
       "sfrm": 1,
       "sif": 2,
       "smv": 1,
@@ -411,80 +415,84 @@
       "zspy": 4
     },
     "dialect": {
-      "unspecified": 682
+      "unspecified": 701
     },
     "layoutType": {
       "archive": 2,
-      "companion-set": 45,
-      "directory-tree": 13,
-      "single-file": 622
+      "companion-set": 51,
+      "directory-tree": 17,
+      "single-file": 631
     },
     "classification": {
       "invalid": 14,
       "nonconformant": 1,
-      "valid": 667
+      "valid": 686
     },
     "certification": {
       "generator-reviewed": 26,
-      "single-oracle": 604,
+      "multi-oracle": 6,
+      "single-oracle": 617,
       "uncertified": 52
     },
     "bitDepth": {
-      "1": 1,
+      "1": 2,
       "8": 22,
       "16": 21,
       "32": 6,
       "text": 1,
-      "unknown": 66
+      "unknown": 65
     },
     "sampleType": {
-      "float": 6,
-      "signed": 21,
-      "unknown": 66,
-      "unsigned": 24
+      "float": 10,
+      "signed": 22,
+      "unknown": 65,
+      "unsigned": 25
     },
     "colorModel": {
-      "bilevel": 1,
+      "bilevel": 2,
       "gray": 28,
       "multiband": 4,
       "rgb": 4,
       "rgba": 13,
       "rgbe": 1,
-      "unknown": 66
+      "unknown": 65
     },
     "compression": {
-      "deflate": 3,
+      "ccitt-2dh": 1,
+      "deflate": 8,
       "gzip": 8,
-      "none": 62,
+      "jpeg2000": 1,
+      "lzw": 1,
+      "none": 63,
       "qoi": 8,
       "rle": 1,
-      "unknown": 65,
+      "unknown": 64,
       "zip": 2
     },
     "endianness": {
       "big": 23,
-      "little": 41
+      "little": 42
     },
     "frameCount": {
-      "multiple": 2,
-      "single": 115
+      "multiple": 3,
+      "single": 114
     },
     "dimensionalityAndAxes": {
-      "xy": 117,
+      "xy": 129,
       "xyz": 35
     },
     "tiling": {},
     "pyramids": {},
     "companionFiles": {
-      "no": 637,
-      "yes": 45
+      "no": 650,
+      "yes": 51
     },
     "directoryTrees": {
-      "no": 669,
-      "yes": 13
+      "no": 684,
+      "yes": 17
     },
     "httpRange": {
-      "no": 682
+      "no": 701
     },
     "pureJsImageRegistration": {
       "afni": 2,
@@ -519,9 +527,9 @@
       "gaussian-cube": 2,
       "geo-envi": 3,
       "geotiff": 1,
-      "geozarr": 2,
+      "geozarr": 5,
       "gif": 2,
-      "grib2": 15,
+      "grib2": 16,
       "gsf": 1,
       "gwy": 3,
       "h5oina": 1,
@@ -538,6 +546,7 @@
       "jpeg": 11,
       "jpeg-xl": 1,
       "jpk": 2,
+      "landsat": 4,
       "lif": 3,
       "lsm": 2,
       "mar345": 3,
@@ -558,8 +567,8 @@
       "ncem-emd": 11,
       "nd2": 3,
       "ndpi": 2,
-      "netcdf-cf": 3,
-      "netcdf4": 2,
+      "netcdf-cf": 2,
+      "netcdf4": 3,
       "netpbm": 7,
       "neuroglancer": 1,
       "nexrad-level2": 1,
@@ -587,7 +596,8 @@
       "scn": 2,
       "sdt": 1,
       "segy": 2,
-      "sentinel1": 1,
+      "sentinel1": 2,
+      "sentinel2": 1,
       "sfrm": 1,
       "sif": 2,
       "smv": 1,

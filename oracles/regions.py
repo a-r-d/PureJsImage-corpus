@@ -91,6 +91,34 @@ def column_major_wdf(path, data):
     return grid, calibration
 
 
+def iris_cappi(path, ds):
+    """Verify GDAL's complete plane first, then apply IRIS product missing codes."""
+    if (ds.driver != "IRIS" or ds.tags().get("PRODUCT") != "CAPPI" or
+            ds.tags().get("DATA_TYPE_CODE") != "dBZ" or ds.dtypes != ("float32",) or
+            ds.shape != (262, 260) or ds.nodata != -9999 or path.stat().st_size != 640 + 262 * 260):
+        raise ValueError("Expected the pinned one-byte IRIS CAPPI product")
+    # Vaisala M212927EN-C, 4.4.31. In product files 0 has no observation,
+    # 254 is saturated and 255 is unscanned. GDAL 3.12.2 masks only 255.
+    codes = np.fromfile(path, dtype=np.uint8, offset=640).reshape(ds.shape)[::-1]
+    scaled = codes.astype(np.float32) / 2 - 32
+    scaled[codes == 255] = ds.nodata
+    if (not np.array_equal(ds.read(1), scaled) or
+            not np.array_equal(ds.read_masks(1) != 0, codes != 255)):
+        raise ValueError("IRIS sample or GDAL mask drift")
+    valid = (codes != 0) & (codes != 255)
+    scaled[~valid] = ds.nodata
+    regions = []
+    # Keep the original empty selection, then include the weakest and strongest echoes.
+    for x, y in ((102, 111), (59, 194), (232, 85)):
+        window = np.s_[y:y+3, x:x+5]
+        reg = crop(scaled[window], ["x", "y"], [ds.width, ds.height],
+                   noData=ds.nodata, validMask=valid[window].ravel().tolist(),
+                   pixelToWorld=list(ds.transform)[:6])
+        reg["selection"].update(x=x, y=y)
+        regions.append(reg)
+    return "rasterio", regions
+
+
 def measure(path, family, domain):
     if family == "astro-zarr":
         import zarr
@@ -200,6 +228,27 @@ def measure(path, family, domain):
         import rasterio
         from rasterio.windows import Window
         with rasterio.open(path, "r") as ds:
+            if family == "iris":
+                return iris_cappi(path, ds)
+            if family == "nitf" and ds.subdatasets:
+                # Test the compressed image independently of the blank first image.
+                regions = []
+                for index in range(len(ds.subdatasets)):
+                    with rasterio.open(f"NITF_IM:{index}:{path}") as image:
+                        if (image.count != 1 or not image.transform.is_identity or
+                                image.nodata is not None or image.dtypes != ("uint8",)):
+                            raise ValueError("Expected unregistered NITF byte images")
+                        width, height = image.width, image.height
+                        w, h = min(5, width), min(3, height)
+                        x, y = (width - w) * 2 // 5, (height - h) * 3 // 7
+                        window = Window(x, y, w, h)
+                        if not image.read_masks(1, window=window).all():
+                            raise ValueError("Unexpected invalid NITF pixels")
+                        region = crop(image.read(1, window=window), ["x", "y"],
+                                      [width, height], dataset=f"image-{index + 1}")
+                        region["selection"].update(x=x, y=y)
+                        regions.append(region)
+                return "rasterio", regions
             width, height = ds.width, ds.height
             w, h = min(5, width), min(3, height)
             x, y = (width - w) * 2 // 5, (height - h) * 3 // 7
@@ -211,6 +260,23 @@ def measure(path, family, domain):
             # Read the samples, mask and no-data sentinel at the same precision.
             window = Window(x, y, w, h)
             band = 1 + sum(indices)
+            if family == "nwt-grd":
+                if (ds.driver != "NWT_GRD" or ds.dtypes != ("uint8", "uint8", "uint8", "float32")
+                        or ds.nodatavals[3] is None or ds.transform.is_identity):
+                    raise ValueError("Expected three display bands and a registered numeric grid")
+                # Keep the original red selection. Only band 4 holds measurements.
+                regions = []
+                for index, selected in ((1, window), (4, window), (4, Window(0, 0, w, h))):
+                    samples = ds.read(index, window=selected)
+                    reg = crop(samples, ids, sizes, dataset="display" if index == 1 else "grid")
+                    reg["selection"].update(x=selected.col_off, y=selected.row_off)
+                    reg["pixelToWorld"] = list(ds.transform)[:6]
+                    if index == 4:
+                        reg["noData"] = ds.nodatavals[3]
+                        reg["validMask"] = (ds.read_masks(index, window=selected) != 0).ravel().tolist()
+                        reg["pixelRegistration"] = "pixel-is-area"
+                    regions.append(reg)
+                return "rasterio", regions
             # Text grids have no declared storage type. Use the same lossless
             # binary64 interpretation for integer and decimal spellings.
             if ds.driver == "AAIGrid":
@@ -235,7 +301,14 @@ def measure(path, family, domain):
                 reg["noData"] = None if math.isnan(nodata) else nodata
             if domain == "geo" and not ds.transform.is_identity:
                 reg["pixelToWorld"] = list(ds.transform)[:6]
-                if ds.tags().get("AREA_OR_POINT") == "Point":
+                # Shift grids store nodes. GDAL does not label them with AREA_OR_POINT.
+                # In BYN the final header fields distinguish point and mean samples.
+                point = ds.driver in ("GTX", "NTv2")
+                if ds.driver == "BYN":
+                    with path.open("rb") as stream:
+                        stream.seek(76)
+                        point = stream.read(2) == b"\x00\x00"
+                if point or ds.tags().get("AREA_OR_POINT") == "Point":
                     # GDAL supplies the outer corner even for point grids.
                     reg["pixelToWorld"][2], reg["pixelToWorld"][5] = map(float, ds.xy(0, 0))
                     reg["pixelRegistration"] = "pixel-is-point"
@@ -335,8 +408,150 @@ def measure(path, family, domain):
     raise ValueError(f"No scalar selection for {path.name}")
 
 
-def reference(path, family, domain):
+def unpack_c1(payload, width, height):
+    """Decode a checked MSB-first block with libtiff via Pillow. No re-encoding."""
+    from io import BytesIO
+    from PIL import Image
+    if not (0 < width <= 1024 and 0 < height <= 1024 and 0 < len(payload) <= 8388608):
+        raise ValueError("C1 block out of range")
+    # TIFF Group 3, BlackIsZero, normal bit order, T4Options bit 0 selects 2D.
+    tags = [(256, 4, width), (257, 4, height), (258, 3, 1), (259, 3, 3), (262, 3, 1),
+            (266, 3, 1), (273, 4, 256), (277, 3, 1), (278, 4, height),
+            (279, 4, len(payload)), (292, 4, 1)]
+    header = struct.pack("<2sHIH", b"II", 42, 8, len(tags))
+    header += b"".join(struct.pack("<HHII", tag, kind, 1, value)
+                       for tag, kind, value in tags)
+    with Image.open(BytesIO(header.ljust(256, b"\0") + payload)) as im:
+        if im.mode != "1" or im.size != (width, height):
+            raise ValueError("Expected a bilevel plane")
+        return np.asarray(im, dtype=np.uint8)
+
+
+def c1_reference(path):
+    """Cross-check the single bilevel 2DH run-length target, including its exact pattern."""
+    import rasterio
+    from PIL import features
+    from rasterio.enums import MaskFlags
+    from rasterio.windows import Window
+
+    data = path.read_bytes()
+    if (data[:9] != b"NITF02.00" or data[354:369] != b"000404001000443" or
+            data[777:783] != b"C12DH " or int(data[342:354]) != len(data) or
+            int(data[369:379]) != len(data) - 847):
+        raise ValueError("Unexpected C1 image segment")
+    image = unpack_c1(data[847:], 1024, 1024)
+    y, x = np.ogrid[:1024, :1024]
+    pattern = (x + y >= 1024).astype(np.uint8)
+    if not np.array_equal(image, pattern):
+        raise ValueError("C1 diagonal run-length pattern changed")
+    digest = hashlib.sha256(image.tobytes()).hexdigest()
+    regions = []
+    with rasterio.open(path) as ds:
+        if (ds.tags().get("NITF_IC") != "C1" or ds.tags().get("NITF_ABPP") != "01" or
+                ds.dtypes != ("uint8",) or ds.block_shapes != [(1024, 1024)] or
+                ds.crs or ds.gcps[0] or ds.rpcs or not ds.transform.is_identity or
+                ds.nodata is not None or ds.mask_flag_enums != ([MaskFlags.all_valid],) or
+                not np.all(ds.read_masks(1) == 255)):
+            raise ValueError("Unexpected NITF 2DH image metadata or mask")
+        windows = [(407, 437, 5, 3), (584, 437, 5, 3), (1019, 0, 5, 5),
+                   (0, 1020, 5, 4), (0, 0, 1024, 1024)]
+        for x, y, w, h in windows:
+            samples = ds.read(1, window=Window(x, y, w, h))
+            if not np.array_equal(samples, image[y:y+h, x:x+w]):
+                raise ValueError("GDAL and libtiff disagree on C1 pixels")
+            region = dict(axes=[dict(id=a, length=1024, coordinateType="index") for a in ("x", "y")],
+                          selection=dict(displayAxes=["x", "y"], x=x, y=y, width=w, height=h,
+                                         fixedIndices=[]), sampleType="uint8", dataset="image-1")
+            if samples.shape == image.shape:
+                region["sha256"] = digest
+            else:
+                region["values"] = samples.ravel().tolist()
+            regions.append(region)
+    return dict(regions=regions, metadata=dict(pixelSpace=True),
+                evidence=dict(implementation="rasterio", version=version("rasterio"),
+                              operation="regions.py", result="success", canonicalOutputSha256=digest),
+                pattern=dict(implementation="numpy", version=version("numpy"),
+                             operation="regions.c1_reference: x + y >= 1024", result="success",
+                             canonicalOutputSha256=hashlib.sha256(pattern.tobytes()).hexdigest()),
+                cross_check=dict(implementation="libtiff", version=features.version("libtiff"),
+                                 operation="regions.unpack_c1", result="success",
+                                 canonicalOutputSha256=digest))
+
+
+def rpc_reference(path):
+    """Compare native bytes and RPC metadata without applying a camera model."""
+    import rasterio
+    import tifffile
+    from rasterio.enums import MaskFlags
+    from rasterio.windows import Window
+
+    with rasterio.open(path) as ds, tifffile.TiffFile(path) as tf:
+        page = tf.pages[0]
+        tag = page.tags.get(50844)
+        if (len(tf.pages) != 1 or tag is None or tag.dtype != 12 or tag.count != 92 or
+                any(t in page.tags for t in (33550, 33922, 34264)) or
+                not ds.transform.is_identity or ds.crs or ds.gcps[0]):
+            raise ValueError("Expected a single RPC-only TIFF")
+        # GDAL serializes the RPC domain as decimal text. Use the original
+        # binary64 values for the exact digest, including both -1 errors.
+        fields = ("ERR_BIAS ERR_RAND LINE_OFF SAMP_OFF LAT_OFF LONG_OFF HEIGHT_OFF "
+                  "LINE_SCALE SAMP_SCALE LAT_SCALE LONG_SCALE HEIGHT_SCALE "
+                  "LINE_NUM_COEFF LINE_DEN_COEFF SAMP_NUM_COEFF SAMP_DEN_COEFF").split()
+        rpc = ds.tags(ns="RPC")
+        numbers = [float(n) for key in fields for n in rpc[key].split()]
+        if (len(numbers) != 92 or not np.isfinite(tag.value).all() or
+                not np.allclose(numbers, tag.value, rtol=1e-14, atol=0)):
+            raise ValueError("RPC metadata disagrees with GDAL")
+        image = page.asarray()
+        if (image.ndim != 2 or image.dtype not in (np.uint8, np.uint16) or ds.count != 1 or
+                ds.nodata is not None or ds.mask_flag_enums != ([MaskFlags.all_valid],) or
+                not np.all(ds.read_masks(1) == 255)):
+            raise ValueError("Expected one all-valid unsigned band")
+        regions = []
+        h, w = image.shape
+        for x, y, width, height in [(6, 7, 5, 3), (w-3, h-2, 3, 2), (0, 0, w, h)]:
+            window = ds.read(1, window=Window(x, y, width, height))
+            if not np.array_equal(window, image[y:y+height, x:x+width]):
+                raise ValueError("TIFF pixels disagree with GDAL")
+            axes = [dict(id=name, length=n, coordinateType="index")
+                    for name, n in zip(["x", "y"], image.shape[::-1], strict=True)]
+            selection = dict(displayAxes=["x", "y"], x=x, y=y, width=width,
+                             height=height, fixedIndices=[])
+            region = dict(axes=axes, selection=selection, sampleType=image.dtype.name)
+            if window.shape == image.shape:
+                region["sha256"] = hashlib.sha256(image.astype(image.dtype.newbyteorder(">")).tobytes()).hexdigest()
+            else:
+                region["values"] = window.ravel().tolist()
+            regions.append(region)
+        return dict(regions=regions, metadata=dict(pixelSpace=True,
+                    rpcTagSha256=hashlib.sha256(struct.pack(">92d", *tag.value)).hexdigest()),
+                    evidence=dict(implementation="rasterio", version=version("rasterio"),
+                                  operation="regions.py", result="success",
+                                  canonicalOutputSha256=regions[-1]["sha256"]))
+
+
+def reference(path, family, domain, *, rpc_only=False, c1=False):
+    if c1:
+        if domain != "geo" or family != "nitf":
+            raise ValueError("2DH checks require NITF")
+        return c1_reference(path)
+    if rpc_only:
+        if domain != "geo" or family != "geotiff":
+            raise ValueError("RPC-only checks require GeoTIFF")
+        return rpc_reference(path)
     package, region = measure(path, family, domain)
+    if family == "geotiff" and path.name == "wc2.1_10m_elev.tif":
+        import rasterio
+        windows = [region]
+        with rasterio.open(path) as ds:
+            for x in (ds.width-6, 0):
+                location = ((636, 642), (x, x+6))
+                values = ds.read(1, window=location)
+                valid = ds.read_masks(1, window=location) != 0
+                assert values.shape == (6, 6) and valid.any()
+                windows.append(dict(region, selection=dict(region["selection"], x=x, y=636,
+                    width=6, height=6), values=values.ravel().tolist(), validMask=valid.ravel().tolist()))
+        region = windows
     evidence = dict(implementation=package, version=version(package), result="success",
                     operation="regions.py")
     return dict(evidence=evidence, regions=region if isinstance(region, list) else [region])
@@ -350,13 +565,63 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "additional.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "cloud_zarr.py" for e in case["certification"]["evidence"]):
+        from cloud_zarr import measure as measure_case
+    elif any(e["operation"] == "weather.py" for e in case["certification"]["evidence"]):
+        from weather import measure as measure_case
+    elif any(e["operation"] == "mission_products.py" for e in case["certification"]["evidence"]):
+        from mission_products import measure as measure_case
+    elif any(e["operation"] == "satellites.py" for e in case["certification"]["evidence"]):
+        from satellites import reference as measure_case
+    elif any(e["operation"] == "additional.py" for e in case["certification"]["evidence"]):
         from additional import reference as measure_case
         options["pixel_space"] = "geo.pixel-space" in case["coverage"]["features"]
     else:
         measure_case = reference
+        options["rpc_only"] = "geo.rpc-only" in case["coverage"]["features"]
+        options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
+    if result["evidence"]["operation"] in ("weather.py", "cloud_zarr.py") and result.get("metadata", {}) != case["expected"]["metadata"]:
+        raise ValueError("Climate field metadata drift")
+    if result["evidence"]["operation"] == "mission_products.py" and result["metadata"] != case["expected"]["metadata"]:
+        raise ValueError("Changed satellite packing or unit")
+    if result["evidence"]["operation"] == "satellites.py":
+        if case["domain"] == "geo":
+            from optical_analysis import measure
+            analysis, evidence = measure(root / case["layout"]["entrypoint"], case["format"]["family"])
+            if (analysis != case["expected"]["comparison"].get("satellite") or
+                    any(e not in case["certification"]["evidence"] for e in evidence)):
+                raise ValueError("Satellite analysis values, display digest or evidence changed")
+        if result["metadata"] != case["expected"]["metadata"]:
+            raise ValueError("Satellite calibration or acquisition metadata changed")
+        if result.get("cross_check") and result["cross_check"] not in case["certification"]["evidence"]:
+            raise ValueError("Missing independent TIFF strip measurement")
+    if "compression.ccitt-2dh" in case["coverage"]["features"]:
+        if (result.get("cross_check") not in case["certification"]["evidence"] or
+                result.get("metadata") != case["expected"]["metadata"]):
+            raise ValueError("NITF 2DH metadata or libtiff version drift")
+        if result.get("pattern") not in case["certification"]["evidence"]:
+            raise ValueError("Missing NITF 2DH pattern or NumPy version drift")
+    if "geo.rpc-only" in case["coverage"]["features"] or "rpcTagSha256" in case["expected"]["metadata"]:
+        if "geo.rpc-only" not in case["coverage"]["features"] or "metadata" not in result:
+            raise ValueError("Missing RPC reference or coverage tag")
+        evidence = dict(implementation="tifffile", version=version("tifffile"),
+                        operation="regions.rpc_reference", result="success",
+                        canonicalOutputSha256=result["evidence"]["canonicalOutputSha256"])
+        if (evidence not in case["certification"]["evidence"] or
+                result.get("metadata") != case["expected"]["metadata"]):
+            raise ValueError("RPC tag or tifffile version drift")
+    if "geo.unverified-registration" in case["coverage"]["features"]:
+        cross_check = dict(implementation="zarr", version=version("zarr"),
+                           operation="containers.unregistered_zarr", result="success")
+        if cross_check not in case["certification"]["evidence"]:
+            raise ValueError("Zarr cross-check version drift")
+        attrs = json.loads((root / case["layout"]["entrypoint"]).read_text())["attributes"]
+        raw = case["expected"]["metadata"]
+        if (raw["unverifiedCrs"] != attrs["crs"] or
+                json.loads(raw["unverifiedTransform"]) != attrs["transform"]):
+            raise ValueError("Raw georeferencing attributes changed")
     # JSON.stringify can spell a large float as an integer literal (e.g. a
     # float32 netCDF fill value near 1e20). Compare the same binary64 numbers.
     for region in expected:
@@ -376,7 +641,7 @@ if __name__ == "__main__":
     for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
         if args.case and args.case != case["id"]:
             continue
-        if not any(e["operation"] in ("regions.py", "additional.py") for e in case["certification"]["evidence"]):
+        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py", "weather.py", "cloud_zarr.py") for e in case["certification"]["evidence"]):
             continue
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

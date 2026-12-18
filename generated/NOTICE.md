@@ -134,6 +134,20 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/
+
+Attribution:
+
+- Contains modified Copernicus Sentinel-1 data (2026) via titiler-benchmark-public.
+- Contains modified Copernicus Sentinel-2 data (2026) via titiler-benchmark-public.
+
+Cases:
+
+- geo/geozarr/sentinel-1-rtc-32upb
+- geo/geozarr/sentinel-2-reflectance-26smj
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://downloads.openmicroscopy.org/images/
 
 Attribution:
@@ -352,6 +366,20 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://github.com/centreborelli/s2p/blob/75ea354dc7de658bf696eabf11944e92c65412c5/LICENSE.txt
+
+Attribution:
+
+- Centre Borelli s2p stereo test pair, img_01.tif
+- Centre Borelli s2p stereo test pair, img_02.tif
+
+Cases:
+
+- geo/geotiff/s2p-stereo-1
+- geo/geotiff/s2p-stereo-2
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://github.com/cljdevitre/Kamaehu_evo_2025/tree/7670d1cb18bff325fb60fcc6793e0581e34037e2
 
 Attribution:
@@ -533,6 +561,18 @@ Cases:
 
 - scientific/sif/measurement-sif
 - scientific/sif/nd-lum-image-no-glue-sif
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://github.com/google-research/arco-era5
+
+Attribution:
+
+- Contains modified Copernicus Climate Change Service information (2020) from ECMWF ERA5 via Google Research ARCO-ERA5.
+
+Cases:
+
+- geo/geozarr/arco-era5-temperature
 
 ## Asset redistribution rights unconfirmed
 
@@ -1207,6 +1247,7 @@ Attribution:
 - OSGeo/gdal contributors, grib/one_value_and_nodata_points.grb2
 - OSGeo/gdal contributors, grib/png_nbits_zero_decimal_scaled.grb2
 - OSGeo/gdal contributors, grib/polar_stereographic.grb2
+- OSGeo/gdal contributors, grib/spatial_differencing_order_1.grb2
 - OSGeo/gdal contributors, gsc/fakegsc.gsc
 - OSGeo/gdal contributors, gsg/gsg_7binary.grd
 - OSGeo/gdal contributors, gsg/gsg_ascii.grd
@@ -1404,6 +1445,7 @@ Cases:
 - scientific/grib2/grib-one-value-and-nodata-points-grb2
 - scientific/grib2/grib-png-nbits-zero-decimal-scaled-grb2
 - scientific/grib2/grib-polar-stereographic-grb2
+- scientific/grib2/minimum-temperature-spatial
 - scientific/hdf5/hdf5-complex-h5
 - scientific/hdf5/hdf5-deflate-h5
 - scientific/hdf5/hdf5-dummy-hdfeos-swath-chunked-h5
@@ -1471,6 +1513,18 @@ Attribution:
 Cases:
 
 - scientific/lsm/5aa-lsm
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://github.com/pydata/xarray-data/tree/a35297e9da2cc99c811014f0c8a4297345a5c28d
+
+Attribution:
+
+- Regional Arctic System Model, rasm.nc via pydata/xarray-data
+
+Cases:
+
+- geo/netcdf-classic/rasm-arctic
 
 ## Asset redistribution rights unconfirmed
 
@@ -1678,6 +1732,18 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html
+
+Attribution:
+
+- NOAA High-resolution Blended Analysis data provided by NOAA PSL, Boulder, Colorado, USA. https://psl.noaa.gov/
+
+Cases:
+
+- geo/netcdf-4/noaa-oisst-1981
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://registry.opendata.aws/sentinel-1/
 
 Attribution:
@@ -1687,6 +1753,44 @@ Attribution:
 Cases:
 
 - scientific/sentinel1/grdm-safe-manifest-safe
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+
+Attribution:
+
+- Contains modified Copernicus Sentinel data 2024, delivered by Microsoft Planetary Computer
+
+Cases:
+
+- geo/netcdf-4/slstr-s3b-20240630
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-policy
+
+Attribution:
+
+- NASA LP DAAC via Microsoft Planetary Computer
+
+Cases:
+
+- geo/geotiff/mod13q1-2024177-h08v05
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://www.noaa.gov/disclaimer
+
+Attribution:
+
+- NOAA GOES-R, NOAA Open Data Dissemination
+- NOAA NESDIS JPSS, NOAA Open Data Dissemination
+
+Cases:
+
+- geo/netcdf-4/goes16-c13-2024177
+- geo/netcdf-4/noaa20-viirs-20260918
 
 ## Asset redistribution rights unconfirmed
 
@@ -1751,6 +1855,18 @@ Cases:
 - scientific/mpa/mpa-test-mpa
 - scientific/sfrm/nacl-10-01-0009-sfrm
 - scientific/smv/mb-lp-1-001-img
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://www.worldclim.org/data/worldclim21.html
+
+Attribution:
+
+- WorldClim version 2.1, elevation derived from SRTM
+
+Cases:
+
+- geo/geotiff/worldclim-elevation-10m
 
 ## BSD 3-Clause
 
@@ -1898,6 +2014,18 @@ Cases:
 
 - scientific/ndpi/hamamatsu-1
 
+## Copernicus Sentinel Data Legal Notice
+
+Evidence: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+
+Attribution:
+
+- Copernicus Sentinel data 2024. Contains modified Copernicus Sentinel data 2024 for the numerical extracts.
+
+Cases:
+
+- geo/sentinel2/t10seg-20240625
+
 ## Creative Commons Attribution 4.0 International
 
 Evidence: https://github.com/google/libultrahdr/tree/main/tests/data
@@ -1924,6 +2052,18 @@ Attribution:
 Cases:
 
 - scientific/lif/project007-lif
+
+## Creative Commons Attribution 4.0 International
+
+Evidence: https://zenodo.org/records/7668411
+
+Attribution:
+
+- Yu, Liang (2023). OPERA COMPASS reflector test dataset over Rosamond, CA, USA. Zenodo. https://doi.org/10.5281/zenodo.7668411. Contains modified Copernicus Sentinel data 2022. Members unchanged.
+
+Cases:
+
+- scientific/sentinel1/rosamond-iw2-vv-20221016
 
 ## Creative Commons Attribution-ShareAlike 3.0 Unported
 
@@ -2172,3 +2312,21 @@ Attribution:
 Cases:
 
 - ordinary/migrated/webp-fbi-portrait-1600x2000
+
+## USGS public domain data
+
+Evidence: https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain
+
+Attribution:
+
+- Landsat 4 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
+- Landsat 5 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
+- Landsat 7 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
+- Landsat 9 image courtesy of the U.S. Geological Survey, delivered by Microsoft Planetary Computer.
+
+Cases:
+
+- geo/landsat/lc09-044034-20240625
+- geo/landsat/le07-044034-20020629
+- geo/landsat/lt04-044034-19890727
+- geo/landsat/lt05-044034-20091115

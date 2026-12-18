@@ -24,7 +24,7 @@ An external file extracted during sync has two identities. Put the opened
 file's size and SHA-256 on the asset and the upstream transport's size, SHA-256
 and kind in `asset.archive`. The resolved URL and all mirrors serve the transport.
 For ZIP add `member` with its exact safe relative path. Gzip and bzip2 select
-one stream. Bound both input and output to 32 MiB for ZIP or gzip and 256 MiB
+one stream. Bound both input and output to 128 MiB for streamed ZIP, 32 MiB for gzip and 256 MiB
 for bzip2. Keep compressed files intact when the reader opens them directly.
 See the [preservation policy](PRESERVATION.md) before considering any mirror.
 

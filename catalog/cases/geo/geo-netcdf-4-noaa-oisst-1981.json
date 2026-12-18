@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "id": "geo/netcdf-4/noaa-oisst-1981",
+  "caseRevision": 1,
+  "title": "NOAA daily sea surface temperature in 1981",
+  "description": "Check the 122-day axis, ascending latitude, sample centers, coastal masks and edge values on a quarter-degree grid.",
+  "domain": "geo",
+  "format": {
+    "family": "netcdf-4",
+    "extensions": ["nc"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.geo",
+      "discipline.weather",
+      "format.netcdf-4",
+      "geo.affine",
+      "geo.nodata",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "sst.day.mean.1981.nc",
+    "requiredPaths": ["sst.day.mean.1981.nc"]
+  },
+  "assets": [
+    {
+      "sha256": "7c630e8afce60cfc9fb558aa5342403c659ec6342962ae548abead639b29322c",
+      "bytes": 160580490,
+      "path": "sst.day.mean.1981.nc",
+      "resolvedUrl": "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.mean.1981.nc",
+      "sourceId": "noaa-psl-oisst-1981",
+      "sourcePath": "sst.day.mean.1981.nc",
+      "role": "primary",
+      "storage": "external"
+    }
+  ],
+  "provenance": {
+    "sourceId": "noaa-psl-oisst-1981",
+    "originalUrl": "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.mean.1981.nc",
+    "resolvedAt": "2026-12-18T17:49:17.988Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+    "attribution": "NOAA High-resolution Blended Analysis data provided by NOAA PSL, Boulder, Colorado, USA. https://psl.noaa.gov/",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "present",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["Weather grids without human data. Keep upstream-only pending redistribution review."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "netCDF4",
+        "version": "1.7.5.1.post1",
+        "operation": "weather.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 720
+            },
+            {
+              "id": "time",
+              "unit": "days since 1800-01-01 00:00:00",
+              "length": 122,
+              "coordinateType": "linear",
+              "origin": 66352.0,
+              "step": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 0
+              }
+            ],
+            "x": 1076,
+            "y": 480,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "sst",
+          "values": [
+            -9.969209968386869e36, -9.969209968386869e36, 28.19999885559082, 28.209999084472656,
+            28.209999084472656, -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36,
+            28.219999313354492, -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36,
+            -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36
+          ],
+          "noData": -9.969209968386869e36,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0, 0.125, 0, 0.25, -89.875]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 720
+            },
+            {
+              "id": "time",
+              "unit": "days since 1800-01-01 00:00:00",
+              "length": 122,
+              "coordinateType": "linear",
+              "origin": 66352.0,
+              "step": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 61
+              }
+            ],
+            "x": 1076,
+            "y": 480,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "sst",
+          "values": [
+            -9.969209968386869e36, -9.969209968386869e36, 18.850000381469727, 18.68000030517578,
+            18.09000015258789, -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36,
+            18.939998626708984, -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36,
+            -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36
+          ],
+          "noData": -9.969209968386869e36,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0, 0.125, 0, 0.25, -89.875]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 720
+            },
+            {
+              "id": "time",
+              "unit": "days since 1800-01-01 00:00:00",
+              "length": 122,
+              "coordinateType": "linear",
+              "origin": 66352.0,
+              "step": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 121
+              }
+            ],
+            "x": 1076,
+            "y": 480,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "sst",
+          "values": [
+            -9.969209968386869e36, -9.969209968386869e36, 13.469999313354492, 13.449999809265137,
+            13.449999809265137, -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36,
+            13.4399995803833, -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36,
+            -9.969209968386869e36, -9.969209968386869e36, -9.969209968386869e36
+          ],
+          "noData": -9.969209968386869e36,
+          "validMask": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0, 0.125, 0, 0.25, -89.875]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1440
+            },
+            {
+              "id": "y",
+              "length": 720
+            },
+            {
+              "id": "time",
+              "unit": "days since 1800-01-01 00:00:00",
+              "length": 122,
+              "coordinateType": "linear",
+              "origin": 66352.0,
+              "step": 1
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "time",
+                "index": 121
+              }
+            ],
+            "x": 1435,
+            "y": 717,
+            "width": 5,
+            "height": 3
+          },
+          "dataset": "sst",
+          "values": [
+            -1.6999999284744263, -1.6999999284744263, -1.6999999284744263, -1.6999999284744263,
+            -1.6999999284744263, -1.6999999284744263, -1.6999999284744263, -1.6999999284744263,
+            -1.6999999284744263, -1.6999999284744263, -1.6999999284744263, -1.6999999284744263,
+            -1.6999999284744263, -1.6999999284744263, -1.6999999284744263
+          ],
+          "noData": -9.969209968386869e36,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pixelRegistration": "pixel-is-point",
+          "pixelToWorld": [0.25, 0, 0.125, 0, 0.25, -89.875]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 160580490,
+      "maxFrames": 4,
+      "maxDecodedPixels": 60,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.geo",
+      "discipline.weather",
+      "format.netcdf-4",
+      "geo.affine",
+      "geo.nodata",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay"
+    ],
+    "selectionReason": "Check the 122-day axis, ascending latitude, sample centers, coastal masks and edge values on a quarter-degree grid.",
+    "priority": "medium"
+  },
+  "notes": [
+    "Check the 122-day axis, ascending latitude, sample centers, coastal masks and edge values on a quarter-degree grid."
+  ]
+}

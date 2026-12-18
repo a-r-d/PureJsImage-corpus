@@ -18,8 +18,8 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-682-d52677?labelColor=262a3e"></a>
-  <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-185-0866cd?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-701-d52677?labelColor=262a3e"></a>
+  <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
 
@@ -103,6 +103,7 @@ follow [Test PureJsImage](#test-purejsimage).
 | `oracle-replay` | Replay local Python measurements after sync. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
 | `science-benchmarks` | Read bounded regions in large datasets. |
+| [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 radar, Sentinel-2 and Landsat 4/5/7/9 optical measurements, MODIS vegetation indices, Sentinel-3 and VIIRS surface temperature and GOES brightness temperature. |
 | `large-range` | Check the local server from a browser at `/range-check`. |
 
 Choose a discipline with `science-microscopy`, `science-diffraction`,
@@ -111,13 +112,13 @@ Choose a discipline with `science-microscopy`, `science-diffraction`,
 `science-chemistry`, `science-cameras` or `science-arrays`.
 
 Review privacy and storage requirements before syncing collections. The complete
-catalog needs over 9 GB of downloads plus space for extraction and materialization.
+catalog needs over 10 GB of downloads plus space for extraction and materialization.
 The EIGER acquisition uses the system `bzip2` program during sync. Offline CI
 needs neither Python nor bzip2.
 
 ## Test PureJsImage
 
-Build a sibling [PureJsImage checkout](https://github.com/a-r-d/PureJsImage)
+Build a sibling [PureJsImage checkout](https://github.com/PureJsImage/PureJsImage)
 with `npm ci` and `npm run build` there. From the corpus root, first check
 one offline case. Then run the offline numerical collection. Supply
 `--library <path>` if the built checkout is outside `../PureJsImage`.
@@ -225,12 +226,12 @@ generated; external files are checksum-checked downloads.
 | **`gaussian-cube`** | Gaussian Cube. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`ge-detector`** | GE flat panel detector exposures. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`geo-envi`** | Georeferenced ENVI rasters in BIL, BIP, or BSQ layout. | 9 | 18 | 6 | 12 | geo | companion-set |
-| **`geotiff`** | TIFF rasters with CRS and affine geospatial metadata. | 17 | 17 | 1 | 16 | geo | single-file |
-| **`geozarr`** | Chunked geospatial arrays stored as Zarr trees. | 2 | 4 | 4 | 0 | geo, negative | directory-tree |
+| **`geotiff`** | TIFF rasters with CRS and affine geospatial metadata. | 21 | 22 | 1 | 21 | geo | companion-set, single-file |
+| **`geozarr`** | Chunked geospatial arrays stored as Zarr trees. | 5 | 99 | 4 | 95 | geo, negative | directory-tree |
 | **`gif`** | Palette images and animation using GIF/LZW. | 2 | 2 | 0 | 2 | ordinary | single-file |
 | **`grass-ascii`** | GRASS ASCII grid extents and values. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`grib1`** | GRIB edition 1 meteorological grids. | 1 | 1 | 0 | 1 | scientific | single-file |
-| **`grib2`** | GRIB2. | 15 | 15 | 0 | 15 | scientific | single-file |
+| **`grib2`** | GRIB2. | 16 | 16 | 0 | 16 | scientific | single-file |
 | **`gsc`** | GSC binary grids. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`gsf`** | Gwyddion Simple Field surface data. | 1 | 1 | 1 | 0 | scientific | single-file |
 | **`gtx`** | NOAA vertical datum shift grids. | 1 | 1 | 0 | 1 | geo | single-file |
@@ -258,6 +259,7 @@ generated; external files are checksum-checked downloads.
 | **`jpk`** | JPK image TIFF. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`kcd`** | KappaCCD detector frames. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`lan`** | Erdas LAN packed and byte imagery. | 2 | 2 | 0 | 2 | geo | single-file |
+| **`landsat`** | Landsat Collection 2 Level-2 reflectance, temperature and quality bands. | 4 | 47 | 0 | 47 | geo | companion-set |
 | **`lcp`** | FARSITE landscape raster layers. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`leveller`** | Leveller terrain surfaces. | 1 | 1 | 0 | 1 | geo | single-file |
 | **`lext`** | Olympus LEXT microscopy. | 2 | 2 | 0 | 2 | scientific | single-file |
@@ -286,9 +288,9 @@ generated; external files are checksum-checked downloads.
 | **`ncem-emd`** | NCEM electron-microscopy data in HDF5. | 11 | 11 | 0 | 11 | scientific | single-file |
 | **`nd2`** | Nikon ND2. | 3 | 3 | 0 | 3 | scientific | single-file |
 | **`ndpi`** | Hamamatsu NDPI. | 2 | 2 | 0 | 2 | scientific | single-file |
-| **`netcdf-4`** | Grouped HDF5-backed NetCDF-4 datasets. | 8 | 8 | 0 | 8 | geo, scientific | single-file |
+| **`netcdf-4`** | Grouped HDF5-backed NetCDF-4 datasets. | 12 | 12 | 0 | 12 | geo, scientific | single-file |
 | **`netcdf-cf`** | NetCDF datasets using Climate and Forecast metadata. | 1 | 1 | 1 | 0 | geo | single-file |
-| **`netcdf-classic`** | Classic NetCDF multidimensional arrays. | 9 | 9 | 1 | 8 | geo | single-file |
+| **`netcdf-classic`** | Classic NetCDF multidimensional arrays. | 10 | 10 | 1 | 9 | geo | single-file |
 | **`neuroglancer`** | Neuroglancer precomputed. | 1 | 7 | 0 | 7 | scientific | directory-tree |
 | **`nexrad-level2`** | NEXRAD Level II. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`nexus`** | NeXus NXdata. | 6 | 6 | 0 | 6 | scientific | single-file |
@@ -334,7 +336,8 @@ generated; external files are checksum-checked downloads.
 | **`sdt`** | Becker & Hickl SDT. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`segy`** | SEG-Y. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`semper`** | SEMPER UNF microscopy images and spectra. | 9 | 9 | 0 | 9 | scientific | single-file |
-| **`sentinel1`** | Sentinel-1 SAFE. | 1 | 5 | 0 | 5 | scientific | directory-tree |
+| **`sentinel1`** | Sentinel-1 SAFE products and IW annotation and measurement pairs. | 2 | 7 | 0 | 7 | scientific | companion-set, directory-tree |
+| **`sentinel2`** | Sentinel-2 Level-2A spectral, atmospheric and quality layers. | 1 | 26 | 0 | 26 | geo | directory-tree |
 | **`sfrm`** | Bruker SFRM. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`sif`** | Andor SIF. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`smv`** | ADSC SMV. | 1 | 1 | 0 | 1 | scientific | single-file |
@@ -362,7 +365,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 185 formats** | Logical files, including shared references | **682** | **823** | **98** | **725** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **701** | **1004** | **98** | **906** | — | — |
 
 ## Use the catalog in another tool
 

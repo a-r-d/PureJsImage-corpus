@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "eo-goes16-c13-2024177",
+  "project": "GOES-16 ABI CONUS channel 13 brightness temperature",
+  "homepage": "https://registry.opendata.aws/noaa-goes/",
+  "sourceType": "object-tree",
+  "trackingRef": "https://registry.opendata.aws/noaa-goes/",
+  "pinnedRevision": "OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+  "evidence": {
+    "sourceUrls": [
+      "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2024/177/18/OR_ABI-L2-CMIPC-M6C13_G16_s20241771801172_e20241771803557_c20241771804042.nc",
+      "https://registry.opendata.aws/noaa-goes/"
+    ],
+    "licenseUrls": ["https://www.noaa.gov/disclaimer"]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "unstable",
+  "updatePolicy": "Review product metadata, source terms, SHA-256 and independent windows before revising.",
+  "notes": ["Keep upstream-only pending asset-level rights review."]
+}
