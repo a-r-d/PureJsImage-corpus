@@ -1,0 +1,69 @@
+README.md
+  s_ed89003ae1de69::t_b58766dee79928 21,106,262,368
+README.template.md
+  s_ed89003ae1de69::t_39acf9f67039a7 106
+catalog/cases/geo/geo-landsat-le07-044034-20020629.json
+  s_0cb7e606049e06::t_859c1ade9e938a 1-1830
+catalog/cases/geo/geo-landsat-lt04-044034-19890727.json
+  s_0cb7e606049e06::t_d217aabfe25443 1-1824
+catalog/cases/geo/geo-landsat-lt05-044034-20091115.json
+  s_0cb7e606049e06::t_ffaec2c0cd261c 1-1839
+catalog/collections/satellite-acquisitions.json
+  s_ed89003ae1de69::t_d9637fbbc7f3cb 11-13
+catalog/sources/landsat4-044034-19890727.json
+  s_0cb7e606049e06::t_ad6340719ae7e9 1-24
+catalog/sources/landsat5-044034-20091115.json
+  s_0cb7e606049e06::t_ee06480f69459b 1-24
+catalog/sources/landsat7-044034-20020629.json
+  s_0cb7e606049e06::t_6f068dcbba530e 1-24
+docs/ORACLES.md
+  s_ed89003ae1de69::t_285a5f84990ce3 16-17,29-30,45,103-111,128-149,430
+docs/SCIENTIFIC.md
+  s_ed89003ae1de69::t_4bc46ad2778a52 3-4,43-46,49-50,52-53,57-58
+generated/NOTICE.md
+  s_ed89003ae1de69::t_ac80f4d42f272a 2206-2208,2214-2216
+generated/cases.jsonl
+  s_ed89003ae1de69::t_de8f571cff4718 65-67
+generated/catalog.json
+  s_ed89003ae1de69::t_f2f3dff767b116 740-817,17380-26430,129503-129505
+generated/coverage.json
+  s_ed89003ae1de69::t_7611e68a586750 3,6,15-16,19-20,24,26,29-30,41-42,51,56,132,310,418,422,429,434,462,481,488,491,495,549
+generated/coverage.md
+  s_ed89003ae1de69::t_6a996621588051 3,14-15,27,35,114,295,406,413,423,431,471,499,517,523,530,587
+generated/preservation.json
+  s_ed89003ae1de69::t_9d412b8ed8b5d3 5,7-8,11-12,16,18-19,22-23,32-33,830-842,1216-1228,1421-1433,2629-2641,2745-2757,3104-3116,3291-3303,4028-4040,4072-4084,4549-4561,4689-4701,5106-5118,5147-5159,5308-5320,5366-5378,5394-5406,5800-5812,6753-6765,6826-6838,7182-7194,7561-7573,8424-8436,9428-9440,9679-9691,10666-10678,10922-10934,11190-11202
+oracles/optical_analysis.py
+  s_ed89003ae1de69::t_87c8e565ca2747 64-65,97,129-132
+oracles/satellites.py
+  s_ed89003ae1de69::t_3beab7282217c6 137-138,141-144,163-165,189-196
+oracles/sentinel1_iw.py
+  s_ed89003ae1de69::t_85e852a1bff1c2 1-71
+src/download/fetch.ts
+  s_0cb7e606049e06::t_1ef02eeb957225 4,7-8,10-11,83
+test/download-server.test.ts
+  s_ed89003ae1de69::t_d541213583421b 5-6,8,11-12,16,37-64,66-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ceebca971405267c085652193489a16c7ac4c944",
+  "prompts": {},
+  "sessions": {
+    "s_0cb7e606049e06": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a06-614e-7343-8416-d0b492410fc6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    },
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
