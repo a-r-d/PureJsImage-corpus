@@ -15892,9 +15892,9 @@
     {
       "schemaVersion": 1,
       "id": "geo/netcdf/netcdf4-grouped",
-      "caseRevision": 2,
-      "title": "Grouped NetCDF-4 reference file",
-      "description": "Grouped NetCDF-4 reference file, pinned by SHA-256 and exact upstream revision where available.",
+      "caseRevision": 3,
+      "title": "Legacy NetCDF-4 record arrays",
+      "description": "Unidata's NetCDF-4.0 reference file has two records on one unlimited dimension. All variables are at the root. The historical case ID and local filename are retained.",
       "domain": "geo",
       "format": {
         "family": "netcdf-4",
@@ -15905,17 +15905,19 @@
           "application/x-netcdf"
         ],
         "features": [
-          "axes.xy",
-          "compression.unknown",
+          "compression.none",
+          "discipline.geo",
+          "endian.little",
           "format.netcdf-4",
-          "frames.single",
-          "image.bit-depth.unknown",
-          "image.color.unknown",
-          "image.sample.unknown",
+          "frames.multiple",
+          "geo.nodata",
+          "geo.pixel-space",
+          "image.sample.float",
+          "image.sample.signed",
           "layout.single-file",
           "oracle.region",
           "oracle.replay",
-          "purejsimage.reader.netcdf-cf"
+          "purejsimage.reader.netcdf4"
         ]
       },
       "layout": {
@@ -15987,19 +15989,21 @@
             {
               "axes": [
                 {
-                  "id": "x",
-                  "length": 2
+                  "id": "D2",
+                  "length": 2,
+                  "coordinateType": "index"
                 },
                 {
-                  "id": "y",
-                  "length": 2
+                  "id": "Dr",
+                  "length": 2,
+                  "coordinateType": "index"
                 }
               ],
               "sampleType": "int8",
               "selection": {
                 "displayAxes": [
-                  "x",
-                  "y"
+                  "D2",
+                  "Dr"
                 ],
                 "fixedIndices": [],
                 "x": 0,
@@ -16013,6 +16017,313 @@
                 -26,
                 -20,
                 -22
+              ],
+              "noData": -127,
+              "validMask": [
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "D3",
+                  "length": 3,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "D2",
+                  "length": 2,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "Dr",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "int16",
+              "selection": {
+                "displayAxes": [
+                  "D3",
+                  "D2"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "Dr",
+                    "index": 1
+                  }
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 3,
+                "height": 2
+              },
+              "dataset": "sr23",
+              "values": [
+                2375,
+                2370,
+                2365,
+                2400,
+                2395,
+                2390
+              ],
+              "noData": -32767,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "D4",
+                  "length": 4,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "D2",
+                  "length": 2,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "Dr",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "int32",
+              "selection": {
+                "displayAxes": [
+                  "D4",
+                  "D2"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "Dr",
+                    "index": 1
+                  }
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 4,
+                "height": 2
+              },
+              "dataset": "ir24",
+              "values": [
+                632000,
+                631980,
+                631960,
+                631940,
+                632400,
+                632380,
+                632360,
+                632340
+              ],
+              "noData": -2147483647,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "D3",
+                  "length": 3,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "D2",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "float32",
+              "selection": {
+                "displayAxes": [
+                  "D3",
+                  "D2"
+                ],
+                "fixedIndices": [],
+                "x": 0,
+                "y": 0,
+                "width": 3,
+                "height": 2
+              },
+              "dataset": "f23",
+              "values": [
+                -2187,
+                -2196,
+                -2205,
+                -2106,
+                -2115,
+                -2124
+              ],
+              "noData": 9.969209968386869e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "D2",
+                  "length": 2,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "D3",
+                  "length": 3,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "Dr",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "D2",
+                  "D3"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "Dr",
+                    "index": 1
+                  }
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 2,
+                "height": 3
+              },
+              "dataset": "dr32",
+              "values": [
+                39000,
+                38990,
+                39100,
+                39090,
+                39200,
+                39190
+              ],
+              "noData": 9.969209968386869e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "D2#1",
+                  "length": 2,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "D2#0",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "int32",
+              "selection": {
+                "displayAxes": [
+                  "D2#1",
+                  "D2#0"
+                ],
+                "fixedIndices": [],
+                "x": 0,
+                "y": 0,
+                "width": 2,
+                "height": 2
+              },
+              "dataset": "i22",
+              "values": [
+                -24000,
+                -24020,
+                -23600,
+                -23620
+              ],
+              "noData": -2147483647,
+              "validMask": [
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "D2#2",
+                  "length": 2,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "D2#1",
+                  "length": 2,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "Dr",
+                  "length": 2,
+                  "coordinateType": "index"
+                }
+              ],
+              "sampleType": "int8",
+              "selection": {
+                "displayAxes": [
+                  "D2#2",
+                  "D2#1"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "Dr",
+                    "index": 1
+                  }
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 2,
+                "height": 2
+              },
+              "dataset": "br22",
+              "values": [
+                56,
+                54,
+                60,
+                58
+              ],
+              "noData": -127,
+              "validMask": [
+                true,
+                true,
+                true,
+                true
               ]
             }
           ]
@@ -16028,19 +16339,21 @@
       },
       "coverage": {
         "features": [
-          "axes.xy",
-          "compression.unknown",
+          "compression.none",
+          "discipline.geo",
+          "endian.little",
           "format.netcdf-4",
-          "frames.single",
-          "image.bit-depth.unknown",
-          "image.color.unknown",
-          "image.sample.unknown",
+          "frames.multiple",
+          "geo.nodata",
+          "geo.pixel-space",
+          "image.sample.float",
+          "image.sample.signed",
           "layout.single-file",
           "oracle.region",
           "oracle.replay",
-          "purejsimage.reader.netcdf-cf"
+          "purejsimage.reader.netcdf4"
         ],
-        "selectionReason": "Exercises the real netcdf-cf reader with independently hashed upstream bytes. Compare a 2 × 2 window with netCDF4.",
+        "selectionReason": "Check native values, default fill markers and masks across five sample types. Select the second record and distinguish repeated dimensions without assuming physical coordinates.",
         "priority": "high"
       },
       "notes": [

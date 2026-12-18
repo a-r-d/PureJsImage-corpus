@@ -12,7 +12,7 @@ Total cases: 682
 | chemistry | 7 |
 | diffraction | 31 |
 | earth | 3 |
-| geo | 96 |
+| geo | 97 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
@@ -435,15 +435,15 @@ Total cases: 682
 | 16 | 21 |
 | 32 | 6 |
 | text | 1 |
-| unknown | 66 |
+| unknown | 65 |
 
 ## sampleType
 
 | Value | Cases |
 | --- | ---: |
-| float | 6 |
-| signed | 21 |
-| unknown | 66 |
+| float | 7 |
+| signed | 22 |
+| unknown | 65 |
 | unsigned | 24 |
 
 ## colorModel
@@ -456,7 +456,7 @@ Total cases: 682
 | rgb | 4 |
 | rgba | 13 |
 | rgbe | 1 |
-| unknown | 66 |
+| unknown | 65 |
 
 ## compression
 
@@ -464,10 +464,10 @@ Total cases: 682
 | --- | ---: |
 | deflate | 3 |
 | gzip | 8 |
-| none | 62 |
+| none | 63 |
 | qoi | 8 |
 | rle | 1 |
-| unknown | 65 |
+| unknown | 64 |
 | zip | 2 |
 
 ## endianness
@@ -475,20 +475,20 @@ Total cases: 682
 | Value | Cases |
 | --- | ---: |
 | big | 23 |
-| little | 41 |
+| little | 42 |
 
 ## frameCount
 
 | Value | Cases |
 | --- | ---: |
-| multiple | 2 |
-| single | 115 |
+| multiple | 3 |
+| single | 114 |
 
 ## dimensionalityAndAxes
 
 | Value | Cases |
 | --- | ---: |
-| xy | 117 |
+| xy | 116 |
 | xyz | 35 |
 
 ## tiling
@@ -596,8 +596,8 @@ Total cases: 682
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-cf | 3 |
-| netcdf4 | 2 |
+| netcdf-cf | 2 |
+| netcdf4 | 3 |
 | netpbm | 7 |
 | neuroglancer | 1 |
 | nexrad-level2 | 1 |

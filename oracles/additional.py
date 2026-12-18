@@ -95,6 +95,8 @@ def reference(path, family, domain, *, pixel_space=False):
     evidence = dict(implementation=package, version=version(package), operation="additional.py", result="success")
     if notes:
         evidence["notes"], = notes
+    if isinstance(region, list):
+        return dict(evidence=evidence, regions=region)
     if "sha256" in region:
         evidence["canonicalOutputSha256"] = region["sha256"]
     return dict(evidence=evidence, regions=[region])

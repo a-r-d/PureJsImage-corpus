@@ -36,6 +36,29 @@ it('preserves only the named probe error and requires positive recognition', asy
   ).rejects.toThrow('UNSUPPORTED_FORMAT');
 });
 
+it('keeps the legacy NetCDF-4 samples and names repeated dimensions separately', async () => {
+  const { cases } = await loadCatalog();
+  const c = cases.find((entry) => entry.id === 'geo/netcdf/netcdf4-grouped');
+  if (c?.expected.comparison.method !== 'regions') throw Error('Missing record arrays');
+  expect(c.coverage.features).toContain('geo.pixel-space');
+  const { regions } = c.expected.comparison;
+  expect(regions).toHaveLength(7);
+  expect(regions[0]).toMatchObject({
+    dataset: 'br2',
+    axes: [
+      { id: 'D2', length: 2, coordinateType: 'index' },
+      { id: 'Dr', length: 2, coordinateType: 'index' },
+    ],
+    noData: -127,
+    validMask: [true, true, true, true],
+    values: [-24, -26, -20, -22],
+  });
+  expect(regions.find((r) => r.dataset === 'br22')).toMatchObject({
+    selection: { displayAxes: ['D2#2', 'D2#1'], fixedIndices: [{ axisId: 'Dr', index: 1 }] },
+    values: [56, 54, 60, 58],
+  });
+});
+
 it('checks non-affine coordinates and both records through the same native array', async () => {
   const catalog = await loadCatalog();
   const c = catalog.cases.find((c) => c.id === 'geo/netcdf-classic/netcdf-extra-dim-unlimited-nc');

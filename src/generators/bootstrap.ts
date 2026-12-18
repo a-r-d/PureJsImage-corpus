@@ -1646,7 +1646,7 @@ const externalSeeds: ExternalSeed[] = [
     domain: 'geo',
     family: 'netcdf-4',
     sourceId: 'unidata-netcdf-c',
-    title: 'Grouped NetCDF-4 reference file',
+    title: 'Legacy NetCDF-4 record arrays',
     baseUrl:
       'https://raw.githubusercontent.com/Unidata/netcdf-c/2ed1b285b9c9dbac7de2c7d330e576be16dcade8/',
     originalUrl:
@@ -1660,7 +1660,7 @@ const externalSeeds: ExternalSeed[] = [
         sha256: 'e26bf7b74caee704c7420b4b983d27c3717e739652e5a8ac0c8f2a52c16d073e',
       },
     ],
-    registration: 'netcdf-cf',
+    registration: 'netcdf4',
   },
 ];
 

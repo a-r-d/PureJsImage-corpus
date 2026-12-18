@@ -110,6 +110,15 @@ also checks both coordinate vectors against netCDF4. Set `coordinateType`
 to `lookup` and record every coordinate in `lookup` in storage order, up to
 4,096 numbers per axis. The length and each value must match exactly.
 
+The historical ID `geo/netcdf/netcdf4-grouped` identifies Unidata's NetCDF-4.0
+record test. It contains root variables only. netCDF4 reports two records on
+the unlimited `Dr` dimension. The HDF5 placeholder has length zero. Keep the
+original `br2` samples, use index coordinates and compare the second record
+of the rank-three selections. When a dimension occurs twice, append `#` and
+its zero-based storage axis number to both IDs. The seven selections cover
+five native numeric types. Obtain masks before disabling automatic netCDF4
+masking and compare the raw values with the default fill markers.
+
 The Northwood numeric grid has one measurement per cell. The [GDAL driver](https://gdal.org/en/stable/drivers/raster/nwtgrd.html)
 also produces three display bands. Keep the original red selection in
 `display` and read band 4 in `grid` at the same coordinates. A second

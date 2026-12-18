@@ -68,9 +68,39 @@ def hierarchy(path, family):
     return "h5py", result
 
 
+def legacy_records(root):
+    """Unidata's ref_nc_test_netcdf4_4_0.nc has only root variables."""
+    record = root.dimensions["Dr"]
+    if (root.groups or not record.isunlimited() or len(record) != 2 or
+            set(root.dimensions).intersection(root.variables)):
+        raise ValueError("Expected two unregistered NetCDF-4 records")
+    regions = []
+    for key in ("br2", "sr23", "ir24", "f23", "dr32", "i22", "br22"):
+        var = root.variables[key]
+        dims = var.dimensions
+        if var.size > 64 or var.ncattrs():
+            raise ValueError(f"Unexpected legacy variable {key}")
+        axes = [f"{name}#{i}" if dims.count(name) > 1 else name for i, name in enumerate(dims)]
+        valid = ~np.ma.getmaskarray(var[:])
+        var.set_auto_maskandscale(False)
+        region = samples(var[:], axes, dataset=key)
+        for axis in region["axes"]:
+            axis["coordinateType"] = "index"
+        selection = region["selection"]
+        indices = tuple(item["index"] for item in selection["fixedIndices"])
+        x, y = selection["x"], selection["y"]
+        mask = valid[indices][y:y+selection["height"], x:x+selection["width"]]
+        region.update(noData=var.get_fill_value().item(), validMask=mask.ravel().tolist())
+        regions.append(region)
+    return regions
+
+
 def netcdf(path, family, *, pixel_space=False):
     from netCDF4 import Dataset
     with Dataset(path, "r") as root:
+        if family == "netcdf-4" and pixel_space and "Dr" in root.dimensions and "br2" in root.variables:
+            return "netCDF4", legacy_records(root)
+
         def variables(group):
             for var in group.variables.values():
                 if var.ndim >= 2 and var.size and var.dtype.kind in "iuf" and "bounds" not in var.name:
