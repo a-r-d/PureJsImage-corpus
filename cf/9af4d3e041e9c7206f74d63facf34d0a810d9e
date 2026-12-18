@@ -1,0 +1,61 @@
+README.md
+  s_ed89003ae1de69::t_e9e8424a3bea06 21,230,368
+catalog/cases/geo/geo-geozarr-arco-era5-temperature.json
+  s_ed89003ae1de69::t_296eb63e7d78b5 1-513
+catalog/cases/geo/geo-geozarr-sentinel-1-rtc-32upb.json
+  s_ed89003ae1de69::t_76980ac67f766d 1-2578
+catalog/cases/geo/geo-geozarr-sentinel-2-reflectance-26smj.json
+  s_ed89003ae1de69::t_bef43a96711e25 1-1275
+catalog/collections/cloud-zarr.json
+  s_ed89003ae1de69::t_64ef8e01f8dc7c 1-16
+catalog/sources/cloud-zarr-arco-era5-temperature.json
+  s_ed89003ae1de69::t_f451e719e9e026 1-23
+catalog/sources/cloud-zarr-sentinel-1-rtc-32upb.json
+  s_ed89003ae1de69::t_1f60bef7798b34 1-25
+catalog/sources/cloud-zarr-sentinel-2-reflectance-26smj.json
+  s_ed89003ae1de69::t_7d800c949cb833 1-25
+catalog/taxonomy/features.json
+  s_ed89003ae1de69::t_4b2cf1dff81d69 233-234
+docs/ORACLES.md
+  s_ed89003ae1de69::t_40d60b0f9da99b 545-581
+generated/NOTICE.md
+  s_ed89003ae1de69::t_c50eba3f1455d5 137-150,567-578
+generated/cases.jsonl
+  s_ed89003ae1de69::t_baaee735d08471 52,54-55
+generated/catalog.json
+  s_ed89003ae1de69::t_8a23b149b0fbef 280-354,12804-13408,13690-18500,139486-139501,140997-140998
+generated/coverage.json
+  s_ed89003ae1de69::t_fcc525d6407e34 3,6,15-16,19-20,24,26,29-30,42,48,51,56,106,278,418,423,429,434,446,481,487,492,495,530
+generated/coverage.md
+  s_ed89003ae1de69::t_d0fd7d79837412 3,15,21,27,35,88,263,406,414,423,431,449,499,516,524,530,568
+generated/preservation.json
+  s_ed89003ae1de69::t_f5c790d5583b27 5,7-8,11-12,16,18-19,22-23,40-41,343-357,519-533,564-578,654-668,903-917,944-958,1049-1073,1119-1133,1284-1298,1345-1359,1538-1552,1669-1683,1714-1728,1789-1803,1946-1960,2006-2020,2034-2048,2318-2332,2469-2483,2555-2569,2643-2657,2703-2717,2759-2773,3057-3071,3145-3159,3248-3262,3278-3292,3384-3398,3607-3621,3738-3752,3982-3996,4012-4026,4056-4070,4191-4205,4279-4293,4339-4353,4369-4383,4429-4443,4937-4951,5164-5181,5488-5502,5533-5547,5706-5720,5792-5806,5906-5925,6014-6028,6433-6447,6463-6477,6508-6522,6729-6748,6988-7002,7395-7409,7614-7628,7644-7658,8381-8395,8424-8438,8467-8481,8570-8584,8631-8675,8988-9002,9049-9080,9083-9085,9345-9359,9420-9434,9568-9582,9883-9897,9958-9972,10091-10105,10136-10155,10291-10305,10452-10466,10512-10526,10600-10614,10701-10715,11173-11187,11397-11411,11750-11764,11865-11879,11925-11949,12095-12109,12243-12257,12396-12410,12548-12562,12606-12620,12771-12785,12963-12977
+oracles/cloud_zarr.py
+  s_ed89003ae1de69::t_697e55ee42d2b2 1-89
+oracles/regions.py
+  s_ed89003ae1de69::t_b9cb1d48461a85 568-570,585,644
+src/purejsimage/regions.ts
+  s_ed89003ae1de69::t_f8dbac302b60ec 230-235,409-464
+src/purejsimage/worker.ts
+  s_ed89003ae1de69::t_3c6752822175b9 741-773
+src/validation/semantic.ts
+  s_ed89003ae1de69::t_c52063b45b983c 178-203,397
+test/regions.test.ts
+  s_ed89003ae1de69::t_6a38141cb7ba99 526-615
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cf9af4d3e041e9c7206f74d63facf34d0a810d9e",
+  "prompts": {},
+  "sessions": {
+    "s_ed89003ae1de69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28536-854b-71d0-a5a5-120f41ff4fa9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
