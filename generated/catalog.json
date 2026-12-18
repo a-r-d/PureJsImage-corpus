@@ -11795,7 +11795,7 @@
     {
       "schemaVersion": 1,
       "id": "geo/hfa/hfa-i8u-c-i-img",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "Erdas Imagine hierarchical raster files / i8u_c_i.img",
       "description": "Erdas Imagine hierarchical raster files (hfa/i8u_c_i.img). Compare uint8 samples in a 5 × 3 selection from x=233, y=250.",
       "domain": "geo",
@@ -11810,6 +11810,7 @@
         "features": [
           "discipline.geo",
           "format.hfa",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
@@ -11935,6 +11936,7 @@
         "features": [
           "discipline.geo",
           "format.hfa",
+          "geo.pixel-space",
           "layout.single-file",
           "oracle.region",
           "oracle.replay"
