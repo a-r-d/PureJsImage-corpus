@@ -168,6 +168,13 @@ export async function validateSemantics(
     const certification = corpusCase.certification;
     const comparison = corpusCase.expected.comparison;
     const pixelSpace = corpusCase.coverage.features.includes('geo.pixel-space');
+    if (
+      corpusCase.coverage.features.includes('compression.ccitt-2dh') &&
+      (!pixelSpace ||
+        corpusCase.format.family !== 'nitf' ||
+        corpusCase.expected.metadata.pixelSpace !== true)
+    )
+      issues.push(issue(corpusCase.id, 'NITF 2DH requires pixel space'));
     const rpc = corpusCase.coverage.features.includes('geo.rpc-only');
     const rpcHash = corpusCase.expected.metadata.rpcTagSha256;
     if (

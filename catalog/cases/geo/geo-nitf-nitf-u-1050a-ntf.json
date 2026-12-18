@@ -1,17 +1,22 @@
 {
   "schemaVersion": 1,
   "id": "geo/nitf/nitf-u-1050a-ntf",
-  "caseRevision": 1,
-  "title": "National Imagery Transmission Format images / U_1050A.NTF",
-  "description": "National Imagery Transmission Format images (nitf/U_1050A.NTF). Compare uint8 samples in a 5 × 3 selection from x=1024, y=1024.",
+  "caseRevision": 2,
+  "title": "NITF 2.0 C1 bilevel run lengths, 2DH",
+  "description": "Check a single 1024 × 1024 fax block as native 0 and 1 bytes. A diagonal edge tests horizontal runs and vertical changes.",
   "domain": "geo",
   "format": {
     "family": "nitf",
     "extensions": ["ntf"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "compression.ccitt-2dh",
       "discipline.geo",
       "format.nitf",
+      "geo.pixel-space",
+      "image.bit-depth.1",
+      "image.color.bilevel",
+      "image.sample.unsigned",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
@@ -57,20 +62,35 @@
     "notes": ["Instrument or software test data. No clinical use or clearance for redistribution."]
   },
   "certification": {
-    "status": "single-oracle",
+    "status": "multi-oracle",
     "evidence": [
       {
         "implementation": "rasterio",
         "version": "1.5.2",
+        "operation": "regions.py",
         "result": "success",
-        "operation": "regions.py"
+        "canonicalOutputSha256": "d1352b3e63dec4c6a86f36c68d79d314d436bd57b476718fcf19578349899d0d"
+      },
+      {
+        "implementation": "libtiff",
+        "version": "4.7.2",
+        "operation": "regions.unpack_c1",
+        "result": "success",
+        "canonicalOutputSha256": "d1352b3e63dec4c6a86f36c68d79d314d436bd57b476718fcf19578349899d0d"
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "regions.c1_reference: x + y >= 1024",
+        "result": "success",
+        "canonicalOutputSha256": "d1352b3e63dec4c6a86f36c68d79d314d436bd57b476718fcf19578349899d0d"
       }
     ]
   },
   "expected": {
     "classification": "valid",
     "outcome": "success",
-    "operations": ["metadata", "region-read"],
+    "operations": ["metadata", "full-decode", "region-read"],
     "comparison": {
       "method": "regions",
       "regions": [
@@ -78,11 +98,13 @@
           "axes": [
             {
               "id": "x",
-              "length": 1024
+              "length": 1024,
+              "coordinateType": "index"
             },
             {
               "id": "y",
-              "length": 1024
+              "length": 1024,
+              "coordinateType": "index"
             }
           ],
           "selection": {
@@ -94,29 +116,139 @@
             "fixedIndices": []
           },
           "sampleType": "uint8",
+          "dataset": "image-1",
           "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 1024,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 584,
+            "y": 437,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "dataset": "image-1",
+          "values": [0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 1024,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 1019,
+            "y": 0,
+            "width": 5,
+            "height": 5,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "dataset": "image-1",
+          "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 1024,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 1020,
+            "width": 5,
+            "height": 4,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "dataset": "image-1",
+          "values": [0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1]
+        },
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1024,
+              "coordinateType": "index"
+            },
+            {
+              "id": "y",
+              "length": 1024,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 1024,
+            "fixedIndices": []
+          },
+          "sampleType": "uint8",
+          "dataset": "image-1",
+          "sha256": "d1352b3e63dec4c6a86f36c68d79d314d436bd57b476718fcf19578349899d0d"
         }
       ]
     },
-    "metadata": {},
+    "metadata": {
+      "pixelSpace": true
+    },
     "resourceLimits": {
       "timeoutMs": 10000,
       "maxInputBytes": 4071,
-      "maxFrames": 1,
-      "maxDecodedPixels": 15,
+      "maxFrames": 5,
+      "maxDecodedPixels": 1048651,
       "maxHeapMiB": 512
     }
   },
   "coverage": {
     "features": [
+      "compression.ccitt-2dh",
       "discipline.geo",
       "format.nitf",
+      "geo.pixel-space",
+      "image.bit-depth.1",
+      "image.color.bilevel",
+      "image.sample.unsigned",
       "layout.single-file",
       "oracle.region",
       "oracle.replay"
     ],
-    "selectionReason": "Check native values and dimensions for nitf/U_1050A.NTF with rasterio.",
+    "selectionReason": "Check native bilevel codes and the all-valid mask across 2DH row restarts and both ends of the diagonal. Keep the original all-zero crop at (407, 437).",
     "priority": "high"
   },
-  "notes": []
+  "notes": [
+    "GDAL and Pillow may share libtiff. Independently check every pixel against the diagonal test pattern. No map registration or no-data marker is present."
+  ]
 }

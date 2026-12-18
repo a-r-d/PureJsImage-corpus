@@ -37,6 +37,73 @@ it('preserves only the named probe error and requires positive recognition', asy
   ).rejects.toThrow('UNSUPPORTED_FORMAT');
 });
 
+it('checks NITF 2DH codes, validity and pixel-only access', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((entry) => entry.id === 'geo/nitf/nitf-u-1050a-ntf');
+  if (c?.expected.comparison.method !== 'regions') throw Error('Missing C1 reference');
+  const crop = c.expected.comparison.regions[1];
+  if (!crop || !('values' in crop)) throw Error('Missing diagonal crop');
+  const { x, y, width, height } = crop.selection;
+  const data = Uint8Array.from(crop.values, Number);
+  const one = {
+    ...c,
+    expected: {
+      ...c.expected,
+      operations: c.expected.operations.filter((op) => op !== 'full-decode'),
+      comparison: { ...c.expected.comparison, regions: [crop] },
+    },
+  };
+  const run = (overrides: Record<string, unknown> = {}, datasets: unknown[] = []) =>
+    readDocument(
+      { corpusCase: one, libraryPath: '.', materializedDirectory: '.' },
+      {
+        datasets,
+        pixelSpace: {
+          datasets: [{ id: 'image-1' }],
+          openDataset: () => ({
+            descriptor: {
+              axes: ['x', 'y'].map((id) => ({ id, length: 1024, coordinates: { type: 'index' } })),
+              sampleType: 'uint8',
+              components: [{}],
+              metadata: { compression: 'C1', coding: '2DH', mode: 'B', bitsPerSample: 1 },
+              ...overrides,
+            },
+            async *readPlane() {
+              yield {
+                x,
+                y,
+                width,
+                height,
+                stride: width,
+                data,
+                format: { sampleType: 'uint8', channels: 1, planar: false },
+              };
+            },
+          }),
+        },
+      },
+      'geo',
+      'test',
+    );
+  expect(verdictFor(one, await run())).toBe('pass');
+  for (const override of [
+    { noDataValue: 0 },
+    { noDataValue: 1 },
+    { spatialReference: {} },
+    { metadata: {} },
+  ])
+    expect(verdictFor(one, await run(override))).toBe('fail');
+  expect(await run({}, [{}])).toMatchObject({ kind: 'error' });
+  data.reverse();
+  expect(verdictFor(one, await run())).toBe('fail');
+  delete c.expected.metadata.pixelSpace;
+  const issues = await validateSemantics(
+    { ...catalog, cases: [c], collections: [] },
+    process.cwd(),
+  );
+  expect(issues.map((i) => i.message)).toContain('NITF 2DH requires pixel space');
+});
+
 it('checks every RPC double and rejects invented registration or missing data', async () => {
   const catalog = await loadCatalog();
   const c = catalog.cases.find((entry) => entry.id === 'geo/geotiff/byte-rpc-tif');

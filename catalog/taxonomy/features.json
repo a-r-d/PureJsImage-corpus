@@ -6,6 +6,7 @@
     "benchmark.large",
     "calibration.linear",
     "companion-files",
+    "compression.ccitt-2dh",
     "compression.deflate",
     "compression.gzip",
     "compression.none",

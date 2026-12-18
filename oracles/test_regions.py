@@ -8,11 +8,20 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from regions import column_major_wdf, measure, rpc_reference, verify
+from regions import column_major_wdf, measure, rpc_reference, unpack_c1, verify
 from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_c1_bit_order_and_restart(self):
+        # Hand-coded 16 by 8 control. Two 1D rows with runs (4, 12) and (9, 7)
+        # followed by three vertical-mode rows each. No corpus asset required.
+        block = bytes.fromhex("001d8700128009c005800e83001600270012800c006003001800c0060030")
+        starts = np.array([4, 3, 4, 4, 9, 9, 10, 9])
+        np.testing.assert_array_equal(unpack_c1(block, 16, 8), np.arange(16) >= starts[:, None])
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            unpack_c1(block, 2048, 8)
+
     def test_rpc_native_tag_and_crops(self):
         import tifffile
         image = np.arange(400, dtype=np.uint8).reshape(20, 20)

@@ -423,15 +423,15 @@ Total cases: 682
 | Value | Cases |
 | --- | ---: |
 | generator-reviewed | 26 |
-| multi-oracle | 2 |
-| single-oracle | 602 |
+| multi-oracle | 3 |
+| single-oracle | 601 |
 | uncertified | 52 |
 
 ## bitDepth
 
 | Value | Cases |
 | --- | ---: |
-| 1 | 1 |
+| 1 | 2 |
 | 8 | 22 |
 | 16 | 21 |
 | 32 | 6 |
@@ -445,13 +445,13 @@ Total cases: 682
 | float | 7 |
 | signed | 22 |
 | unknown | 65 |
-| unsigned | 24 |
+| unsigned | 25 |
 
 ## colorModel
 
 | Value | Cases |
 | --- | ---: |
-| bilevel | 1 |
+| bilevel | 2 |
 | gray | 28 |
 | multiband | 4 |
 | rgb | 4 |
@@ -463,6 +463,7 @@ Total cases: 682
 
 | Value | Cases |
 | --- | ---: |
+| ccitt-2dh | 1 |
 | deflate | 3 |
 | gzip | 8 |
 | none | 63 |

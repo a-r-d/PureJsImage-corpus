@@ -1,9 +1,9 @@
 # Scientific coverage and next measurements
 
 The catalog has 604 scientific and geospatial datasets in 166 format families.
-Each has independent numerical evidence. The current catalog has 602 single-oracle
-cases and two [cases with two oracles](ORACLES.md). The Zarr array and the
-RPC-only GeoTIFF have pixel checks. Neither provides a verified affine grid.
+Each has independent numerical evidence. The current catalog has 601 single-oracle
+cases and three [cases with multiple oracles](ORACLES.md). The Zarr array, the
+RPC-only GeoTIFF and the NITF 2DH image have pixel checks without a verified affine grid.
 The table below records the original expansion.
 Start with the 58 offline cases in `numeric-smoke`. For real acquisitions, pick a
 discipline from the [collection list](../README.md#scientific-collections).

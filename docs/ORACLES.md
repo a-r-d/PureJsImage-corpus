@@ -153,6 +153,15 @@ charts have three or four control points and a fitted affine. The fit can
 be approximate. `rgbsmall_index.kap` has no control points and Rasterio
 returns the identity fallback. Use `geo.pixel-space` for that chart.
 
+For the single-block NITF 2.0 C1 image `U_1050A.NTF`, Rasterio checks the
+one-bit metadata, all 1,048,576 mask entries, four crops and the complete
+array. Both 0 and 1 are valid. Pillow reads the same compressed bytes in
+a temporary in-memory TIFF with Group 3 two-dimensional coding and MSB
+first. GDAL and Pillow can share libtiff. As a separate check, the expected
+code at zero-based column x and row y is 1 when x + y ≥ 1024 and 0 elsewhere.
+The stored SHA-256 covers one byte per code, in row order. The file has no
+map registration.
+
 For the two multi-image NITF cases, open each image with Rasterio's
 `NITF_IM` selector. The first image is blank. The second checks the JPEG or
 JPEG 2000 payload. Dataset IDs start at `image-1` in file order. The SAR

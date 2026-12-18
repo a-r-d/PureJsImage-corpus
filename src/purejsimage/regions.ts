@@ -319,6 +319,18 @@ export async function runRegions(
     );
     const descriptor = record(dataset.descriptor, 'descriptor');
     const issues: string[] = [];
+    if (c.coverage.features.includes('compression.ccitt-2dh')) {
+      if (descriptor.spatialReference !== undefined || descriptor.noDataValue !== undefined)
+        issues.push('Expected unregistered C1 pixels with both codes valid');
+      const info = record(descriptor.metadata, 'C1 metadata');
+      if (
+        info.compression !== 'C1' ||
+        info.coding !== '2DH' ||
+        info.bitsPerSample !== 1 ||
+        info.mode !== 'B'
+      )
+        issues.push('Expected one-bit NITF C1 2DH in block mode');
+    }
     if (c.coverage.features.includes('geo.rpc-only')) {
       if (descriptor.spatialReference !== undefined)
         issues.push('RPC-only TIFF has a spatial reference');

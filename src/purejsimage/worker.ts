@@ -812,6 +812,13 @@ export async function readDocument(
       throw new Error('Pixel-space reads cannot verify Geo grid assertions');
     const source = pixelSpace ? record(document.pixelSpace, 'geo pixel-space arrays') : document;
     const rawMetadata: Record<string, string> = {};
+    if (
+      pixelSpace &&
+      c.coverage.features.includes('compression.ccitt-2dh') &&
+      (arrayValue(document.datasets, 'map grids').length ||
+        arrayValue(source.datasets, 'NITF images').length !== 1)
+    )
+      throw new Error('Expected a single C1 image without map grids');
     if (pixelSpace && c.coverage.features.includes('geo.rpc-only')) {
       if (arrayValue(document.datasets, 'map grids').length)
         throw new Error('RPC-only TIFF exposed a map grid');

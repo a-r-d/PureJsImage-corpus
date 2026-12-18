@@ -408,6 +408,76 @@ def measure(path, family, domain):
     raise ValueError(f"No scalar selection for {path.name}")
 
 
+def unpack_c1(payload, width, height):
+    """Decode a checked MSB-first block with libtiff via Pillow. No re-encoding."""
+    from io import BytesIO
+    from PIL import Image
+    if not (0 < width <= 1024 and 0 < height <= 1024 and 0 < len(payload) <= 8388608):
+        raise ValueError("C1 block out of range")
+    # TIFF Group 3, BlackIsZero, normal bit order, T4Options bit 0 selects 2D.
+    tags = [(256, 4, width), (257, 4, height), (258, 3, 1), (259, 3, 3), (262, 3, 1),
+            (266, 3, 1), (273, 4, 256), (277, 3, 1), (278, 4, height),
+            (279, 4, len(payload)), (292, 4, 1)]
+    header = struct.pack("<2sHIH", b"II", 42, 8, len(tags))
+    header += b"".join(struct.pack("<HHII", tag, kind, 1, value)
+                       for tag, kind, value in tags)
+    with Image.open(BytesIO(header.ljust(256, b"\0") + payload)) as im:
+        if im.mode != "1" or im.size != (width, height):
+            raise ValueError("Expected a bilevel plane")
+        return np.asarray(im, dtype=np.uint8)
+
+
+def c1_reference(path):
+    """Cross-check the single bilevel 2DH run-length target, including its exact pattern."""
+    import rasterio
+    from PIL import features
+    from rasterio.enums import MaskFlags
+    from rasterio.windows import Window
+
+    data = path.read_bytes()
+    if (data[:9] != b"NITF02.00" or data[354:369] != b"000404001000443" or
+            data[777:783] != b"C12DH " or int(data[342:354]) != len(data) or
+            int(data[369:379]) != len(data) - 847):
+        raise ValueError("Unexpected C1 image segment")
+    image = unpack_c1(data[847:], 1024, 1024)
+    y, x = np.ogrid[:1024, :1024]
+    pattern = (x + y >= 1024).astype(np.uint8)
+    if not np.array_equal(image, pattern):
+        raise ValueError("C1 diagonal run-length pattern changed")
+    digest = hashlib.sha256(image.tobytes()).hexdigest()
+    regions = []
+    with rasterio.open(path) as ds:
+        if (ds.tags().get("NITF_IC") != "C1" or ds.tags().get("NITF_ABPP") != "01" or
+                ds.dtypes != ("uint8",) or ds.block_shapes != [(1024, 1024)] or
+                ds.crs or ds.gcps[0] or ds.rpcs or not ds.transform.is_identity or
+                ds.nodata is not None or ds.mask_flag_enums != ([MaskFlags.all_valid],) or
+                not np.all(ds.read_masks(1) == 255)):
+            raise ValueError("Unexpected NITF 2DH image metadata or mask")
+        windows = [(407, 437, 5, 3), (584, 437, 5, 3), (1019, 0, 5, 5),
+                   (0, 1020, 5, 4), (0, 0, 1024, 1024)]
+        for x, y, w, h in windows:
+            samples = ds.read(1, window=Window(x, y, w, h))
+            if not np.array_equal(samples, image[y:y+h, x:x+w]):
+                raise ValueError("GDAL and libtiff disagree on C1 pixels")
+            region = dict(axes=[dict(id=a, length=1024, coordinateType="index") for a in ("x", "y")],
+                          selection=dict(displayAxes=["x", "y"], x=x, y=y, width=w, height=h,
+                                         fixedIndices=[]), sampleType="uint8", dataset="image-1")
+            if samples.shape == image.shape:
+                region["sha256"] = digest
+            else:
+                region["values"] = samples.ravel().tolist()
+            regions.append(region)
+    return dict(regions=regions, metadata=dict(pixelSpace=True),
+                evidence=dict(implementation="rasterio", version=version("rasterio"),
+                              operation="regions.py", result="success", canonicalOutputSha256=digest),
+                pattern=dict(implementation="numpy", version=version("numpy"),
+                             operation="regions.c1_reference: x + y >= 1024", result="success",
+                             canonicalOutputSha256=hashlib.sha256(pattern.tobytes()).hexdigest()),
+                cross_check=dict(implementation="libtiff", version=features.version("libtiff"),
+                                 operation="regions.unpack_c1", result="success",
+                                 canonicalOutputSha256=digest))
+
+
 def rpc_reference(path):
     """Compare native bytes and RPC metadata without applying a camera model."""
     import rasterio
@@ -459,7 +529,11 @@ def rpc_reference(path):
                                   canonicalOutputSha256=regions[-1]["sha256"]))
 
 
-def reference(path, family, domain, *, rpc_only=False):
+def reference(path, family, domain, *, rpc_only=False, c1=False):
+    if c1:
+        if domain != "geo" or family != "nitf":
+            raise ValueError("2DH checks require NITF")
+        return c1_reference(path)
     if rpc_only:
         if domain != "geo" or family != "geotiff":
             raise ValueError("RPC-only checks require GeoTIFF")
@@ -484,8 +558,15 @@ def verify(case, root):
     else:
         measure_case = reference
         options["rpc_only"] = "geo.rpc-only" in case["coverage"]["features"]
+        options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
     expected = case["expected"]["comparison"]["regions"]
+    if "compression.ccitt-2dh" in case["coverage"]["features"]:
+        if (result.get("cross_check") not in case["certification"]["evidence"] or
+                result.get("metadata") != case["expected"]["metadata"]):
+            raise ValueError("NITF 2DH metadata or libtiff version drift")
+        if result.get("pattern") not in case["certification"]["evidence"]:
+            raise ValueError("Missing NITF 2DH pattern or NumPy version drift")
     if "geo.rpc-only" in case["coverage"]["features"] or "rpcTagSha256" in case["expected"]["metadata"]:
         if "geo.rpc-only" not in case["coverage"]["features"] or "metadata" not in result:
             raise ValueError("Missing RPC reference or coverage tag")

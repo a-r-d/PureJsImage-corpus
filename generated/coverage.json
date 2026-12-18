@@ -23,7 +23,7 @@
   "numerical": {
     "cases": 604,
     "families": 166,
-    "regions": 633,
+    "regions": 637,
     "series": 52,
     "calibrated": 99,
     "transforms": 90,
@@ -426,12 +426,12 @@
     },
     "certification": {
       "generator-reviewed": 26,
-      "multi-oracle": 2,
-      "single-oracle": 602,
+      "multi-oracle": 3,
+      "single-oracle": 601,
       "uncertified": 52
     },
     "bitDepth": {
-      "1": 1,
+      "1": 2,
       "8": 22,
       "16": 21,
       "32": 6,
@@ -442,10 +442,10 @@
       "float": 7,
       "signed": 22,
       "unknown": 65,
-      "unsigned": 24
+      "unsigned": 25
     },
     "colorModel": {
-      "bilevel": 1,
+      "bilevel": 2,
       "gray": 28,
       "multiband": 4,
       "rgb": 4,
@@ -454,6 +454,7 @@
       "unknown": 65
     },
     "compression": {
+      "ccitt-2dh": 1,
       "deflate": 3,
       "gzip": 8,
       "none": 63,
