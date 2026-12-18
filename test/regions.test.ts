@@ -272,6 +272,47 @@ it('matches the stored float32 marker exactly while checking the original decima
   expect(await check()).toEqual(['sample region 0 Validity mask mismatch']);
 });
 
+it('checks a geo time coordinate by kind and rejects wrong spacing and missing kind', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((item) => item.id === 'geo/netcdf-4/noaa-oisst-1981');
+  if (!c) throw Error('Missing climate case');
+  const r: Region = {
+    selection,
+    sampleType: 'float32',
+    values: [1, 2],
+    axes: [{ id: 'time', length: 2, coordinateType: 'linear', origin: 66352, step: 1 }],
+  };
+  c.expected.comparison = { method: 'regions', regions: [r] };
+  const coordinates = { kind: 'linear', origin: 66352, step: 1 };
+  const dataset = {
+    descriptor: {
+      sampleType: 'float32',
+      spatialDimensions: { x: { id: 'x' }, y: { id: 'y' } },
+      primaryLevelId: 'base',
+      axes: [{ id: 'time', length: 2, coordinates }],
+      levels: [{ id: 'base', width: 5, height: 8 }],
+    },
+    createView: () => ({
+      readPixelRegion: () =>
+        blocks({
+          ...block,
+          data: Float32Array.of(1, 2),
+          sampleType: 'float32',
+          componentCount: 1,
+          rowStrideElements: 2,
+        }),
+    }),
+  };
+  const doc = { datasets: [{ id: 'sst' }], openDataset: () => dataset };
+  const check = async () => (await runRegions(c, doc, 'geo', 'test')).regionFailures;
+  expect(await check()).toEqual([]);
+  coordinates.step = 2;
+  expect(await check()).toEqual([expect.stringContaining('time.step')]);
+  coordinates.step = 1;
+  coordinates.kind = 'index';
+  expect(await check()).toEqual([expect.stringContaining('time.coordinateType')]);
+});
+
 it('checks native geo samples, affine coordinates and no-data mask separately', async () => {
   const tile = {
     ...block,

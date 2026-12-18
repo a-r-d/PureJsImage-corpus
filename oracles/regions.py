@@ -565,7 +565,9 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "mission_products.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "weather.py" for e in case["certification"]["evidence"]):
+        from weather import measure as measure_case
+    elif any(e["operation"] == "mission_products.py" for e in case["certification"]["evidence"]):
         from mission_products import measure as measure_case
     elif any(e["operation"] == "satellites.py" for e in case["certification"]["evidence"]):
         from satellites import reference as measure_case
@@ -635,7 +637,7 @@ if __name__ == "__main__":
     for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
         if args.case and args.case != case["id"]:
             continue
-        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py") for e in case["certification"]["evidence"]):
+        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py", "weather.py") for e in case["certification"]["evidence"]):
             continue
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

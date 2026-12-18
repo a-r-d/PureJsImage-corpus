@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "totalCases": 695,
+  "totalCases": 697,
   "families": 187,
   "research": {
-    "cases": 617,
+    "cases": 619,
     "families": 168
   },
   "uniqueStorage": {
@@ -12,22 +12,22 @@
       "bytes": 2919668
     },
     "externalMembers": {
-      "objects": 805,
-      "bytes": 12297935750
+      "objects": 807,
+      "bytes": 12475656108
     },
     "externalDownloads": {
-      "objects": 780,
-      "bytes": 12078800777
+      "objects": 782,
+      "bytes": 12256521135
     }
   },
   "numerical": {
-    "cases": 617,
+    "cases": 619,
     "families": 168,
-    "regions": 807,
+    "regions": 819,
     "series": 52,
-    "calibrated": 106,
-    "transforms": 229,
-    "masks": 181,
+    "calibrated": 110,
+    "transforms": 233,
+    "masks": 189,
     "reductions": 5,
     "missingResearchFamilies": []
   },
@@ -39,21 +39,21 @@
       "chemistry": 7,
       "diffraction": 31,
       "earth": 13,
-      "geo": 109,
+      "geo": 111,
       "medical": 21,
       "microscopy": 171,
       "planetary": 19,
       "spectroscopy": 52,
       "surfaces": 53,
-      "weather": 18
+      "weather": 20
     },
     "comparison": {
-      "regions": 617,
+      "regions": 619,
       "structural": 78
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 542
+      "replay": 544
     },
     "numericalCasesByFamily": {
       "afni": 2,
@@ -158,9 +158,9 @@
       "ncem-emd": 11,
       "nd2": 3,
       "ndpi": 2,
-      "netcdf-4": 11,
+      "netcdf-4": 12,
       "netcdf-cf": 1,
-      "netcdf-classic": 9,
+      "netcdf-classic": 10,
       "neuroglancer": 1,
       "nexrad-level2": 1,
       "nexus": 6,
@@ -336,9 +336,9 @@
       "ncem-emd": 11,
       "nd2": 3,
       "ndpi": 2,
-      "netcdf-4": 11,
+      "netcdf-4": 12,
       "netcdf-cf": 1,
-      "netcdf-classic": 9,
+      "netcdf-classic": 10,
       "neuroglancer": 1,
       "nexrad-level2": 1,
       "nexus": 6,
@@ -415,23 +415,23 @@
       "zspy": 4
     },
     "dialect": {
-      "unspecified": 695
+      "unspecified": 697
     },
     "layoutType": {
       "archive": 2,
       "companion-set": 51,
       "directory-tree": 14,
-      "single-file": 628
+      "single-file": 630
     },
     "classification": {
       "invalid": 14,
       "nonconformant": 1,
-      "valid": 680
+      "valid": 682
     },
     "certification": {
       "generator-reviewed": 26,
       "multi-oracle": 6,
-      "single-oracle": 611,
+      "single-oracle": 613,
       "uncertified": 52
     },
     "bitDepth": {
@@ -484,15 +484,15 @@
     "tiling": {},
     "pyramids": {},
     "companionFiles": {
-      "no": 644,
+      "no": 646,
       "yes": 51
     },
     "directoryTrees": {
-      "no": 681,
+      "no": 683,
       "yes": 14
     },
     "httpRange": {
-      "no": 695
+      "no": 697
     },
     "pureJsImageRegistration": {
       "afni": 2,

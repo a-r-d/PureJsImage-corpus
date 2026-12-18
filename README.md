@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-695-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-697-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -288,9 +288,9 @@ generated; external files are checksum-checked downloads.
 | **`ncem-emd`** | NCEM electron-microscopy data in HDF5. | 11 | 11 | 0 | 11 | scientific | single-file |
 | **`nd2`** | Nikon ND2. | 3 | 3 | 0 | 3 | scientific | single-file |
 | **`ndpi`** | Hamamatsu NDPI. | 2 | 2 | 0 | 2 | scientific | single-file |
-| **`netcdf-4`** | Grouped HDF5-backed NetCDF-4 datasets. | 11 | 11 | 0 | 11 | geo, scientific | single-file |
+| **`netcdf-4`** | Grouped HDF5-backed NetCDF-4 datasets. | 12 | 12 | 0 | 12 | geo, scientific | single-file |
 | **`netcdf-cf`** | NetCDF datasets using Climate and Forecast metadata. | 1 | 1 | 1 | 0 | geo | single-file |
-| **`netcdf-classic`** | Classic NetCDF multidimensional arrays. | 9 | 9 | 1 | 8 | geo | single-file |
+| **`netcdf-classic`** | Classic NetCDF multidimensional arrays. | 10 | 10 | 1 | 9 | geo | single-file |
 | **`neuroglancer`** | Neuroglancer precomputed. | 1 | 7 | 0 | 7 | scientific | directory-tree |
 | **`nexrad-level2`** | NEXRAD Level II. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`nexus`** | NeXus NXdata. | 6 | 6 | 0 | 6 | scientific | single-file |
@@ -365,7 +365,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **695** | **906** | **98** | **808** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **697** | **908** | **98** | **810** | — | — |
 
 ## Use the catalog in another tool
 

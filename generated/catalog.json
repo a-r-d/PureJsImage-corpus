@@ -1400,6 +1400,30 @@
     },
     {
       "schemaVersion": 1,
+      "id": "noaa-psl-oisst-1981",
+      "project": "NOAA PSL daily OISST",
+      "homepage": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "sourceType": "http-file",
+      "trackingRef": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "pinnedRevision": "sha256:7c630e8afce60cfc9fb558aa5342403c659ec6342962ae548abead639b29322c",
+      "evidence": {
+        "sourceUrls": [
+          "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+          "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.mean.1981.nc"
+        ],
+        "licenseUrls": [
+          "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html"
+        ]
+      },
+      "defaultRedistribution": "unknown",
+      "expectedStability": "unstable",
+      "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+      "notes": [
+        "The source index identifies the collection. No general redistribution grant is assumed for its test files."
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "ome-images-20261217",
       "project": "OME Bio-Formats sample images",
       "homepage": "https://downloads.openmicroscopy.org/images/",
@@ -1858,6 +1882,29 @@
       "updatePolicy": "A changed generator output requires a caseRevision bump and explicit review.",
       "notes": [
         "Byte layouts are written directly from public format specifications."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "pydata-xarray-data-a35297e",
+      "project": "pydata/xarray-data",
+      "homepage": "https://github.com/pydata/xarray-data",
+      "sourceType": "github-tree",
+      "trackingRef": "HEAD",
+      "pinnedRevision": "a35297e9da2cc99c811014f0c8a4297345a5c28d",
+      "evidence": {
+        "sourceUrls": [
+          "https://github.com/pydata/xarray-data/tree/a35297e9da2cc99c811014f0c8a4297345a5c28d"
+        ],
+        "licenseUrls": [
+          "https://github.com/pydata/xarray-data/tree/a35297e9da2cc99c811014f0c8a4297345a5c28d"
+        ]
+      },
+      "defaultRedistribution": "unknown",
+      "expectedStability": "repository",
+      "updatePolicy": "Measure new bytes in a separate revision and review data rights and oracle results again.",
+      "notes": [
+        "The source index identifies the collection. No general redistribution grant is assumed for its test files."
       ]
     },
     {
@@ -30270,6 +30317,453 @@
     },
     {
       "schemaVersion": 1,
+      "id": "geo/netcdf-4/noaa-oisst-1981",
+      "caseRevision": 1,
+      "title": "NOAA daily sea surface temperature in 1981",
+      "description": "Check the 122-day axis, ascending latitude, sample centers, coastal masks and edge values on a quarter-degree grid.",
+      "domain": "geo",
+      "format": {
+        "family": "netcdf-4",
+        "extensions": [
+          "nc"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "discipline.geo",
+          "discipline.weather",
+          "format.netcdf-4",
+          "geo.affine",
+          "geo.nodata",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "sst.day.mean.1981.nc",
+        "requiredPaths": [
+          "sst.day.mean.1981.nc"
+        ]
+      },
+      "assets": [
+        {
+          "sha256": "7c630e8afce60cfc9fb558aa5342403c659ec6342962ae548abead639b29322c",
+          "bytes": 160580490,
+          "path": "sst.day.mean.1981.nc",
+          "resolvedUrl": "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.mean.1981.nc",
+          "sourceId": "noaa-psl-oisst-1981",
+          "sourcePath": "sst.day.mean.1981.nc",
+          "role": "primary",
+          "storage": "external"
+        }
+      ],
+      "provenance": {
+        "sourceId": "noaa-psl-oisst-1981",
+        "originalUrl": "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.mean.1981.nc",
+        "resolvedAt": "2026-12-18T17:49:17.988Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "licenseName": "Asset redistribution rights unconfirmed",
+        "evidenceUrl": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+        "attribution": "NOAA High-resolution Blended Analysis data provided by NOAA PSL, Boulder, Colorado, USA. https://psl.noaa.gov/",
+        "redistribution": "unknown"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "present",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Weather grids without human data. Keep upstream-only pending redistribution review."
+        ]
+      },
+      "certification": {
+        "status": "single-oracle",
+        "evidence": [
+          {
+            "implementation": "netCDF4",
+            "version": "1.7.5.1.post1",
+            "operation": "weather.py",
+            "result": "success"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1440
+                },
+                {
+                  "id": "y",
+                  "length": 720
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 1800-01-01 00:00:00",
+                  "length": 122,
+                  "coordinateType": "linear",
+                  "origin": 66352,
+                  "step": 1
+                }
+              ],
+              "sampleType": "float32",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 0
+                  }
+                ],
+                "x": 1076,
+                "y": 480,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "sst",
+              "values": [
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                28.19999885559082,
+                28.209999084472656,
+                28.209999084472656,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                28.219999313354492,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36
+              ],
+              "noData": -9.969209968386869e+36,
+              "validMask": [
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "pixelRegistration": "pixel-is-point",
+              "pixelToWorld": [
+                0.25,
+                0,
+                0.125,
+                0,
+                0.25,
+                -89.875
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1440
+                },
+                {
+                  "id": "y",
+                  "length": 720
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 1800-01-01 00:00:00",
+                  "length": 122,
+                  "coordinateType": "linear",
+                  "origin": 66352,
+                  "step": 1
+                }
+              ],
+              "sampleType": "float32",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 61
+                  }
+                ],
+                "x": 1076,
+                "y": 480,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "sst",
+              "values": [
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                18.850000381469727,
+                18.68000030517578,
+                18.09000015258789,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                18.939998626708984,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36
+              ],
+              "noData": -9.969209968386869e+36,
+              "validMask": [
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "pixelRegistration": "pixel-is-point",
+              "pixelToWorld": [
+                0.25,
+                0,
+                0.125,
+                0,
+                0.25,
+                -89.875
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1440
+                },
+                {
+                  "id": "y",
+                  "length": 720
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 1800-01-01 00:00:00",
+                  "length": 122,
+                  "coordinateType": "linear",
+                  "origin": 66352,
+                  "step": 1
+                }
+              ],
+              "sampleType": "float32",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 121
+                  }
+                ],
+                "x": 1076,
+                "y": 480,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "sst",
+              "values": [
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                13.469999313354492,
+                13.449999809265137,
+                13.449999809265137,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                13.4399995803833,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36,
+                -9.969209968386869e+36
+              ],
+              "noData": -9.969209968386869e+36,
+              "validMask": [
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "pixelRegistration": "pixel-is-point",
+              "pixelToWorld": [
+                0.25,
+                0,
+                0.125,
+                0,
+                0.25,
+                -89.875
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 1440
+                },
+                {
+                  "id": "y",
+                  "length": 720
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 1800-01-01 00:00:00",
+                  "length": 122,
+                  "coordinateType": "linear",
+                  "origin": 66352,
+                  "step": 1
+                }
+              ],
+              "sampleType": "float32",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 121
+                  }
+                ],
+                "x": 1435,
+                "y": 717,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "sst",
+              "values": [
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263,
+                -1.6999999284744263
+              ],
+              "noData": -9.969209968386869e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "pixelRegistration": "pixel-is-point",
+              "pixelToWorld": [
+                0.25,
+                0,
+                0.125,
+                0,
+                0.25,
+                -89.875
+              ]
+            }
+          ]
+        },
+        "metadata": {},
+        "resourceLimits": {
+          "timeoutMs": 30000,
+          "maxInputBytes": 160580490,
+          "maxFrames": 4,
+          "maxDecodedPixels": 60,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "discipline.geo",
+          "discipline.weather",
+          "format.netcdf-4",
+          "geo.affine",
+          "geo.nodata",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ],
+        "selectionReason": "Check the 122-day axis, ascending latitude, sample centers, coastal masks and edge values on a quarter-degree grid.",
+        "priority": "medium"
+      },
+      "notes": [
+        "Check the 122-day axis, ascending latitude, sample centers, coastal masks and edge values on a quarter-degree grid."
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "geo/netcdf-4/noaa20-viirs-20260918",
       "caseRevision": 1,
       "title": "NOAA-20 VIIRS land surface temperature swath",
@@ -32726,6 +33220,729 @@
         "priority": "medium"
       },
       "notes": []
+    },
+    {
+      "schemaVersion": 1,
+      "id": "geo/netcdf-classic/rasm-arctic",
+      "caseRevision": 1,
+      "title": "Regional Arctic System Model air temperature",
+      "description": "Compare three monthly time selections, coastal fill cells, corner samples and both two-dimensional coordinate planes in native order.",
+      "domain": "geo",
+      "format": {
+        "family": "netcdf-classic",
+        "extensions": [
+          "nc"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "discipline.geo",
+          "discipline.weather",
+          "format.netcdf-classic",
+          "geo.curvilinear",
+          "geo.pixel-space",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "rasm.nc",
+        "requiredPaths": [
+          "rasm.nc"
+        ]
+      },
+      "assets": [
+        {
+          "sha256": "bc273b08f9840e1412051e54ea6a5529e0acc22ee77e3bb104898bfa76d3272e",
+          "bytes": 17139868,
+          "path": "rasm.nc",
+          "resolvedUrl": "https://raw.githubusercontent.com/pydata/xarray-data/a35297e9da2cc99c811014f0c8a4297345a5c28d/rasm.nc",
+          "sourceId": "pydata-xarray-data-a35297e",
+          "sourcePath": "pydata/xarray-data/a35297e9da2cc99c811014f0c8a4297345a5c28d/rasm.nc",
+          "role": "primary",
+          "storage": "external"
+        }
+      ],
+      "provenance": {
+        "sourceId": "pydata-xarray-data-a35297e",
+        "originalUrl": "https://raw.githubusercontent.com/pydata/xarray-data/a35297e9da2cc99c811014f0c8a4297345a5c28d/rasm.nc",
+        "resolvedAt": "2026-12-18T17:59:19.507Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "licenseName": "Asset redistribution rights unconfirmed",
+        "evidenceUrl": "https://github.com/pydata/xarray-data/tree/a35297e9da2cc99c811014f0c8a4297345a5c28d",
+        "attribution": "Regional Arctic System Model, rasm.nc via pydata/xarray-data",
+        "redistribution": "unknown"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "present",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Weather grids without human data. Keep upstream-only pending redistribution review."
+        ]
+      },
+      "certification": {
+        "status": "single-oracle",
+        "evidence": [
+          {
+            "implementation": "netCDF4",
+            "version": "1.7.5.1.post1",
+            "operation": "weather.py",
+            "result": "success"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 0001-01-01",
+                  "length": 36,
+                  "coordinateType": "lookup",
+                  "lookup": [
+                    722593.5,
+                    722624,
+                    722654.5,
+                    722685,
+                    722716,
+                    722745.5,
+                    722775,
+                    722805.5,
+                    722836,
+                    722866.5,
+                    722897,
+                    722928,
+                    722958.5,
+                    722989,
+                    723019.5,
+                    723050,
+                    723081,
+                    723110.5,
+                    723140,
+                    723170.5,
+                    723201,
+                    723231.5,
+                    723262,
+                    723293,
+                    723323.5,
+                    723354,
+                    723384.5,
+                    723415,
+                    723446,
+                    723475.5,
+                    723505,
+                    723535.5,
+                    723566,
+                    723596.5,
+                    723627,
+                    723658
+                  ]
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 0
+                  }
+                ],
+                "x": 147,
+                "y": 121,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "Tair",
+              "values": [
+                -4.99035877991974,
+                -6.487236718578716,
+                -4.787626135436626,
+                -4.2516491538688275,
+                9.969209968386869e+36,
+                -6.380041667591285,
+                -7.126426424110945,
+                -4.91196304481577,
+                9.969209968386869e+36,
+                9.969209968386869e+36,
+                -6.452129112501189,
+                -5.602705825455228,
+                -4.270176364606063,
+                9.969209968386869e+36,
+                9.969209968386869e+36
+              ],
+              "noData": 9.969209968386869e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 0001-01-01",
+                  "length": 36,
+                  "coordinateType": "lookup",
+                  "lookup": [
+                    722593.5,
+                    722624,
+                    722654.5,
+                    722685,
+                    722716,
+                    722745.5,
+                    722775,
+                    722805.5,
+                    722836,
+                    722866.5,
+                    722897,
+                    722928,
+                    722958.5,
+                    722989,
+                    723019.5,
+                    723050,
+                    723081,
+                    723110.5,
+                    723140,
+                    723170.5,
+                    723201,
+                    723231.5,
+                    723262,
+                    723293,
+                    723323.5,
+                    723354,
+                    723384.5,
+                    723415,
+                    723446,
+                    723475.5,
+                    723505,
+                    723535.5,
+                    723566,
+                    723596.5,
+                    723627,
+                    723658
+                  ]
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 18
+                  }
+                ],
+                "x": 147,
+                "y": 121,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "Tair",
+              "values": [
+                -30.14800511084403,
+                -29.733671243372623,
+                -26.93774764341673,
+                -26.10136114163424,
+                9.969209968386869e+36,
+                -30.32268233214178,
+                -28.377878673245498,
+                -26.19230462989478,
+                9.969209968386869e+36,
+                9.969209968386869e+36,
+                -29.12525455512814,
+                -27.663274205995073,
+                -26.41963765003758,
+                9.969209968386869e+36,
+                9.969209968386869e+36
+              ],
+              "noData": 9.969209968386869e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 0001-01-01",
+                  "length": 36,
+                  "coordinateType": "lookup",
+                  "lookup": [
+                    722593.5,
+                    722624,
+                    722654.5,
+                    722685,
+                    722716,
+                    722745.5,
+                    722775,
+                    722805.5,
+                    722836,
+                    722866.5,
+                    722897,
+                    722928,
+                    722958.5,
+                    722989,
+                    723019.5,
+                    723050,
+                    723081,
+                    723110.5,
+                    723140,
+                    723170.5,
+                    723201,
+                    723231.5,
+                    723262,
+                    723293,
+                    723323.5,
+                    723354,
+                    723384.5,
+                    723415,
+                    723446,
+                    723475.5,
+                    723505,
+                    723535.5,
+                    723566,
+                    723596.5,
+                    723627,
+                    723658
+                  ]
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 35
+                  }
+                ],
+                "x": 147,
+                "y": 121,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "Tair",
+              "values": [
+                -2.0322420311322285,
+                -2.933560541017885,
+                -2.2316532758613397,
+                -1.981639598976567,
+                9.969209968386869e+36,
+                -3.1674414969065228,
+                -3.6422349407916195,
+                -2.2787849999177174,
+                9.969209968386869e+36,
+                9.969209968386869e+36,
+                -3.328939698764342,
+                -2.574064940518216,
+                -1.7521379885585984,
+                9.969209968386869e+36,
+                9.969209968386869e+36
+              ],
+              "noData": 9.969209968386869e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                },
+                {
+                  "id": "time",
+                  "unit": "days since 0001-01-01",
+                  "length": 36,
+                  "coordinateType": "lookup",
+                  "lookup": [
+                    722593.5,
+                    722624,
+                    722654.5,
+                    722685,
+                    722716,
+                    722745.5,
+                    722775,
+                    722805.5,
+                    722836,
+                    722866.5,
+                    722897,
+                    722928,
+                    722958.5,
+                    722989,
+                    723019.5,
+                    723050,
+                    723081,
+                    723110.5,
+                    723140,
+                    723170.5,
+                    723201,
+                    723231.5,
+                    723262,
+                    723293,
+                    723323.5,
+                    723354,
+                    723384.5,
+                    723415,
+                    723446,
+                    723475.5,
+                    723505,
+                    723535.5,
+                    723566,
+                    723596.5,
+                    723627,
+                    723658
+                  ]
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [
+                  {
+                    "axisId": "time",
+                    "index": 35
+                  }
+                ],
+                "x": 270,
+                "y": 202,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "Tair",
+              "values": [
+                29.644614556543733,
+                29.54770995966135,
+                28.95929071578825,
+                28.876720394328363,
+                29.048908620468968,
+                29.87629469973631,
+                29.599768744098288,
+                29.036131996398588,
+                28.422735782250218,
+                28.68721200782366,
+                29.637329163659395,
+                29.80177130053509,
+                28.663815850484756,
+                28.18595532624909,
+                28.207530215129168
+              ],
+              "noData": 9.969209968386869e+36,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [],
+                "x": 147,
+                "y": 121,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "xc",
+              "values": [
+                98.04666061744128,
+                95.63848802867415,
+                93.10942005510134,
+                90.46072317620524,
+                87.69583824889276,
+                96.63507768159866,
+                94.29215930375183,
+                91.84140706443563,
+                89.28480460621284,
+                86.62616662631952,
+                95.3319084412053,
+                93.05391621031646,
+                90.67956472724437,
+                88.21126488064222,
+                85.65301447321345
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [],
+                "x": 270,
+                "y": 202,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "xc",
+              "values": [
+                17.333930834962153,
+                17.08156190991516,
+                16.831718314438447,
+                16.584369530954127,
+                16.33949648597602,
+                17.621017319554664,
+                17.36832795993984,
+                17.118144856409117,
+                16.870437491384607,
+                16.62518297668289,
+                17.905578474576892,
+                17.652599197972126,
+                17.402099474570807,
+                17.15405260149229,
+                16.90845094934209
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [],
+                "x": 147,
+                "y": 121,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "yc",
+              "values": [
+                80.65370878684257,
+                80.88442167568037,
+                81.09831174970708,
+                81.29420408217399,
+                81.47073301147059,
+                80.26957640456432,
+                80.49082121486218,
+                80.69550260976101,
+                80.88259062100705,
+                81.0508874336682,
+                79.880256034045,
+                80.09262785857176,
+                80.28877196105626,
+                80.46771940840051,
+                80.62842497356188
+              ]
+            },
+            {
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 275
+                },
+                {
+                  "id": "y",
+                  "length": 205
+                }
+              ],
+              "sampleType": "float64",
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "fixedIndices": [],
+                "x": 270,
+                "y": 202,
+                "width": 5,
+                "height": 3
+              },
+              "dataset": "yc",
+              "values": [
+                28.955512776186353,
+                28.703031317570893,
+                28.450248497873787,
+                28.19718339058121,
+                27.943847439784868,
+                28.73319985066239,
+                28.48240258087666,
+                28.231296320614806,
+                27.97989251396854,
+                27.728215956469892,
+                28.510152595920484,
+                28.261035700267243,
+                28.01160027739479,
+                27.76185586404622,
+                27.511827255753555
+              ]
+            }
+          ]
+        },
+        "metadata": {},
+        "resourceLimits": {
+          "timeoutMs": 30000,
+          "maxInputBytes": 17139868,
+          "maxFrames": 8,
+          "maxDecodedPixels": 120,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "discipline.geo",
+          "discipline.weather",
+          "format.netcdf-classic",
+          "geo.curvilinear",
+          "geo.pixel-space",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay"
+        ],
+        "selectionReason": "Compare three monthly time selections, coastal fill cells, corner samples and both two-dimensional coordinate planes in native order.",
+        "priority": "medium"
+      },
+      "notes": [
+        "Compare three monthly time selections, coastal fill cells, corner samples and both two-dimensional coordinate planes in native order."
+      ]
     },
     {
       "schemaVersion": 1,
@@ -132467,6 +133684,21 @@
     },
     {
       "schemaVersion": 1,
+      "id": "climate-windows",
+      "title": "Climate grid windows",
+      "description": "Curvilinear Arctic air temperatures and daily NOAA sea surface temperatures.",
+      "intendedUse": "Compare coastal masks, time slices and coordinate data with independent libraries.",
+      "networkPolicy": "optional",
+      "maximumVendoredBytes": 0,
+      "caseIds": [
+        "geo/netcdf-4/noaa-oisst-1981",
+        "geo/netcdf-classic/rasm-arctic"
+      ],
+      "selectors": [],
+      "exclusions": []
+    },
+    {
+      "schemaVersion": 1,
       "id": "directory-formats",
       "title": "Companion and directory layouts",
       "description": "Companion and directory layouts cases.",
@@ -133953,6 +135185,7 @@
       "frames.single",
       "geo.affine",
       "geo.crs",
+      "geo.curvilinear",
       "geo.filename-location",
       "geo.nodata",
       "geo.pixel-space",

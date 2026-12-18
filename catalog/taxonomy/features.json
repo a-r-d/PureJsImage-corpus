@@ -223,6 +223,7 @@
     "frames.single",
     "geo.affine",
     "geo.crs",
+    "geo.curvilinear",
     "geo.filename-location",
     "geo.nodata",
     "geo.pixel-space",

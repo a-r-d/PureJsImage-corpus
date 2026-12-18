@@ -1488,6 +1488,18 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://github.com/pydata/xarray-data/tree/a35297e9da2cc99c811014f0c8a4297345a5c28d
+
+Attribution:
+
+- Regional Arctic System Model, rasm.nc via pydata/xarray-data
+
+Cases:
+
+- geo/netcdf-classic/rasm-arctic
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://github.com/pydicom/pydicom/tree/7b14ec4e51e9092720bfa66f24757007d3bc20ed
 
 Attribution:
@@ -1689,6 +1701,18 @@ Attribution:
 Cases:
 
 - scientific/pds4/nafc0002-0667129561-000rasln0010052aut-04096-0a02i3j02-xml
+
+## Asset redistribution rights unconfirmed
+
+Evidence: https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html
+
+Attribution:
+
+- NOAA High-resolution Blended Analysis data provided by NOAA PSL, Boulder, Colorado, USA. https://psl.noaa.gov/
+
+Cases:
+
+- geo/netcdf-4/noaa-oisst-1981
 
 ## Asset redistribution rights unconfirmed
 

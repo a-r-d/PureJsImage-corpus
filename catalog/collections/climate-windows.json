@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "climate-windows",
+  "title": "Climate grid windows",
+  "description": "Curvilinear Arctic air temperatures and daily NOAA sea surface temperatures.",
+  "intendedUse": "Compare coastal masks, time slices and coordinate data with independent libraries.",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 0,
+  "caseIds": ["geo/netcdf-4/noaa-oisst-1981", "geo/netcdf-classic/rasm-arctic"],
+  "selectors": [],
+  "exclusions": []
+}

@@ -161,7 +161,7 @@ export function compareSamples(region: Region, pixels: Uint8Array): string | und
   }
 }
 
-function compareAxes(region: Region, axes: Fields[], failures: string[]) {
+function compareAxes(region: Region, axes: Fields[], failures: string[], geo = false) {
   for (const expected of region.axes ?? []) {
     const axis = axes.find((a) => a.id === expected.id);
     if (!axis) {
@@ -169,9 +169,10 @@ function compareAxes(region: Region, axes: Fields[], failures: string[]) {
       continue;
     }
     const coordinates = axis.coordinates ? record(axis.coordinates, 'coordinates') : {};
-    if (expected.coordinateType !== undefined && coordinates.type !== expected.coordinateType) {
+    const coordinateType = geo ? coordinates.kind : coordinates.type;
+    if (expected.coordinateType !== undefined && coordinateType !== expected.coordinateType) {
       failures.push(
-        `${expected.id}.coordinateType expected ${expected.coordinateType}, received ${String(coordinates.type)}`,
+        `${expected.id}.coordinateType expected ${expected.coordinateType}, received ${String(coordinateType)}`,
       );
     }
     if (expected.lookup) {
@@ -233,6 +234,7 @@ async function readGeo(dataset: Fields, descriptor: Fields, region: Region, fail
     region,
     [{ id: 'x', length: level.width }, { id: 'y', length: level.height }, ...axes],
     failures,
+    true,
   );
   if (region.pixelToWorld) {
     const geometry = record(level.geometry, 'geometry');

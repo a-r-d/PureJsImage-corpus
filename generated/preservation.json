@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "cutoffBytes": 100000000,
   "external": {
-    "references": 808,
+    "references": 810,
     "members": {
-      "objects": 805,
-      "bytes": 12297935750
+      "objects": 807,
+      "bytes": 12475656108
     },
     "transports": {
-      "objects": 780,
-      "bytes": 12078800777
+      "objects": 782,
+      "bytes": 12256521135
     }
   },
   "belowCutoff": {
-    "references": 799,
+    "references": 800,
     "members": {
-      "objects": 796,
-      "bytes": 3917310532
+      "objects": 797,
+      "bytes": 3934450400
     },
     "transports": {
-      "objects": 772,
-      "bytes": 3720313674
+      "objects": 773,
+      "bytes": 3737453542
     }
   },
   "dispositions": {
@@ -37,8 +37,8 @@
       "bytes": 211804671
     },
     "upstream-only": {
-      "objects": 660,
-      "bytes": 9536266189
+      "objects": 662,
+      "bytes": 9713986547
     }
   },
   "soleExternalCases": [
@@ -5917,6 +5917,21 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "7c630e8afce60cfc9fb558aa5342403c659ec6342962ae548abead639b29322c",
+      "bytes": 160580490,
+      "references": [
+        {
+          "caseId": "geo/netcdf-4/noaa-oisst-1981",
+          "path": "sst.day.mean.1981.nc",
+          "memberSha256": "7c630e8afce60cfc9fb558aa5342403c659ec6342962ae548abead639b29322c"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "7c86d95e68ce8009a7d75ec18c39ec91b97803123e13db96dabb17acb413114c",
       "bytes": 26660,
       "references": [
@@ -8906,6 +8921,21 @@
           "caseId": "scientific/wdf/renishaw-renishaw-test-exptime1-acc1-wdf",
           "path": "renishaw_test_exptime1_acc1.wdf",
           "memberSha256": "bc23e1f2644d37dd5b572e587bbcf6db08f33dc7e1480c232b04ef17efa63ba6"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "bc273b08f9840e1412051e54ea6a5529e0acc22ee77e3bb104898bfa76d3272e",
+      "bytes": 17139868,
+      "references": [
+        {
+          "caseId": "geo/netcdf-classic/rasm-arctic",
+          "path": "rasm.nc",
+          "memberSha256": "bc273b08f9840e1412051e54ea6a5529e0acc22ee77e3bb104898bfa76d3272e"
         }
       ],
       "reasons": [

@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 695
+Total cases: 697
 
 ## discipline
 
@@ -12,19 +12,19 @@ Total cases: 695
 | chemistry | 7 |
 | diffraction | 31 |
 | earth | 13 |
-| geo | 109 |
+| geo | 111 |
 | medical | 21 |
 | microscopy | 171 |
 | planetary | 19 |
 | spectroscopy | 52 |
 | surfaces | 53 |
-| weather | 18 |
+| weather | 20 |
 
 ## comparison
 
 | Value | Cases |
 | --- | ---: |
-| regions | 617 |
+| regions | 619 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 695
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 542 |
+| replay | 544 |
 
 ## numericalCasesByFamily
 
@@ -140,9 +140,9 @@ Total cases: 695
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-4 | 11 |
+| netcdf-4 | 12 |
 | netcdf-cf | 1 |
-| netcdf-classic | 9 |
+| netcdf-classic | 10 |
 | neuroglancer | 1 |
 | nexrad-level2 | 1 |
 | nexus | 6 |
@@ -321,9 +321,9 @@ Total cases: 695
 | ncem-emd | 11 |
 | nd2 | 3 |
 | ndpi | 2 |
-| netcdf-4 | 11 |
+| netcdf-4 | 12 |
 | netcdf-cf | 1 |
-| netcdf-classic | 9 |
+| netcdf-classic | 10 |
 | neuroglancer | 1 |
 | nexrad-level2 | 1 |
 | nexus | 6 |
@@ -403,7 +403,7 @@ Total cases: 695
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 695 |
+| unspecified | 697 |
 
 ## layoutType
 
@@ -412,7 +412,7 @@ Total cases: 695
 | archive | 2 |
 | companion-set | 51 |
 | directory-tree | 14 |
-| single-file | 628 |
+| single-file | 630 |
 
 ## classification
 
@@ -420,7 +420,7 @@ Total cases: 695
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 680 |
+| valid | 682 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 695
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 611 |
+| single-oracle | 613 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -513,21 +513,21 @@ Total cases: 695
 
 | Value | Cases |
 | --- | ---: |
-| no | 644 |
+| no | 646 |
 | yes | 51 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 681 |
+| no | 683 |
 | yes | 14 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 695 |
+| no | 697 |
 
 ## pureJsImageRegistration
 

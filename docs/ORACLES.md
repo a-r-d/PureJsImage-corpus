@@ -525,3 +525,14 @@ covers the globe at ten arc minutes. At Fiji the last six columns precede the
 first six columns. The reference selects centers on each side separately and
 reads the GDAL mask. The library has a 72-pixel source limit for this 12 by 6
 window. A read spanning all 2160 columns would exceed that limit.
+
+### Climate grids
+
+Materialize the `climate-windows` collection using the compatibility command.
+Run `oracles/regions.py` in the oracle environment to replay the checks.
+`oracles/weather.py` uses netCDF4 with automatic scaling and masking disabled.
+It compares raw coastal fill values and masks at three dates plus the last
+corner. RASM also checks the two-dimensional longitude and latitude planes
+and all 36 time values. NOAA OISST retains ascending rows and 122 daily
+records. Its origin locates the center of the first sample. These checks
+cover native windows without a whole-variable decode in the consumer.
