@@ -24,12 +24,12 @@ npm run corpus -- verify --collection verified-measurements --offline
 npm run report:purejsimage -- --library ../PureJsImage --offline --collection verified-measurements --output .cache/measurements/report
 ```
 
-The collection uses 103 paths backed by 102 distinct blobs. Two ENVI
+The collection uses 105 paths backed by 104 distinct blobs. Two ENVI
 headers refer to the same BIP binary. Keep [case records](../catalog/cases)
 with the results. They identify the exact companion paths, source and
 case revisions, sizes, SHA-256 digests, rights, attribution, privacy
 review and the reference software used for each selection. Keep the
-16 cases with unknown redistribution rights external. The [offline
+17 cases with unknown redistribution rights external. The [offline
 subset](../catalog/collections/verified-measurements-smoke.json) covers
 all eight self-contained cases. Keep comparison reports private.
 
@@ -216,6 +216,27 @@ centers from 10 to 12.5 eV in 0.25 eV steps. The signed big-endian count at
 the sums as a valid number. Replay compares both complete arrays and the
 same 4 × 3 measurement on both layouts. It also checks raw planes at k = 5
 and the last partial chunk at k = 10.
+
+### EIGER detector frames
+
+For [the EIGER case](../catalog/cases/scientific/scientific-eiger-200hz-0-1dpf-1-master-h5.json) load the master
+and only the first numbered companion. The master lists 900 links.
+The [h5py recipe](../oracles/hdf5_windows.py) checks the name and
+target of that first link before opening the pinned companion by name.
+It verifies images 1 through 50 and the pitch of each spatial axis from
+the master. The nominal pitch is 75 µm. The stored float32 value in
+metres is used for both axes with zero as the first pixel index.
+
+In h5py 3.16.0 with hdf5plugin 7.1.0, filter 32008 uses Bitshuffle
+with LZ4. Each 1 × 3269 × 3110 chunk contains 20,333,180 decoded
+bytes. Verify that neither selected frame skips the filter. Frame
+numbers in selections start at zero. The first region retains the
+published 5 × 3 selection. The second overlaps it. Check the same
+position on frame zero and the boundary at X = 1030, keeping every
+stored 65535. Finally return to frame 49 and read the last corner.
+The 87 counts in that order, packed as big-endian uint16 in row order,
+give SHA-256 `b029691399344cc1736cf566681d94df811de2cf9ccd698e55dbfe48001209d3`.
+No detector correction or mask is applied.
 
 ### Bruker spectrum and map counts
 
@@ -822,8 +843,10 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 560 cases
-have local Python replay. A single measurement covers its stated view and
+original tools for these 75 cases were not rerun here. The EIGER case
+also has a new local check of the published selection and four extra
+crops. This gives 561 local Python cases, including 560 outside the
+published collection. A single measurement covers its stated view and
 cannot certify the entire dataset.
 
 ## Additional measurement profiles

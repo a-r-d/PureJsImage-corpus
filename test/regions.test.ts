@@ -14,6 +14,29 @@ import { verdictFor } from '../src/purejsimage/report.js';
 import { planeRequests } from '../src/purejsimage/worker.js';
 import { validateSemantics } from '../src/validation/semantic.js';
 
+it('preserves EIGER detector counts and frame order in the five-crop digest', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((entry) => entry.id === 'scientific/eiger/200hz-0-1dpf-1-master-h5');
+  if (c?.expected.comparison.method !== 'regions') throw new Error('Missing EIGER reference');
+  const { processing, regions } = c.expected.comparison;
+  expect(processing).toEqual({ segment: 1 });
+  expect(regions.map((r) => r.selection.fixedIndices[0]?.index)).toEqual([49, 49, 0, 0, 49]);
+  const hash = createHash('sha256');
+  for (const region of regions) {
+    if (!('values' in region)) throw new Error('Expected raw detector codes');
+    const bytes = new Uint8Array(region.values.length * 2);
+    const view = new DataView(bytes.buffer);
+    for (const [index, value] of region.values.entries()) {
+      if (value === null || !Number.isInteger(value) || value < 0 || value > 65535)
+        throw new Error('Expected a uint16 sample');
+      view.setUint16(index * 2, value);
+    }
+    hash.update(bytes);
+  }
+  const evidence = c.certification.evidence.find((item) => item.operation === 'hdf5_windows.py');
+  expect(evidence?.canonicalOutputSha256).toBe(hash.digest('hex'));
+});
+
 it('detects NGFF dimension and channel order even when XY crops are unchanged', () => {
   const c = {
     id: 'c',

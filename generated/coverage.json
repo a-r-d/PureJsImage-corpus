@@ -23,9 +23,9 @@
   "numerical": {
     "cases": 635,
     "families": 168,
-    "regions": 933,
+    "regions": 937,
     "series": 62,
-    "calibrated": 148,
+    "calibrated": 152,
     "transforms": 288,
     "masks": 260,
     "reductions": 15,
@@ -55,7 +55,7 @@
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 560
+      "replay": 561
     },
     "numericalCasesByFamily": {
       "afni": 2,

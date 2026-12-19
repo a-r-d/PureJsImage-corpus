@@ -569,7 +569,8 @@ def verify(case, root):
         from ome_stack import reference as measure_case
     elif any(e["operation"] == "stac_control.py" for e in case["certification"]["evidence"]):
         from stac_control import reference as measure_case
-    elif {e["operation"] for e in case["certification"]["evidence"]} == {"hdf5_windows.py"}:
+    elif {e["operation"] for e in case["certification"]["evidence"]
+          if not e["version"].startswith("reference-")} == {"hdf5_windows.py"}:
         from hdf5_windows import reference as measure_case
     elif any(e["operation"] == "instrument_maps.py" for e in case["certification"]["evidence"]):
         from instrument_maps import reference as measure_case

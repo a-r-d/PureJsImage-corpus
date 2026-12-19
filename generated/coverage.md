@@ -32,7 +32,7 @@ Total cases: 713
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 560 |
+| replay | 561 |
 
 ## numericalCasesByFamily
 

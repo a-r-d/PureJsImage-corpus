@@ -117,9 +117,62 @@ def patches(f, family):
             for x, y in starts]
 
 
+def eiger_master(path):
+    """Read only the first numbered companion. Never follow a file-supplied path."""
+    import hdf5plugin  # Registers the pinned Bitshuffle decoder for h5py.
+    import hashlib
+
+    name = "200Hz_0.1dpf_1_data_000001.h5"
+    signal = "/entry/data/data"
+    with h5py.File(path) as f:
+        group = f["entry/data"]
+        link = group.get("data_000001", getlink=True)
+        if (len(group) != 900 or not isinstance(link, h5py.ExternalLink) or
+                (link.filename, link.path) != (name, signal)):
+            raise ValueError("Unexpected EIGER segment link")
+        axes = []
+        for axis, length in (("x", 3110), ("y", 3269)):
+            size = f["entry/instrument/detector/" + axis + "_pixel_size"]
+            if size.attrs["units"] != b"m" or not np.isclose(float(size[()]), 75e-6, atol=1e-11, rtol=0):
+                raise ValueError("Unexpected EIGER pitch")
+            axes.append(linear(axis, length, 0, size[()], "m"))
+        axes.append(dict(id="frame", length=50, coordinateType="index"))
+
+    with h5py.File(path.with_name(name)) as f:
+        data = f[signal]
+        check_layout(data, (50, 3269, 3110), "<u2", (1, 3269, 3110), [32008])
+        params = data.id.get_create_plist().get_filter(0)[2]
+        if params[-1] != 2 or (data.attrs["image_nr_low"], data.attrs["image_nr_high"]) != (1, 50):
+            raise ValueError("Expected Bitshuffle with LZ4 on detector images 1 through 50")
+        for frame in (0, 49):
+            chunk = data.id.get_chunk_info_by_coord((frame, 0, 0))
+            if chunk.filter_mask or not chunk.size:
+                raise ValueError("Missing or unfiltered EIGER frame")
+        regions = []
+        digest = hashlib.sha256()
+        for k, x, y, w, h in [(49, 1510, 1550, 5, 3), (49, 1512, 1551, 6, 4),
+                               (0, 1510, 1550, 5, 3), (0, 1028, 1254, 6, 3),
+                               (49, 3105, 3266, 5, 3)]:
+            values = data[k, y:y+h, x:x+w]
+            digest.update(values.astype(">u2").tobytes())
+            reg = dict(dataset="data_000001", sampleType="uint16",
+                       selection=xy_selection(x, y, w, h, frame=k),
+                       values=values.ravel().tolist())
+            if regions:  # Keep the published first selection unchanged.
+                reg["axes"] = axes
+            regions.append(reg)
+    return dict(evidence=dict(implementation="h5py", version=version("h5py"),
+                              operation="hdf5_windows.py", result="success",
+                              canonicalOutputSha256=digest.hexdigest(),
+                              notes=f"hdf5plugin {version('hdf5plugin')}. Hash the five uint16 crops in selection order, rows first, big-endian."),
+                regions=regions)
+
+
 def reference(path, family, domain):
     if domain != "scientific":
         raise ValueError("Expected scientific HDF5 data")
+    if family == "eiger" and path.name == "200Hz_0.1dpf_1_master.h5":
+        return eiger_master(path)
     if path.name == "signal.hspy" and path.read_bytes() != generate():
         raise ValueError("Regenerated HSpy control differs")
     with h5py.File(path, "r") as f:
