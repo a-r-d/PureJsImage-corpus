@@ -11,6 +11,54 @@ not independent implementation evidence. `single-oracle`, `multi-oracle`,
 `upstream-conformance-vector`, and `spec-derived` require recorded evidence. Exact comparison
 hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
+## Verified scientific measurements
+
+Sync the [collection](../catalog/collections/verified-measurements.json) once.
+Use the [pinned Python environment](../oracles/environment.txt) to replay the
+numerical reference. The comparison command reads a separate library build.
+
+```sh
+npm run corpus -- sync --collection verified-measurements
+.cache/oracles/bin/python -B oracles/regions.py --collection verified-measurements
+npm run report:purejsimage -- --library ../PureJsImage --offline --collection verified-measurements --output .cache/measurements/report
+```
+
+The Python collection option requires explicit case IDs. It rejects unknown
+cases and missing recipes. A replay checks the input sizes and hashes before
+reading samples. The [instrument recipe](../oracles/instrument_maps.py) uses
+NumPy 2.5.5 and h5py 3.16.0. All five new regions below use exact values or
+an exact digest. Linear coordinates use the runner's relative tolerance of
+1e-9. The selected datasets have no extra companions.
+
+* **Wood Raman map.** [Sultan et al.](https://doi.org/10.5281/zenodo.20675391)
+  provide the original map under CC BY 4.0. Their ZIP is 1,692,669,679 bytes.
+  Reading the last 65,568 bytes gave the central directory. The local record
+  at 257,768,704 has a 139-byte header and 59,874,248 compressed bytes.
+  The directory, local path, decoded size and CRC32 agreed. Sync pins the
+  [record and complete map](../catalog/cases/scientific/scientific-wdf-wood-delignified-se-acetylated.json)
+  separately. Its 92,799,313 bytes stay external. The recipe places each
+  spectrum by its two ORGN coordinates before checking WMAP. It reads the
+  last seven values at (149, 31), then sums channels 100 to 163 in storage
+  order and hashes all 22,500 big-endian float64 results in row order.
+* **UltraX event stream.** The fractional scan area on the 128 × 128 grid
+  covers 20 × 16 positions. Each detector has 319 pixel separators in its
+  one frame. Count events by pixel and bin. Match the full 4,096-bin
+  histogram to the stored spectrum for each of six named detectors. The
+  comparison checks the UltraX2 point at (17, 13) and a 6 × 3 crop at (4, 6)
+  summed from 0 through 30 eV inclusive. This near-zero signal tests bin
+  selection. It cannot identify an element. The recipe uses the sparse
+  events directly. RosettaSciIO's optional spectrum image reader requires
+  the extra `sparse` package.
+* **SuperX aggregate.** The aggregate detector name has no exact detector
+  match or index. The acquisition remains readable at raw indices 96
+  through 107. Its stored spectrum matches the complete event histogram.
+  The recipe does not borrow a calibration from one of the four detectors.
+
+Both EMDs are complete members of archives in the pinned
+[RosettaSciIO test data](../catalog/sources/rosettasciio.json). Asset
+redistribution rights remain unknown. The case records preserve the archive
+and member identities. No instrument file or raw metadata is stored in Git.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80

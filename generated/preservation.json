@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "cutoffBytes": 100000000,
   "external": {
-    "references": 906,
+    "references": 909,
     "members": {
-      "objects": 896,
-      "bytes": 12504115907
+      "objects": 899,
+      "bytes": 12606260583
     },
     "transports": {
-      "objects": 871,
-      "bytes": 12284980934
+      "objects": 874,
+      "bytes": 12355464322
     }
   },
   "belowCutoff": {
-    "references": 896,
+    "references": 899,
     "members": {
-      "objects": 886,
-      "bytes": 3962910199
+      "objects": 889,
+      "bytes": 4065054875
     },
     "transports": {
-      "objects": 862,
-      "bytes": 3765913341
+      "objects": 865,
+      "bytes": 3836396729
     }
   },
   "dispositions": {
@@ -37,8 +37,8 @@
       "bytes": 211804671
     },
     "upstream-only": {
-      "objects": 751,
-      "bytes": 9742446346
+      "objects": 754,
+      "bytes": 9812929734
     }
   },
   "soleExternalCases": [
@@ -755,6 +755,22 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "101512cb1e0d66b63ac62ef4390a8bd654714a41e416c94230229e14e0d9ea62",
+      "bytes": 9087880,
+      "references": [
+        {
+          "caseId": "scientific/velox-emd/superx-unbound-spectrum",
+          "path": "fei_emd_spectrum.emd",
+          "memberSha256": "343d736a1f2689cb5b32f10ac74c10fed1d8b60c131dd48d8c89fce5739f45c9"
+        }
+      ],
+      "reasons": [
+        "rights-unknown",
+        "whole-archive-review"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "10185ae0007007de979c90229c5eaa422267f5ce14a34cc7c66c6e0dbd6dd1c1",
       "bytes": 54700,
       "references": [
@@ -809,6 +825,22 @@
       ],
       "reasons": [
         "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "11a15991d706c962ba304cca1227941dde8a946261ece8263a53e99c85d548f7",
+      "bytes": 1521121,
+      "references": [
+        {
+          "caseId": "scientific/velox-emd/ultrax-eels-eds",
+          "path": "example_velox_EELS_EDS.emd",
+          "memberSha256": "11e5c0f8e69582c442b3db54466cf12c3ef107ca68ec84d9daaa53894d7a5169"
+        }
+      ],
+      "reasons": [
+        "rights-unknown",
+        "whole-archive-review"
       ],
       "disposition": "upstream-only"
     },
@@ -5965,6 +5997,21 @@
       ],
       "reasons": [
         "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "71c98e6b00bd03b22a3f9d0a97f5e48dd693c5c51f89189d436336709493fb3e",
+      "bytes": 59874387,
+      "references": [
+        {
+          "caseId": "scientific/wdf/wood-delignified-se-acetylated",
+          "path": "Delignified_SE-acetylated_map.wdf",
+          "memberSha256": "6650527b089053c73911ea16687deb312499263f6b3ab4776bc28873f7f2b0be"
+        }
+      ],
+      "reasons": [
+        "whole-archive-review"
       ],
       "disposition": "upstream-only"
     },

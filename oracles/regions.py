@@ -565,7 +565,9 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "cloud_zarr.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "instrument_maps.py" for e in case["certification"]["evidence"]):
+        from instrument_maps import reference as measure_case
+    elif any(e["operation"] == "cloud_zarr.py" for e in case["certification"]["evidence"]):
         from cloud_zarr import measure as measure_case
     elif any(e["operation"] == "weather.py" for e in case["certification"]["evidence"]):
         from weather import measure as measure_case
@@ -632,18 +634,38 @@ def verify(case, root):
         raise ValueError(f"Measurement or version drift for {case['id']}")
 
 
+def selected_cases(catalog, case_id=None, collection=None):
+    if collection is None:
+        return [c for c in catalog["cases"] if case_id is None or case_id == c["id"]]
+    definition = next((c for c in catalog["collections"] if c["id"] == collection), None)
+    if definition is None:
+        raise ValueError(f"Unknown collection {collection}")
+    if definition["selectors"]:
+        raise ValueError("Oracle replay by collection needs explicit case IDs")
+    ids = set(definition["caseIds"]) - set(definition["exclusions"])
+    cases = [c for c in catalog["cases"] if c["id"] in ids]
+    if {c["id"] for c in cases} != ids:
+        raise ValueError("Collection references missing cases")
+    return cases
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", help="Check one case ID")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--case", help="Check one case ID")
+    selection.add_argument("--collection", help="Replay a collection with explicit case IDs")
     parser.add_argument("--local", action="store_true", help="Read only vendored and generated cases")
     args = parser.parse_args()
     total = 0
-    for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
-        if args.case and args.case != case["id"]:
-            continue
-        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py", "weather.py", "cloud_zarr.py") for e in case["certification"]["evidence"]):
-            continue
+    catalog = json.loads(Path("generated/catalog.json").read_text())
+    scripts = {"regions.py", "additional.py", "satellites.py", "mission_products.py",
+               "weather.py", "cloud_zarr.py", "instrument_maps.py"}
+    for case in selected_cases(catalog, args.case, args.collection):
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
+            continue
+        if not any(e["operation"] in scripts for e in case["certification"]["evidence"]):
+            if args.collection:
+                sys.exit(f"No local oracle recipe for {case['id']}")
             continue
         verify(case, Path(".cache/materialized") / case["id"])
         total += 1

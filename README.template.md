@@ -101,6 +101,7 @@ follow [Test PureJsImage](#test-purejsimage).
 | `numeric-smoke` | Check local datasets including NPY storage order, NRRD spacing, ENVI layouts, ND2 positions and EBSD phase columns. |
 | `extended-science` | Run all scientific and geospatial cases, including unsupported profiles. |
 | `oracle-replay` | Replay local Python measurements after sync. |
+| [`verified-measurements`](docs/ORACLES.md#verified-scientific-measurements) | Check native stage order, physical windows and raw signals without an assigned calibration. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
 | `science-benchmarks` | Read bounded regions in large datasets. |
 | [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 radar, Sentinel-2 and Landsat 4/5/7/9 optical measurements, MODIS vegetation indices, Sentinel-3 and VIIRS surface temperature and GOES brightness temperature. |

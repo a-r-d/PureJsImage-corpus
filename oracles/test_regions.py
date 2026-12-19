@@ -8,11 +8,25 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from regions import column_major_wdf, measure, rpc_reference, unpack_c1, verify
+from regions import column_major_wdf, measure, rpc_reference, selected_cases, unpack_c1, verify
 from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_explicit_collection_selection(self):
+        group = dict(id="sample", caseIds=["a", "b"], exclusions=["a"], selectors=[])
+        catalog = dict(cases=[dict(id=k) for k in "abc"], collections=[group])
+        self.assertEqual(selected_cases(catalog, collection="sample"), [dict(id="b")])
+        self.assertEqual(selected_cases(catalog, case_id="a"), [dict(id="a")])
+        with self.assertRaisesRegex(ValueError, "Unknown collection"):
+            selected_cases(catalog, collection="unknown")
+        group["caseIds"].append("missing")
+        with self.assertRaisesRegex(ValueError, "missing"):
+            selected_cases(catalog, collection="sample")
+        group["selectors"] = [dict(domain="geo")]
+        with self.assertRaisesRegex(ValueError, "explicit case IDs"):
+            selected_cases(catalog, collection="sample")
+
     def test_c1_bit_order_and_restart(self):
         # Hand-coded 16 by 8 control. Two 1D rows with runs (4, 12) and (9, 7)
         # followed by three vertical-mode rows each. No corpus asset required.

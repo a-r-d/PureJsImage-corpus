@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-701-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-704-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -101,6 +101,7 @@ follow [Test PureJsImage](#test-purejsimage).
 | `numeric-smoke` | Check local datasets including NPY storage order, NRRD spacing, ENVI layouts, ND2 positions and EBSD phase columns. |
 | `extended-science` | Run all scientific and geospatial cases, including unsupported profiles. |
 | `oracle-replay` | Replay local Python measurements after sync. |
+| [`verified-measurements`](docs/ORACLES.md#verified-scientific-measurements) | Check native stage order, physical windows and raw signals without an assigned calibration. |
 | `published-regions` | Compare independently measured selections from the pinned scientific references. |
 | `science-benchmarks` | Read bounded regions in large datasets. |
 | [`satellite-acquisitions`](docs/ORACLES.md#satellite-acquisitions) | Check Sentinel-1 radar, Sentinel-2 and Landsat 4/5/7/9 optical measurements, MODIS vegetation indices, Sentinel-3 and VIIRS surface temperature and GOES brightness temperature. |
@@ -353,19 +354,19 @@ generated; external files are checksum-checked downloads.
 | **`trivista`** | TriVista spectroscopy and line scans. | 9 | 9 | 0 | 9 | scientific | single-file |
 | **`tvips`** | TVIPS electron microscopy frame sequences. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`usgsdem`** | USGS DEM elevation profiles. | 1 | 1 | 0 | 1 | geo | single-file |
-| **`velox-emd`** | Thermo Fisher Velox electron-microscopy containers. | 6 | 6 | 0 | 6 | scientific | archive, single-file |
+| **`velox-emd`** | Thermo Fisher Velox electron-microscopy containers. | 8 | 8 | 0 | 8 | scientific | archive, single-file |
 | **`ventana`** | Ventana BIF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`vicar`** | VICAR. | 14 | 14 | 0 | 14 | scientific | single-file |
 | **`vk`** | Keyence VK laser microscopy across generations. | 3 | 3 | 0 | 3 | scientific | single-file |
 | **`vti`** | VTK XML ImageData. | 2 | 2 | 0 | 2 | scientific | single-file |
-| **`wdf`** | Renishaw WiRE WDF. | 12 | 12 | 0 | 12 | scientific | single-file |
+| **`wdf`** | Renishaw WiRE WDF. | 13 | 13 | 0 | 13 | scientific | single-file |
 | **`webp`** | Lossy, lossless, alpha, and animated WebP images. | 7 | 7 | 0 | 7 | ordinary | single-file |
 | **`x3p`** | OpenGPS XML plus binary surface-metrology archives. | 6 | 6 | 1 | 5 | scientific | archive, single-file |
 | **`xisf`** | XISF. | 4 | 4 | 0 | 4 | scientific | single-file |
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **701** | **1004** | **98** | **906** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **704** | **1007** | **98** | **909** | — | — |
 
 ## Use the catalog in another tool
 

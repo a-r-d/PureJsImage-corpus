@@ -2468,6 +2468,33 @@
     },
     {
       "schemaVersion": 1,
+      "id": "wood-raman-20675391",
+      "project": "Acetylation of Never-Dried Wood via Diffusion-Driven Solvent Exchange",
+      "homepage": "https://zenodo.org/records/20675391",
+      "sourceType": "archive",
+      "trackingRef": "https://zenodo.org/records/20675391",
+      "pinnedRevision": "10.5281/zenodo.20675391",
+      "evidence": {
+        "sourceUrls": [
+          "https://zenodo.org/records/20675391",
+          "https://doi.org/10.5281/zenodo.20675391",
+          "https://zenodo.org/api/records/20675391"
+        ],
+        "licenseUrls": [
+          "https://zenodo.org/records/20675391",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "defaultRedistribution": "allowed",
+      "expectedStability": "release",
+      "updatePolicy": "Review a new version separately. Verify the ZIP directory, local record and original acquisition before admission.",
+      "notes": [
+        "Only the recorded local ZIP record is the transport. Keep it and the complete instrument file external.",
+        "Md. Tipu Sultan, Mikko Juhani Valkonen, Muhammad Awais, Paula Nousiainen, Kristiina Lillqvist, Shennan Wang and Lauri Rautkari. Acetylation of Never-Dried Wood via Diffusion-Driven Solvent Exchange. Zenodo (2026). https://doi.org/10.5281/zenodo.20675391 (CC BY 4.0)."
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "worldclim-elevation-21",
       "project": "WorldClim 2.1 elevation",
       "homepage": "https://www.worldclim.org/data/worldclim21.html",
@@ -131378,6 +131405,456 @@
     },
     {
       "schemaVersion": 1,
+      "id": "scientific/velox-emd/superx-unbound-spectrum",
+      "caseRevision": 1,
+      "title": "Velox SuperX aggregate with unassigned detector",
+      "description": "One 4,096-channel count spectrum. The aggregate name differs from all four individual detector names and has no detector index.",
+      "domain": "scientific",
+      "format": {
+        "family": "velox-emd",
+        "extensions": [
+          "emd"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "discipline.microscopy",
+          "discipline.spectroscopy",
+          "format.velox-emd",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.velox-emd"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "fei_emd_spectrum.emd",
+        "requiredPaths": [
+          "fei_emd_spectrum.emd"
+        ]
+      },
+      "assets": [
+        {
+          "path": "fei_emd_spectrum.emd",
+          "role": "primary",
+          "storage": "external",
+          "sourceId": "rosettasciio",
+          "sourcePath": "emd/fei_emd_files.zip",
+          "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_emd_files.zip",
+          "sha256": "343d736a1f2689cb5b32f10ac74c10fed1d8b60c131dd48d8c89fce5739f45c9",
+          "bytes": 2647704,
+          "archive": {
+            "kind": "zip",
+            "member": "fei_emd_spectrum.emd",
+            "sha256": "101512cb1e0d66b63ac62ef4390a8bd654714a41e416c94230229e14e0d9ea62",
+            "bytes": 9087880
+          }
+        }
+      ],
+      "provenance": {
+        "sourceId": "rosettasciio",
+        "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_emd_files.zip",
+        "resolvedAt": "2026-12-19T06:41:34.000Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "licenseName": "Asset redistribution rights unconfirmed",
+        "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+        "attribution": "RosettaSciIO test data contributors, emd/fei_emd_files.zip member fei_emd_spectrum.emd",
+        "redistribution": "unknown"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "unknown",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Nonclinical electron microscopy test acquisition. No identifiable subjects in the selected counts. Keep the full container and instrument metadata external."
+        ]
+      },
+      "certification": {
+        "status": "single-oracle",
+        "evidence": [
+          {
+            "implementation": "h5py",
+            "version": "3.16.0",
+            "operation": "instrument_maps.py",
+            "result": "success"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "dataset": "Spectrum/52356d20655c4bfbabd1bbae1da8e356",
+              "axes": [
+                {
+                  "id": "energy",
+                  "length": 4096,
+                  "coordinateType": "index"
+                },
+                {
+                  "id": "series",
+                  "length": 1,
+                  "coordinateType": "index"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "energy"
+                ],
+                "x": 96,
+                "y": 0,
+                "width": 12,
+                "height": 1,
+                "fixedIndices": [
+                  {
+                    "axisId": "series",
+                    "index": 0
+                  }
+                ]
+              },
+              "sampleType": "uint32",
+              "values": [
+                17451,
+                57232,
+                145708,
+                232065,
+                290475,
+                217745,
+                132847,
+                49557,
+                14103,
+                2609,
+                377,
+                67
+              ]
+            }
+          ]
+        },
+        "metadata": {},
+        "resourceLimits": {
+          "timeoutMs": 30000,
+          "maxInputBytes": 2647704,
+          "maxFrames": 1,
+          "maxDecodedPixels": 12,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "discipline.microscopy",
+          "discipline.spectroscopy",
+          "format.velox-emd",
+          "layout.single-file",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.velox-emd"
+        ],
+        "selectionReason": "Check native counts at raw indices 96 through 107 without assigning an energy axis from a nearby detector.",
+        "priority": "high"
+      },
+      "notes": [
+        "h5py and NumPy also check the entire stored aggregate against the event histogram. The expectation requires index coordinates."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "scientific/velox-emd/ultrax-eels-eds",
+      "caseRevision": 1,
+      "title": "Velox UltraX detector event map",
+      "description": "One frame with six energy-calibrated streams. The active scan covers 20 × 16 points of a 128 × 128 raster.",
+      "domain": "scientific",
+      "format": {
+        "family": "velox-emd",
+        "extensions": [
+          "emd"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "discipline.microscopy",
+          "discipline.spectroscopy",
+          "format.velox-emd",
+          "layout.single-file",
+          "operation.spectral-reduction",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.velox-emd"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "example_velox_EELS_EDS.emd",
+        "requiredPaths": [
+          "example_velox_EELS_EDS.emd"
+        ]
+      },
+      "assets": [
+        {
+          "path": "example_velox_EELS_EDS.emd",
+          "role": "primary",
+          "storage": "external",
+          "sourceId": "rosettasciio",
+          "sourcePath": "emd/velox_EELS_EDS.zip",
+          "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/velox_EELS_EDS.zip",
+          "sha256": "11e5c0f8e69582c442b3db54466cf12c3ef107ca68ec84d9daaa53894d7a5169",
+          "bytes": 6697659,
+          "archive": {
+            "kind": "zip",
+            "member": "example_velox_EELS_EDS.emd",
+            "sha256": "11a15991d706c962ba304cca1227941dde8a946261ece8263a53e99c85d548f7",
+            "bytes": 1521121
+          }
+        }
+      ],
+      "provenance": {
+        "sourceId": "rosettasciio",
+        "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/velox_EELS_EDS.zip",
+        "resolvedAt": "2026-12-19T06:41:34.000Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "licenseName": "Asset redistribution rights unconfirmed",
+        "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+        "attribution": "RosettaSciIO test data contributors, emd/velox_EELS_EDS.zip member example_velox_EELS_EDS.emd",
+        "redistribution": "unknown"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "unknown",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Nonclinical electron microscopy test acquisition. No identifiable subjects in the selected counts. Keep the full container and instrument metadata external."
+        ]
+      },
+      "certification": {
+        "status": "single-oracle",
+        "evidence": [
+          {
+            "implementation": "h5py",
+            "version": "3.16.0",
+            "operation": "instrument_maps.py",
+            "result": "success"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "dataset": "SpectrumStream/4705390e52d444428a79cbab418b3747",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 20,
+                  "coordinateType": "linear",
+                  "origin": -0.0000055530313285891895,
+                  "step": 1.5865803795969113e-7,
+                  "unit": "m"
+                },
+                {
+                  "id": "y",
+                  "length": 16,
+                  "coordinateType": "linear",
+                  "origin": -0.000003966450948992278,
+                  "step": 1.5865803795969113e-7,
+                  "unit": "m"
+                },
+                {
+                  "id": "frame",
+                  "length": 1,
+                  "coordinateType": "linear",
+                  "origin": 0,
+                  "step": 2.9067738409999997,
+                  "unit": "s"
+                },
+                {
+                  "id": "energy",
+                  "length": 4096,
+                  "coordinateType": "linear",
+                  "origin": -200,
+                  "step": 10,
+                  "unit": "eV"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "energy"
+                ],
+                "x": 8,
+                "y": 0,
+                "width": 21,
+                "height": 1,
+                "fixedIndices": [
+                  {
+                    "axisId": "x",
+                    "index": 17
+                  },
+                  {
+                    "axisId": "y",
+                    "index": 13
+                  },
+                  {
+                    "axisId": "frame",
+                    "index": 0
+                  }
+                ]
+              },
+              "sampleType": "uint32",
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "dataset": "SpectrumStream/4705390e52d444428a79cbab418b3747",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 20,
+                  "coordinateType": "linear",
+                  "origin": -0.0000055530313285891895,
+                  "step": 1.5865803795969113e-7,
+                  "unit": "m"
+                },
+                {
+                  "id": "y",
+                  "length": 16,
+                  "coordinateType": "linear",
+                  "origin": -0.000003966450948992278,
+                  "step": 1.5865803795969113e-7,
+                  "unit": "m"
+                },
+                {
+                  "id": "frame",
+                  "length": 1,
+                  "coordinateType": "linear",
+                  "origin": 0,
+                  "step": 2.9067738409999997,
+                  "unit": "s"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 4,
+                "y": 6,
+                "width": 6,
+                "height": 3,
+                "fixedIndices": [
+                  {
+                    "axisId": "frame",
+                    "index": 0
+                  }
+                ]
+              },
+              "reduction": {
+                "spectralAxis": "energy",
+                "from": 0,
+                "to": 30,
+                "reduction": "sum"
+              },
+              "sampleType": "float64",
+              "values": [
+                1,
+                0,
+                2,
+                4,
+                2,
+                2,
+                0,
+                3,
+                1,
+                1,
+                1,
+                0,
+                3,
+                1,
+                2,
+                2,
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        "metadata": {},
+        "resourceLimits": {
+          "timeoutMs": 30000,
+          "maxInputBytes": 6697659,
+          "maxFrames": 2,
+          "maxDecodedPixels": 39,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "discipline.microscopy",
+          "discipline.spectroscopy",
+          "format.velox-emd",
+          "layout.single-file",
+          "operation.spectral-reduction",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.velox-emd"
+        ],
+        "selectionReason": "Compare an asymmetric point spectrum and a 0 through 30 eV count map from one identified detector.",
+        "priority": "high"
+      },
+      "notes": [
+        "The h5py and NumPy replay checks every acquisition channel against its stored spectrum for all six detectors. It counts event separators without building a dense spectral cube.",
+        "The window is a numerical check near zero energy. It makes no element identification or claim about alignment with other image datasets."
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "scientific/velox-emd/version11-archive",
       "caseRevision": 2,
       "title": "Velox EMD version 11 archive",
@@ -136563,6 +137040,231 @@
     },
     {
       "schemaVersion": 1,
+      "id": "scientific/wdf/wood-delignified-se-acetylated",
+      "caseRevision": 1,
+      "title": "Delignified solvent-exchanged wood Raman map",
+      "description": "An original 150 × 150 Raman scan with 1,015 descending shift values at each position.",
+      "domain": "scientific",
+      "format": {
+        "family": "wdf",
+        "extensions": [
+          "wdf"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "discipline.spectroscopy",
+          "format.wdf",
+          "layout.single-file",
+          "operation.spectral-reduction",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.wdf"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "Delignified_SE-acetylated_map.wdf",
+        "requiredPaths": [
+          "Delignified_SE-acetylated_map.wdf"
+        ]
+      },
+      "assets": [
+        {
+          "path": "Delignified_SE-acetylated_map.wdf",
+          "role": "primary",
+          "storage": "external",
+          "sourceId": "wood-raman-20675391",
+          "sourcePath": "Sultan_et_al_Biomacromolecules_Zenodo_Data_1_1.zip",
+          "resolvedUrl": "https://zenodo.org/api/records/20675391/files/Sultan_et_al_Biomacromolecules_Zenodo_Data_1_1.zip/content",
+          "sha256": "6650527b089053c73911ea16687deb312499263f6b3ab4776bc28873f7f2b0be",
+          "bytes": 92799313,
+          "archive": {
+            "kind": "zip",
+            "member": "Sultan_et_al_Biomacromolecules_Zenodo_Data_1_1/Raman microspectroscopy data/Delignified_SE-acetylated_map.wdf",
+            "sha256": "71c98e6b00bd03b22a3f9d0a97f5e48dd693c5c51f89189d436336709493fb3e",
+            "bytes": 59874387,
+            "range": {
+              "offset": 257768704,
+              "objectBytes": 1692669679
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "sourceId": "wood-raman-20675391",
+        "originalUrl": "https://zenodo.org/api/records/20675391/files/Sultan_et_al_Biomacromolecules_Zenodo_Data_1_1.zip/content",
+        "resolvedAt": "2026-12-19T06:20:01.000Z",
+        "method": "downloaded"
+      },
+      "rights": {
+        "spdx": "CC-BY-4.0",
+        "licenseName": "Creative Commons Attribution 4.0 International",
+        "evidenceUrl": "https://zenodo.org/records/20675391",
+        "attribution": "Md. Tipu Sultan, Mikko Juhani Valkonen, Muhammad Awais, Paula Nousiainen, Kristiina Lillqvist, Shennan Wang and Lauri Rautkari. Acetylation of Never-Dried Wood via Diffusion-Driven Solvent Exchange. Zenodo (2026). https://doi.org/10.5281/zenodo.20675391 (CC BY 4.0).",
+        "redistribution": "allowed"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "unknown",
+        "gps": "unknown",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "Wood Raman microscopy. No human subjects. Retain original instrument metadata only in the external file."
+        ]
+      },
+      "certification": {
+        "status": "single-oracle",
+        "evidence": [
+          {
+            "implementation": "numpy",
+            "version": "2.5.5",
+            "operation": "instrument_maps.py",
+            "result": "success",
+            "canonicalOutputSha256": "9690466760e67c579a97537197e52c83757dd11f48f10b2cda907701bf573671"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 150,
+                  "coordinateType": "linear",
+                  "origin": 12665.797872340425,
+                  "step": 0.3000000000000049,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 150,
+                  "coordinateType": "linear",
+                  "origin": -30300.848416666664,
+                  "step": 0.3000000000000049,
+                  "unit": "µm"
+                },
+                {
+                  "id": "shift",
+                  "length": 1015,
+                  "unit": "cm⁻¹"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "shift"
+                ],
+                "x": 1008,
+                "y": 0,
+                "width": 7,
+                "height": 1,
+                "fixedIndices": [
+                  {
+                    "axisId": "x",
+                    "index": 149
+                  },
+                  {
+                    "axisId": "y",
+                    "index": 31
+                  }
+                ]
+              },
+              "sampleType": "float32",
+              "values": [
+                18.614587783813477,
+                28.62840461730957,
+                27.188030242919922,
+                31.47051239013672,
+                37.180171966552734,
+                31.44978141784668,
+                35.72660827636719
+              ]
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 150,
+                  "coordinateType": "linear",
+                  "origin": 12665.797872340425,
+                  "step": 0.3000000000000049,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 150,
+                  "coordinateType": "linear",
+                  "origin": -30300.848416666664,
+                  "step": 0.3000000000000049,
+                  "unit": "µm"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 150,
+                "height": 150,
+                "fixedIndices": []
+              },
+              "reduction": {
+                "spectralAxis": "shift",
+                "reduction": "sum",
+                "from": 2041.6416015625,
+                "to": 2128.783203125
+              },
+              "sampleType": "float64",
+              "sha256": "9690466760e67c579a97537197e52c83757dd11f48f10b2cda907701bf573671"
+            }
+          ]
+        },
+        "metadata": {},
+        "resourceLimits": {
+          "timeoutMs": 30000,
+          "maxInputBytes": 92799313,
+          "maxFrames": 2,
+          "maxDecodedPixels": 22507,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "discipline.spectroscopy",
+          "format.wdf",
+          "layout.single-file",
+          "operation.spectral-reduction",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.wdf"
+        ],
+        "selectionReason": "Compare the last seven channels of an edge spectrum and all 22,500 float64 sums for indices 100 through 163.",
+        "priority": "high"
+      },
+      "notes": [
+        "The ZIP local record starts at 257768704 and ends at 317643090 inclusive. Its 139-byte header precedes 59874248 deflated bytes. The member CRC32 is 807300591.",
+        "NumPy 2.5.5 assigns each native spectrum by its X and Y stage values. The reference checks WMAP separately. The digest covers big-endian float64 sums in row order."
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "scientific/x3p/float32-3x2",
       "caseRevision": 3,
       "title": "X3P archive float32 surface",
@@ -140758,6 +141460,23 @@
         "scientific/ome-zarr/int16-2x3",
         "scientific/rpl/uint16-3x2",
         "scientific/x3p/float32-3x2"
+      ],
+      "selectors": [],
+      "exclusions": []
+    },
+    {
+      "schemaVersion": 1,
+      "id": "verified-measurements",
+      "title": "Verified scientific measurements",
+      "description": "Raw and derived measurements on calibrated scientific data, with raw controls.",
+      "intendedUse": "Compare physically selected signals, masks and retained raw samples after a bounded sync.",
+      "networkPolicy": "optional",
+      "maximumVendoredBytes": 26214400,
+      "caseIds": [
+        "scientific/velox-emd/superx-unbound-spectrum",
+        "scientific/velox-emd/ultrax-eels-eds",
+        "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
+        "scientific/wdf/wood-delignified-se-acetylated"
       ],
       "selectors": [],
       "exclusions": []

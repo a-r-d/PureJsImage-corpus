@@ -716,9 +716,11 @@ Attribution:
 - RosettaSciIO test data contributors, emd/example_metadata.emd
 - RosettaSciIO test data contributors, emd/example_signal.emd
 - RosettaSciIO test data contributors, emd/example_spectrum.emd
+- RosettaSciIO test data contributors, emd/fei_emd_files.zip member fei_emd_spectrum.emd
 - RosettaSciIO test data contributors, emd/fei_example_complex_fft.emd
 - RosettaSciIO test data contributors, emd/fei_example_dpc_titles.emd
 - RosettaSciIO test data contributors, emd/fei_example_tem_stack.emd
+- RosettaSciIO test data contributors, emd/velox_EELS_EDS.zip member example_velox_EELS_EDS.emd
 - RosettaSciIO test data contributors, hamamatsu/focus_mode.img
 - RosettaSciIO test data contributors, hamamatsu/operate_mode.img
 - RosettaSciIO test data contributors, hamamatsu/photon_counting.img
@@ -977,6 +979,8 @@ Cases:
 - scientific/velox-emd/emd-fei-example-tem-stack-emd
 - scientific/velox-emd/emd-fftcomplexeven-emd
 - scientific/velox-emd/emd-fftcomplexodd-emd
+- scientific/velox-emd/superx-unbound-spectrum
+- scientific/velox-emd/ultrax-eels-eds
 - scientific/wdf/renishaw-renishaw-test-exptime1-acc1-wdf
 - scientific/wdf/renishaw-renishaw-test-exptime1-acc2-wdf
 - scientific/wdf/renishaw-renishaw-test-exptime10-acc1-wdf
@@ -2040,6 +2044,18 @@ Cases:
 - ordinary/migrated/libultrahdr-apple-gainmap-new
 - ordinary/migrated/libultrahdr-minnie-rgb
 - ordinary/migrated/libultrahdr-minnie-yuv-icc
+
+## Creative Commons Attribution 4.0 International
+
+Evidence: https://zenodo.org/records/20675391
+
+Attribution:
+
+- Md. Tipu Sultan, Mikko Juhani Valkonen, Muhammad Awais, Paula Nousiainen, Kristiina Lillqvist, Shennan Wang and Lauri Rautkari. Acetylation of Never-Dried Wood via Diffusion-Driven Solvent Exchange. Zenodo (2026). https://doi.org/10.5281/zenodo.20675391 (CC BY 4.0).
+
+Cases:
+
+- scientific/wdf/wood-delignified-se-acetylated
 
 ## Creative Commons Attribution 4.0 International
 

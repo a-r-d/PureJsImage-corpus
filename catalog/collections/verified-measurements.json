@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "verified-measurements",
+  "title": "Verified scientific measurements",
+  "description": "Raw and derived measurements on calibrated scientific data, with raw controls.",
+  "intendedUse": "Compare physically selected signals, masks and retained raw samples after a bounded sync.",
+  "networkPolicy": "optional",
+  "maximumVendoredBytes": 26214400,
+  "caseIds": [
+    "scientific/velox-emd/superx-unbound-spectrum",
+    "scientific/velox-emd/ultrax-eels-eds",
+    "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
+    "scientific/wdf/wood-delignified-se-acetylated"
+  ],
+  "selectors": [],
+  "exclusions": []
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "wood-raman-20675391",
+  "project": "Acetylation of Never-Dried Wood via Diffusion-Driven Solvent Exchange",
+  "homepage": "https://zenodo.org/records/20675391",
+  "sourceType": "archive",
+  "trackingRef": "https://zenodo.org/records/20675391",
+  "pinnedRevision": "10.5281/zenodo.20675391",
+  "evidence": {
+    "sourceUrls": [
+      "https://zenodo.org/records/20675391",
+      "https://doi.org/10.5281/zenodo.20675391",
+      "https://zenodo.org/api/records/20675391"
+    ],
+    "licenseUrls": [
+      "https://zenodo.org/records/20675391",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "defaultRedistribution": "allowed",
+  "expectedStability": "release",
+  "updatePolicy": "Review a new version separately. Verify the ZIP directory, local record and original acquisition before admission.",
+  "notes": [
+    "Only the recorded local ZIP record is the transport. Keep it and the complete instrument file external.",
+    "Md. Tipu Sultan, Mikko Juhani Valkonen, Muhammad Awais, Paula Nousiainen, Kristiina Lillqvist, Shennan Wang and Lauri Rautkari. Acetylation of Never-Dried Wood via Diffusion-Driven Solvent Exchange. Zenodo (2026). https://doi.org/10.5281/zenodo.20675391 (CC BY 4.0)."
+  ]
+}

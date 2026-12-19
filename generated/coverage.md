@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 701
+Total cases: 704
 
 ## discipline
 
@@ -14,9 +14,9 @@ Total cases: 701
 | earth | 13 |
 | geo | 114 |
 | medical | 21 |
-| microscopy | 171 |
+| microscopy | 173 |
 | planetary | 19 |
-| spectroscopy | 52 |
+| spectroscopy | 55 |
 | surfaces | 53 |
 | weather | 22 |
 
@@ -24,7 +24,7 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| regions | 623 |
+| regions | 626 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 701
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 548 |
+| replay | 551 |
 
 ## numericalCasesByFamily
 
@@ -195,12 +195,12 @@ Total cases: 701
 | trivista | 9 |
 | tvips | 2 |
 | usgsdem | 1 |
-| velox-emd | 6 |
+| velox-emd | 8 |
 | ventana | 1 |
 | vicar | 14 |
 | vk | 3 |
 | vti | 2 |
-| wdf | 12 |
+| wdf | 13 |
 | x3p | 6 |
 | xisf | 4 |
 | xsf | 1 |
@@ -386,12 +386,12 @@ Total cases: 701
 | trivista | 9 |
 | tvips | 2 |
 | usgsdem | 1 |
-| velox-emd | 6 |
+| velox-emd | 8 |
 | ventana | 1 |
 | vicar | 14 |
 | vk | 3 |
 | vti | 2 |
-| wdf | 12 |
+| wdf | 13 |
 | webp | 7 |
 | x3p | 6 |
 | xisf | 4 |
@@ -403,7 +403,7 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 701 |
+| unspecified | 704 |
 
 ## layoutType
 
@@ -412,7 +412,7 @@ Total cases: 701
 | archive | 2 |
 | companion-set | 51 |
 | directory-tree | 17 |
-| single-file | 631 |
+| single-file | 634 |
 
 ## classification
 
@@ -420,7 +420,7 @@ Total cases: 701
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 686 |
+| valid | 689 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 701
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 617 |
+| single-oracle | 620 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -513,21 +513,21 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| no | 650 |
+| no | 653 |
 | yes | 51 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 684 |
+| no | 687 |
 | yes | 17 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 701 |
+| no | 704 |
 
 ## pureJsImageRegistration
 
@@ -645,11 +645,11 @@ Total cases: 701
 | tia-emi | 1 |
 | tia-ser | 1 |
 | tiff | 10 |
-| velox-emd | 6 |
+| velox-emd | 8 |
 | ventana | 1 |
 | vicar | 14 |
 | vti | 2 |
-| wdf | 12 |
+| wdf | 13 |
 | webp | 7 |
 | x3p | 6 |
 | xisf | 4 |
