@@ -4,7 +4,9 @@ The [measurement workflow](../.github/workflows/measurements.yml) checks an
 unreleased library revision on a separate runner. Pull requests and pushes
 to main use eight generated cases. The weekly and manual runs select all 29
 cases. The existing [0.17 comparison](../.github/workflows/ci.yml) still
-checks the published package against its original baseline.
+checks the published package against its original baseline. Its 45 cases
+include 42 passes and three expected failures on the ENVI int16 inputs
+in BIP, BIL and BSQ order. The companion revision passes all three.
 
 ## Run the offline comparison
 
@@ -108,6 +110,15 @@ On 2026-12-19 the [library build](https://github.com/PureJsImage/PureJsImage/com
 passed 712 of 713 cases at [corpus d175ac8](https://github.com/PureJsImage/PureJsImage-corpus/commit/d175ac8f7e93a76d24ff4476be9a0125b7906672).
 Only `geo/gsc/gsc-fakegsc-gsc` remained unsupported. That was a full-catalog
 comparison. The 29-case workflow runs a smaller selection.
+
+On the same date [library ad5df7a8](https://github.com/PureJsImage/PureJsImage/commit/ad5df7a8425a338bc84cb16f7ebe088b4de93c12)
+and [corpus 509015b](https://github.com/PureJsImage/PureJsImage-corpus/commit/509015b24421869c43593e0fb21449ff23718c5a)
+reproduced all 713 records. Rerunning the original 701 case definitions
+also matched the pre-change results, including 362 ordinary output hashes.
+Both comparisons exclude elapsed time and peak RSS. The full local
+measurement command with `--full --sync` passed 29 cases with each
+implementation. It used cached inputs. This does not test remote availability
+on the next scheduled run.
 
 Relative to [the earlier 701 cases](https://github.com/PureJsImage/PureJsImage-corpus/commit/ed9956d09da3fb820195508898a290f1ee805313),
 the focused group contains 12 new cases, 12 revised cases and five

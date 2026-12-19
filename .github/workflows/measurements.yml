@@ -1,0 +1,95 @@
+name: Verified measurements
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 8 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Set this to the reviewed library commit. See docs/measurement-checks.md.
+  COMPANION_REVISION: e5c46ee5eb4feb1d584de5aa2174f48e5df24f43
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  compare:
+    name: Compare reader, independent measurements and browser exports
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: corpus
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: corpus
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: PureJsImage/PureJsImage
+          ref: ${{ env.COMPANION_REVISION }}
+          path: library
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            corpus/package-lock.json
+            library/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.13'
+          cache: pip
+          cache-dependency-path: corpus/oracles/environment.txt
+      - name: Install pinned tools and corpus dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          python -m venv .cache/oracles
+          .cache/oracles/bin/python -m pip install --no-deps -r oracles/environment.txt
+          .cache/oracles/bin/python -m pip check
+      - name: Prepare the companion checkout and browsers
+        id: build
+        working-directory: library
+        run: |
+          test "$(git rev-parse HEAD)" = "$COMPANION_REVISION"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --workspaces=false --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium firefox webkit
+          npm run build
+      - name: Compare the offline measurement controls
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          NPM_CONFIG_OFFLINE: 'true'
+        run: |
+          npm run --silent check:measurements -- --library "$GITHUB_WORKSPACE/library" \
+            --revision "$COMPANION_REVISION" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Only the scheduled and manually started workflow can sync outside inputs.
+      # Keep the content-addressed input cache and private reports on this runner.
+      - name: Sync and compare all verified measurements
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        timeout-minutes: 35
+        run: |
+          npm run --silent check:measurements -- --library "$GITHUB_WORKSPACE/library" \
+            --revision "$COMPANION_REVISION" --full --sync | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Export from the built site and reopen independently
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        env:
+          NPM_CONFIG_OFFLINE: 'true'
+          PUREJSIMAGE_EVAL_CORPUS: ${{ github.workspace }}/corpus
+          PUREJSIMAGE_MEASUREMENT_EXPORTS: ${{ runner.temp }}/measurement-exports
+        run: |
+          mkdir "$PUREJSIMAGE_MEASUREMENT_EXPORTS"
+          (cd ../library && npm run docs:build && npm run test:measurement-site)
+          fixtures="$GITHUB_WORKSPACE/library/tests/fixtures/scientific-containers"
+          for browser in chromium firefox webkit; do
+            out="$PUREJSIMAGE_MEASUREMENT_EXPORTS/$browser"
+            .cache/oracles/bin/python -B oracles/verify_measurement.py "$out/raman" --source "$fixtures/raman.wdf"
+            .cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/stack" --lif "$fixtures/channels.lif"
+          done
+          echo 'Verified the Raman subset and Leica stack from all three browsers.' >> "$GITHUB_STEP_SUMMARY"
