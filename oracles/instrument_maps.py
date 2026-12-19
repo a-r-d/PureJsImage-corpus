@@ -4,7 +4,6 @@ import json
 import struct
 from importlib.metadata import version
 
-import h5py
 import numpy as np
 
 
@@ -219,6 +218,8 @@ def reference(path, family, domain):
         regions = wood(path)
         package = "numpy"
     elif family == "velox-emd":
+        import h5py
+
         package = "h5py"
         with h5py.File(path, "r") as source:
             if path.name == "example_velox_EELS_EDS.emd":

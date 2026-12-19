@@ -5,6 +5,7 @@ import io
 import json
 import math
 from pathlib import Path
+import re
 
 import numpy as np
 
@@ -16,6 +17,57 @@ CAPS = {"measurement.json": 1 << 20, "project.json": 1 << 20, "summary.json": 16
         "classes.npy": 262144 + 256, "samples.npy": (16 << 20) + 256, "preview.bmp": (1 << 20) + 54}
 WINDOWS = ("peakA", "backgroundA", "peakB", "backgroundB")
 PRODUCTS = ("sumA", "meanA", "sumB", "meanB", "netA", "netB", "ratio")
+
+
+def version_one(value):
+    return type(value) is int and value == 1
+
+
+def check_compatibility(manifest, project, summary):
+    """Check v1 semantics without equating the library version with the calculation."""
+    job = manifest["job"]
+    graph = project["graph"]
+    request = job["request"]
+    roi_set = project["roiSet"]
+    for name, doc in (("manifest", manifest), ("job", job), ("request", request),
+                      ("project", project), ("graph", graph), ("summary", summary),
+                      ("ROI set", roi_set), ("ROI", roi_set["rois"][0])):
+        if not version_one(doc.get("schemaVersion")):
+            raise ValueError(f"Unsupported measurement {name} version")
+    if request["operation"] not in ("peak-ratio", "ndvi") or job["reader"]["version"] != "1.0.0":
+        raise ValueError("Unsupported measurement operation or reader version")
+    identity = project["sourceReferences"][0]["identity"]
+    if identity["reader"] != job["reader"] or identity["datasetId"] != request["datasetId"]:
+        raise ValueError("Measurement reader or dataset differs from the saved project")
+    if (summary["operation"] != request["operation"] or summary["roi"] != request["roi"] or
+            summary["hashes"] != project["hashes"]):
+        raise ValueError("Measurement summary differs from the request or project")
+    if len(graph["nodes"]) != 1:
+        raise ValueError("Expected a single measurement operation")
+    node, = graph["nodes"]
+    operation = node["operation"]
+    if (not version_one(operation.get("version")) or
+            operation != dict(id="purejsimage.measurements." + request["operation"], version=1)):
+        raise ValueError("Unsupported measurement operation version")
+
+    build = project.get("createdWith")
+    if (not isinstance(build, dict) or set(build) != {"packageVersion", "buildFingerprint"} or
+            not all(isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+:_-]{0,127}", v)
+                    for v in build.values())):
+        raise ValueError("Invalid measurement producer")
+    provider = dict(providerId="purejsimage.measurements.reference", providerVersion=1)
+    policy = project.get("providerPolicy")
+    if not isinstance(policy, dict) or not version_one(policy.get("providerVersion")):
+        raise ValueError("Missing or incompatible measurement provider pin")
+    if "buildFingerprint" in policy:
+        # NumPy cannot establish that an exact JavaScript provider build ran.
+        raise ValueError("Cannot replay a build-specific provider pin independently")
+    if policy != dict(mode="pinned", **provider):
+        raise ValueError("Unsupported measurement provider")
+    producer = manifest.get("implementation")
+    if (not isinstance(producer, dict) or not version_one(producer.get("providerVersion")) or
+            producer != dict(**build, **provider, implementationVersion="1.0.0")):
+        raise ValueError("Inconsistent producer or unsupported measurement implementation")
 
 
 def payload(root, name, expected=None):
@@ -206,7 +258,8 @@ def verify(root, source=None):
             raise ValueError("Unexpected measurement file")
     receipt = json.loads(payload(root, "complete.json"))
     manifest = json.loads(payload(root, "measurement.json", receipt["manifest"]))
-    if receipt["schemaVersion"] != 1 or manifest["schemaVersion"] != 1 or manifest["profile"] != "purejsimage.measurement":
+    if (not version_one(receipt["schemaVersion"]) or not version_one(manifest["schemaVersion"])
+            or manifest["profile"] != "purejsimage.measurement"):
         raise ValueError("Unsupported artifact version")
     entries = manifest["files"]
     required = set(CAPS) - {"measurement.json", "complete.json"}
@@ -216,13 +269,14 @@ def verify(root, source=None):
         raise ValueError("A complete embedded subset is required")
     files = {name: payload(root, name, digest) for name, digest in entries.items()}
     project = json.loads(files["project.json"])
+    summary = json.loads(files["summary.json"])
+    check_compatibility(manifest, project, summary)
     job = manifest["job"]
     request = job["request"]
     output = job["output"]
     roi = request["roi"]
     geometry = project["roiSet"]["rois"][0]["geometry"]
-    if (job["schemaVersion"] != 1 or project["schemaVersion"] != 1 or request["schemaVersion"] != 1
-            or output["mask"] != "uint8" or output["absoluteTolerance"] != 0 or output["relativeTolerance"] != 0
+    if (output["mask"] != "uint8" or output["absoluteTolerance"] != 0 or output["relativeTolerance"] != 0
             or output["axes"] != ["product", "y", "x"] or geometry != dict(kind="rectangle", **roi)
             or job["graphHash"] != project["hashes"]["graph"]):
         raise ValueError("Invalid measurement version, ROI or output contract")
