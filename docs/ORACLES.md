@@ -288,6 +288,13 @@ and selected rectangles with Zarr 3.4.2. Compare exact bytes with NumPy
 Consult the receipt last. The verifier never takes reference pixels or
 coordinates from the output.
 
+`querySha256` pins a separate timing workload using only the reference
+array. Concatenate the six native C-order squares in the order returned
+by the recipe, then hash their bytes. Use 32 × 32 for Project007 and
+2 × 2 for the smaller stacks. Keep those coordinates unchanged when
+comparing 256-pixel and 512-pixel tiles. `chunkTableSha256` depends on
+chunk dimensions and padding. The query digest is independent of both.
+
 | Input | dtype | Native samples | Physical chunks | Additional rectangle reads |
 | --- | --- | ---: | ---: | ---: |
 | Project007, MemBlock_2642 | uint8 | 7,340,032 | 112 | 6 |

@@ -84,6 +84,8 @@ class IndependentMeasurements(unittest.TestCase):
             sidecar.write_text(json.dumps(receipt))
             result = verify(root, reference)
             self.assertEqual((result["samples"], result["probes"]), (693, 6))
+            self.assertEqual(result["querySha256"],
+                             "9f9c4ca005e0df8a917890ba89b786e9ad57e07a57b2dbd42d2342776b18773b")
             receipt["source"]["chunkTableSha256"] = "0" * 64
             sidecar.write_text(json.dumps(receipt))
             with self.assertRaisesRegex(ValueError, "receipt"):

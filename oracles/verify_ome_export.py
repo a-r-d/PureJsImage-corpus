@@ -159,6 +159,28 @@ def verify_array(root, reference):
                 samples=int(data.size), shape=data.shape, dtype=data.dtype.str)
 
 
+def query_digest(reference):
+    """Pin the same six regions for every output layout, including full-width tiles."""
+    data = reference.data
+    channels, depth, rows, columns = data.shape
+    side, edge = {"image": (2, 4), "Scan": (2, 2), "MemBlock_2642": (32, 256)}[reference.dataset]
+    center = (edge - side) // 2
+    across_x = min(columns - side, edge - side // 2)
+    across_y = min(rows - side, edge - side // 2)
+    rectangles = [
+        (0, 0, 0, 0),
+        (1, depth // 2, center, center),
+        (2, 0, across_x, 0),
+        (channels - 1, depth - 1, 0, across_y),
+        (0, depth // 2, across_x, across_y),
+        (channels - 1, depth - 1, columns - side, rows - side),
+    ]
+    digest = hashlib.sha256()
+    for c, z, x, y in rectangles:
+        digest.update(data[c, z, y:y + side, x:x + side].tobytes())
+    return digest.hexdigest()
+
+
 def verify(root, reference):
     report = verify_array(root, reference)
     # Only compare the sidecar after the independent checks above.
@@ -180,7 +202,8 @@ def verify(root, reference):
                 raise ValueError("Unexpected LIF calibration evidence")
         if reference.reverse_z and [item.get("unit") for item in axes["channel"]["entries"]] != ["V"] * 3:
             raise ValueError("Missing original voltage units")
-    return dict(report, dataset=reference.dataset, numpy=np.__version__, zarr=zarr.__version__)
+    return dict(report, dataset=reference.dataset, numpy=np.__version__, zarr=zarr.__version__,
+                querySha256=query_digest(reference))
 
 
 if __name__ == "__main__":
