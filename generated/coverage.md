@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 708
+Total cases: 709
 
 ## discipline
 
@@ -16,7 +16,7 @@ Total cases: 708
 | medical | 21 |
 | microscopy | 173 |
 | planetary | 19 |
-| spectroscopy | 59 |
+| spectroscopy | 60 |
 | surfaces | 53 |
 | weather | 22 |
 
@@ -24,7 +24,7 @@ Total cases: 708
 
 | Value | Cases |
 | --- | ---: |
-| regions | 630 |
+| regions | 631 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 708
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 555 |
+| replay | 556 |
 
 ## numericalCasesByFamily
 
@@ -98,7 +98,7 @@ Total cases: 708
 | hamamatsu-img | 5 |
 | hdf5 | 11 |
 | hfa | 5 |
-| hspy | 8 |
+| hspy | 9 |
 | igor-binary-wave | 5 |
 | image-world-file | 1 |
 | ims | 1 |
@@ -275,7 +275,7 @@ Total cases: 708
 | hdf5 | 11 |
 | heic | 4 |
 | hfa | 5 |
-| hspy | 8 |
+| hspy | 9 |
 | ico | 1 |
 | igor-binary-wave | 5 |
 | image-world-file | 3 |
@@ -403,7 +403,7 @@ Total cases: 708
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 708 |
+| unspecified | 709 |
 
 ## layoutType
 
@@ -412,7 +412,7 @@ Total cases: 708
 | archive | 2 |
 | companion-set | 55 |
 | directory-tree | 17 |
-| single-file | 634 |
+| single-file | 635 |
 
 ## classification
 
@@ -420,7 +420,7 @@ Total cases: 708
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 693 |
+| valid | 694 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 708
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 624 |
+| single-oracle | 625 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -437,7 +437,7 @@ Total cases: 708
 | --- | ---: |
 | 1 | 2 |
 | 8 | 22 |
-| 16 | 25 |
+| 16 | 26 |
 | 32 | 6 |
 | text | 1 |
 | unknown | 65 |
@@ -447,7 +447,7 @@ Total cases: 708
 | Value | Cases |
 | --- | ---: |
 | float | 10 |
-| signed | 26 |
+| signed | 27 |
 | unknown | 65 |
 | unsigned | 25 |
 
@@ -468,7 +468,7 @@ Total cases: 708
 | Value | Cases |
 | --- | ---: |
 | ccitt-2dh | 1 |
-| deflate | 8 |
+| deflate | 12 |
 | gzip | 8 |
 | jpeg2000 | 1 |
 | lzw | 1 |
@@ -482,7 +482,7 @@ Total cases: 708
 
 | Value | Cases |
 | --- | ---: |
-| big | 24 |
+| big | 25 |
 | little | 45 |
 
 ## frameCount
@@ -513,21 +513,21 @@ Total cases: 708
 
 | Value | Cases |
 | --- | ---: |
-| no | 653 |
+| no | 654 |
 | yes | 55 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 691 |
+| no | 692 |
 | yes | 17 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 708 |
+| no | 709 |
 
 ## pureJsImageRegistration
 
@@ -573,7 +573,7 @@ Total cases: 708
 | h5oina | 1 |
 | hdf5 | 11 |
 | heic | 4 |
-| hspy | 8 |
+| hspy | 9 |
 | ico | 1 |
 | igor-binary-wave | 5 |
 | image-world-file | 3 |

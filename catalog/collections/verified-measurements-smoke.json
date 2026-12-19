@@ -10,7 +10,8 @@
     "scientific/envi/signal-bil",
     "scientific/envi/signal-bip",
     "scientific/envi/signal-bsq",
-    "scientific/envi/signal-unitless"
+    "scientific/envi/signal-unitless",
+    "scientific/hspy/signal"
   ],
   "selectors": [],
   "exclusions": []

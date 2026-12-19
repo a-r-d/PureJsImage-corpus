@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-708-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-709-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -243,7 +243,7 @@ generated; external files are checksum-checked downloads.
 | **`hdf5`** | HDF5. | 11 | 11 | 0 | 11 | scientific | single-file |
 | **`heic`** | HEIF/HEIC image containers and Apple image samples. | 4 | 4 | 0 | 4 | ordinary | single-file |
 | **`hfa`** | Erdas Imagine hierarchical raster files. | 5 | 5 | 0 | 5 | geo | single-file |
-| **`hspy`** | HyperSpy HSpy. | 8 | 8 | 0 | 8 | scientific | single-file |
+| **`hspy`** | HyperSpy HSpy. | 9 | 9 | 1 | 8 | scientific | single-file |
 | **`ico`** | Windows icon containers with bitmap or PNG images. | 1 | 1 | 1 | 0 | ordinary | single-file |
 | **`igor-binary-wave`** | Igor Binary Wave v5. | 5 | 5 | 0 | 5 | scientific | single-file |
 | **`image-world-file`** | Ordinary images paired with affine world files. | 3 | 6 | 6 | 0 | geo, negative | companion-set |
@@ -366,7 +366,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **708** | **1015** | **106** | **909** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **709** | **1016** | **107** | **909** | — | — |
 
 ## Use the catalog in another tool
 

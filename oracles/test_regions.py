@@ -13,6 +13,21 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_hdf5_layouts_and_sparse_chunk(self):
+        from hdf5_windows import generate, reference
+        with TemporaryDirectory() as root:
+            path = Path(root) / "signal.hspy"
+            path.write_bytes(generate())
+            compressed, plain, sparse, final = reference(path, "hspy", "scientific")["regions"]
+            self.assertEqual(compressed["values"], plain["values"])
+            self.assertEqual(compressed["validMask"], plain["validMask"])
+            self.assertEqual(sparse["values"][-3:], [-23, -23, -23])
+            self.assertEqual(final["values"][-1], 400 + 60 - 7 + 700 + 40)
+            self.assertEqual(compressed["peakRatio"]["peakA"]["indices"], [2, 3, 4, 5])
+            path.write_bytes(path.read_bytes()[:-1])
+            with self.assertRaisesRegex(ValueError, "Regenerated HSpy"):
+                reference(path, "hspy", "scientific")
+
     def test_peak_ratio_windows_and_independent_masks(self):
         from measurements import peak_ratio
         centers = np.array([20, 18, 17.5, 14, 11, 10])

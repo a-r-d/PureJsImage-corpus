@@ -113,6 +113,36 @@ pixels. The `unavailableWindow` field records the physical request that
 cannot be justified. A missing API is reported as unsupported. The test
 requires a specific calibration refusal after the raw sample check.
 
+### HDF5 chunk boundaries
+
+The [HDF5 replay](../oracles/hdf5_windows.py) checks the native shape, type,
+chunk dimensions and ordered filter IDs before reading the samples. The
+original cases retain their earlier checks and full decode limits.
+
+* Two 5 × 3 patches in `deflate.h5` start at (11, 16) and (15, 17).
+  They share two of the sixteen distinct 1 × 2 chunks.
+* `example2_v3.1.hspy` contains a single 16 × 16 diffraction chunk.
+  The second patch ends at its lower right corner.
+* Delmic `test_hyperspectral.h5` has 512 wavelengths in acquisition 2.
+  Two gzip chunks each span 256 channels and the entire 4 × 4 field.
+  The embedded wavelength centers in metres at indices 252–259, 250–253,
+  504–511 and 300–303 define the inclusive intervals. The 3 × 3 result
+  starts at (0, 1). A separate 3 × 2 plane at wavelength 511 starts at (1, 0).
+  A reader that exposes wavelength against X alone cannot read these planes.
+
+The offline collection also includes a [generated HSpy scan](../catalog/cases/scientific/scientific-hspy-signal.json).
+The [Python recipe](../recipes/independent/scientific-hspy-signal.json) uses
+h5py 3.16.0 with HDF5 2.0.0. The collection replay regenerates and compares
+all 16,489 bytes before opening the file. The Node checks use the pinned blob.
+One experiment is contiguous. The second uses 3 × 4 × 4 chunks, shuffle,
+Deflate and Fletcher32. Both store 5 rows, 7 columns and 11 channels with
+centers from 10 to 12.5 eV in 0.25 eV steps. The signed big-endian count at
+(x, y, k) is `100y + 10x − 7 + k²(x + 1) + yk`, except for y ≥ 3, x ≥ 4 and
+4 ≤ k ≤ 7. That unallocated chunk has storage fill −23. It contributes to
+the sums as a valid number. Replay compares both complete arrays and the
+same 4 × 3 measurement on both layouts. It also checks raw planes at k = 5
+and the last partial chunk at k = 10.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80

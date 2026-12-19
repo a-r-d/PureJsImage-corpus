@@ -30,6 +30,20 @@ it('keeps the three ENVI encodings equivalent and shares only the BIP payload wi
   expect(new Set([bip.payload, cube('bsq').payload, cube('bil').payload]).size).toBe(3);
 });
 
+it('keeps the HSpy commands identical across layouts and counts storage fill as data', async () => {
+  const catalog = await loadCatalog();
+  const sample = catalog.cases.find((item) => item.id === 'scientific/hspy/signal');
+  if (sample?.expected.comparison.method !== 'regions') throw new Error('Missing HSpy controls');
+  const [compressed, plain, fill, last] = sample.expected.comparison.regions;
+  expect(compressed).toEqual({ ...plain, dataset: 'compressed' });
+  expect(plain?.dataset).toBe('contiguous');
+  if (!fill || !last || !('values' in fill) || !('values' in last))
+    throw new Error('Missing raw HSpy samples');
+  expect(fill.values.slice(-3)).toEqual([-23, -23, -23]);
+  expect(last.values.at(-1)).toBe(1193);
+  expect(compressed?.validMask?.slice(-7)).toEqual(new Array(7).fill(true));
+});
+
 const selection = {
   displayAxes: ['x', 'y'],
   fixedIndices: [],

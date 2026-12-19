@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "totalCases": 708,
+  "totalCases": 709,
   "families": 187,
   "research": {
-    "cases": 630,
+    "cases": 631,
     "families": 168
   },
   "uniqueStorage": {
     "inGit": {
-      "objects": 100,
-      "bytes": 2922941
+      "objects": 101,
+      "bytes": 2939430
     },
     "externalMembers": {
       "objects": 899,
@@ -21,15 +21,15 @@
     }
   },
   "numerical": {
-    "cases": 630,
+    "cases": 631,
     "families": 168,
-    "regions": 895,
+    "regions": 904,
     "series": 58,
-    "calibrated": 125,
+    "calibrated": 129,
     "transforms": 285,
-    "masks": 250,
+    "masks": 253,
     "reductions": 8,
-    "peakRatios": 7,
+    "peakRatios": 10,
     "unavailableWindows": 1,
     "missingResearchFamilies": []
   },
@@ -45,17 +45,17 @@
       "medical": 21,
       "microscopy": 173,
       "planetary": 19,
-      "spectroscopy": 59,
+      "spectroscopy": 60,
       "surfaces": 53,
       "weather": 22
     },
     "comparison": {
-      "regions": 630,
+      "regions": 631,
       "structural": 78
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 555
+      "replay": 556
     },
     "numericalCasesByFamily": {
       "afni": 2,
@@ -118,7 +118,7 @@
       "hamamatsu-img": 5,
       "hdf5": 11,
       "hfa": 5,
-      "hspy": 8,
+      "hspy": 9,
       "igor-binary-wave": 5,
       "image-world-file": 1,
       "ims": 1,
@@ -292,7 +292,7 @@
       "hdf5": 11,
       "heic": 4,
       "hfa": 5,
-      "hspy": 8,
+      "hspy": 9,
       "ico": 1,
       "igor-binary-wave": 5,
       "image-world-file": 3,
@@ -417,36 +417,36 @@
       "zspy": 4
     },
     "dialect": {
-      "unspecified": 708
+      "unspecified": 709
     },
     "layoutType": {
       "archive": 2,
       "companion-set": 55,
       "directory-tree": 17,
-      "single-file": 634
+      "single-file": 635
     },
     "classification": {
       "invalid": 14,
       "nonconformant": 1,
-      "valid": 693
+      "valid": 694
     },
     "certification": {
       "generator-reviewed": 26,
       "multi-oracle": 6,
-      "single-oracle": 624,
+      "single-oracle": 625,
       "uncertified": 52
     },
     "bitDepth": {
       "1": 2,
       "8": 22,
-      "16": 25,
+      "16": 26,
       "32": 6,
       "text": 1,
       "unknown": 65
     },
     "sampleType": {
       "float": 10,
-      "signed": 26,
+      "signed": 27,
       "unknown": 65,
       "unsigned": 25
     },
@@ -461,7 +461,7 @@
     },
     "compression": {
       "ccitt-2dh": 1,
-      "deflate": 8,
+      "deflate": 12,
       "gzip": 8,
       "jpeg2000": 1,
       "lzw": 1,
@@ -472,7 +472,7 @@
       "zip": 2
     },
     "endianness": {
-      "big": 24,
+      "big": 25,
       "little": 45
     },
     "frameCount": {
@@ -486,15 +486,15 @@
     "tiling": {},
     "pyramids": {},
     "companionFiles": {
-      "no": 653,
+      "no": 654,
       "yes": 55
     },
     "directoryTrees": {
-      "no": 691,
+      "no": 692,
       "yes": 17
     },
     "httpRange": {
-      "no": 708
+      "no": 709
     },
     "pureJsImageRegistration": {
       "afni": 2,
@@ -537,7 +537,7 @@
       "h5oina": 1,
       "hdf5": 11,
       "heic": 4,
-      "hspy": 8,
+      "hspy": 9,
       "ico": 1,
       "igor-binary-wave": 5,
       "image-world-file": 3,

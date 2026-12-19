@@ -565,7 +565,9 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "instrument_maps.py" for e in case["certification"]["evidence"]):
+    if {e["operation"] for e in case["certification"]["evidence"]} == {"hdf5_windows.py"}:
+        from hdf5_windows import reference as measure_case
+    elif any(e["operation"] == "instrument_maps.py" for e in case["certification"]["evidence"]):
         from instrument_maps import reference as measure_case
     elif any(e["operation"] == "cloud_zarr.py" for e in case["certification"]["evidence"]):
         from cloud_zarr import measure as measure_case
@@ -583,10 +585,17 @@ def verify(case, root):
         options["rpc_only"] = "geo.rpc-only" in case["coverage"]["features"]
         options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
-    if any(e["operation"] == "measurements.py" for e in case["certification"]["evidence"]):
-        from measurements import reference as measurements
-        extra = measurements(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
-        if extra["evidence"] not in case["certification"]["evidence"]:
+    for item in case["certification"]["evidence"]:
+        if item["operation"] == result["evidence"]["operation"]:
+            continue
+        if item["operation"] == "measurements.py":
+            from measurements import reference as supplemental
+        elif item["operation"] == "hdf5_windows.py":
+            from hdf5_windows import reference as supplemental
+        else:
+            continue
+        extra = supplemental(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
+        if extra["evidence"] != item:
             raise ValueError("Measurement digest or independent package version changed")
         result["regions"].extend(extra["regions"])
     expected = case["expected"]["comparison"]["regions"]
@@ -665,7 +674,7 @@ if __name__ == "__main__":
     total = 0
     catalog = json.loads(Path("generated/catalog.json").read_text())
     scripts = {"regions.py", "additional.py", "satellites.py", "mission_products.py",
-               "weather.py", "cloud_zarr.py", "instrument_maps.py"}
+               "weather.py", "cloud_zarr.py", "instrument_maps.py", "hdf5_windows.py"}
     for case in selected_cases(catalog, args.case, args.collection):
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

@@ -66188,9 +66188,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/delmic/delmic-test-hyperspectral-h5",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "Delmic SPARC cathodoluminescence acquisitions / test_hyperspectral.h5",
-      "description": "Delmic SPARC cathodoluminescence acquisitions (delmic/test_hyperspectral.h5). Exercise the single file layout from RosettaSciIO test data.",
+      "description": "Delmic SPARC cathodoluminescence acquisitions (delmic/test_hyperspectral.h5). Exercise the single file layout from RosettaSciIO test data. Measure an XY ratio across the 256-wavelength seam and read the final wavelength. DimensionScaleC supplies the centers in metres.",
       "domain": "scientific",
       "format": {
         "family": "delmic",
@@ -66201,9 +66201,11 @@
           "application/octet-stream"
         ],
         "features": [
+          "compression.deflate",
           "discipline.microscopy",
           "format.delmic",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay"
         ]
@@ -66258,6 +66260,12 @@
             "implementation": "rosettasciio",
             "version": "0.16.0",
             "operation": "additional.py",
+            "result": "success"
+          },
+          {
+            "implementation": "h5py",
+            "version": "3.16.0",
+            "operation": "hdf5_windows.py",
             "result": "success"
           }
         ]
@@ -66322,6 +66330,290 @@
                 309,
                 289
               ]
+            },
+            {
+              "dataset": "/Acquisition2",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 4
+                },
+                {
+                  "id": "y",
+                  "length": 4
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 0,
+                "y": 1,
+                "width": 3,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "peakRatio": {
+                "spectralAxis": "wavelength",
+                "unit": "m",
+                "sampleUnit": null,
+                "peakA": {
+                  "from": 5.973824462890625e-7,
+                  "to": 6.034884643554688e-7,
+                  "indices": [
+                    252,
+                    253,
+                    254,
+                    255,
+                    256,
+                    257,
+                    258,
+                    259
+                  ],
+                  "centers": [
+                    5.973824462890625e-7,
+                    5.982549438476562e-7,
+                    5.991273193359375e-7,
+                    5.999996948242188e-7,
+                    6.008719482421875e-7,
+                    6.017442016601563e-7,
+                    6.026163330078125e-7,
+                    6.034884643554688e-7
+                  ]
+                },
+                "backgroundA": {
+                  "from": 5.956373291015626e-7,
+                  "to": 5.982549438476562e-7,
+                  "indices": [
+                    250,
+                    251,
+                    252,
+                    253
+                  ],
+                  "centers": [
+                    5.956373291015626e-7,
+                    5.965098876953125e-7,
+                    5.973824462890625e-7,
+                    5.982549438476562e-7
+                  ]
+                },
+                "peakB": {
+                  "from": 8.149227294921875e-7,
+                  "to": 8.208825073242188e-7,
+                  "indices": [
+                    504,
+                    505,
+                    506,
+                    507,
+                    508,
+                    509,
+                    510,
+                    511
+                  ],
+                  "centers": [
+                    8.149227294921875e-7,
+                    8.157744140625e-7,
+                    8.166260375976563e-7,
+                    8.174775390625001e-7,
+                    8.183289184570313e-7,
+                    8.191802368164063e-7,
+                    8.200314331054688e-7,
+                    8.208825073242188e-7
+                  ]
+                },
+                "backgroundB": {
+                  "from": 6.391939697265625e-7,
+                  "to": 6.41802490234375e-7,
+                  "indices": [
+                    300,
+                    301,
+                    302,
+                    303
+                  ],
+                  "centers": [
+                    6.391939697265625e-7,
+                    6.400634765625001e-7,
+                    6.409330444335938e-7,
+                    6.41802490234375e-7
+                  ]
+                }
+              },
+              "sampleType": "float64",
+              "noData": null,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "values": [
+                2459,
+                310.75,
+                2448,
+                293.75,
+                -27,
+                98,
+                -0.2755102040816326,
+                2451,
+                308.75,
+                2443,
+                305,
+                -19,
+                3,
+                -6.333333333333333,
+                2376,
+                292.75,
+                2422,
+                301,
+                34,
+                14,
+                2.4285714285714284,
+                2484,
+                312,
+                2435,
+                299.5,
+                -12,
+                39,
+                -0.3076923076923077,
+                2410,
+                302.75,
+                2418,
+                312.25,
+                -12,
+                -80,
+                0.15,
+                2431,
+                299.5,
+                2403,
+                300.5,
+                35,
+                -1,
+                -35,
+                2422,
+                296.5,
+                2483,
+                308.5,
+                50,
+                15,
+                3.3333333333333335,
+                2433,
+                307.25,
+                2460,
+                305.25,
+                -25,
+                18,
+                -1.3888888888888888,
+                2421,
+                300.25,
+                2416,
+                299.75,
+                19,
+                18,
+                1.0555555555555556
+              ]
+            },
+            {
+              "dataset": "/Acquisition2",
+              "sampleType": "uint16",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 4
+                },
+                {
+                  "id": "y",
+                  "length": 4
+                },
+                {
+                  "id": "wavelength",
+                  "length": 512,
+                  "unit": "m"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 1,
+                "y": 0,
+                "width": 3,
+                "height": 2,
+                "fixedIndices": [
+                  {
+                    "axisId": "wavelength",
+                    "index": 511
+                  }
+                ]
+              },
+              "values": [
+                364,
+                336,
+                337,
+                359,
+                324,
+                336
+              ]
             }
           ]
         },
@@ -66336,13 +66628,15 @@
       },
       "coverage": {
         "features": [
+          "compression.deflate",
           "discipline.microscopy",
           "format.delmic",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay"
         ],
-        "selectionReason": "Exercise delmic/test_hyperspectral.h5 in the RosettaSciIO test data delmic series. Compare a 5 × 3 window with rosettasciio.",
+        "selectionReason": "Exercise delmic/test_hyperspectral.h5 in the RosettaSciIO test data delmic series. Compare a 5 × 3 window with rosettasciio. Measure an XY ratio across the 256-wavelength seam and read the final wavelength. DimensionScaleC supplies the centers in metres.",
         "priority": "medium"
       },
       "notes": []
@@ -94941,9 +95235,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/hdf5/hdf5-deflate-h5",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "HDF5 / deflate.h5",
-      "description": "HDF5 (hdf5/deflate.h5). Compare uint8 samples in a 5 × 3 selection from axis1=20, axis0=20.",
+      "description": "HDF5 (hdf5/deflate.h5). Compare uint8 samples in a 5 × 3 selection from axis1=20, axis0=20. Two overlapping patches cross the 1 × 2 shuffle and Deflate chunks and reach the bottom right pixel.",
       "domain": "scientific",
       "format": {
         "family": "hdf5",
@@ -94954,6 +95248,7 @@
           "application/octet-stream"
         ],
         "features": [
+          "compression.deflate",
           "discipline.arrays",
           "format.hdf5",
           "layout.single-file",
@@ -95013,6 +95308,12 @@
             "version": "3.16.0",
             "result": "success",
             "operation": "regions.py"
+          },
+          {
+            "implementation": "h5py",
+            "version": "3.16.0",
+            "operation": "hdf5_windows.py",
+            "result": "success"
           }
         ]
       },
@@ -95067,6 +95368,90 @@
                 115
               ],
               "dataset": "/Band1"
+            },
+            {
+              "dataset": "/Band1",
+              "sampleType": "uint8",
+              "axes": [
+                {
+                  "id": "axis1",
+                  "length": 20
+                },
+                {
+                  "id": "axis0",
+                  "length": 20
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "axis1",
+                  "axis0"
+                ],
+                "x": 11,
+                "y": 16,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "values": [
+                123,
+                107,
+                115,
+                148,
+                107,
+                123,
+                107,
+                132,
+                132,
+                115,
+                123,
+                99,
+                132,
+                123,
+                132
+              ]
+            },
+            {
+              "dataset": "/Band1",
+              "sampleType": "uint8",
+              "axes": [
+                {
+                  "id": "axis1",
+                  "length": 20
+                },
+                {
+                  "id": "axis0",
+                  "length": 20
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "axis1",
+                  "axis0"
+                ],
+                "x": 15,
+                "y": 17,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "values": [
+                115,
+                115,
+                107,
+                115,
+                107,
+                132,
+                132,
+                132,
+                99,
+                156,
+                107,
+                123,
+                115,
+                156,
+                148
+              ]
             }
           ]
         },
@@ -95074,13 +95459,14 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 26420,
-          "maxFrames": 1,
-          "maxDecodedPixels": 15,
+          "maxFrames": 3,
+          "maxDecodedPixels": 45,
           "maxHeapMiB": 512
         }
       },
       "coverage": {
         "features": [
+          "compression.deflate",
           "discipline.arrays",
           "format.hdf5",
           "layout.single-file",
@@ -95088,7 +95474,7 @@
           "oracle.replay",
           "purejsimage.reader.hdf5"
         ],
-        "selectionReason": "Check native values and dimensions for hdf5/deflate.h5 with h5py.",
+        "selectionReason": "Check native values and dimensions for hdf5/deflate.h5 with h5py. Two overlapping patches cross the 1 × 2 shuffle and Deflate chunks and reach the bottom right pixel.",
         "priority": "high"
       },
       "notes": []
@@ -96916,9 +97302,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/hspy/hspy-example2-v3-1-hspy",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "HyperSpy HSpy / example2_v3.1.hspy",
-      "description": "HyperSpy HSpy (hspy/example2_v3.1.hspy). Exercise the single file layout from RosettaSciIO test data.",
+      "description": "HyperSpy HSpy (hspy/example2_v3.1.hspy). Exercise the single file layout from RosettaSciIO test data. An edge patch shares the 16 × 16 compressed diffraction chunk with the initial selection.",
       "domain": "scientific",
       "format": {
         "family": "hspy",
@@ -96929,6 +97315,7 @@
           "application/octet-stream"
         ],
         "features": [
+          "compression.deflate",
           "discipline.microscopy",
           "format.hspy",
           "layout.single-file",
@@ -96988,6 +97375,12 @@
             "version": "3.16.0",
             "operation": "additional.py",
             "result": "success"
+          },
+          {
+            "implementation": "h5py",
+            "version": "3.16.0",
+            "operation": "hdf5_windows.py",
+            "result": "success"
           }
         ]
       },
@@ -97043,6 +97436,48 @@
                 1061,
                 1046
               ]
+            },
+            {
+              "dataset": "test_diffraction_pattern",
+              "sampleType": "int32",
+              "axes": [
+                {
+                  "id": "axis1",
+                  "length": 16
+                },
+                {
+                  "id": "axis0",
+                  "length": 16
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "axis1",
+                  "axis0"
+                ],
+                "x": 11,
+                "y": 13,
+                "width": 5,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "values": [
+                971,
+                979,
+                1044,
+                1067,
+                920,
+                1019,
+                1064,
+                1045,
+                1079,
+                988,
+                977,
+                969,
+                966,
+                944,
+                909
+              ]
             }
           ]
         },
@@ -97057,6 +97492,7 @@
       },
       "coverage": {
         "features": [
+          "compression.deflate",
           "discipline.microscopy",
           "format.hspy",
           "layout.single-file",
@@ -97064,7 +97500,7 @@
           "oracle.replay",
           "purejsimage.reader.hspy"
         ],
-        "selectionReason": "Exercise hspy/example2_v3.1.hspy in the RosettaSciIO test data hspy series. Compare a 5 × 3 window with h5py.",
+        "selectionReason": "Exercise hspy/example2_v3.1.hspy in the RosettaSciIO test data hspy series. Compare a 5 × 3 window with h5py. An edge patch shares the 16 × 16 compressed diffraction chunk with the initial selection.",
         "priority": "medium"
       },
       "notes": []
@@ -97561,6 +97997,795 @@
         "priority": "medium"
       },
       "notes": []
+    },
+    {
+      "schemaVersion": 1,
+      "id": "scientific/hspy/signal",
+      "caseRevision": 1,
+      "title": "Matched HSpy signal layouts with partial edge chunks",
+      "description": "A 5 × 7 scan with eleven energy samples per point as contiguous signed int16 and shuffled, Deflate-compressed chunks with Fletcher32. One unallocated chunk reads as −23. This storage value is a valid sample.",
+      "domain": "scientific",
+      "format": {
+        "family": "hspy",
+        "extensions": [
+          "hspy"
+        ],
+        "mediaTypes": [
+          "application/octet-stream"
+        ],
+        "features": [
+          "compression.deflate",
+          "discipline.spectroscopy",
+          "endian.big",
+          "format.hspy",
+          "image.bit-depth.16",
+          "image.sample.signed",
+          "layout.single-file",
+          "operation.spectral-reduction",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.hspy"
+        ]
+      },
+      "layout": {
+        "kind": "single-file",
+        "entrypoint": "signal.hspy",
+        "requiredPaths": [
+          "signal.hspy"
+        ]
+      },
+      "assets": [
+        {
+          "path": "signal.hspy",
+          "role": "primary",
+          "storage": "generated",
+          "sourceId": "purejsimage-corpus-generated",
+          "sourcePath": "recipes/independent/scientific-hspy-signal.json",
+          "bytes": 16489,
+          "sha256": "bed4a47f587d025e2c8d5c8f10a6df35a9e17f3368a7a01a470b925cf64bc6c2",
+          "mediaType": "application/octet-stream"
+        }
+      ],
+      "provenance": {
+        "sourceId": "purejsimage-corpus-generated",
+        "originalUrl": "https://github.com/a-r-d/purejsimage-corpus",
+        "resolvedAt": "2026-12-19T07:25:46.000Z",
+        "method": "generated"
+      },
+      "rights": {
+        "spdx": "CC0-1.0",
+        "licenseName": "CC0 1.0 Universal",
+        "evidenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Generated by purejsimage-corpus",
+        "redistribution": "allowed"
+      },
+      "privacy": {
+        "reviewStatus": "not-required",
+        "containsHumanData": false,
+        "phi": "none",
+        "burnedInText": "none",
+        "gps": "none",
+        "faces": "none",
+        "deidentified": "not-applicable",
+        "notes": [
+          "No human-derived medical data."
+        ]
+      },
+      "certification": {
+        "status": "single-oracle",
+        "evidence": [
+          {
+            "implementation": "h5py",
+            "version": "3.16.0",
+            "operation": "hdf5_windows.py",
+            "result": "success"
+          }
+        ]
+      },
+      "expected": {
+        "classification": "valid",
+        "outcome": "success",
+        "operations": [
+          "metadata",
+          "region-read"
+        ],
+        "comparison": {
+          "method": "regions",
+          "regions": [
+            {
+              "dataset": "compressed",
+              "axes": [
+                {
+                  "id": "axis1",
+                  "length": 7,
+                  "coordinateType": "linear",
+                  "origin": 0.25,
+                  "step": 0.5,
+                  "unit": "um"
+                },
+                {
+                  "id": "axis0",
+                  "length": 5,
+                  "coordinateType": "linear",
+                  "origin": -3,
+                  "step": 2,
+                  "unit": "um"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "axis1",
+                  "axis0"
+                ],
+                "x": 3,
+                "y": 2,
+                "width": 4,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "peakRatio": {
+                "spectralAxis": "axis2",
+                "unit": "eV",
+                "sampleUnit": null,
+                "peakA": {
+                  "from": 10.5,
+                  "to": 11.25,
+                  "indices": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "centers": [
+                    10.5,
+                    10.75,
+                    11,
+                    11.25
+                  ]
+                },
+                "backgroundA": {
+                  "from": 10,
+                  "to": 10.5,
+                  "indices": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "centers": [
+                    10,
+                    10.25,
+                    10.5
+                  ]
+                },
+                "peakB": {
+                  "from": 11.75,
+                  "to": 12.5,
+                  "indices": [
+                    7,
+                    8,
+                    9,
+                    10
+                  ],
+                  "centers": [
+                    11.75,
+                    12,
+                    12.25,
+                    12.5
+                  ]
+                },
+                "backgroundB": {
+                  "from": 11.25,
+                  "to": 11.75,
+                  "indices": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "centers": [
+                    11.25,
+                    11.5,
+                    11.75
+                  ]
+                }
+              },
+              "sampleType": "float64",
+              "noData": null,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "values": [
+                1136,
+                231.66666666666666,
+                2136,
+                381.6666666666667,
+                209.33333333333337,
+                609.3333333333333,
+                0.3435448577680526,
+                1230,
+                243.33333333333334,
+                2470,
+                428.3333333333333,
+                256.66666666666663,
+                756.6666666666667,
+                0.3392070484581497,
+                1324,
+                255,
+                2804,
+                475,
+                304,
+                904,
+                0.336283185840708,
+                1418,
+                266.6666666666667,
+                3138,
+                521.6666666666666,
+                351.33333333333326,
+                1051.3333333333335,
+                0.33417882054533915,
+                1550,
+                332.6666666666667,
+                2570,
+                487.6666666666667,
+                219.33333333333326,
+                619.3333333333333,
+                0.3541442411194832,
+                700,
+                344.3333333333333,
+                2282,
+                -23,
+                -677.3333333333333,
+                2374,
+                -0.2853131142937377,
+                733,
+                356,
+                2557,
+                -23,
+                -691,
+                2649,
+                -0.26085315213288035,
+                766,
+                367.6666666666667,
+                2832,
+                -23,
+                -704.6666666666667,
+                2924,
+                -0.24099407204742365,
+                1964,
+                433.6666666666667,
+                3004,
+                593.6666666666666,
+                229.33333333333326,
+                629.3333333333335,
+                0.36440677966101676,
+                905,
+                445.3333333333333,
+                2609,
+                -23,
+                -876.3333333333333,
+                2701,
+                -0.3244477354066395,
+                938,
+                457,
+                2884,
+                -23,
+                -890,
+                2976,
+                -0.29905913978494625,
+                971,
+                468.6666666666667,
+                3159,
+                -23,
+                -903.6666666666667,
+                3251,
+                -0.2779657541269353
+              ]
+            },
+            {
+              "dataset": "contiguous",
+              "axes": [
+                {
+                  "id": "axis1",
+                  "length": 7,
+                  "coordinateType": "linear",
+                  "origin": 0.25,
+                  "step": 0.5,
+                  "unit": "um"
+                },
+                {
+                  "id": "axis0",
+                  "length": 5,
+                  "coordinateType": "linear",
+                  "origin": -3,
+                  "step": 2,
+                  "unit": "um"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "axis1",
+                  "axis0"
+                ],
+                "x": 3,
+                "y": 2,
+                "width": 4,
+                "height": 3,
+                "fixedIndices": []
+              },
+              "peakRatio": {
+                "spectralAxis": "axis2",
+                "unit": "eV",
+                "sampleUnit": null,
+                "peakA": {
+                  "from": 10.5,
+                  "to": 11.25,
+                  "indices": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "centers": [
+                    10.5,
+                    10.75,
+                    11,
+                    11.25
+                  ]
+                },
+                "backgroundA": {
+                  "from": 10,
+                  "to": 10.5,
+                  "indices": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "centers": [
+                    10,
+                    10.25,
+                    10.5
+                  ]
+                },
+                "peakB": {
+                  "from": 11.75,
+                  "to": 12.5,
+                  "indices": [
+                    7,
+                    8,
+                    9,
+                    10
+                  ],
+                  "centers": [
+                    11.75,
+                    12,
+                    12.25,
+                    12.5
+                  ]
+                },
+                "backgroundB": {
+                  "from": 11.25,
+                  "to": 11.75,
+                  "indices": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "centers": [
+                    11.25,
+                    11.5,
+                    11.75
+                  ]
+                }
+              },
+              "sampleType": "float64",
+              "noData": null,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "values": [
+                1136,
+                231.66666666666666,
+                2136,
+                381.6666666666667,
+                209.33333333333337,
+                609.3333333333333,
+                0.3435448577680526,
+                1230,
+                243.33333333333334,
+                2470,
+                428.3333333333333,
+                256.66666666666663,
+                756.6666666666667,
+                0.3392070484581497,
+                1324,
+                255,
+                2804,
+                475,
+                304,
+                904,
+                0.336283185840708,
+                1418,
+                266.6666666666667,
+                3138,
+                521.6666666666666,
+                351.33333333333326,
+                1051.3333333333335,
+                0.33417882054533915,
+                1550,
+                332.6666666666667,
+                2570,
+                487.6666666666667,
+                219.33333333333326,
+                619.3333333333333,
+                0.3541442411194832,
+                700,
+                344.3333333333333,
+                2282,
+                -23,
+                -677.3333333333333,
+                2374,
+                -0.2853131142937377,
+                733,
+                356,
+                2557,
+                -23,
+                -691,
+                2649,
+                -0.26085315213288035,
+                766,
+                367.6666666666667,
+                2832,
+                -23,
+                -704.6666666666667,
+                2924,
+                -0.24099407204742365,
+                1964,
+                433.6666666666667,
+                3004,
+                593.6666666666666,
+                229.33333333333326,
+                629.3333333333335,
+                0.36440677966101676,
+                905,
+                445.3333333333333,
+                2609,
+                -23,
+                -876.3333333333333,
+                2701,
+                -0.3244477354066395,
+                938,
+                457,
+                2884,
+                -23,
+                -890,
+                2976,
+                -0.29905913978494625,
+                971,
+                468.6666666666667,
+                3159,
+                -23,
+                -903.6666666666667,
+                3251,
+                -0.2779657541269353
+              ]
+            },
+            {
+              "dataset": "compressed",
+              "sampleType": "int16",
+              "axes": [
+                {
+                  "id": "axis1",
+                  "length": 7,
+                  "coordinateType": "linear",
+                  "origin": 0.25,
+                  "step": 0.5,
+                  "unit": "um"
+                },
+                {
+                  "id": "axis0",
+                  "length": 5,
+                  "coordinateType": "linear",
+                  "origin": -3,
+                  "step": 2,
+                  "unit": "um"
+                },
+                {
+                  "id": "axis2",
+                  "length": 11,
+                  "coordinateType": "linear",
+                  "origin": 10,
+                  "step": 0.25,
+                  "unit": "eV"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "axis1",
+                  "axis0"
+                ],
+                "x": 3,
+                "y": 2,
+                "width": 4,
+                "height": 3,
+                "fixedIndices": [
+                  {
+                    "axisId": "axis2",
+                    "index": 5
+                  }
+                ]
+              },
+              "values": [
+                333,
+                368,
+                403,
+                438,
+                438,
+                -23,
+                -23,
+                -23,
+                543,
+                -23,
+                -23,
+                -23
+              ]
+            },
+            {
+              "dataset": "compressed",
+              "sampleType": "int16",
+              "axes": [
+                {
+                  "id": "axis1",
+                  "length": 7,
+                  "coordinateType": "linear",
+                  "origin": 0.25,
+                  "step": 0.5,
+                  "unit": "um"
+                },
+                {
+                  "id": "axis0",
+                  "length": 5,
+                  "coordinateType": "linear",
+                  "origin": -3,
+                  "step": 2,
+                  "unit": "um"
+                },
+                {
+                  "id": "axis2",
+                  "length": 11,
+                  "coordinateType": "linear",
+                  "origin": 10,
+                  "step": 0.25,
+                  "unit": "eV"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "axis1",
+                  "axis0"
+                ],
+                "x": 3,
+                "y": 2,
+                "width": 4,
+                "height": 3,
+                "fixedIndices": [
+                  {
+                    "axisId": "axis2",
+                    "index": 10
+                  }
+                ]
+              },
+              "values": [
+                643,
+                753,
+                863,
+                973,
+                753,
+                863,
+                973,
+                1083,
+                863,
+                973,
+                1083,
+                1193
+              ]
+            }
+          ]
+        },
+        "metadata": {},
+        "resourceLimits": {
+          "timeoutMs": 5000,
+          "maxInputBytes": 16489,
+          "maxDecodedPixels": 192,
+          "maxFrames": 16,
+          "maxHeapMiB": 512
+        }
+      },
+      "coverage": {
+        "features": [
+          "compression.deflate",
+          "discipline.spectroscopy",
+          "endian.big",
+          "format.hspy",
+          "image.bit-depth.16",
+          "image.sample.signed",
+          "layout.single-file",
+          "operation.spectral-reduction",
+          "oracle.region",
+          "oracle.replay",
+          "purejsimage.reader.hspy"
+        ],
+        "selectionReason": "Compare overlapping energy selections on both layouts. Check the unallocated chunk and the partial last chunk directly.",
+        "priority": "high",
+        "redundancyGroup": "hspy-signal"
+      },
+      "notes": [
+        "h5py 3.16.0 regenerates this scan. NumPy 2.5.5 sums channels in increasing native order. No tolerance or missing-value rule is applied."
+      ]
     },
     {
       "schemaVersion": 1,
@@ -144126,10 +145351,14 @@
       "networkPolicy": "optional",
       "maximumVendoredBytes": 26214400,
       "caseIds": [
+        "scientific/delmic/delmic-test-hyperspectral-h5",
         "scientific/envi/signal-bil",
         "scientific/envi/signal-bip",
         "scientific/envi/signal-bsq",
         "scientific/envi/signal-unitless",
+        "scientific/hdf5/hdf5-deflate-h5",
+        "scientific/hspy/hspy-example2-v3-1-hspy",
+        "scientific/hspy/signal",
         "scientific/velox-emd/superx-unbound-spectrum",
         "scientific/velox-emd/ultrax-eels-eds",
         "scientific/wdf/renishaw-renishaw-test-map-wdf",
@@ -144152,7 +145381,8 @@
         "scientific/envi/signal-bil",
         "scientific/envi/signal-bip",
         "scientific/envi/signal-bsq",
-        "scientific/envi/signal-unitless"
+        "scientific/envi/signal-unitless",
+        "scientific/hspy/signal"
       ],
       "selectors": [],
       "exclusions": []

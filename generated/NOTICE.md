@@ -1952,6 +1952,7 @@ Cases:
 - scientific/envi/signal-unitless
 - scientific/fits/int16-3x2
 - scientific/gsf/float32-3x2
+- scientific/hspy/signal
 - scientific/meta-image/int16-3x2
 - scientific/mrc/int16-3x2
 - scientific/nanonis-sxm/float32-3x2
