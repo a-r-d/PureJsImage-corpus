@@ -460,12 +460,37 @@ chunk dimensions and padding. The query digest is independent of both.
 | Project007, MemBlock_2642 | uint8 | 7,340,032 | 112 | 6 |
 | channels, Scan | big-endian float32 | 36 | 12 | 4 |
 | Generated calibrated control | big-endian int16 | 693 | 36 | 6 |
+| Generated unsigned words | big-endian uint16 | 72 | 24 | 6 |
+| Generated float words | big-endian float32 | 72 | 24 | 6 |
 
 These local comparisons passed. They reuse existing sources and contribute
 no additional catalog cases, region counts or vendored bytes. The
 [negative tests](../oracles/test_regions.py) change the transform order,
 channel order, byte order, stored samples, edge padding and digest. They
 also remove a chunk that a reader might otherwise replace with fill.
+
+The two native word checks need no instrument files. Use the library
+branch with `scripts/generate-ome-zarr-native.ts`. After installing the
+oracle environment and preparing the pinned schema above, run from
+the corpus root.
+
+```sh
+out=$(mktemp -d)
+node ../PureJsImage/scripts/generate-ome-zarr-native.ts "$out/native"
+node --import tsx src/validation/ngff-image.ts .cache/image-0.4.schema "$out/native/uint16" "$out/native/float32"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/native/uint16" --native uint16
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/native/float32" --native float32
+```
+
+The TypeScript source stores six 4 × 3 planes in little-endian order.
+The NumPy reference reconstructs each plane from its word indices,
+reverses depth and checks the big-endian bytes without converting any
+NaN to a Python float. This distinguishes two zero signs, subnormals,
+infinities and different NaN payloads. The original markers are 65,535
+and negative zero. They stay in the sidecar. The storage fill is zero
+for both stacks. Two original color values outside 24-bit RGB also
+stay in the sidecar. Standard channels A and C use white for display
+and B keeps its blue. The generated arrays have no instrument identity.
 
 ## Satellite acquisitions
 

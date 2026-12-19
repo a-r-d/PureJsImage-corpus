@@ -14,7 +14,7 @@ from ome_stack import CHANNELS, NAMES, ORIGIN, SCALE, stack
 
 @dataclass(frozen=True)
 class Reference:
-    dataset: str
+    dataset: str | None
     data: np.ndarray
     units: list[str]
     scale: list[float]
@@ -25,6 +25,35 @@ class Reference:
 
 def control_reference():
     return Reference("image", stack().astype(">i2"), ["micrometer"] * 3, SCALE, ORIGIN, CHANNELS)
+
+
+def native_reference(kind):
+    # Six input planes in C, Z order. Plane p starts at word p and wraps.
+    # Rotate unsigned words before viewing them as floats to retain NaN payloads.
+    if kind == "uint16":
+        words = np.array([0, 65535, 1, 32768, 32767, 128, 255, 256, 257, 4660, 43981, 32769], dtype=">u2")
+    elif kind == "float32":
+        words = np.array([0, 0x80000000, 1, 0x80000001, 0x7FC00042, 0x7FA00037, 0x7F800000,
+                          0xFF800000, 0x3F800000, 0xBF000000, 0x7F7FFFFF, 0xFFC01234], dtype=">u4")
+    else:
+        raise ValueError("Unknown native sample control")
+    data = words[(np.arange(6)[:, None] + np.arange(12)) % 12].reshape(3, 2, 3, 4)
+    if kind == "float32":
+        data = data.view(">f4")
+    return Reference(None, data[:, ::-1], ["nanometer"] * 3, [1, 4, 3, 2], [0, 2, -7, 5],
+                     [("A", "FFFFFF"), ("B", "0000FF"), ("C", "FFFFFF")], True)
+
+
+def check_native_annotations(receipt, reference):
+    original = receipt["plan"]["source"]
+    axes = {a["id"]: a for a in original["axes"]}
+    entries = [dict(name="A", color=-2147483648), dict(name="B", color=255),
+               dict(name="C", color=4294967295)]
+    marker = "-0" if reference.data.dtype.str == ">f4" else 65535
+    if (receipt["source"]["selection"] is not None or original["noDataValue"] != marker
+            or axes["c"]["entries"] != entries
+            or axes["z"]["coordinates"] != dict(type="linear", origin=6, step=-4)):
+        raise ValueError("Native marker, channel colors or original depth calibration changed")
 
 
 def lif_reference(path):
@@ -97,7 +126,7 @@ def read_metadata(root, reference):
     rendered = attrs["omero"]["channels"]
     if [(c["label"], c["color"]) for c in rendered] != reference.channels:
         raise ValueError("OMERO channel identities or colors differ from the source")
-    bounds = {"|u1": (0, 255), ">f4": (0, 1), ">i2": (-32768, 32767)}
+    bounds = {"|u1": (0, 255), ">u2": (0, 65535), ">f4": (0, 1), ">i2": (-32768, 32767)}
     low, high = bounds[reference.data.dtype.str]
     if any(c["window"] != dict(min=low, start=low, end=high, max=high) for c in rendered):
         raise ValueError("Unexpected display limits")
@@ -163,7 +192,7 @@ def query_digest(reference):
     """Pin the same six regions for every output layout, including full-width tiles."""
     data = reference.data
     channels, depth, rows, columns = data.shape
-    side, edge = {"image": (2, 4), "Scan": (2, 2), "MemBlock_2642": (32, 256)}[reference.dataset]
+    side, edge = {None: (2, 2), "image": (2, 4), "Scan": (2, 2), "MemBlock_2642": (32, 256)}[reference.dataset]
     center = (edge - side) // 2
     across_x = min(columns - side, edge - side // 2)
     across_y = min(rows - side, edge - side // 2)
@@ -193,13 +222,16 @@ def verify(root, reference):
         json.dumps(key).encode() + b":" + object_bytes(root, key, 1 << 20) for key in keys) + b"}"
     if (receipt["schemaVersion"] != 1 or receipt["writer"] != "purejsimage/czyx-v1"
             or receipt["metadataSha256"] != hashlib.sha256(metadata).hexdigest()
-            or source["selection"]["datasetId"] != reference.dataset
             or source["chunkTableSha256"] != report["chunkTableSha256"]
             or plan["reverseZ"] != reference.reverse_z or plan["translation"] != reference.origin
-            or plan["scale"] != reference.scale or plan["chunkCount"] != report["chunks"]
-            or "noDataValue" in plan.get("source", {})):
+            or plan["scale"] != reference.scale or plan["chunkCount"] != report["chunks"]):
         raise ValueError("Writer receipt differs from checked source or stored bytes")
-    if reference.dataset != "image":
+    if reference.dataset is None:
+        check_native_annotations(receipt, reference)
+    elif (not isinstance(source["selection"], dict) or source["selection"].get("datasetId") != reference.dataset
+          or "noDataValue" in plan.get("source", {})):
+        raise ValueError("Writer receipt differs from checked source or stored bytes")
+    elif reference.dataset != "image":
         axes = {a["id"]: a for a in plan["source"]["axes"]}
         for index, name in enumerate("xyz", 1):
             evidence = axes[name]["calibration"]
@@ -218,6 +250,10 @@ if __name__ == "__main__":
     sources = parser.add_mutually_exclusive_group(required=True)
     sources.add_argument("--lif", type=Path)
     sources.add_argument("--control", action="store_true")
+    sources.add_argument("--native", choices=["uint16", "float32"])
     args = parser.parse_args()
-    expected = control_reference() if args.control else lif_reference(args.lif)
+    if args.native:
+        expected = native_reference(args.native)
+    else:
+        expected = control_reference() if args.control else lif_reference(args.lif)
     print(json.dumps(verify(args.directory, expected), sort_keys=True))

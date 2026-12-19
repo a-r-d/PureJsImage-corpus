@@ -122,6 +122,24 @@ class IndependentMeasurements(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "padding"):
                 check_control(root)
 
+    def test_native_stack_words_and_sidecar_markers_are_independent_of_display_fill(self):
+        from verify_ome_export import check_native_annotations, native_reference
+        reference = native_reference("float32")
+        self.assertEqual(reference.data[0, 1].tobytes()[:24].hex(),
+                         "000000008000000000000001800000017fc000427fa00037")
+        self.assertEqual(native_reference("uint16").data[2, 0, 0].tobytes().hex(), "008000ff01000101")
+        entries = [dict(name=name, color=color) for name, color in zip("ABC", [-2147483648, 255, 4294967295])]
+        depth = dict(type="linear", origin=6, step=-4)
+        original = dict(noDataValue="-0", axes=[dict(id="c", entries=entries), dict(id="z", coordinates=depth)])
+        receipt = dict(plan=dict(source=original), source=dict(selection=None))
+        check_native_annotations(receipt, reference)
+        for obj, key, changed in [(original, "noDataValue", 0), (entries[0], "color", 0xFFFFFF),
+                                  (depth, "step", 4), (receipt["source"], "selection", {})]:
+            saved, obj[key] = obj[key], changed
+            with self.assertRaisesRegex(ValueError, "Native marker"):
+                check_native_annotations(receipt, reference)
+            obj[key] = saved
+
     def test_export_verifier_checks_native_byte_order_transforms_and_receipt_independently(self):
         from ome_stack import generate
         from verify_ome_export import control_reference, verify, verify_array
