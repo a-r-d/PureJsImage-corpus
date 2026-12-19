@@ -211,10 +211,15 @@ export async function identifyPureJsImageLibrary(
     hash.update(await readFile(file));
     hash.update('\0');
   }
-  const [gitRevision, gitStatus] = await Promise.all([
-    gitOutput(path, ['rev-parse', 'HEAD']),
-    gitOutput(path, ['status', '--porcelain']),
-  ]);
+  // An unpacked build can live inside a different checkout or under node_modules.
+  // Attribute a revision only when that repository tracks this package.
+  const tracked = await gitOutput(path, ['ls-files', '--error-unmatch', '--', 'package.json']);
+  const [gitRevision, gitStatus] = tracked
+    ? await Promise.all([
+        gitOutput(path, ['rev-parse', 'HEAD']),
+        gitOutput(path, ['status', '--porcelain']),
+      ])
+    : [];
   return {
     packageName,
     version,
