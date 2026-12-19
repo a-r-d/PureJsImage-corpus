@@ -1,0 +1,24 @@
+docs/measurement-checks.md
+  s_54f3aec499a630::t_61df078f95020d 114-122
+  s_54f3aec499a630::t_5c02c3c495d56f 7-9
+.github/workflows/measurements.yml
+  s_54f3aec499a630::t_368bf83e5973cb 58,62,67-68,81,83
+  s_54f3aec499a630::t_cd903e2fdeab26 1-15,17-57,59-61,63-66,69-80,82,84-95
+  s_54f3aec499a630::t_4a00d939ca1dc1 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da4461f4a10bce903222f2a9435087981f2c4406",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
