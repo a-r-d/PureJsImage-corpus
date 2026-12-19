@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 709
+Total cases: 710
 
 ## discipline
 
@@ -11,8 +11,8 @@ Total cases: 709
 | cameras | 6 |
 | chemistry | 7 |
 | diffraction | 31 |
-| earth | 13 |
-| geo | 114 |
+| earth | 14 |
+| geo | 115 |
 | medical | 21 |
 | microscopy | 173 |
 | planetary | 19 |
@@ -24,7 +24,7 @@ Total cases: 709
 
 | Value | Cases |
 | --- | ---: |
-| regions | 631 |
+| regions | 632 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 709
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 556 |
+| replay | 557 |
 
 ## numericalCasesByFamily
 
@@ -181,7 +181,7 @@ Total cases: 709
 | segy | 2 |
 | semper | 9 |
 | sentinel1 | 2 |
-| sentinel2 | 1 |
+| sentinel2 | 2 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -370,7 +370,7 @@ Total cases: 709
 | segy | 2 |
 | semper | 9 |
 | sentinel1 | 2 |
-| sentinel2 | 1 |
+| sentinel2 | 2 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -403,6 +403,7 @@ Total cases: 709
 
 | Value | Cases |
 | --- | ---: |
+| stac-offset-applied | 1 |
 | unspecified | 709 |
 
 ## layoutType
@@ -410,7 +411,7 @@ Total cases: 709
 | Value | Cases |
 | --- | ---: |
 | archive | 2 |
-| companion-set | 55 |
+| companion-set | 56 |
 | directory-tree | 17 |
 | single-file | 635 |
 
@@ -420,7 +421,7 @@ Total cases: 709
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 694 |
+| valid | 695 |
 
 ## certification
 
@@ -428,7 +429,7 @@ Total cases: 709
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 625 |
+| single-oracle | 626 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -472,7 +473,7 @@ Total cases: 709
 | gzip | 8 |
 | jpeg2000 | 1 |
 | lzw | 1 |
-| none | 67 |
+| none | 68 |
 | qoi | 8 |
 | rle | 1 |
 | unknown | 64 |
@@ -496,7 +497,7 @@ Total cases: 709
 
 | Value | Cases |
 | --- | ---: |
-| xy | 133 |
+| xy | 134 |
 | xyz | 35 |
 
 ## tiling
@@ -514,20 +515,20 @@ Total cases: 709
 | Value | Cases |
 | --- | ---: |
 | no | 654 |
-| yes | 55 |
+| yes | 56 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 692 |
+| no | 693 |
 | yes | 17 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 709 |
+| no | 710 |
 
 ## pureJsImageRegistration
 
@@ -635,7 +636,7 @@ Total cases: 709
 | sdt | 1 |
 | segy | 2 |
 | sentinel1 | 2 |
-| sentinel2 | 1 |
+| sentinel2 | 2 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "totalCases": 709,
+  "totalCases": 710,
   "families": 187,
   "research": {
-    "cases": 631,
+    "cases": 632,
     "families": 168
   },
   "uniqueStorage": {
     "inGit": {
-      "objects": 101,
-      "bytes": 2939430
+      "objects": 105,
+      "bytes": 2945866
     },
     "externalMembers": {
       "objects": 899,
@@ -21,13 +21,13 @@
     }
   },
   "numerical": {
-    "cases": 631,
+    "cases": 632,
     "families": 168,
-    "regions": 917,
+    "regions": 920,
     "series": 62,
     "calibrated": 142,
-    "transforms": 285,
-    "masks": 256,
+    "transforms": 288,
+    "masks": 259,
     "reductions": 14,
     "peakRatios": 13,
     "unavailableWindows": 1,
@@ -40,8 +40,8 @@
       "cameras": 6,
       "chemistry": 7,
       "diffraction": 31,
-      "earth": 13,
-      "geo": 114,
+      "earth": 14,
+      "geo": 115,
       "medical": 21,
       "microscopy": 173,
       "planetary": 19,
@@ -50,12 +50,12 @@
       "weather": 22
     },
     "comparison": {
-      "regions": 631,
+      "regions": 632,
       "structural": 78
     },
     "numericalEvidence": {
       "published": 75,
-      "replay": 556
+      "replay": 557
     },
     "numericalCasesByFamily": {
       "afni": 2,
@@ -201,7 +201,7 @@
       "segy": 2,
       "semper": 9,
       "sentinel1": 2,
-      "sentinel2": 1,
+      "sentinel2": 2,
       "sfrm": 1,
       "sif": 2,
       "smv": 1,
@@ -387,7 +387,7 @@
       "segy": 2,
       "semper": 9,
       "sentinel1": 2,
-      "sentinel2": 1,
+      "sentinel2": 2,
       "sfrm": 1,
       "sif": 2,
       "smv": 1,
@@ -417,23 +417,24 @@
       "zspy": 4
     },
     "dialect": {
+      "stac-offset-applied": 1,
       "unspecified": 709
     },
     "layoutType": {
       "archive": 2,
-      "companion-set": 55,
+      "companion-set": 56,
       "directory-tree": 17,
       "single-file": 635
     },
     "classification": {
       "invalid": 14,
       "nonconformant": 1,
-      "valid": 694
+      "valid": 695
     },
     "certification": {
       "generator-reviewed": 26,
       "multi-oracle": 6,
-      "single-oracle": 625,
+      "single-oracle": 626,
       "uncertified": 52
     },
     "bitDepth": {
@@ -465,7 +466,7 @@
       "gzip": 8,
       "jpeg2000": 1,
       "lzw": 1,
-      "none": 67,
+      "none": 68,
       "qoi": 8,
       "rle": 1,
       "unknown": 64,
@@ -480,21 +481,21 @@
       "single": 114
     },
     "dimensionalityAndAxes": {
-      "xy": 133,
+      "xy": 134,
       "xyz": 35
     },
     "tiling": {},
     "pyramids": {},
     "companionFiles": {
       "no": 654,
-      "yes": 55
+      "yes": 56
     },
     "directoryTrees": {
-      "no": 692,
+      "no": 693,
       "yes": 17
     },
     "httpRange": {
-      "no": 709
+      "no": 710
     },
     "pureJsImageRegistration": {
       "afni": 2,
@@ -599,7 +600,7 @@
       "sdt": 1,
       "segy": 2,
       "sentinel1": 2,
-      "sentinel2": 1,
+      "sentinel2": 2,
       "sfrm": 1,
       "sif": 2,
       "smv": 1,

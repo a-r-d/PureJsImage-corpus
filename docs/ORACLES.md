@@ -233,11 +233,33 @@ The [NumPy calculation](../oracles/optical_analysis.py) uses Rasterio for
 input and coordinates. These cases remain single-oracle because the
 calculations share the same decoder.
 
-| Scene | 7 × 3 crops | 600 × 420 crops | Layer results | Numerical components |
-| --- | ---: | ---: | ---: | ---: |
-| Sentinel-2A | 4 | 1 | 25 | 2,268,756 |
-| Landsat 4, 5 or 7 (each) | 5 | 2 | 42 | 5,041,050 |
-| Landsat 9 | 5 | 2 | 42 | 5,041,050 |
+| Scene | 7 × 3 crops | 9 × 5 crops | 600 × 420 crops | Layer results | Numerical components |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sentinel-2A | 4 | 3 | 1 | 40 | 2,269,971 |
+| Landsat 4, 5 or 7 (each) | 5 | 0 | 2 | 42 | 5,041,050 |
+| Landsat 9 | 5 | 0 | 2 | 42 | 5,041,050 |
+
+Revision 3 of [T10SEG](../catalog/cases/geo/geo-sentinel2-t10seg-20240625.json)
+adds a cirrus boundary and a separate data edge. The 9 × 5 crop at
+(2061, 233) has 45 valid NDVI values. Class 10 excludes 36 with cloud
+screening. The first pixel has red DN 2,096 and near-infrared DN 1,857.
+Subtract 1,000 from each and divide by 10,000 to get reflectances 0.1096
+and 0.0857. NDVI is −239 / 1,953 before rounding to float32. At
+(2499, 5117), another 9 × 5 crop spans the row 5120 tile boundary.
+Twenty positions have no data, leaving 25 valid ratios without screening.
+
+The [generated STAC case](../catalog/cases/geo/geo-sentinel2-stac-offset-applied.json)
+uses the older `sentinel-2-l2a` collection convention. Its page declares
+`earthsearch:boa_offset_applied` as true. The original −0.1 offset is
+still present in each reflectance band's metadata. The stored values
+already include that adjustment. Apply the scale 0.0001 only.
+At (14, 13) the NDVI is (2924 − 1307) / (2924 + 1307). Cloud screening
+rejects that pixel. In the 5 × 5 region starting at (13, 13), two pixels
+are missing a band. The 23 remaining ratios become 11 with screening.
+The [recipe](../oracles/stac_control.py) regenerates all 6,436 bytes.
+The [local transport](../src/purejsimage/stac.ts) serves only the page
+and pinned files. Run the offline collection to check the STAC search,
+tile ranges, native samples and both NDVI windows without a network.
 
 The reference computes reflectance from the declared coefficients. For
 these files it can use exact integer numerators before division. Sentinel-2

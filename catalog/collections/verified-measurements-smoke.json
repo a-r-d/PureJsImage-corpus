@@ -7,6 +7,7 @@
   "networkPolicy": "offline",
   "maximumVendoredBytes": 2097152,
   "caseIds": [
+    "geo/sentinel2/stac-offset-applied",
     "scientific/envi/signal-bil",
     "scientific/envi/signal-bip",
     "scientific/envi/signal-bsq",

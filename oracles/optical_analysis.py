@@ -42,6 +42,31 @@ def ratio(a, b):
     return np.divide(a-b, a+b, out=np.full(a.shape, np.nan), where=(a+b != 0))
 
 
+def pack_layers(arrays, samples, digest):
+    layers = []
+    for name, (unit, data) in arrays.items():
+        if name != "cloud-mask":
+            data = data.astype("<f4")
+            data[data == 0] = 0
+            data.view("<u4")[np.isnan(data)] = 0x7FC00000
+        samples.update(data.tobytes())
+        digest.update(display(name, data))
+        layer = dict(product=name, unit=unit)
+        if data.shape[0] * data.shape[1] <= 1024:
+            layer["values"] = [v if np.isfinite(v) else None for v in data.ravel().tolist()]
+        layers.append(layer)
+    return layers
+
+
+def finish(windows, samples, digest):
+    evidence = [dict(implementation="numpy", version=version("numpy"), result="success",
+                     operation="optical_analysis.py", canonicalOutputSha256=h.hexdigest(),
+                     notes=f"Rasterio native samples. {label} in window and layer order.")
+                for h, label in [(samples, "Little-endian float32 measurements and uint8 masks"),
+                                 (digest, "Concatenated RGBA8 display pixels")]]
+    return dict(windows=windows, samplesSha256=samples.hexdigest(), rgbaSha256=digest.hexdigest()), evidence
+
+
 def measure(path, family):
     s2 = family == "sentinel2"
     if s2:
@@ -73,6 +98,11 @@ def measure(path, family):
     windows = []
     selections = [(x, y, 7, 3, screened) for x, y, screened in locations]
     selections.extend((x, y, 600, 420, False) for x, y in crops)
+    if s2:
+        # Two views of a cirrus boundary and a separate data/fill edge.
+        # The latter spans the 5120 tile seam on the 10 m grid.
+        selections.extend([(2061, 233, 9, 5, False), (2061, 233, 9, 5, True),
+                           (2499, 5117, 9, 5, False)])
     for x, y, width, height, screened in selections:
         window = Window(x, y, width, height)
         with rasterio.open(paths[0]) as ds:
@@ -130,24 +160,8 @@ def measure(path, family):
             dn = read(next(path.parent.glob(f"*_{thermal}.TIF")))
             arrays["surface-temperature"] = ("K", dn * float(temp[f"TEMPERATURE_MULT_BAND_{thermal}"])
                                               + float(temp[f"TEMPERATURE_ADD_BAND_{thermal}"]))
-        layers = []
-        for name, (unit, data) in arrays.items():
-            if name != "cloud-mask":
-                data = data.astype("<f4")
-                data[data == 0] = 0
-                data.view("<u4")[np.isnan(data)] = 0x7FC00000
-            samples.update(data.tobytes())
-            digest.update(display(name, data))
-            layer = dict(product=name, unit=unit)
-            if width*height <= 1024:
-                layer["values"] = [v if np.isfinite(v) else None for v in data.ravel().tolist()]
-            layers.append(layer)
+        layers = pack_layers(arrays, samples, digest)
         windows.append(dict(region=dict(x=x, y=y, width=width, height=height), maskClouds=screened,
                             pixelToWorld=transform, epsg=crs.to_epsg(),
                             pixelRegistration="pixel-is-area" if s2 else "pixel-is-point", layers=layers))
-    evidence = [dict(implementation="numpy", version=version("numpy"), result="success",
-                     operation="optical_analysis.py", canonicalOutputSha256=h.hexdigest(),
-                     notes=f"Rasterio native samples. {label} in window and layer order.")
-                for h, label in [(samples, "Little-endian float32 measurements and uint8 masks"),
-                                 (digest, "Concatenated RGBA8 display pixels")]]
-    return dict(windows=windows, samplesSha256=samples.hexdigest(), rgbaSha256=digest.hexdigest()), evidence
+    return finish(windows, samples, digest)

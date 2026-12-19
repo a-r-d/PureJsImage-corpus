@@ -7,6 +7,8 @@
   "networkPolicy": "optional",
   "maximumVendoredBytes": 26214400,
   "caseIds": [
+    "geo/sentinel2/stac-offset-applied",
+    "geo/sentinel2/t10seg-20240625",
     "scientific/bcf/bruker-16x16-12bit-packed-8bit-bcf",
     "scientific/bcf/bruker-30x30-instructively-packed-16bit-compressed-bcf",
     "scientific/bcf/bruker-bcf-v2-50x50px-bcf",

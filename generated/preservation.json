@@ -54,7 +54,6 @@
     "geo/nwt-grc/nwt-grc-nwt-grc-grc",
     "geo/nwt-grd/nwt-grd-nwt-grd-grd",
     "geo/pcraster/pcraster-ldd-map",
-    "geo/sentinel2/t10seg-20240625",
     "geo/terragen/terragen-float32-ter",
     "geo/usgsdem/usgsdem-record-1025-ending-with-linefeed-dem",
     "ordinary/libavif/irot-alpha",

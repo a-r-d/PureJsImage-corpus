@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-709-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-710-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -338,7 +338,7 @@ generated; external files are checksum-checked downloads.
 | **`segy`** | SEG-Y. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`semper`** | SEMPER UNF microscopy images and spectra. | 9 | 9 | 0 | 9 | scientific | single-file |
 | **`sentinel1`** | Sentinel-1 SAFE products and IW annotation and measurement pairs. | 2 | 7 | 0 | 7 | scientific | companion-set, directory-tree |
-| **`sentinel2`** | Sentinel-2 Level-2A spectral, atmospheric and quality layers. | 1 | 26 | 0 | 26 | geo | directory-tree |
+| **`sentinel2`** | Sentinel-2 Level-2A spectral, atmospheric and quality layers. | 2 | 30 | 4 | 26 | geo | companion-set, directory-tree |
 | **`sfrm`** | Bruker SFRM. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`sif`** | Andor SIF. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`smv`** | ADSC SMV. | 1 | 1 | 0 | 1 | scientific | single-file |
@@ -366,7 +366,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **709** | **1016** | **107** | **909** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **710** | **1020** | **111** | **909** | — | — |
 
 ## Use the catalog in another tool
 

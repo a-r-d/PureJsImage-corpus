@@ -13,6 +13,27 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_stac_offset_is_applied_once_before_cloud_screening(self):
+        from stac_control import generate, reference
+        with TemporaryDirectory() as root:
+            path = Path(root) / "page.json"
+            for name, data in generate().items():
+                (path.parent / name).write_bytes(data)
+            result = reference(path, "sentinel2", "geo")
+            first, second = result["analysis"]["windows"]
+            raw = first["layers"][0]["values"]
+            screened = second["layers"][0]["values"]
+            self.assertEqual(sum(v is not None for v in raw), 23)
+            self.assertEqual(sum(v is not None for v in screened), 11)
+            self.assertIsNone(raw[0])
+            self.assertIsNone(raw[19])
+            self.assertEqual(raw[1], float(np.float32((2924 - 1307) / (2924 + 1307))))
+            self.assertIsNone(screened[1])
+            self.assertEqual(result["metadata"]["B08.offset"], 0)
+            path.write_bytes(path.read_bytes().replace(b"true", b"false"))
+            with self.assertRaisesRegex(ValueError, "control changed"):
+                reference(path, "sentinel2", "geo")
+
     def test_bcf_subset_reconstructs_omitted_energy_centers(self):
         from verify_measurement import check_energy_axis, calculate
         axis = dict(length=6, unit="keV", coordinates=dict(type="linear", origin=-0.25, step=0.25))

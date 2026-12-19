@@ -1915,6 +1915,7 @@ Cases:
 - geo/geozarr/int16-2x3
 - geo/netcdf/cf-latlon-int16
 - geo/netcdf/classic-int16
+- geo/sentinel2/stac-offset-applied
 - geo/srtm-hgt/n00e000-1201
 - geo/world-file/png-affine
 - negative/geozarr/invalid-metadata

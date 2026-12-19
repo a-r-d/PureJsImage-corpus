@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "generated/geo-sentinel2-stac-offset-applied",
+  "kind": "generated",
+  "caseId": "geo/sentinel2/stac-offset-applied",
+  "description": "Run the pinned Rasterio and NumPy recipe. Replay regenerates the STAC page and all three tiled GeoTIFFs before making comparisons.",
+  "generator": "oracles/stac_control.py:generate",
+  "parameters": {
+    "rasterio": "1.5.2",
+    "gdal": "3.12.2",
+    "numpy": "2.5.5",
+    "python": "3.12.13"
+  }
+}

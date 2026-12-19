@@ -3,9 +3,28 @@ import { expect, it, vi } from 'vitest';
 import { loadCatalog } from '../src/catalog/load.js';
 import type { SatelliteAnalysis } from '../src/catalog/types.js';
 import { compareSatelliteAnalysis } from '../src/purejsimage/satellite.js';
+import { localStacFetch } from '../src/purejsimage/stac.js';
 import { validateSemantics } from '../src/validation/semantic.js';
 
 const sha = (bytes: number[]) => createHash('sha256').update(Uint8Array.from(bytes)).digest('hex');
+
+it('replays STAC ranges from local files only, including the short final range', async () => {
+  const fetch = localStacFetch(new Map([['red.tif', Uint8Array.of(1, 3, 6, 9)]]));
+  const href = 'https://scene.invalid/red.tif';
+  const options = { headers: { range: 'bytes=2-80' } };
+  const response = await fetch(href, options);
+  expect(response.status).toBe(206);
+  expect(response.headers.get('content-range')).toBe('bytes 2-3/4');
+  expect(new Uint8Array(await response.arrayBuffer())).toEqual(Uint8Array.of(6, 9));
+  for (const url of [
+    `${href}?extra`,
+    'https://other.invalid/red.tif',
+    'https://scene.invalid/missing.tif',
+  ])
+    await expect(fetch(url, options)).rejects.toThrow('Unexpected offline');
+  await expect(fetch(href)).rejects.toThrow('byte range');
+  await expect(fetch(href, { headers: { range: 'bytes=4-8' } })).rejects.toThrow('byte range');
+});
 const region = { x: 5, y: 9, width: 2, height: 1 };
 const pixelToWorld = [10, 0, 501000, 0, -10, 4100000];
 const expected: SatelliteAnalysis = {
@@ -85,7 +104,7 @@ it('rejects analysis above either limit before reading and checks units', async 
 });
 it('requires independent evidence, valid mask codes and an explicit analysis operation', async () => {
   const catalog = await loadCatalog();
-  const c = catalog.cases.find((item) => item.format.family === 'sentinel2');
+  const c = catalog.cases.find((item) => item.id === 'geo/sentinel2/t10seg-20240625');
   if (c?.expected.comparison.method !== 'regions' || !c.expected.comparison.satellite)
     throw Error('Missing scene');
   const a = c.expected.comparison.satellite;
