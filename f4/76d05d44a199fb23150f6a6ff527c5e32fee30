@@ -1,0 +1,49 @@
+catalog/sources/apple-hyperspectral-20719557.json
+  s_54f3aec499a630::t_6164fbc9000bfb 1-27
+generated/preservation.json
+  s_54f3aec499a630::t_6164fbc9000bfb 5,7-8,11-12,16,18-19,22-23,32-33,40-41,1685-1699,9049-9063,11234-11246,12725-12737
+docs/ORACLES.md
+  s_54f3aec499a630::t_409ef57916ab30 27,32,160-189,825
+test/spectral-measurements.test.ts
+  s_54f3aec499a630::t_52a47c65cb3677 63-80
+  s_54f3aec499a630::t_6d340f5210375f 44-62,81-82
+README.md
+  s_54f3aec499a630::t_6164fbc9000bfb 21,218,369
+catalog/cases/scientific/scientific-envi-apple-skin-flesh.json
+  s_54f3aec499a630::t_6164fbc9000bfb 1-266
+catalog/cases/scientific/scientific-envi-headwall-dark.json
+  s_54f3aec499a630::t_6164fbc9000bfb 1-415
+generated/cases.jsonl
+  s_54f3aec499a630::t_6164fbc9000bfb 362,364
+generated/coverage.md
+  s_54f3aec499a630::t_6164fbc9000bfb 3,19,27,35,75,250,407,414,424,432,441-442,450,453,461,476,487,500,518,524,531,561
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_6164fbc9000bfb 18-19
+generated/coverage.json
+  s_54f3aec499a630::t_6164fbc9000bfb 3,6,15-16,19-20,24,26,30-33,48,53,58,95,267,421,425,432,437,443-444,449,452,457,469,477,484,491,494,498,525
+catalog/sources/plantcv-headwall.json
+  s_54f3aec499a630::t_6164fbc9000bfb 1-24
+generated/NOTICE.md
+  s_54f3aec499a630::t_6164fbc9000bfb 501-512,2081-2089
+  s_54f3aec499a630::t_713b0ec1c4e70d 2090-2092
+generated/catalog.json
+  s_54f3aec499a630::t_335d2d1105e1b3 119-145,1921-1944,87514-87932,88120-88622,150646-150647
+oracles/measurements.py
+  s_54f3aec499a630::t_1bcc25b4b7145c 77-132,172-173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f476d05d44a199fb23150f6a6ff527c5e32fee30",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
