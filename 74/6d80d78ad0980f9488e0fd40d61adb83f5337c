@@ -1,0 +1,22 @@
+src/purejsimage/runner.ts
+  s_54f3aec499a630::t_729a5c19a142b1 214-217,222
+  s_54f3aec499a630::t_c5091c10a25f57 218-221
+test/library-identity.test.ts
+  s_54f3aec499a630::t_729a5c19a142b1 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "746d80d78ad0980f9488e0fd40d61adb83f5337c",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
