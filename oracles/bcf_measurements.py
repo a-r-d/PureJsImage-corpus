@@ -47,9 +47,9 @@ def occupancy(data, shape):
     return short, omitted
 
 
-def reference(path, family, domain):
+def read_map(path, filename):
     from rsciio.bruker._api import BCF_reader
-    if (domain, family) != ("scientific", "bcf") or path.name not in EXPECTED:
+    if filename not in EXPECTED:
         raise ValueError("Unpinned BCF measurement")
     reader = BCF_reader(str(path))
     header = reader.header
@@ -67,8 +67,17 @@ def reference(path, family, domain):
     if cube.dtype.kind != "u" or cube.shape != (height, width, len(stored)):
         raise ValueError("Inconsistent hypermap geometry")
     summed = cube.sum(axis=(0, 1), dtype=np.uint64)
-    if (np.count_nonzero(summed != stored), short, omitted) != EXPECTED[path.name]:
+    if (np.count_nonzero(summed != stored), short, omitted) != EXPECTED[filename]:
         raise ValueError("Channel agreement or stored occupancy changed")
+    return header, spectrum, cube, summed, omitted
+
+
+def reference(path, family, domain):
+    if (domain, family) != ("scientific", "bcf"):
+        raise ValueError("Expected a BCF measurement")
+    header, spectrum, cube, summed, omitted = read_map(path, path.name)
+    height, width = cube.shape[:2]
+    stored = spectrum.data
     energy = linear("energy", len(stored), spectrum.offset, spectrum.scale, "keV")
     digest = hashlib.sha256(stored.astype(">u4").tobytes()).hexdigest()
     regions = [dict(dataset="SpectrumData0", axes=[energy], sampleType="uint32",

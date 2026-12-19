@@ -75,7 +75,7 @@ centers, units, all results and every mask entry separately. These checks
 use exact binary64 values unless the case declares an absolute tolerance.
 Each result counts against both frame and pixel limits.
 
-### Replay an exported WDF subset
+### Replay an exported WDF or BCF subset
 
 Run the [standalone NumPy check](../oracles/verify_measurement.py) on a
 measurement directory saved with `--embed-subset`. It reads the NumPy files
@@ -87,6 +87,7 @@ compares all seven products and masks with zero tolerance.
 ```sh
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result --source /path/to/renishaw_test_streamline.wdf
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/eds --source /path/to/16x16_12bit_packed_8bit.bcf
 ```
 
 Without the original file this establishes consistency with the saved
@@ -94,6 +95,15 @@ samples. The optional second command checks the SHA-256 of a local WDF up to
 128 MiB. It uses ORGN to reconstruct the grid, checks WMAP and reselects
 the channels from the full XLST before comparing the native samples. Use
 only for the regular monotone Raman maps covered by the WDF recipe.
+
+For BCF, the script reconstructs every energy center from the saved origin,
+step and full length before selecting the required channels. This detects a
+missing channel even if other centers fall inside the same window. It reads
+big-endian uint32 counts and does subtraction in float64. To check the
+source, supply the 16 × 16, 30 × 30 or 50 × 50 file from the
+[BCF cases](#bruker-spectrum-and-map-counts). The script matches the
+content hash to the catalog before RosettaSciIO opens the map. It checks
+the spatial and energy axes and the native counts at every selected pixel.
 
 ### WDF measurement selection
 

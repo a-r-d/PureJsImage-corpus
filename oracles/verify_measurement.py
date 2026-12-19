@@ -1,4 +1,4 @@
-"""Independently recompute a WDF measurement from the exported NumPy subset."""
+"""Independently recompute a WDF or BCF measurement from the NumPy subset."""
 import argparse
 import hashlib
 import io
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from instrument_maps import wdf_grid
+from instrument_maps import linear, wdf_grid
 
 
 CAPS = {"measurement.json": 1 << 20, "project.json": 1 << 20, "summary.json": 16384,
@@ -81,6 +81,44 @@ def calculate(samples, centers, request):
     return groups, planes, np.isfinite(planes)
 
 
+def check_energy_axis(axis, indices, centers, request):
+    n = axis["length"]
+    calibration = axis["coordinates"]
+    if (type(n) is not int or not 0 < n <= 4096 or calibration["type"] != "linear" or
+            not math.isfinite(calibration["origin"]) or not math.isfinite(calibration["step"]) or
+            calibration["step"] <= 0 or axis["unit"] != "keV"):
+        raise ValueError("Invalid BCF energy axis")
+    full = calibration["origin"] + calibration["step"] * np.arange(n, dtype=np.float64)
+    expected = np.unique(np.concatenate(members(full, request)))
+    if not np.array_equal(indices, expected) or not np.array_equal(centers, full[expected]):
+        raise ValueError("BCF subset omits or changes a selected energy")
+
+
+def bcf_grid(source, identity, axis):
+    from bcf_measurements import EXPECTED, read_map
+    # The specialist reader materializes the full hypermap. Limit it to the
+    # verified compact acquisitions, even if a user renamed a local copy.
+    cases = Path(__file__).resolve().parents[1] / "catalog/cases/scientific"
+    for record in cases.glob("scientific-bcf-*.json"):
+        asset = json.loads(record.read_text())["assets"][0]
+        if (asset["path"] in EXPECTED and asset["sha256"] == identity["digest"] and
+                asset["bytes"] == identity["size"]):
+            break
+    else:
+        raise ValueError("BCF input is outside the pinned reference set")
+    header, spectrum, cube, _, omitted = read_map(source, asset["path"])
+    if omitted:
+        raise ValueError("Cannot verify spatial samples against an incomplete map")
+    h, w, n = cube.shape
+    calibration = axis["coordinates"]
+    if (axis["length"], calibration["origin"], calibration["step"]) != (n, spectrum.offset, spectrum.scale):
+        raise ValueError("Original energy calibration differs")
+    axes = [linear("x", w, 0, header.x_res, header.units),
+            linear("y", h, 0, header.y_res, header.units)]
+    energies = spectrum.offset + spectrum.scale * np.arange(n, dtype=np.float64)
+    return axes, energies, np.arange(w * h).reshape(h, w), cube.reshape(-1, n)
+
+
 def check_source(source, project, job, indices, centers, samples):
     identity = project["sourceReferences"][0]["identity"]["resources"][0]["identity"]
     if (identity["kind"] != "content" or identity["algorithm"] != "sha256"
@@ -89,7 +127,10 @@ def check_source(source, project, job, indices, centers, samples):
     with source.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != identity["digest"]:
             raise ValueError("Original source digest differs")
-    axes, shifts, points, data = wdf_grid(source)
+    if job["reader"]["id"] == "purejsimage/bcf":
+        axes, full, points, data = bcf_grid(source, identity, job["selection"]["axis"])
+    else:
+        axes, full, points, data = wdf_grid(source)
     for original, saved in zip(axes, job["spatialAxes"], strict=True):
         for field in ("id", "unit", "length"):
             if original[field] != saved[field]:
@@ -97,8 +138,8 @@ def check_source(source, project, job, indices, centers, samples):
         if any(original[key] != saved["coordinates"][key] for key in ("origin", "step")):
             raise ValueError("Spatial calibration differs")
     request = job["request"]
-    expected = np.unique(np.concatenate(members(shifts, request)))
-    if not np.array_equal(expected, indices) or not np.array_equal(shifts[expected], centers):
+    expected = np.unique(np.concatenate(members(full, request)))
+    if not np.array_equal(expected, indices) or not np.array_equal(full[expected], centers):
         raise ValueError("Physical selection differs from full acquisition")
     roi = request["roi"]
     x, y = roi["x"], roi["y"]
@@ -129,24 +170,35 @@ def verify(root, source=None):
     output = job["output"]
     roi = request["roi"]
     geometry = project["roiSet"]["rois"][0]["geometry"]
+    bcf = job["reader"]["id"] == "purejsimage/bcf"
+    profile = ("map/0", "keV", "energy", "uint32") if bcf else ("image", "cm⁻¹", "shift", "float32")
     if (job["schemaVersion"] != 1 or project["schemaVersion"] != 1 or request["schemaVersion"] != 1
-            or job["reader"]["id"] != "purejsimage/wdf" or request["operation"] != "peak-ratio"
-            or request["unit"] != "cm⁻¹" or request["spectralAxis"] != "shift"
-            or selection["sampleType"] != "float32" or selection["sampleUnit"] != "counts"
+            or job["reader"]["id"] not in ("purejsimage/wdf", "purejsimage/bcf")
+            or request["operation"] != "peak-ratio" or selection["sampleUnit"] != "counts"
+            or (request["datasetId"], request["unit"], request["spectralAxis"], selection["sampleType"]) != profile
+            or selection["axis"]["unit"] != request["unit"] or selection["axis"]["id"] != request["spectralAxis"]
+            or output["sampleType"] != "float64" or output["mask"] != "uint8"
             or output["absoluteTolerance"] != 0 or output["relativeTolerance"] != 0
             or output["axes"] != ["product", "y", "x"] or output["shape"] != [7, roi["height"], roi["width"]]
             or geometry != dict(kind="rectangle", **roi) or job["graphHash"] != project["hashes"]["graph"]):
-        raise ValueError("Expected the calibrated WDF ratio and its ROI")
+        raise ValueError("Expected a calibrated spectral ratio and its ROI")
     w, h = roi["width"], roi["height"]
     if not all(type(n) is int and n > 0 for n in (w, h)) or w * h > 262144:
         raise ValueError("Invalid measurement extent")
+    for axis, name, span in zip(job["spatialAxes"], ("x", "y"), (w, h), strict=True):
+        start = roi[name]
+        if (type(start) is not int or start < 0 or axis["id"] != name or
+                type(axis["length"]) is not int or start + span > axis["length"]):
+            raise ValueError("Region is outside the spatial grid")
     indices = np.asarray(selection["selectedIndices"])
     centers = np.asarray(selection["centers"], dtype=np.float64)
     if (indices.ndim != 1 or indices.dtype.kind != "i" or not 0 < indices.size <= 4096
             or not np.all(np.diff(indices) > 0) or indices[0] < 0 or indices[-1] >= selection["axis"]["length"]
             or centers.shape != indices.shape or not np.isfinite(centers).all()):
         raise ValueError("Invalid spectral selection")
-    samples = read_array(files["samples.npy"], (h, w, len(indices)), ">f4")
+    if bcf:
+        check_energy_axis(selection["axis"], indices, centers, request)
+    samples = read_array(files["samples.npy"], (h, w, len(indices)), ">u4" if bcf else ">f4")
     values = read_array(files["values.npy"], (7, h, w), ">f8")
     mask = read_array(files["mask.npy"], values.shape, "|u1")
     if source is not None:
@@ -173,6 +225,6 @@ def verify(root, source=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--source", type=Path, help="Also read the original WDF independently")
+    parser.add_argument("--source", type=Path, help="Also read the original WDF or pinned BCF independently")
     args = parser.parse_args()
     print(json.dumps(verify(args.directory, args.source), sort_keys=True))

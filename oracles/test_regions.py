@@ -13,6 +13,23 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_bcf_subset_reconstructs_omitted_energy_centers(self):
+        from verify_measurement import check_energy_axis, calculate
+        axis = dict(length=6, unit="keV", coordinates=dict(type="linear", origin=-0.25, step=0.25))
+        indices = np.array([0, 1, 2, 5])
+        centers = np.array([-0.25, 0, 0.25, 1])
+        request = {"peakA": {"from": -0.25, "to": 0}, "backgroundA": {"from": 0, "to": 0},
+                   "peakB": {"from": 0.25, "to": 0.25}, "backgroundB": {"from": 1, "to": 1}}
+        check_energy_axis(axis, indices, centers, request)
+        with self.assertRaisesRegex(ValueError, "omits"):
+            check_energy_axis(axis, indices[1:], centers[1:], request)
+        with self.assertRaisesRegex(ValueError, "changes"):
+            check_energy_axis(axis, indices, centers + 0.01, request)
+        raw = np.array([[[1, 3, 70002, 70000]]], dtype=">u4")
+        _, products, valid = calculate(raw, centers, request)
+        np.testing.assert_array_equal(products[:, 0, 0], [4, 3, 70002, 70000, -2, 2, -1])
+        self.assertTrue(valid.all())
+
     def test_bcf_sparse_occupancy_differs_from_a_zero_spectrum(self):
         from bcf_measurements import occupancy
         header = struct.pack("<II408x", 2, 3)
