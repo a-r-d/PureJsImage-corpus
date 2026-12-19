@@ -13,6 +13,36 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_subset_replay_keeps_invalid_products_local(self):
+        from verify_measurement import calculate
+        centers = np.array([10, 12, 18, 25, 26], dtype=np.float64)
+        request = {"peakA": {"from": 10, "to": 12}, "backgroundA": {"from": 12, "to": 12},
+                   "peakB": {"from": 18, "to": 18}, "backgroundB": {"from": 25, "to": 26}}
+        samples = np.array([[[9, 3, 8, 1, 3], [9, 3, 2, 1, 3],
+                             [np.nan, 3, 8, 1, 3]]], dtype=">f4")
+        groups, measured, valid = calculate(samples, centers, request)
+        self.assertEqual([x.tolist() for x in groups], [[0, 1], [1], [2], [3, 4]])
+        np.testing.assert_array_equal(measured[:, 0, 0], [12, 3, 8, 2, 6, 6, 1])
+        np.testing.assert_array_equal(np.argwhere(~valid),
+                                      [[0, 0, 2], [4, 0, 2], [6, 0, 1], [6, 0, 2]])
+        with self.assertRaisesRegex(ValueError, "Unrequested"):
+            calculate(samples, np.append(centers, 100), request)
+
+    def test_subset_npy_profile(self):
+        import io
+        from verify_measurement import read_array
+        output = io.BytesIO()
+        data = np.arange(6, dtype=">f4").reshape(1, 3, 2)
+        np.save(output, data, allow_pickle=False)
+        raw = output.getvalue()
+        np.testing.assert_array_equal(read_array(raw, data.shape, ">f4"), data)
+        for shape, dtype in [((3, 1, 2), ">f4"), (data.shape, "<f4")]:
+            with self.assertRaisesRegex(ValueError, "order, shape or type"):
+                read_array(raw, shape, dtype)
+        for broken in [raw[:-1], raw + b"\0"]:
+            with self.assertRaisesRegex(ValueError, "payload size"):
+                read_array(broken, data.shape, ">f4")
+
     def test_hdf5_layouts_and_sparse_chunk(self):
         from hdf5_windows import generate, reference
         with TemporaryDirectory() as root:

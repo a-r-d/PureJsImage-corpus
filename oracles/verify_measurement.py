@@ -1,0 +1,178 @@
+"""Independently recompute a WDF measurement from the exported NumPy subset."""
+import argparse
+import hashlib
+import io
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from instrument_maps import wdf_grid
+
+
+CAPS = {"measurement.json": 1 << 20, "project.json": 1 << 20, "summary.json": 16384,
+        "complete.json": 512, "values.npy": (14 << 20) + 256, "mask.npy": 7 * 262144 + 256,
+        "samples.npy": (16 << 20) + 256, "preview.bmp": (1 << 20) + 54}
+WINDOWS = ("peakA", "backgroundA", "peakB", "backgroundB")
+PRODUCTS = ("sumA", "meanA", "sumB", "meanB", "netA", "netB", "ratio")
+
+
+def payload(root, name, expected=None):
+    path = root / name
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Missing regular file {name}")
+    with path.open("rb") as stream:
+        data = stream.read(CAPS[name] + 1)
+    if not 0 < len(data) <= CAPS[name]:
+        raise ValueError(f"Unexpected size for {name}")
+    fingerprint = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    if name != "complete.json" and expected != fingerprint:
+        raise ValueError(f"Size or digest mismatch for {name}")
+    return data
+
+
+def read_array(data, expected_shape, expected_dtype):
+    # Check the shape before interpreting the payload. Never allow pickles.
+    with io.BytesIO(data) as stream:
+        if np.lib.format.read_magic(stream) != (1, 0):
+            raise ValueError("Expected NPY 1.0")
+        shape, fortran, dtype = np.lib.format.read_array_header_1_0(stream)
+        if fortran or shape != expected_shape or dtype != np.dtype(expected_dtype):
+            raise ValueError("Invalid NPY order, shape or type")
+        offset = stream.tell()
+    if len(data) - offset != math.prod(shape) * dtype.itemsize:
+        raise ValueError("Invalid NPY payload size")
+    return np.frombuffer(data, dtype=dtype, offset=offset).reshape(shape)
+
+
+def members(centers, request):
+    groups = []
+    for name in WINDOWS:
+        lo, hi = request[name]["from"], request[name]["to"]
+        if not math.isfinite(lo) or not math.isfinite(hi):
+            raise ValueError(f"Nonfinite {name} window")
+        chosen = np.flatnonzero((lo <= centers) & (centers <= hi))
+        if not len(chosen):
+            raise ValueError(f"Empty {name} window")
+        groups.append(chosen)
+    return groups
+
+
+def calculate(samples, centers, request):
+    """Use increasing storage order and double precision for every addition."""
+    groups = members(centers, request)
+    if np.unique(np.concatenate(groups)).size != len(centers):
+        raise ValueError("Unrequested samples in subset")
+    terms = []
+    for j, channels in enumerate(groups):
+        result = np.zeros(samples.shape[:2], dtype=np.float64)
+        for k in channels:
+            column = samples[:, :, k].astype(np.float64)
+            result += np.where(np.isfinite(column), column, np.nan)
+        if j in (1, 3):
+            result /= len(channels)
+        terms.append(result)
+    a = terms[0] - len(groups[0]) * terms[1]
+    b = terms[2] - len(groups[2]) * terms[3]
+    ratio = np.full_like(a, np.nan)
+    np.divide(a, b, out=ratio, where=np.isfinite(b) & (b != 0))
+    planes = np.stack([*terms, a, b, ratio])
+    return groups, planes, np.isfinite(planes)
+
+
+def check_source(source, project, job, indices, centers, samples):
+    identity = project["sourceReferences"][0]["identity"]["resources"][0]["identity"]
+    if (identity["kind"] != "content" or identity["algorithm"] != "sha256"
+            or source.stat().st_size != identity["size"] or identity["size"] > 128 * 1024**2):
+        raise ValueError("Unexpected original source size or identity")
+    with source.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != identity["digest"]:
+            raise ValueError("Original source digest differs")
+    axes, shifts, points, data = wdf_grid(source)
+    for original, saved in zip(axes, job["spatialAxes"], strict=True):
+        for field in ("id", "unit", "length"):
+            if original[field] != saved[field]:
+                raise ValueError("Spatial grid differs")
+        if any(original[key] != saved["coordinates"][key] for key in ("origin", "step")):
+            raise ValueError("Spatial calibration differs")
+    request = job["request"]
+    expected = np.unique(np.concatenate(members(shifts, request)))
+    if not np.array_equal(expected, indices) or not np.array_equal(shifts[expected], centers):
+        raise ValueError("Physical selection differs from full acquisition")
+    roi = request["roi"]
+    x, y = roi["x"], roi["y"]
+    points = points[y:y + roi["height"], x:x + roi["width"]]
+    # Joint advanced indexing avoids reading a complete spectrum per pixel.
+    if not np.array_equal(data[points[:, :, None], expected], samples, equal_nan=True):
+        raise ValueError("Selected samples differ from native stage positions")
+
+
+def verify(root, source=None):
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("Expected a local measurement directory")
+    for entry in root.iterdir():
+        if entry.name not in CAPS:
+            raise ValueError("Unexpected measurement file")
+    receipt = json.loads(payload(root, "complete.json"))
+    manifest = json.loads(payload(root, "measurement.json", receipt["manifest"]))
+    if receipt["schemaVersion"] != 1 or manifest["schemaVersion"] != 1 or manifest["profile"] != "purejsimage.measurement":
+        raise ValueError("Unsupported artifact version")
+    entries = manifest["files"]
+    if set(entries) != set(CAPS) - {"measurement.json", "complete.json"}:
+        raise ValueError("A complete embedded subset is required")
+    files = {name: payload(root, name, digest) for name, digest in entries.items()}
+    project = json.loads(files["project.json"])
+    job = manifest["job"]
+    request = job["request"]
+    selection = job["selection"]
+    output = job["output"]
+    roi = request["roi"]
+    geometry = project["roiSet"]["rois"][0]["geometry"]
+    if (job["schemaVersion"] != 1 or project["schemaVersion"] != 1 or request["schemaVersion"] != 1
+            or job["reader"]["id"] != "purejsimage/wdf" or request["operation"] != "peak-ratio"
+            or request["unit"] != "cm⁻¹" or request["spectralAxis"] != "shift"
+            or selection["sampleType"] != "float32" or selection["sampleUnit"] != "counts"
+            or output["absoluteTolerance"] != 0 or output["relativeTolerance"] != 0
+            or output["axes"] != ["product", "y", "x"] or output["shape"] != [7, roi["height"], roi["width"]]
+            or geometry != dict(kind="rectangle", **roi) or job["graphHash"] != project["hashes"]["graph"]):
+        raise ValueError("Expected the calibrated WDF ratio and its ROI")
+    w, h = roi["width"], roi["height"]
+    if not all(type(n) is int and n > 0 for n in (w, h)) or w * h > 262144:
+        raise ValueError("Invalid measurement extent")
+    indices = np.asarray(selection["selectedIndices"])
+    centers = np.asarray(selection["centers"], dtype=np.float64)
+    if (indices.ndim != 1 or indices.dtype.kind != "i" or not 0 < indices.size <= 4096
+            or not np.all(np.diff(indices) > 0) or indices[0] < 0 or indices[-1] >= selection["axis"]["length"]
+            or centers.shape != indices.shape or not np.isfinite(centers).all()):
+        raise ValueError("Invalid spectral selection")
+    samples = read_array(files["samples.npy"], (h, w, len(indices)), ">f4")
+    values = read_array(files["values.npy"], (7, h, w), ">f8")
+    mask = read_array(files["mask.npy"], values.shape, "|u1")
+    if source is not None:
+        check_source(source, project, job, indices, centers, samples)
+    groups, measured, valid = calculate(samples, centers, request)
+    outputs = selection["outputs"]
+    if tuple(item["name"] for item in outputs) != PRODUCTS:
+        raise ValueError("Unexpected product order")
+    for group, output in zip(groups, outputs[:4], strict=True):
+        if list(indices[group]) != output["indices"]:
+            raise ValueError("Window indices differ")
+    mismatch = (mask != valid) | np.where(valid, values != measured, ~np.isnan(values))
+    if mismatch.any():
+        k, row, col = np.unravel_index(mismatch.argmax(), mismatch.shape)
+        raise ValueError(f"{PRODUCTS[k]} at x={roi['x'] + col}, y={roi['y'] + row}: "
+                         f"saved {values[k,row,col]} mask {mask[k,row,col]}, "
+                         f"computed {measured[k,row,col]} mask {int(valid[k,row,col])}")
+    return dict(numpy=np.__version__, selectedSamples=samples.size, checkedValues=values.size,
+                validRatio=int(valid[-1].sum()), invalidRatio=int((~valid[-1]).sum()),
+                masksMatched=True, sourceChecked=source is not None, absoluteTolerance=0,
+                relativeTolerance=0)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--source", type=Path, help="Also read the original WDF independently")
+    args = parser.parse_args()
+    print(json.dumps(verify(args.directory, args.source), sort_keys=True))

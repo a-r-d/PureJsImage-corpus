@@ -75,6 +75,28 @@ centers, units, all results and every mask entry separately. These checks
 use exact binary64 values unless the case declares an absolute tolerance.
 Each result counts against both frame and pixel limits.
 
+### Replay an exported WDF subset
+
+Run the [standalone NumPy check](../oracles/verify_measurement.py) on a
+measurement directory saved with `--embed-subset`. It reads the NumPy files
+directly. The subset has shape Y, X, channel. Values and masks have shape
+product, Y, X. The check verifies file sizes and SHA-256, reads only the
+expected NPY v1 shapes and types, selects the inclusive windows again and
+compares all seven products and masks with zero tolerance.
+
+```sh
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result --source /path/to/renishaw_test_streamline.wdf
+```
+
+Without the original file this establishes consistency with the saved
+samples. The optional second command checks the SHA-256 of a local WDF up to
+128 MiB. It uses ORGN to reconstruct the grid, checks WMAP and reselects
+the channels from the full XLST before comparing the native samples. Use
+only for the regular monotone Raman maps covered by the WDF recipe.
+
+### WDF measurement selection
+
 For a WDF map with N channels, the four windows start at the integer
 parts of N/8, N/4, N/2 and 3N/4. Their lengths are 5, 3, 7 and 4.
 The recipe takes the actual endpoints, sorts each pair, then selects by
