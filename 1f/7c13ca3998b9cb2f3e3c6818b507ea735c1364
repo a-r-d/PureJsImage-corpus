@@ -1,0 +1,54 @@
+generated/NOTICE.md
+  s_54f3aec499a630::t_e2b8054c4cb7fd 719,723,982-983,2050-2058
+  s_54f3aec499a630::t_03076b5044e337 2059-2061
+generated/coverage.json
+  s_54f3aec499a630::t_e2b8054c4cb7fd 3,6,15-16,19-20,24,26-28,31,44,46,51,56,216,221,404,409,418,424,429,434,487,491,495,610,614
+generated/coverage.md
+  s_54f3aec499a630::t_e2b8054c4cb7fd 3,17,19,27,35,198,203,389,394,406,415,423,431,516,523,530,648,652
+README.md
+  s_54f3aec499a630::t_e2b8054c4cb7fd 21,104,357,362,369
+oracles/regions.py
+  s_54f3aec499a630::t_f39cbe959d694f 568-570
+  s_54f3aec499a630::t_bea7a2ed013906 637-651,654-656,660-663,666-668
+  s_54f3aec499a630::t_f09db8e3353c3f 669
+generated/cases.jsonl
+  s_54f3aec499a630::t_e2b8054c4cb7fd 652-653,687
+generated/preservation.json
+  s_54f3aec499a630::t_e2b8054c4cb7fd 5,7-8,11-12,16,18-19,22-23,40-41,757-772,831-846,6003-6017
+docs/ORACLES.md
+  s_54f3aec499a630::t_bea7a2ed013906 14-61
+README.template.md
+  s_54f3aec499a630::t_bea7a2ed013906 104
+oracles/instrument_maps.py
+  s_54f3aec499a630::t_7662aaab8edacb 1-229
+oracles/test_regions.py
+  s_54f3aec499a630::t_bea7a2ed013906 11,16-29
+catalog/cases/scientific/scientific-velox-emd-superx-unbound-spectrum.json
+  s_54f3aec499a630::t_ce5942abd5783d 1-146
+catalog/cases/scientific/scientific-velox-emd-ultrax-eels-eds.json
+  s_54f3aec499a630::t_be8cc6516bdead 1-227
+catalog/cases/scientific/scientific-wdf-wood-delignified-se-acetylated.json
+  s_54f3aec499a630::t_59dcef10350a3e 1-206
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_9dfe35153fe940 1-17
+catalog/sources/wood-raman-20675391.json
+  s_54f3aec499a630::t_8970adcecf473b 1-27
+generated/catalog.json
+  s_54f3aec499a630::t_8a3cdbf560d729 2469-2495,131406-131855,137041-137265,141466-141482
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f7c13ca3998b9cb2f3e3c6818b507ea735c1364",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
