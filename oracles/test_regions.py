@@ -34,6 +34,27 @@ class IndependentMeasurements(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "control changed"):
                 reference(path, "sentinel2", "geo")
 
+    def test_ngff_stack_interprets_metadata_and_checks_physical_padding(self):
+        from ome_stack import generate, check_control
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "control.zarr"
+            generate(root)
+            result = check_control(root)
+            self.assertEqual(result["regions"][1]["values"][0], 0)
+            self.assertEqual(result["regions"][-1]["values"][-1], 12292)
+            attrs = root / ".zattrs"
+            original = attrs.read_bytes()
+            change = json.loads(original)
+            change["multiscales"][0]["axes"][1:3] = change["multiscales"][0]["axes"][2:0:-1]
+            attrs.write_text(json.dumps(change))
+            with self.assertRaisesRegex(ValueError, "NGFF"):
+                check_control(root)
+            attrs.write_bytes(original)
+            corner = root / "0/2/2/1/1"
+            corner.write_bytes(corner.read_bytes()[:-1] + bytes([1]))
+            with self.assertRaisesRegex(ValueError, "padding"):
+                check_control(root)
+
     def test_ndvi_subset_calibration_and_odd_class_window(self):
         from ndvi_measurement import Affine, calculate_ndvi, quality_window
         samples = np.array([[[2096, 1857], [0, 1000], [900, 1100]],

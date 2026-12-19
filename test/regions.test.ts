@@ -5,6 +5,7 @@ import type { Region } from '../src/catalog/types.js';
 import {
   assembleRegion,
   compareSamples,
+  ngffStackMetadata,
   runRegions,
   satelliteMetadata,
 } from '../src/purejsimage/regions.js';
@@ -12,6 +13,37 @@ import { verdictFor } from '../src/purejsimage/report.js';
 
 import { planeRequests } from '../src/purejsimage/worker.js';
 import { validateSemantics } from '../src/validation/semantic.js';
+
+it('detects NGFF dimension and channel order even when XY crops are unchanged', () => {
+  const c = {
+    id: 'c',
+    kind: 'channel',
+    length: 2,
+    entries: [
+      { name: 'A', color: 15 },
+      { name: 'B', color: 0x009911 },
+    ],
+  };
+  const z = { id: 'z', kind: 'space' };
+  const descriptor = {
+    axes: [c, z, { id: 'y' }, { id: 'x' }],
+    metadata: { omeNgffVersion: '0.4' },
+  };
+  const original = ngffStackMetadata(descriptor);
+  expect(original).toEqual({
+    ngffVersion: '0.4',
+    ngffAxes: 'c,z,y,x',
+    ngffChannels: 'A,B',
+    ngffColors: '00000F,009911',
+  });
+  expect(ngffStackMetadata({ ...descriptor, axes: [z, c, { id: 'y' }, { id: 'x' }] })).not.toEqual(
+    original,
+  );
+  c.entries.reverse();
+  expect(ngffStackMetadata(descriptor)).not.toEqual(original);
+  c.entries.pop();
+  expect(() => ngffStackMetadata(descriptor)).toThrow('Missing NGFF');
+});
 
 it('separates raw quality codes, missing temperature and calibrated zero probability', () => {
   const product = { metadata: { calibrationApplied: false, productId: 'scene' } };

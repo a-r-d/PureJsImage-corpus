@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 710
+Total cases: 711
 
 ## discipline
 
@@ -14,7 +14,7 @@ Total cases: 710
 | earth | 14 |
 | geo | 115 |
 | medical | 21 |
-| microscopy | 173 |
+| microscopy | 174 |
 | planetary | 19 |
 | spectroscopy | 60 |
 | surfaces | 53 |
@@ -24,7 +24,7 @@ Total cases: 710
 
 | Value | Cases |
 | --- | ---: |
-| regions | 632 |
+| regions | 633 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 710
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 557 |
+| replay | 558 |
 
 ## numericalCasesByFamily
 
@@ -158,7 +158,7 @@ Total cases: 710
 | odim-h5 | 1 |
 | oir | 2 |
 | ome-tiff | 2 |
-| ome-zarr | 2 |
+| ome-zarr | 3 |
 | opd | 2 |
 | opdx | 2 |
 | opendx | 1 |
@@ -339,7 +339,7 @@ Total cases: 710
 | odim-h5 | 1 |
 | oir | 2 |
 | ome-tiff | 2 |
-| ome-zarr | 2 |
+| ome-zarr | 3 |
 | opd | 2 |
 | opdx | 2 |
 | opendx | 1 |
@@ -404,7 +404,7 @@ Total cases: 710
 | Value | Cases |
 | --- | ---: |
 | stac-offset-applied | 1 |
-| unspecified | 709 |
+| unspecified | 710 |
 
 ## layoutType
 
@@ -412,7 +412,7 @@ Total cases: 710
 | --- | ---: |
 | archive | 2 |
 | companion-set | 56 |
-| directory-tree | 17 |
+| directory-tree | 18 |
 | single-file | 635 |
 
 ## classification
@@ -421,7 +421,7 @@ Total cases: 710
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 695 |
+| valid | 696 |
 
 ## certification
 
@@ -429,7 +429,7 @@ Total cases: 710
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 626 |
+| single-oracle | 627 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -438,7 +438,7 @@ Total cases: 710
 | --- | ---: |
 | 1 | 2 |
 | 8 | 22 |
-| 16 | 26 |
+| 16 | 27 |
 | 32 | 6 |
 | text | 1 |
 | unknown | 65 |
@@ -448,7 +448,7 @@ Total cases: 710
 | Value | Cases |
 | --- | ---: |
 | float | 10 |
-| signed | 27 |
+| signed | 28 |
 | unknown | 65 |
 | unsigned | 25 |
 
@@ -457,7 +457,7 @@ Total cases: 710
 | Value | Cases |
 | --- | ---: |
 | bilevel | 2 |
-| gray | 28 |
+| gray | 29 |
 | multiband | 8 |
 | rgb | 4 |
 | rgba | 13 |
@@ -473,7 +473,7 @@ Total cases: 710
 | gzip | 8 |
 | jpeg2000 | 1 |
 | lzw | 1 |
-| none | 68 |
+| none | 69 |
 | qoi | 8 |
 | rle | 1 |
 | unknown | 64 |
@@ -484,13 +484,13 @@ Total cases: 710
 | Value | Cases |
 | --- | ---: |
 | big | 25 |
-| little | 45 |
+| little | 46 |
 
 ## frameCount
 
 | Value | Cases |
 | --- | ---: |
-| multiple | 3 |
+| multiple | 4 |
 | single | 114 |
 
 ## dimensionalityAndAxes
@@ -498,7 +498,7 @@ Total cases: 710
 | Value | Cases |
 | --- | ---: |
 | xy | 134 |
-| xyz | 35 |
+| xyz | 36 |
 
 ## tiling
 
@@ -514,7 +514,7 @@ Total cases: 710
 
 | Value | Cases |
 | --- | ---: |
-| no | 654 |
+| no | 655 |
 | yes | 56 |
 
 ## directoryTrees
@@ -522,13 +522,13 @@ Total cases: 710
 | Value | Cases |
 | --- | ---: |
 | no | 693 |
-| yes | 17 |
+| yes | 18 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 710 |
+| no | 711 |
 
 ## pureJsImageRegistration
 
@@ -620,7 +620,7 @@ Total cases: 710
 | odim-h5 | 1 |
 | oir | 2 |
 | ome-tiff | 2 |
-| ome-zarr | 2 |
+| ome-zarr | 3 |
 | opendx | 1 |
 | par-rec | 2 |
 | pds3 | 2 |

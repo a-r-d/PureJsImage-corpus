@@ -1,0 +1,886 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/ome-zarr/calibrated-czyx",
+  "caseRevision": 1,
+  "title": "Calibrated three-channel NGFF 0.4 stack",
+  "description": "Signed int16 data in CZYX order with nonzero origins, anisotropic micrometre spacing and named channels. Test interior cells, chunk seams and padded edges.",
+  "domain": "scientific",
+  "format": {
+    "family": "ome-zarr",
+    "extensions": ["bin", "json"],
+    "mediaTypes": ["application/json", "application/octet-stream"],
+    "features": [
+      "axes.xyz",
+      "calibration.linear",
+      "compression.none",
+      "directory-tree",
+      "discipline.microscopy",
+      "endian.little",
+      "format.ome-zarr",
+      "frames.multiple",
+      "image.bit-depth.16",
+      "image.color.gray",
+      "image.sample.signed",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ome-zarr"
+    ]
+  },
+  "layout": {
+    "kind": "directory-tree",
+    "entrypoint": ".zgroup",
+    "requiredPaths": [
+      ".zattrs",
+      ".zgroup",
+      "0/.zarray",
+      "0/.zattrs",
+      "0/0/0/0/0",
+      "0/0/0/0/1",
+      "0/0/0/1/0",
+      "0/0/0/1/1",
+      "0/0/1/0/0",
+      "0/0/1/0/1",
+      "0/0/1/1/0",
+      "0/0/1/1/1",
+      "0/0/2/0/0",
+      "0/0/2/0/1",
+      "0/0/2/1/0",
+      "0/0/2/1/1",
+      "0/1/0/0/0",
+      "0/1/0/0/1",
+      "0/1/0/1/0",
+      "0/1/0/1/1",
+      "0/1/1/0/0",
+      "0/1/1/0/1",
+      "0/1/1/1/0",
+      "0/1/1/1/1",
+      "0/1/2/0/0",
+      "0/1/2/0/1",
+      "0/1/2/1/0",
+      "0/1/2/1/1",
+      "0/2/0/0/0",
+      "0/2/0/0/1",
+      "0/2/0/1/0",
+      "0/2/0/1/1",
+      "0/2/1/0/0",
+      "0/2/1/0/1",
+      "0/2/1/1/0",
+      "0/2/1/1/1",
+      "0/2/2/0/0",
+      "0/2/2/0/1",
+      "0/2/2/1/0",
+      "0/2/2/1/1"
+    ]
+  },
+  "assets": [
+    {
+      "path": ".zgroup",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 18,
+      "sha256": "4a7e63087084e5120aa232a566de3114a9a456f2fa26fb1a37f6eeef90d25fd3",
+      "mediaType": "application/json"
+    },
+    {
+      "path": ".zattrs",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 695,
+      "sha256": "77fe9e28b5ea23bd038d614097af34667c536b79d6ef768e471bfdf744243cd1",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "0/.zarray",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 156,
+      "sha256": "273ff47f2688cefe41a9b4699b6a9d66c7de31eddab28441ad6a41d55dc68411",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "0/.zattrs",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 40,
+      "sha256": "42b23ad342c7663bf0249b827dd35719710851b41ace5294830fe13bef0741e0",
+      "mediaType": "application/json"
+    },
+    {
+      "path": "0/0/0/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "d4f0ffa4a94c3d8124e73bcb232d205b86281bad5b58536443df6682c742176d",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/0/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "a15d2736d6ac696354287e2008c52c4b6b2590ed529bbf6754160327ba16de3c",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/0/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "2854bfde2a6df0b78b7b3a812236963412eb815f24a655e3ac55fecc14c04509",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/0/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "e310bac0d81da8baa793891d929973d64f30865352b0f908168ff4aff92f64db",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/1/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "a1aaf31e30ed20a1957b687386cbe50195bad61053bd6d8dcb58b9d650bfcfa1",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/1/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "f060e087e77ccb57f67f613e1a5aac1ff9e6665cfd6e11789bc91b052e410621",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/1/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "38904e120acd5dfca30979ffd1c26edde0798e282596bfe140c2d0e298787435",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/1/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "1a008af17a6f81bba43073fea707a92c1735a84d7754cbe07d940334206227a0",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/2/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "e9610c9a2495044824cbd83c170f08c8460508ecc6f921ab7722346a0b7fd68c",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/2/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "7b91832a09375423b79b6ace05f0b1dd37dbe0380452535d653c7c758fe6a0c4",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/2/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "afb29b5918ec802797a1caf5c3f21be169e68d1c6583d02d89c81fd0757ea26e",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/0/2/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "705be7c8cc1259e45d28ed346620ff5f14ce74146ac5fea54f1f8334c4c00aba",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/0/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "575ac493880fd31f67cc656fda53c7ca7eb9471d0ac0c47da211d3b963b5e276",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/0/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "1d311e5d91ec3430ef033391673ee75c2e1dd69774a8df406d8fc7956dbd7cee",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/0/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "7bf04afa34e40970a6767b0ad443a11ed88e5234fbf87327a4b512d4772f51e8",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/0/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "10c1da70b9f2c32f7c2d11110dc11f044679adb0ebaee237098974312a699d7a",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/1/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "4dab5a9907db007f179eeffdc53cb17b7241e7ea509e001c78e9ddd0e2354b90",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/1/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "4c19f14d8207b03f4e1282e6c79bbd9bf21715fc2c60c0a0827a1f94df809735",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/1/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "05a45eced2083209ccb5478412497ead260aed6a4b0eccf713abc41e298a969b",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/1/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "b6e344e7f7ecd5e425485be5ec343974bdf5fbef36fd3480fa2092aa915af5f9",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/2/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "188f202a88b9b204d187a2d71624662ad99ab3ab9c92922cffc29e812144fbec",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/2/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "6d97ba0514f5408c456650b511208bdac6be577b78a00b6e0f8ee419956bd772",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/2/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "6f723ed08a87e832804f78ebe2c1f828a99b3596fdbd940337b9f8b4e3583ebe",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/1/2/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "ea191d487f3777555225b58c2618f08db7cafb2d915b01d33741ce2878123631",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/0/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "48a2dfa0ff660fc85e78e9312651bdffa1801ebf5be6bebbb374932b734d37b1",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/0/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "df29937b2bbad9c8db6b9cf48c5db2c809262f910ca4d8dbf12c3779c310880f",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/0/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "28178e2ed5b4858e843a0a78d368bf727ab862fde49967abe935342472701c5c",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/0/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "25559ba0d61980ea86a13bf1d309d62c0f6dfd9afe47c510e7c992cd8d4f28ba",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/1/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "383410192c49ea4f2edba3b1e309e4e29c168441af61c8c0574f28cd14ef33c2",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/1/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "157860abc4184386fd11982328732e1cd04cf5ff0deb13c0f519937981cc314a",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/1/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "adb13727ad92ea66df0ec807937a45777bac6b2d7377698fcf2f6d1f072516b3",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/1/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "3c4549c8542d7108edaca6086e90cbcc32e6c178c1d9f21e5a5da7e92ca03f1b",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/2/0/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "28eac3ca365c5f0e6ecc88b5daa298ca21bd234ef77a5c0f65dc342b465b8703",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/2/0/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "c9ee226a6f26b3ec72c3911a2e33bd27bfe053b9fd76571ff20b541b36808231",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/2/1/0",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "b857e94f45a770f680e396e3958f456c48f56f9934a628b3d1c4c3022cbd220e",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "0/2/2/1/1",
+      "role": "directory-object",
+      "storage": "generated",
+      "sourceId": "purejsimage-corpus-generated",
+      "sourcePath": "recipes/independent/scientific-ome-zarr-calibrated-czyx.json",
+      "bytes": 48,
+      "sha256": "97f9c5d55a5ffecc83f77ada9f13b9b08690a0465c1915f352349b60b90c66ad",
+      "mediaType": "application/octet-stream"
+    }
+  ],
+  "provenance": {
+    "sourceId": "purejsimage-corpus-generated",
+    "originalUrl": "https://github.com/a-r-d/purejsimage-corpus",
+    "resolvedAt": "2026-12-19T09:19:45.179Z",
+    "method": "generated"
+  },
+  "rights": {
+    "spdx": "CC0-1.0",
+    "licenseName": "CC0 1.0 Universal",
+    "evidenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Generated by purejsimage-corpus",
+    "redistribution": "allowed"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "none",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": ["All positions, detector labels and signed samples are synthetic."]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "zarr",
+        "version": "3.4.2",
+        "operation": "ome_stack.py",
+        "result": "success",
+        "canonicalOutputSha256": "96355ccbad2df2043c895165eca644c52989e3d5761a20814bde9b598363a8d6",
+        "notes": "NumPy 2.5.5. Full CZYX little-endian int16, excluding storage padding."
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "c",
+                "index": 0
+              },
+              {
+                "axisId": "z",
+                "index": 0
+              }
+            ]
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 11,
+              "coordinateType": "linear",
+              "step": 0.25,
+              "origin": -0.25,
+              "unit": "micrometer"
+            },
+            {
+              "id": "y",
+              "length": 7,
+              "coordinateType": "linear",
+              "step": 0.75,
+              "origin": 12.125,
+              "unit": "micrometer"
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 2.5,
+              "origin": -7.5,
+              "unit": "micrometer"
+            },
+            {
+              "id": "c",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 1,
+              "origin": 0
+            }
+          ],
+          "sampleType": "int16",
+          "values": [-12000, -11993, -11986, -11963, -11956, -11949]
+        },
+        {
+          "selection": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "c",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ]
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 11,
+              "coordinateType": "linear",
+              "step": 0.25,
+              "origin": -0.25,
+              "unit": "micrometer"
+            },
+            {
+              "id": "y",
+              "length": 7,
+              "coordinateType": "linear",
+              "step": 0.75,
+              "origin": 12.125,
+              "unit": "micrometer"
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 2.5,
+              "origin": -7.5,
+              "unit": "micrometer"
+            },
+            {
+              "id": "c",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 1,
+              "origin": 0
+            }
+          ],
+          "sampleType": "int16",
+          "values": [0, 7, 14, 37, 44, 51]
+        },
+        {
+          "selection": {
+            "x": 2,
+            "y": 1,
+            "width": 3,
+            "height": 2,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "c",
+                "index": 1
+              },
+              {
+                "axisId": "z",
+                "index": 0
+              }
+            ]
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 11,
+              "coordinateType": "linear",
+              "step": 0.25,
+              "origin": -0.25,
+              "unit": "micrometer"
+            },
+            {
+              "id": "y",
+              "length": 7,
+              "coordinateType": "linear",
+              "step": 0.75,
+              "origin": 12.125,
+              "unit": "micrometer"
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 2.5,
+              "origin": -7.5,
+              "unit": "micrometer"
+            },
+            {
+              "id": "c",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 1,
+              "origin": 0
+            }
+          ],
+          "sampleType": "int16",
+          "values": [-1949, -1942, -1935, -1912, -1905, -1898]
+        },
+        {
+          "selection": {
+            "x": 5,
+            "y": 3,
+            "width": 3,
+            "height": 2,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "c",
+                "index": 2
+              },
+              {
+                "axisId": "z",
+                "index": 1
+              }
+            ]
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 11,
+              "coordinateType": "linear",
+              "step": 0.25,
+              "origin": -0.25,
+              "unit": "micrometer"
+            },
+            {
+              "id": "y",
+              "length": 7,
+              "coordinateType": "linear",
+              "step": 0.75,
+              "origin": 12.125,
+              "unit": "micrometer"
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 2.5,
+              "origin": -7.5,
+              "unit": "micrometer"
+            },
+            {
+              "id": "c",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 1,
+              "origin": 0
+            }
+          ],
+          "sampleType": "int16",
+          "values": [10146, 10153, 10160, 10183, 10190, 10197]
+        },
+        {
+          "selection": {
+            "x": 7,
+            "y": 5,
+            "width": 4,
+            "height": 2,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "c",
+                "index": 0
+              },
+              {
+                "axisId": "z",
+                "index": 2
+              }
+            ]
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 11,
+              "coordinateType": "linear",
+              "step": 0.25,
+              "origin": -0.25,
+              "unit": "micrometer"
+            },
+            {
+              "id": "y",
+              "length": 7,
+              "coordinateType": "linear",
+              "step": 0.75,
+              "origin": 12.125,
+              "unit": "micrometer"
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 2.5,
+              "origin": -7.5,
+              "unit": "micrometer"
+            },
+            {
+              "id": "c",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 1,
+              "origin": 0
+            }
+          ],
+          "sampleType": "int16",
+          "values": [-7766, -7759, -7752, -7745, -7729, -7722, -7715, -7708]
+        },
+        {
+          "selection": {
+            "x": 9,
+            "y": 4,
+            "width": 2,
+            "height": 3,
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "c",
+                "index": 2
+              },
+              {
+                "axisId": "z",
+                "index": 2
+              }
+            ]
+          },
+          "axes": [
+            {
+              "id": "x",
+              "length": 11,
+              "coordinateType": "linear",
+              "step": 0.25,
+              "origin": -0.25,
+              "unit": "micrometer"
+            },
+            {
+              "id": "y",
+              "length": 7,
+              "coordinateType": "linear",
+              "step": 0.75,
+              "origin": 12.125,
+              "unit": "micrometer"
+            },
+            {
+              "id": "z",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 2.5,
+              "origin": -7.5,
+              "unit": "micrometer"
+            },
+            {
+              "id": "c",
+              "length": 3,
+              "coordinateType": "linear",
+              "step": 1,
+              "origin": 0
+            }
+          ],
+          "sampleType": "int16",
+          "values": [12211, 12218, 12248, 12255, 12285, 12292]
+        }
+      ]
+    },
+    "metadata": {
+      "ngffAxes": "c,z,y,x",
+      "ngffVersion": "0.4",
+      "ngffChannels": "Violet,Green,Amber",
+      "ngffColors": "7E57C2,388E3C,FFB300"
+    },
+    "resourceLimits": {
+      "timeoutMs": 10000,
+      "maxInputBytes": 2637,
+      "maxDecodedPixels": 693,
+      "maxFrames": 9,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "axes.xyz",
+      "calibration.linear",
+      "compression.none",
+      "directory-tree",
+      "discipline.microscopy",
+      "endian.little",
+      "format.ome-zarr",
+      "frames.multiple",
+      "image.bit-depth.16",
+      "image.color.gray",
+      "image.sample.signed",
+      "layout.directory-tree",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.ome-zarr"
+    ],
+    "selectionReason": "Distinguish channels from depth and scientific zeros from edge padding on a non-square grid.",
+    "priority": "high",
+    "redundancyGroup": "calibrated-czyx"
+  },
+  "notes": [
+    "NGFF 0.4 image, Zarr v2. Values are 10000 c + 2000 z + 37 y + 7 x minus 12000. The sample at (c=1,z=1,y=0,x=0) is a valid zero. Compare all values exactly."
+  ]
+}

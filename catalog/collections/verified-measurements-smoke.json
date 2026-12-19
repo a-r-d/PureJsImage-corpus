@@ -12,7 +12,9 @@
     "scientific/envi/signal-bip",
     "scientific/envi/signal-bsq",
     "scientific/envi/signal-unitless",
-    "scientific/hspy/signal"
+    "scientific/hspy/signal",
+    "scientific/ome-zarr/calibrated-czyx",
+    "scientific/ome-zarr/int16-2x3"
   ],
   "selectors": [],
   "exclusions": []

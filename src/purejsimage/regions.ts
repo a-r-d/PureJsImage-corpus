@@ -385,6 +385,31 @@ export function satelliteMetadata(
   };
 }
 
+/** Check the array dimension order independently of XY crop assembly. */
+export function ngffStackMetadata(descriptor: Fields) {
+  const axes = arrayValue(descriptor.axes, 'NGFF axes').map((v) => record(v, 'NGFF axis'));
+  const channel = axes.find((a) => a.kind === 'channel');
+  const entries = arrayValue(channel?.entries, 'NGFF channel entries').map((e) =>
+    record(e, 'NGFF channel'),
+  );
+  if (entries.length !== channel?.length) throw new Error('Missing NGFF channel entries');
+  const labels = entries.map((e) => stringValue(e.name, 'NGFF label'));
+  const colors = entries.map((e) => {
+    const n = numberValue(e.color, 'NGFF RGB');
+    if (!Number.isInteger(n) || n < 0 || n > 0xffffff) throw new Error('Invalid NGFF RGB');
+    return n.toString(16).toUpperCase().padStart(6, '0');
+  });
+  return {
+    ngffVersion: stringValue(
+      record(descriptor.metadata, 'NGFF metadata').omeNgffVersion,
+      'NGFF version',
+    ),
+    ngffAxes: axes.map((a) => stringValue(a.id, 'NGFF dimension')).join(','),
+    ngffChannels: labels.join(','),
+    ngffColors: colors.join(','),
+  };
+}
+
 export async function runRegions(
   c: CorpusCase,
   document: Fields,
@@ -422,6 +447,17 @@ export async function runRegions(
         )
       : document;
     const source = await callable(selected.openDataset, 'openDataset').call(selected, id);
+    if (
+      c.format.family === 'ome-zarr' &&
+      c.expected.metadata.ngffAxes !== undefined &&
+      !measured.has(id)
+    ) {
+      Object.assign(
+        observations,
+        ngffStackMetadata(record(record(source, 'dataset').descriptor, 'NGFF descriptor')),
+      );
+      measured.add(id);
+    }
     if (
       c.format.family === 'bcf' &&
       c.expected.metadata.bcfSpatialCounts !== undefined &&

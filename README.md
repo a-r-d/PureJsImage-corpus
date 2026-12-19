@@ -18,7 +18,7 @@
 
 <p>
   <a href="https://github.com/PureJsImage/PureJsImage-corpus/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/PureJsImage/PureJsImage-corpus/ci.yml?branch=main&amp;logo=githubactions&amp;logoColor=white&amp;label=CI&amp;labelColor=262a3e"></a>
-  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-710-d52677?labelColor=262a3e"></a>
+  <a href="#format-table"><img alt="Logical datasets" src="https://img.shields.io/badge/datasets-711-d52677?labelColor=262a3e"></a>
   <a href="generated/coverage.md"><img alt="Format families" src="https://img.shields.io/badge/format_families-187-0866cd?labelColor=262a3e"></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code_license-MIT-6b57e8?labelColor=262a3e"></a>
 </p>
@@ -307,7 +307,7 @@ generated; external files are checksum-checked downloads.
 | **`odim-h5`** | ODIM_H5 radar. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`oir`** | Olympus OIR. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`ome-tiff`** | OME-XML microscopy metadata embedded in TIFF. | 2 | 3 | 1 | 2 | scientific | companion-set, single-file |
-| **`ome-zarr`** | OME-NGFF multiscale microscopy stored as Zarr trees. | 2 | 4 | 3 | 1 | scientific | directory-tree, single-file |
+| **`ome-zarr`** | OME-NGFF multiscale microscopy stored as Zarr trees. | 3 | 44 | 43 | 1 | scientific | directory-tree, single-file |
 | **`opd`** | Wyko optical profiler maps. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`opdx`** | Dektak OPDx profilometry. | 2 | 2 | 0 | 2 | scientific | single-file |
 | **`opendx`** | OpenDX. | 1 | 1 | 0 | 1 | scientific | single-file |
@@ -366,7 +366,7 @@ generated; external files are checksum-checked downloads.
 | **`xsf`** | XCrySDen XSF. | 1 | 1 | 0 | 1 | scientific | single-file |
 | **`zarr`** | Zarr. | 2 | 7 | 0 | 7 | scientific | directory-tree |
 | **`zspy`** | HyperSpy ZSpy. | 4 | 4 | 0 | 4 | scientific | single-file |
-| **Total: 187 formats** | Logical files, including shared references | **710** | **1020** | **111** | **909** | — | — |
+| **Total: 187 formats** | Logical files, including shared references | **711** | **1060** | **151** | **909** | — | — |
 
 ## Use the catalog in another tool
 

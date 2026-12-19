@@ -207,6 +207,44 @@ total. Both sums are 26,005 but that does not establish that the missing
 pixels were observed. Check the image and stored spectrum. Do not derive
 spatial measurements from that array.
 
+### Calibrated CZYX control
+
+The [NGFF 0.4 control](../catalog/cases/scientific/scientific-ome-zarr-calibrated-czyx.json)
+is a three-channel Zarr v2 directory. The [Python recipe](../oracles/ome_stack.py)
+regenerates every byte using Zarr 3.4.2 and NumPy 2.5.5. It sorts the JSON
+keys and uses a single newline after each metadata object. The 36 chunks
+retain the exact little-endian int16 bytes written by Zarr. The 40 objects
+total 2,637 bytes. The values and channel labels are synthetic.
+
+The native order is C, Z, Y, X. The shape is 3 × 3 × 7 × 11 and the chunks
+are 1 × 1 × 4 × 6. At zero-based indices the value is
+`10000*c + 2000*z + 37*y + 7*x - 12000`. The first XY cell at channel 1
+and depth 1 is a valid zero. The high corner is 12,292. The X, Y and Z
+origins are −0.25, 12.125 and −7.5 µm with steps 0.25, 0.75 and 2.5 µm.
+Read all 693 values with Zarr Python, then inspect every physical chunk
+separately to distinguish edge padding from real zeros. The six region
+checks include both seams. The runner compares channel labels, RGB colors,
+axis order, units, origins and spacing as well as the requested samples.
+
+Use the existing Ajv installation for a separate check of the root image
+attributes against the [upstream schema](https://github.com/ome/ngff-spec/blob/c38936e37020815c56e1f8dd520958f305f24be3/schemas/image.schema).
+The [validator](../src/validation/ngff-image.ts) checks the SHA-256 before
+compilation. Keep this schema in the local cache. Reuse it for output
+directories by adding their paths to the final command.
+
+```sh
+spec=c38936e37020815c56e1f8dd520958f305f24be3
+curl -fsSL "https://raw.githubusercontent.com/ome/ngff-spec/$spec/schemas/image.schema" -o .cache/image-0.4.schema
+node --import tsx src/validation/ngff-image.ts .cache/image-0.4.schema \
+  .cache/materialized/scientific/ome-zarr/calibrated-czyx
+```
+
+Zarr checks array decoding. The Python recipe interprets the axes and
+transforms for this specific profile using the
+[0.4 specification](https://ngff.openmicroscopy.org/0.4/). The schema
+checks attribute structure. These checks establish neither generic NGFF
+conformance nor compatibility with a particular viewer.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80

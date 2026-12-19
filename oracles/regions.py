@@ -565,7 +565,9 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "stac_control.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "ome_stack.py" for e in case["certification"]["evidence"]):
+        from ome_stack import reference as measure_case
+    elif any(e["operation"] == "stac_control.py" for e in case["certification"]["evidence"]):
         from stac_control import reference as measure_case
     elif {e["operation"] for e in case["certification"]["evidence"]} == {"hdf5_windows.py"}:
         from hdf5_windows import reference as measure_case
@@ -612,6 +614,8 @@ def verify(case, root):
         raise ValueError("Climate field metadata drift")
     if result["evidence"]["operation"] == "mission_products.py" and result["metadata"] != case["expected"]["metadata"]:
         raise ValueError("Changed satellite packing or unit")
+    if result["evidence"]["operation"] == "ome_stack.py" and result["metadata"] != case["expected"]["metadata"]:
+        raise ValueError("Changed NGFF axis order, image version or channels")
     if result["evidence"]["operation"] == "stac_control.py":
         if (result["metadata"] != case["expected"]["metadata"] or
                 result["analysis"] != case["expected"]["comparison"].get("satellite") or
@@ -688,7 +692,7 @@ if __name__ == "__main__":
     total = 0
     catalog = json.loads(Path("generated/catalog.json").read_text())
     scripts = {"regions.py", "additional.py", "satellites.py", "mission_products.py",
-               "weather.py", "cloud_zarr.py", "instrument_maps.py", "hdf5_windows.py", "stac_control.py"}
+               "weather.py", "cloud_zarr.py", "instrument_maps.py", "hdf5_windows.py", "stac_control.py", "ome_stack.py"}
     for case in selected_cases(catalog, args.case, args.collection):
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
             continue

@@ -1994,6 +1994,7 @@ Cases:
 - scientific/nrrd/uint32-raw-be
 - scientific/nrrd/uint32-raw-le
 - scientific/ome-tiff/uint8-2x2
+- scientific/ome-zarr/calibrated-czyx
 - scientific/ome-zarr/int16-2x3
 - scientific/rpl/uint16-3x2
 - scientific/x3p/float32-3x2
