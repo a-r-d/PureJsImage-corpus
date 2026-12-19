@@ -1,0 +1,23 @@
+test/spectral-measurements.test.ts
+  s_54f3aec499a630::t_468c8ebd1001ae 2,8-12,14-18
+  s_54f3aec499a630::t_d976257d2b1889 7
+  s_54f3aec499a630::t_c92d90639c306e 3,13,24-25
+docs/ORACLES.md
+  s_54f3aec499a630::t_468c8ebd1001ae 22,27-35,754,759-760,795
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9281db261769d9f9e97b58e8a5cad7274d25530d",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
