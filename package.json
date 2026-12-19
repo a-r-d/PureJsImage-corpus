@@ -14,6 +14,7 @@
   "scripts": {
     "corpus": "node --import tsx src/cli.ts",
     "report:purejsimage": "node --import tsx src/purejsimage/cli.ts",
+    "check:measurements": "node --import tsx src/purejsimage/check-measurements.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint .",
     "format": "biome format --write .",

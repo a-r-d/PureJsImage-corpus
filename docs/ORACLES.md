@@ -13,6 +13,11 @@ hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
 ## Verified scientific measurements
 
+To check a library change, start with the [eight offline controls and
+browser exports](measurement-checks.md). This also runs the Python
+regressions and all three library evaluation tests. The larger comparison
+below requires external acquisitions.
+
 Sync the [collection](../catalog/collections/verified-measurements.json) once.
 Use the [pinned Python environment](../oracles/environment.txt) to replay the
 numerical reference. The comparison command reads a separate library build.
