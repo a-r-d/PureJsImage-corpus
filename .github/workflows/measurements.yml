@@ -13,7 +13,7 @@ permissions:
 
 env:
   # Set this to the reviewed library commit. See docs/measurement-checks.md.
-  COMPANION_REVISION: e5c46ee5eb4feb1d584de5aa2174f48e5df24f43
+  COMPANION_REVISION: 578ded9b97688d1414ea386591c2cef07e2b0fde
   ASTRO_TELEMETRY_DISABLED: '1'
 
 jobs:
