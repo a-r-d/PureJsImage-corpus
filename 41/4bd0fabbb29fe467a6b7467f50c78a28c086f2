@@ -1,0 +1,68 @@
+generated/checksums.sha256
+  s_54f3aec499a630::t_f8727ca057e94d 1,27,79,99
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_f8727ca057e94d 10
+  s_54f3aec499a630::t_9f57daef81bf07 11
+recipes/independent/geo-sentinel2-stac-offset-applied.json
+  s_54f3aec499a630::t_f8727ca057e94d 1-14
+src/purejsimage/stac.ts
+  s_54f3aec499a630::t_598e9ca0bc590e 16-22,25-28,32-37,53-66,68-75
+  s_54f3aec499a630::t_584d34175e3382 1-15,23-24,29-31,38-52,67,76
+src/purejsimage/worker.ts
+  s_54f3aec499a630::t_598e9ca0bc590e 744-746,749-754
+  s_54f3aec499a630::t_4e3980ed4ff652 8,742-743,747-748,755
+test/satellite.test.ts
+  s_54f3aec499a630::t_1078c2eeabf1af 20
+  s_54f3aec499a630::t_4e3980ed4ff652 6,10-18,24-27
+  s_54f3aec499a630::t_598e9ca0bc590e 19,21-23
+  s_54f3aec499a630::t_80e54ca4d73bca 107
+oracles/stac_control.py
+  s_54f3aec499a630::t_3cfe14e9f3d736 97-98
+  s_54f3aec499a630::t_ee5c5ba72ac254 1-96,99-110
+catalog/cases/geo/geo-sentinel2-stac-offset-applied.json
+  s_54f3aec499a630::t_f8727ca057e94d 1-439
+catalog/collections/verified-measurements-smoke.json
+  s_54f3aec499a630::t_f8727ca057e94d 10
+generated/coverage.json
+  s_54f3aec499a630::t_f8727ca057e94d 3,6,11-12,24,26,29-30,43-44,53,58,204,390,420,425,432,437,469,484,491,494,498,603
+generated/coverage.md
+  s_54f3aec499a630::t_f8727ca057e94d 3,14-15,27,35,184,373,406,414,424,432,476,500,518,524,531,639
+docs/ORACLES.md
+  s_54f3aec499a630::t_80e54ca4d73bca 236-262
+oracles/test_regions.py
+  s_54f3aec499a630::t_80e54ca4d73bca 16-36
+oracles/optical_analysis.py
+  s_54f3aec499a630::t_005129ba8fe716 45-69,163,167
+  s_54f3aec499a630::t_d9813b897d3ff0 101-105
+oracles/regions.py
+  s_54f3aec499a630::t_3cfe14e9f3d736 568-570,615-619,691
+README.md
+  s_54f3aec499a630::t_f8727ca057e94d 21,341,369
+generated/NOTICE.md
+  s_54f3aec499a630::t_f8727ca057e94d 1918
+assets/vendored/sha256/49/4948d92fa104d0151748e5c37aa43753c6622c840770e331859753c076bcb35e
+  s_54f3aec499a630::t_f8727ca057e94d 1
+catalog/cases/geo/geo-sentinel2-t10seg-20240625.json
+  s_54f3aec499a630::t_9f57daef81bf07 4,6,366,374,2377-3341,3344-3345,3439-3440,3468
+generated/cases.jsonl
+  s_54f3aec499a630::t_f8727ca057e94d 117
+  s_54f3aec499a630::t_9f57daef81bf07 118
+generated/catalog.json
+  s_54f3aec499a630::t_56f1e7ffa1914c 43890-44481,44485,44487,44854,44862,48017-49384,49387-49388,49482-49483,49511,148706-148707,148739
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "414bd0fabbb29fe467a6b7467f50c78a28c086f2",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
