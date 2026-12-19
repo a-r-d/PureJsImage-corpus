@@ -43,7 +43,9 @@ Expect eight passes each from the library and Python. The [controls](../catalog/
 cover ENVI scan orders and missing units, HSpy storage, two OME-Zarr inputs
 and Sentinel-2 offsets. The command also validates the catalog and generated
 index, checks the [Python pins](../oracles/environment.txt), prepares the
-GSF regression input and runs the independent Python tests. It sets
+GSF regression input and runs the independent Python tests. It requires
+at least 49 tests with no skips, including the ENVI and outcome checks.
+It sets
 `PUREJSIMAGE_EVAL_CORPUS` to this checkout for the library's
 `tests/measurement-eval.test.ts`. Only the staging test runs without
 that setting. Fewer than three passing tests, a skip or an absent checkout

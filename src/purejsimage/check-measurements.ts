@@ -39,7 +39,10 @@ for (const path of [
   join(libraryPath, 'dist/analysis/measurements/cli.js'),
   python,
   fromRoot('oracles/score_measurement_task.py'),
+  fromRoot('oracles/score_measurement_outcome.py'),
+  fromRoot('oracles/test_envi_measurement.py'),
   fromRoot('oracles/test_environment.py'),
+  fromRoot('oracles/test_measurement_outcome.py'),
   fromRoot('oracles/test_regions.py'),
   fromRoot('oracles/test_measurement_compatibility.py'),
 ])
@@ -91,7 +94,7 @@ const regressions = await check(
 );
 const testCount = Number(/Ran (\d+) tests/u.exec(regressions.log)?.[1]);
 assert(
-  regressions.verdict === 'pass' && testCount >= 34 && !regressions.log.includes('skipped='),
+  regressions.verdict === 'pass' && testCount >= 49 && !regressions.log.includes('skipped='),
   'The pinned Python regression suite did not complete',
 );
 const json = join(output, 'evaluations.json');
