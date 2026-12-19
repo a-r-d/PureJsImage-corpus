@@ -1,0 +1,83 @@
+assets/vendored/sha256/77/77fe9e28b5ea23bd038d614097af34667c536b79d6ef768e471bfdf744243cd1
+  s_54f3aec499a630::t_b8921bf27e6d19 1
+README.md
+  s_54f3aec499a630::t_b8921bf27e6d19 21,310,369
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_c17372b5670b6b 16,25-29
+oracles/ome_stack.py
+  s_54f3aec499a630::t_685e271455ab31 1-113,118-127
+  s_54f3aec499a630::t_cf792389cbc4ef 114-117
+test/regions.test.ts
+  s_54f3aec499a630::t_2a3a7ebb8c9f6b 17-45
+  s_54f3aec499a630::t_6a6d1336023ffc 8,46-47
+catalog/cases/scientific/scientific-ome-zarr-calibrated-czyx.json
+  s_54f3aec499a630::t_b8921bf27e6d19 83-84,93-94,103-104,113-114,481,855
+  s_54f3aec499a630::t_c17372b5670b6b 1-82,85-92,95-102,105-112,115-480,482-854,856-886
+assets/vendored/sha256/4a/4a7e63087084e5120aa232a566de3114a9a456f2fa26fb1a37f6eeef90d25fd3
+  s_54f3aec499a630::t_b8921bf27e6d19 1
+src/validation/ngff-image.ts
+  s_54f3aec499a630::t_8607a435807150 1-5,7-8,10-22,26-38,41-45
+  s_54f3aec499a630::t_f807d304279305 6,9,23-25,39-40,46
+generated/coverage.json
+  s_54f3aec499a630::t_b8921bf27e6d19 3,6,11-12,24,26,28,46,53,58,181,359,421,426,432,437,443,450,456,469,477,480,485,490,495,498,587
+recipes/independent/scientific-ome-zarr-calibrated-czyx.json
+  s_54f3aec499a630::t_c17372b5670b6b 1-13
+catalog/collections/verified-measurements-smoke.json
+  s_54f3aec499a630::t_c17372b5670b6b 15-17
+assets/vendored/sha256/42/42b23ad342c7663bf0249b827dd35719710851b41ace5294830fe13bef0741e0
+  s_54f3aec499a630::t_b8921bf27e6d19 1
+generated/coverage.md
+  s_54f3aec499a630::t_b8921bf27e6d19 3,17,27,35,161,342,407,415,424,432,441,451,460,476,487,493,501,517,525,531,623
+assets/vendored/sha256/27/273ff47f2688cefe41a9b4699b6a9d66c7de31eddab28441ad6a41d55dc68411
+  s_54f3aec499a630::t_b8921bf27e6d19 1
+docs/ORACLES.md
+  s_54f3aec499a630::t_059e13ed813d8d 210-247
+generated/checksums.sha256
+  s_54f3aec499a630::t_b8921bf27e6d19 4,9,12-14,16,18-22,35-37,39,42,45,49,52,60,71,74-75,78,80-81,91,95,97,100-101,105-106,117,122,128-129,132,134,137
+generated/cases.jsonl
+  s_54f3aec499a630::t_b8921bf27e6d19 592
+src/purejsimage/regions.ts
+  s_54f3aec499a630::t_2a3a7ebb8c9f6b 390-412,450-458
+  s_54f3aec499a630::t_4c37949104c28a 388-389,459-460
+generated/NOTICE.md
+  s_54f3aec499a630::t_b8921bf27e6d19 1997
+oracles/test_regions.py
+  s_54f3aec499a630::t_4cdae1ea5b095f 54
+  s_54f3aec499a630::t_eed7ca62ad8cc1 37-53,55-57
+assets/vendored/sha256/18/188f202a88b9b204d187a2d71624662ad99ab3ab9c92922cffc29e812144fbec
+  s_54f3aec499a630::t_e3efbb98150aa1 1-2
+assets/vendored/sha256/28/28eac3ca365c5f0e6ecc88b5daa298ca21bd234ef77a5c0f65dc342b465b8703
+  s_54f3aec499a630::t_30fe48e095ba4f 1
+assets/vendored/sha256/38/383410192c49ea4f2edba3b1e309e4e29c168441af61c8c0574f28cd14ef33c2
+  s_54f3aec499a630::t_c4832abbec8775 1
+assets/vendored/sha256/48/48a2dfa0ff660fc85e78e9312651bdffa1801ebf5be6bebbb374932b734d37b1
+  s_54f3aec499a630::t_1fffd28cc7b83d 1
+assets/vendored/sha256/57/575ac493880fd31f67cc656fda53c7ca7eb9471d0ac0c47da211d3b963b5e276
+  s_54f3aec499a630::t_3faa17e2d78ce3 1
+assets/vendored/sha256/a1/a1aaf31e30ed20a1957b687386cbe50195bad61053bd6d8dcb58b9d650bfcfa1
+  s_54f3aec499a630::t_d31a120372516f 1
+assets/vendored/sha256/d4/d4f0ffa4a94c3d8124e73bcb232d205b86281bad5b58536443df6682c742176d
+  s_54f3aec499a630::t_cb66dbff466d3a 1
+assets/vendored/sha256/e9/e9610c9a2495044824cbd83c170f08c8460508ecc6f921ab7722346a0b7fd68c
+  s_54f3aec499a630::t_e9a3d3d0741eb8 1-2
+generated/catalog.json
+  s_54f3aec499a630::t_b9584ed3447611 126900-127858,149671,149680-149684,149709-149711
+oracles/regions.py
+  s_54f3aec499a630::t_1c13ccc24e7c75 568-570,617-618,695
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "656d46b51424bfaa22a820107a1f04d66284b3cb",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
