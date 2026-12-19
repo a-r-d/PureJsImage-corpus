@@ -245,6 +245,61 @@ transforms for this specific profile using the
 checks attribute structure. These checks establish neither generic NGFF
 conformance nor compatibility with a particular viewer.
 
+### Verify the calibrated stack writer
+
+The [export verifier](../oracles/verify_ome_export.py) cross-checks the
+provisional writer in the library at `390d3799`. Run `npm run build` in
+the library first. Use the synced `verified-measurements` collection and
+the schema from the preceding section. Keep converted instrument data
+in a private temporary directory. The original acquisition remains external.
+
+```sh
+library=../PureJsImage
+example="$library/examples/verified-measurements/export-stack.ts"
+input=.cache/materialized/scientific
+project="$input/lif/project007-lif/Project007.lif"
+small="$library/tests/fixtures/scientific-containers/channels.lif"
+control="$input/ome-zarr/calibrated-czyx/.zgroup"
+out=$(mktemp -d)
+node "$example" create lif "$project" MemBlock_2642 "$out/project" --report
+node "$example" create lif "$small" Scan "$out/small" --report --tile-width 2 --tile-height 2
+node "$example" create ome-zarr "$control" image "$out/control" --report --tile-width 6 --tile-height 4
+node --import tsx src/validation/ngff-image.ts .cache/image-0.4.schema "$out/project" "$out/small" "$out/control"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/project" --lif "$project"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/small" --lif "$small"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/control" --control
+```
+
+For Leica, verify the source size and SHA-256 against the
+[Project007](../catalog/cases/scientific/scientific-lif-project007-lif.json)
+or [channels](../catalog/cases/scientific/scientific-lif-channels-lif.json)
+case. Use the [Leica recipe](../oracles/microscopy.py) to interpret the
+first image using its XML channel offsets, dimension strides and physical
+extents. The smaller file has descending depth and non-monotone channel
+offsets. Reverse its Z planes and move the origin to the opposite end.
+For the control, regenerate values and coordinates from the formula above.
+
+The independent profile check compares CZYX axis types, physical units,
+positive scale followed by translation, dye labels, RGB colors, display
+limits and storage descriptors. Check every physical chunk against native
+samples in output byte order, including zero padding. Read the entire array
+and selected rectangles with Zarr 3.4.2. Compare exact bytes with NumPy
+2.5.5 and separately recompute the SHA-256 of the ordered chunk digests.
+Consult the receipt last. The verifier never takes reference pixels or
+coordinates from the output.
+
+| Input | dtype | Native samples | Physical chunks | Additional rectangle reads |
+| --- | --- | ---: | ---: | ---: |
+| Project007, MemBlock_2642 | uint8 | 7,340,032 | 112 | 6 |
+| channels, Scan | big-endian float32 | 36 | 12 | 4 |
+| Generated calibrated control | big-endian int16 | 693 | 36 | 6 |
+
+These local comparisons passed. They reuse existing sources and contribute
+no additional catalog cases, region counts or vendored bytes. The
+[negative tests](../oracles/test_regions.py) change the transform order,
+channel order, byte order, stored samples, edge padding and digest. They
+also remove a chunk that a reader might otherwise replace with fill.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80

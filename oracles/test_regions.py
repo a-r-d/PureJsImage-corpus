@@ -55,6 +55,65 @@ class IndependentMeasurements(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "padding"):
                 check_control(root)
 
+    def test_export_verifier_checks_native_byte_order_transforms_and_receipt_independently(self):
+        from ome_stack import generate
+        from verify_ome_export import control_reference, verify, verify_array
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "stack"
+            generate(root)
+            reference = control_reference()
+            with self.assertRaisesRegex(ValueError, "storage profile"):
+                verify_array(root, reference)
+            # Build big-endian storage without using the writer under test.
+            manifest = root / "0/.zarray"
+            storage = json.loads(manifest.read_bytes())
+            storage["dtype"] = ">i2"
+            manifest.write_text(json.dumps(storage))
+            digests = hashlib.sha256()
+            for entry in sorted((root / "0").glob("*/*/*/*")):
+                raw = np.frombuffer(entry.read_bytes(), dtype="<i2").byteswap().tobytes()
+                entry.write_bytes(raw)
+                digests.update(hashlib.sha256(raw).digest())
+            receipt = {
+                "schemaVersion": 1, "writer": "purejsimage/czyx-v1",
+                "plan": dict(scale=reference.scale, translation=reference.origin,
+                             chunkCount=36, reverseZ=False),
+                "source": dict(selection=dict(datasetId="image"), chunkTableSha256=digests.hexdigest()),
+            }
+            sidecar = root / "purejsimage.json"
+            sidecar.write_text(json.dumps(receipt))
+            result = verify(root, reference)
+            self.assertEqual((result["samples"], result["probes"]), (693, 6))
+            receipt["source"]["chunkTableSha256"] = "0" * 64
+            sidecar.write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                verify(root, reference)
+            # A bad receipt cannot bypass the independent semantic checks.
+            attrs = root / ".zattrs"
+            original = attrs.read_bytes()
+            info = json.loads(original)
+            info["multiscales"][0]["datasets"][0]["coordinateTransformations"].reverse()
+            attrs.write_text(json.dumps(info))
+            with self.assertRaisesRegex(ValueError, "NGFF"):
+                verify(root, reference)
+            info = json.loads(original)
+            info["omero"]["channels"].reverse()
+            attrs.write_text(json.dumps(info))
+            with self.assertRaisesRegex(ValueError, "channel identities"):
+                verify(root, reference)
+            attrs.write_bytes(original)
+            corner = root / "0/2/2/1/1"
+            chunk = corner.read_bytes()
+            for index in (0, -1):
+                damaged = bytearray(chunk)
+                damaged[index] ^= 1
+                corner.write_bytes(damaged)
+                with self.assertRaisesRegex(ValueError, "edge padding"):
+                    verify(root, reference)
+            corner.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing"):
+                verify(root, reference)
+
     def test_ndvi_subset_calibration_and_odd_class_window(self):
         from ndvi_measurement import Affine, calculate_ndvi, quality_window
         samples = np.array([[[2096, 1857], [0, 1000], [900, 1100]],

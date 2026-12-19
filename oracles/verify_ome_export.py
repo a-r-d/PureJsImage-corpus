@@ -1,0 +1,194 @@
+"""Independently check calibrated CZYX exports against pinned LIF or generated samples."""
+import argparse
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import zarr
+
+from microscopy import lif_stack
+from ome_stack import CHANNELS, NAMES, ORIGIN, SCALE, stack
+
+
+@dataclass(frozen=True)
+class Reference:
+    dataset: str
+    data: np.ndarray
+    units: list[str]
+    scale: list[float]
+    origin: list[float]
+    channels: list[tuple[str, str]]
+    reverse_z: bool = False
+
+
+def control_reference():
+    return Reference("image", stack().astype(">i2"), ["micrometer"] * 3, SCALE, ORIGIN, CHANNELS)
+
+
+def lif_reference(path):
+    # Check the original acquisition before interpreting its first image.
+    catalog = Path(__file__).resolve().parents[1] / "catalog/cases/scientific"
+    for slug in ("channels-lif", "project007-lif"):
+        case = json.loads((catalog / f"scientific-lif-{slug}.json").read_text())
+        asset, = case["assets"]
+        if asset["bytes"] != path.stat().st_size:
+            continue
+        with path.open("rb") as file:
+            digest = hashlib.file_digest(file, "sha256").hexdigest()
+        if asset["sha256"] == digest:
+            break
+    else:
+        raise ValueError("Expected the pinned Project007.lif or channels.lif")
+    key, data, dims, channels = lif_stack(path, 16 << 20)
+    if list(dims) != NAMES[1:]:
+        raise ValueError("Expected only Z, Y and X")
+    # XML strides already put each channel in the correct plane, including
+    # interleaved values where the channel byte offsets are out of sequence.
+    labels = [c.findtext("ChannelProperty[Key='DyeName']/Value") for c in channels]
+    if any(not label for label in labels):
+        raise ValueError("Missing LIF dye name")
+    units, scale, origin = [], [1], [0]
+    reverse = False
+    for name, dim in dims.items():
+        count = int(dim.get("NumberOfElements"))
+        start, extent = float(dim.get("Origin")), float(dim.get("Length"))
+        if extent < 0:
+            if name != "z":
+                raise ValueError("Only depth may be reversed")
+            reverse = True
+            start += extent
+            data = data[:, ::-1]
+        units.append({"m": "meter", "um": "micrometer"}[dim.get("Unit")])
+        scale.append(abs(extent) / (count - 1))
+        origin.append(start)
+    expected = data.astype(data.dtype.newbyteorder(">"), copy=False)
+    return Reference(key, expected, units, scale, origin, [(label, "FFFFFF") for label in labels], reverse)
+
+
+def object_bytes(root, key, limit):
+    path = root
+    for part in key.split("/"):
+        path = path / part
+        if path.is_symlink():
+            raise ValueError(f"Unexpected link for {key}")
+    if not path.is_file() or path.stat().st_size > limit:
+        raise ValueError(f"Missing or oversized object {key}")
+    return path.read_bytes()
+
+
+def read_metadata(root, reference):
+    # Interpret the scale-then-translation profile independently of Zarr Python
+    # and of the writer receipt. The upstream schema is checked separately.
+    group, attrs, storage, array_attrs = [json.loads(object_bytes(root, key, 1 << 20))
+        for key in (".zgroup", ".zattrs", "0/.zarray", "0/.zattrs")]
+    image, = attrs["multiscales"]
+    level, = image["datasets"]
+    axes = [{"name": "c", "type": "channel"}] + [
+        dict(name=name, type="space", unit=unit)
+        for name, unit in zip(NAMES[1:], reference.units, strict=True)]
+    transform = [dict(type="scale", scale=reference.scale),
+                 dict(type="translation", translation=reference.origin)]
+    if (group != {"zarr_format": 2} or image["version"] != "0.4" or image["axes"] != axes
+            or level != {"path": "0", "coordinateTransformations": transform}
+            or "coordinateTransformations" in image or array_attrs["_ARRAY_DIMENSIONS"] != NAMES):
+        raise ValueError("NGFF axes, units, spacing or translation differ from the source")
+    rendered = attrs["omero"]["channels"]
+    if [(c["label"], c["color"]) for c in rendered] != reference.channels:
+        raise ValueError("OMERO channel identities or colors differ from the source")
+    bounds = {"|u1": (0, 255), ">f4": (0, 1), ">i2": (-32768, 32767)}
+    low, high = bounds[reference.data.dtype.str]
+    if any(c["window"] != dict(min=low, start=low, end=high, max=high) for c in rendered):
+        raise ValueError("Unexpected display limits")
+    one_c, one_z, height, width = storage["chunks"]
+    if ((one_c, one_z) != (1, 1) or
+            not all(type(n) is int and 1 <= n <= 1024 for n in (height, width)) or
+            storage != dict(zarr_format=2, shape=list(reference.data.shape), dtype=reference.data.dtype.str,
+                            chunks=[1, 1, height, width], dimension_separator="/", compressor=None,
+                            filters=None, fill_value=0, order="C")):
+        raise ValueError("Unexpected Zarr storage profile")
+    return height, width
+
+def read_chunks(root, data, height, width):
+    # Zarr legitimately synthesizes missing fill chunks. This profile requires
+    # every chunk, so check the actual bytes and the out-of-bounds padding too.
+    channels, depth, rows, cols = data.shape
+    shape = (channels, depth, (rows + height - 1) // height, (cols + width - 1) // width)
+    count = int(np.prod(shape))
+    if count > 65536:
+        raise ValueError("Too many chunks")
+    digests = hashlib.sha256()
+    tile = np.empty((height, width), dtype=data.dtype)
+    for c, z, by, bx in np.ndindex(shape):
+        key = f"0/{c}/{z}/{by}/{bx}"
+        y, x = by * height, bx * width
+        region = data[c, z, y:y+height, x:x+width]
+        tile.fill(0)
+        tile[:region.shape[0], :region.shape[1]] = region
+        raw = object_bytes(root, key, tile.nbytes)
+        if raw != tile.tobytes():
+            raise ValueError(f"Native values or edge padding disagree at {key}")
+        digests.update(hashlib.sha256(raw).digest())
+    return count, digests.hexdigest()
+
+
+def verify_array(root, reference):
+    data = reference.data
+    height, width = read_metadata(root, reference)
+    count, digest = read_chunks(root, data, height, width)
+    image = zarr.open_group(str(root), mode="r", zarr_format=2, use_consolidated=False)["0"]
+    if image.dtype.str != data.dtype.str or image.shape != data.shape or image.chunks != (1, 1, height, width):
+        raise ValueError("Zarr Python reported unexpected dtype, shape or chunks")
+    if image[:].tobytes() != data.tobytes():
+        raise ValueError("Zarr Python and source samples disagree")
+    channels, depth, rows, cols = data.shape
+    probes = [(0, 0, 0, 0), (0, depth//2, rows//2, cols//2),
+              (channels-1, depth-1, rows-1, cols-1)]
+    if width < cols:
+        probes.append((channels-1, 0, 0, width-1))
+    if height < rows:
+        probes.append((0, depth-1, height-1, 0))
+    if height < rows and width < cols:
+        probes.append((channels//2, depth//2, height-1, width-1))
+    for c, z, y, x in probes:
+        sl = (c, z, slice(y, y+2), slice(x, x+2))
+        if image[sl].tobytes() != data[sl].tobytes():
+            raise ValueError(f"Zarr rectangle mismatch at {(c, z, y, x)}")
+    return dict(chunks=count, chunkTableSha256=digest, probes=len(probes),
+                samples=int(data.size), shape=data.shape, dtype=data.dtype.str)
+
+
+def verify(root, reference):
+    report = verify_array(root, reference)
+    # Only compare the sidecar after the independent checks above.
+    receipt = json.loads(object_bytes(root, "purejsimage.json", 1 << 20))
+    plan, source = receipt["plan"], receipt["source"]
+    if (receipt["schemaVersion"] != 1 or receipt["writer"] != "purejsimage/czyx-v1"
+            or source["selection"]["datasetId"] != reference.dataset
+            or source["chunkTableSha256"] != report["chunkTableSha256"]
+            or plan["reverseZ"] != reference.reverse_z or plan["translation"] != reference.origin
+            or plan["scale"] != reference.scale or plan["chunkCount"] != report["chunks"]
+            or "noDataValue" in plan.get("source", {})):
+        raise ValueError("Writer receipt differs from checked source or stored bytes")
+    if reference.dataset != "image":
+        axes = {a["id"]: a for a in plan["source"]["axes"]}
+        for index, name in enumerate("xyz", 1):
+            evidence = axes[name]["calibration"]
+            if (evidence["kind"] != "embedded" or
+                    evidence["locator"] != f"{reference.dataset}/DimID={index}"):
+                raise ValueError("Unexpected LIF calibration evidence")
+        if reference.reverse_z and [item.get("unit") for item in axes["channel"]["entries"]] != ["V"] * 3:
+            raise ValueError("Missing original voltage units")
+    return dict(report, dataset=reference.dataset, numpy=np.__version__, zarr=zarr.__version__)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    sources = parser.add_mutually_exclusive_group(required=True)
+    sources.add_argument("--lif", type=Path)
+    sources.add_argument("--control", action="store_true")
+    args = parser.parse_args()
+    expected = control_reference() if args.control else lif_reference(args.lif)
+    print(json.dumps(verify(args.directory, expected), sort_keys=True))
