@@ -1,0 +1,37 @@
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_411b6d20bbad7e 18
+docs/ORACLES.md
+  s_54f3aec499a630::t_1f7bc67e5fcb46 27,32,220-240,846-849
+catalog/cases/scientific/scientific-eiger-200hz-0-1dpf-1-master-h5.json
+  s_54f3aec499a630::t_411b6d20bbad7e 4,6,20,92-99,114,117-131,133-136,142-175,177-183,185-293,304-305,318,321,325-327
+generated/coverage.json
+  s_54f3aec499a630::t_411b6d20bbad7e 26,28,58
+generated/cases.jsonl
+  s_54f3aec499a630::t_411b6d20bbad7e 346
+test/regions.test.ts
+  s_54f3aec499a630::t_1f7bc67e5fcb46 17-39
+generated/coverage.md
+  s_54f3aec499a630::t_411b6d20bbad7e 35
+generated/catalog.json
+  s_54f3aec499a630::t_e0ebd12c329600 84995,84997,85015,85092-85099,85117-85120,85123-85153,85158-85161,85167,85170-85171,85176-85182,85185-85239,85245-85304,85307-85374,85377-85399,85411-85412,85425,85428,85432-85434,150910
+oracles/hdf5_windows.py
+  s_54f3aec499a630::t_c9c1d2f9f7d49c 120-170,174-175
+oracles/regions.py
+  s_54f3aec499a630::t_369e7ba7f41401 572-573
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54f2a7cd2a8327a13f5af8a9b590a590dd710301",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
