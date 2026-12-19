@@ -28,6 +28,16 @@ one stream. Bound both input and output to 128 MiB for streamed ZIP, 32 MiB for 
 for bzip2. Keep compressed files intact when the reader opens them directly.
 See the [preservation policy](PRESERVATION.md) before considering any mirror.
 
+For a large remote ZIP, a complete local record can be the transport.
+Check the central directory against the local header, member path and sizes.
+Set `archive.range.offset` to the absolute offset of the local header and
+`archive.range.objectBytes` to the size of the remote ZIP. In this case
+`archive.bytes` and `archive.sha256` cover the selected record, including
+its local header. The opened file still has its own size and digest. Sync
+requires HTTP 206 with the exact range and total. A full response is rejected.
+Document how the record was found. Leave these objects external and retain
+the ZIP review requirement.
+
 For numerical cases follow [the region contract](ORACLES.md). Record the
 independent version, selection, axes, sample representation, processing mode
 and tolerance. Add cases with a replayable local measurement to `oracle-replay`

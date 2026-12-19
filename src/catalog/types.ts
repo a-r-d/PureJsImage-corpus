@@ -29,6 +29,12 @@ export interface SourceRecord {
   notes: string[];
 }
 
+/** Absolute byte offset of a complete local ZIP record within a larger pinned object. */
+export interface ZipMemberRange {
+  offset: number;
+  objectBytes: number;
+}
+
 export interface CaseAsset {
   path: string;
   role:
@@ -53,7 +59,7 @@ export interface CaseAsset {
   archive?: { bytes: number; sha256: string } & (
     | { kind: 'gzip' }
     | { kind: 'bzip2' }
-    | { kind: 'zip'; member: string }
+    | { kind: 'zip'; member: string; range?: ZipMemberRange }
   );
 }
 

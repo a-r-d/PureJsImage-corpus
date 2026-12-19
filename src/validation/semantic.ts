@@ -2,13 +2,24 @@ import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { isAbsolute, win32 } from 'node:path';
-import type { Catalog, CorpusCase } from '../catalog/types.js';
-import { selectCollection } from '../catalog/load.js';
 import { vendoredBlobPath } from '../cache/paths.js';
+import { selectCollection } from '../catalog/load.js';
+import type { Catalog, CorpusCase, ZipMemberRange } from '../catalog/types.js';
 
 export interface ValidationIssue {
   location: string;
   message: string;
+}
+
+export function validZipRange({ offset, objectBytes }: ZipMemberRange, bytes: number): boolean {
+  return (
+    Number.isSafeInteger(offset) &&
+    offset >= 0 &&
+    Number.isSafeInteger(objectBytes) &&
+    Number.isSafeInteger(bytes) &&
+    bytes > 0 &&
+    offset <= objectBytes - bytes
+  );
 }
 
 function issue(location: string, message: string): ValidationIssue {
@@ -460,7 +471,9 @@ export async function validateSemantics(
                 ? 134217728
                 : 33554432) ||
           asset.archive.sha256 === asset.sha256 ||
-          (asset.archive.kind === 'zip' && !isSafeRelativePath(asset.archive.member)))
+          (asset.archive.kind === 'zip' &&
+            (!isSafeRelativePath(asset.archive.member) ||
+              (asset.archive.range && !validZipRange(asset.archive.range, asset.archive.bytes)))))
       )
         issues.push(issue(corpusCase.id, 'invalid or oversized archive member'));
       if (asset.storage === 'external' && !asset.resolvedUrl) {
