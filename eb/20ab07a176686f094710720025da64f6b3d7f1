@@ -1,0 +1,25 @@
+oracles/sentinel_tiles.py
+  s_54f3aec499a630::t_e21865a947f36c 1-35
+docs/ORACLES.md
+  s_54f3aec499a630::t_30b87eeb7cb25f 524-545
+oracles/ndvi_measurement.py
+  s_54f3aec499a630::t_5f59102885adce 37,42,44-58,60,65,68
+oracles/test_regions.py
+  s_54f3aec499a630::t_12f3dba20ea745 199-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb20ab07a176686f094710720025da64f6b3d7f1",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
