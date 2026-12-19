@@ -1,0 +1,63 @@
+generated/cases.jsonl
+  s_54f3aec499a630::t_c34395a5220c2b 250,438
+  s_54f3aec499a630::t_d0fc3381578801 425,442
+oracles/regions.py
+  s_54f3aec499a630::t_510dd6314c02a3 569-570,588-598,677
+  s_54f3aec499a630::t_835d3499efa9da 568
+generated/coverage.json
+  s_54f3aec499a630::t_d0fc3381578801 3,6,11-12,24,26,28,30,32,48,53,58,121,295,420,426,431,436,442,449,464,475,489,493,497,540
+catalog/cases/scientific/scientific-hdf5-hdf5-deflate-h5.json
+  s_54f3aec499a630::t_c34395a5220c2b 122,129,145,152
+  s_54f3aec499a630::t_d0fc3381578801 4,6,13,69-74,107-121,123-128,130-144,146-151,160-161,167,175
+recipes/independent/scientific-hspy-signal.json
+  s_54f3aec499a630::t_d0fc3381578801 1-15
+generated/coverage.md
+  s_54f3aec499a630::t_d0fc3381578801 3,19,27,35,101,278,406,415,423,431,440,450,471,485,516,523,530,576
+docs/ORACLES.md
+  s_54f3aec499a630::t_835d3499efa9da 116-145
+test/spectral-measurements.test.ts
+  s_54f3aec499a630::t_835d3499efa9da 33-39,44-46
+  s_54f3aec499a630::t_d1c14e7c642216 40-43
+generated/checksums.sha256
+  s_54f3aec499a630::t_d0fc3381578801 75
+catalog/cases/scientific/scientific-delmic-delmic-test-hyperspectral-h5.json
+  s_54f3aec499a630::t_d0fc3381578801 4,6,13,17,69-74,115-128,130-140,144,148-150,154,157-159,163,167-169,173,176-246,253-273,275-285,301,305,309
+  s_54f3aec499a630::t_c34395a5220c2b 129,141-143,145-147,151-153,155-156,160-162,164-166,170-172,174-175,247-252,274,286
+catalog/collections/verified-measurements-smoke.json
+  s_54f3aec499a630::t_d0fc3381578801 13-14
+oracles/test_regions.py
+  s_54f3aec499a630::t_510dd6314c02a3 16-30
+README.md
+  s_54f3aec499a630::t_d0fc3381578801 21,246,369
+catalog/cases/scientific/scientific-hspy-signal.json
+  s_54f3aec499a630::t_d0fc3381578801 1-9,12-28,30-63,65-79,81-104,106-118,121-124,127-130,133-136,139-229,244-266,268-280,283-286,289-292,295-298,301-391,406-437,439-449,451-481,483-493,495-528
+  s_54f3aec499a630::t_c34395a5220c2b 10-11,29,64,80,105,119-120,125-126,131-132,137-138,230-243,267,281-282,287-288,293-294,299-300,392-405,438,450,482,494
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_d0fc3381578801 10,15-17
+generated/NOTICE.md
+  s_54f3aec499a630::t_d0fc3381578801 1955
+catalog/cases/scientific/scientific-hspy-hspy-example2-v3-1-hspy.json
+  s_54f3aec499a630::t_d0fc3381578801 4,6,13,69-74,109-123,125-130,148,156
+  s_54f3aec499a630::t_c34395a5220c2b 124,132
+  s_54f3aec499a630::t_f4d83cc6286692 131,133
+oracles/hdf5_windows.py
+  s_54f3aec499a630::t_b34a2e3698f53a 1-135
+generated/catalog.json
+  s_54f3aec499a630::t_ae638e8924eb5f 66191,66193,66204,66208,66264-66269,66333-66616,66631,66635,66639,95238,95240,95251,95311-95316,95371-95454,95462-95463,95469,95477,97305,97307,97318,97378-97383,97439-97480,97495,97503,98001-98789,145354,145359-145361,145384-145385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6fa3ff96bced46d245a7889ff6c75e1faa44337",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
