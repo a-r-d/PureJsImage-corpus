@@ -81,13 +81,15 @@ Run the [standalone NumPy check](../oracles/verify_measurement.py) on a
 measurement directory saved with `--embed-subset`. It reads the NumPy files
 directly. The subset has shape Y, X, channel. Values and masks have shape
 product, Y, X. The check verifies file sizes and SHA-256, reads only the
-expected NPY v1 shapes and types, selects the inclusive windows again and
-compares all seven products and masks with zero tolerance.
+expected NPY v1 shapes and types and compares values and masks with zero
+tolerance. For spectroscopy it selects the inclusive windows again and
+checks all seven products.
 
 ```sh
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result --source /path/to/renishaw_test_streamline.wdf
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/eds --source /path/to/16x16_12bit_packed_8bit.bcf
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/ndvi --source .cache/materialized/geo/sentinel2/t10seg-20240625/MTD_MSIL2A.xml
 ```
 
 Without the original file this establishes consistency with the saved
@@ -247,6 +249,17 @@ Subtract 1,000 from each and divide by 10,000 to get reflectances 0.1096
 and 0.0857. NDVI is −239 / 1,953 before rounding to float32. At
 (2499, 5117), another 9 × 5 crop spans the row 5120 tile boundary.
 Twenty positions have no data, leaving 25 valid ratios without screening.
+
+The [NDVI subset check](../oracles/ndvi_measurement.py) uses the raw
+uint16 red and near-infrared pairs. The common quantification factor
+10,000 cancels in the ratio. Add each band's signed integer offset before
+dividing and round once to float32. For cloud screening the artifact also
+holds the unique 20 m SCL cells. Locate them from the 10 m pixel centers
+with Rasterio and check the exact crop and mask. With `--source`, verify
+each selected resource against the pinned catalog hash and the project,
+then reopen the original JP2 files independently. The original-source
+check supports this T10SEG acquisition only. The generated STAC page
+below tests a separate input convention.
 
 The [generated STAC case](../catalog/cases/geo/geo-sentinel2-stac-offset-applied.json)
 uses the older `sentinel-2-l2a` collection convention. Its page declares

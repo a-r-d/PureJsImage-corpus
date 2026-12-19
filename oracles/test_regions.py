@@ -34,6 +34,25 @@ class IndependentMeasurements(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "control changed"):
                 reference(path, "sentinel2", "geo")
 
+    def test_ndvi_subset_calibration_and_odd_class_window(self):
+        from ndvi_measurement import Affine, calculate_ndvi, quality_window
+        samples = np.array([[[2096, 1857], [0, 1000], [900, 1100]],
+                            [[1000, 1200], [1900, 1500], [1200, 1200]]], dtype=">u2")
+        raw = calculate_ndvi(samples, [-1000, -1000])
+        np.testing.assert_array_equal(raw, np.array([
+            [-239 / 1953, np.nan, np.nan], [1, -2 / 7, 0]], dtype="float32"))
+        roi = dict(x=2061, y=233, width=3, height=2)
+        rect, indices = quality_window(roi, Affine(10, 0, 499980, 0, -10, 4200000))
+        self.assertEqual(rect, dict(x=1030, y=116, width=2, height=2))
+        classes = np.array([[10, 5], [1, 4]], dtype="uint8")
+        screened = calculate_ndvi(samples, [-1000, -1000], classes, indices)
+        self.assertTrue(np.isnan(screened[0]).all())
+        self.assertTrue(np.isnan(screened[1, 0]))
+        np.testing.assert_array_equal(screened[1, 1:], raw[1, 1:])
+        classes[1, 1] = 12
+        with self.assertRaisesRegex(ValueError, "Invalid SCL"):
+            calculate_ndvi(samples, [-1000, -1000], classes, indices)
+
     def test_bcf_subset_reconstructs_omitted_energy_centers(self):
         from verify_measurement import check_energy_axis, calculate
         axis = dict(length=6, unit="keV", coordinates=dict(type="linear", origin=-0.25, step=0.25))

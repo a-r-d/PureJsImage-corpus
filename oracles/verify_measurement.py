@@ -1,4 +1,4 @@
-"""Independently recompute a WDF or BCF measurement from the NumPy subset."""
+"""Independently recompute a WDF, BCF or Sentinel-2 measurement from the NumPy subset."""
 import argparse
 import hashlib
 import io
@@ -13,7 +13,7 @@ from instrument_maps import linear, wdf_grid
 
 CAPS = {"measurement.json": 1 << 20, "project.json": 1 << 20, "summary.json": 16384,
         "complete.json": 512, "values.npy": (14 << 20) + 256, "mask.npy": 7 * 262144 + 256,
-        "samples.npy": (16 << 20) + 256, "preview.bmp": (1 << 20) + 54}
+        "classes.npy": 262144 + 256, "samples.npy": (16 << 20) + 256, "preview.bmp": (1 << 20) + 54}
 WINDOWS = ("peakA", "backgroundA", "peakB", "backgroundB")
 PRODUCTS = ("sumA", "meanA", "sumB", "meanB", "netA", "netB", "ratio")
 
@@ -149,6 +149,40 @@ def check_source(source, project, job, indices, centers, samples):
         raise ValueError("Selected samples differ from native stage positions")
 
 
+def verify_spectra(job, project, files, source):
+    request = job["request"]
+    selection = job["selection"]
+    output = job["output"]
+    w, h = request["roi"]["width"], request["roi"]["height"]
+    bcf = job["reader"]["id"] == "purejsimage/bcf"
+    profile = ("map/0", "keV", "energy", "uint32") if bcf else ("image", "cm⁻¹", "shift", "float32")
+    if (job["reader"]["id"] not in ("purejsimage/wdf", "purejsimage/bcf")
+            or request["operation"] != "peak-ratio" or selection["sampleUnit"] != "counts"
+            or (request["datasetId"], request["unit"], request["spectralAxis"], selection["sampleType"]) != profile
+            or selection["axis"]["unit"] != request["unit"] or selection["axis"]["id"] != request["spectralAxis"]
+            or output["sampleType"] != "float64" or output["shape"] != [7, h, w]):
+        raise ValueError("Expected a calibrated spectral ratio and its ROI")
+    indices = np.asarray(selection["selectedIndices"])
+    centers = np.asarray(selection["centers"], dtype=np.float64)
+    if (indices.ndim != 1 or indices.dtype.kind != "i" or not 0 < indices.size <= 4096
+            or not np.all(np.diff(indices) > 0) or indices[0] < 0 or indices[-1] >= selection["axis"]["length"]
+            or centers.shape != indices.shape or not np.isfinite(centers).all()):
+        raise ValueError("Invalid spectral selection")
+    if bcf:
+        check_energy_axis(selection["axis"], indices, centers, request)
+    samples = read_array(files["samples.npy"], (h, w, len(indices)), ">u4" if bcf else ">f4")
+    if source is not None:
+        check_source(source, project, job, indices, centers, samples)
+    groups, measured, valid = calculate(samples, centers, request)
+    outputs = selection["outputs"]
+    if tuple(item["name"] for item in outputs) != PRODUCTS:
+        raise ValueError("Unexpected product order")
+    for group, output in zip(groups, outputs[:4], strict=True):
+        if list(indices[group]) != output["indices"]:
+            raise ValueError("Window indices differ")
+    return samples.size, measured, valid, PRODUCTS
+
+
 def verify(root, source=None):
     if root.is_symlink() or not root.is_dir():
         raise ValueError("Expected a local measurement directory")
@@ -160,28 +194,23 @@ def verify(root, source=None):
     if receipt["schemaVersion"] != 1 or manifest["schemaVersion"] != 1 or manifest["profile"] != "purejsimage.measurement":
         raise ValueError("Unsupported artifact version")
     entries = manifest["files"]
-    if set(entries) != set(CAPS) - {"measurement.json", "complete.json"}:
+    required = set(CAPS) - {"measurement.json", "complete.json"}
+    if "classes.npy" not in entries:
+        required.remove("classes.npy")
+    if set(entries) != required or {p.name for p in root.iterdir()} != required | {"measurement.json", "complete.json"}:
         raise ValueError("A complete embedded subset is required")
     files = {name: payload(root, name, digest) for name, digest in entries.items()}
     project = json.loads(files["project.json"])
     job = manifest["job"]
     request = job["request"]
-    selection = job["selection"]
     output = job["output"]
     roi = request["roi"]
     geometry = project["roiSet"]["rois"][0]["geometry"]
-    bcf = job["reader"]["id"] == "purejsimage/bcf"
-    profile = ("map/0", "keV", "energy", "uint32") if bcf else ("image", "cm⁻¹", "shift", "float32")
     if (job["schemaVersion"] != 1 or project["schemaVersion"] != 1 or request["schemaVersion"] != 1
-            or job["reader"]["id"] not in ("purejsimage/wdf", "purejsimage/bcf")
-            or request["operation"] != "peak-ratio" or selection["sampleUnit"] != "counts"
-            or (request["datasetId"], request["unit"], request["spectralAxis"], selection["sampleType"]) != profile
-            or selection["axis"]["unit"] != request["unit"] or selection["axis"]["id"] != request["spectralAxis"]
-            or output["sampleType"] != "float64" or output["mask"] != "uint8"
-            or output["absoluteTolerance"] != 0 or output["relativeTolerance"] != 0
-            or output["axes"] != ["product", "y", "x"] or output["shape"] != [7, roi["height"], roi["width"]]
-            or geometry != dict(kind="rectangle", **roi) or job["graphHash"] != project["hashes"]["graph"]):
-        raise ValueError("Expected a calibrated spectral ratio and its ROI")
+            or output["mask"] != "uint8" or output["absoluteTolerance"] != 0 or output["relativeTolerance"] != 0
+            or output["axes"] != ["product", "y", "x"] or geometry != dict(kind="rectangle", **roi)
+            or job["graphHash"] != project["hashes"]["graph"]):
+        raise ValueError("Invalid measurement version, ROI or output contract")
     w, h = roi["width"], roi["height"]
     if not all(type(n) is int and n > 0 for n in (w, h)) or w * h > 262144:
         raise ValueError("Invalid measurement extent")
@@ -190,33 +219,24 @@ def verify(root, source=None):
         if (type(start) is not int or start < 0 or axis["id"] != name or
                 type(axis["length"]) is not int or start + span > axis["length"]):
             raise ValueError("Region is outside the spatial grid")
-    indices = np.asarray(selection["selectedIndices"])
-    centers = np.asarray(selection["centers"], dtype=np.float64)
-    if (indices.ndim != 1 or indices.dtype.kind != "i" or not 0 < indices.size <= 4096
-            or not np.all(np.diff(indices) > 0) or indices[0] < 0 or indices[-1] >= selection["axis"]["length"]
-            or centers.shape != indices.shape or not np.isfinite(centers).all()):
-        raise ValueError("Invalid spectral selection")
-    if bcf:
-        check_energy_axis(selection["axis"], indices, centers, request)
-    samples = read_array(files["samples.npy"], (h, w, len(indices)), ">u4" if bcf else ">f4")
-    values = read_array(files["values.npy"], (7, h, w), ">f8")
+    if request["operation"] == "ndvi":
+        from ndvi_measurement import verify_ndvi
+        size, measured, valid, products = verify_ndvi(job, project, files, read_array, source)
+        dtype = ">f4"
+    else:
+        if "classes.npy" in entries:
+            raise ValueError("Unexpected classification cells")
+        size, measured, valid, products = verify_spectra(job, project, files, source)
+        dtype = ">f8"
+    values = read_array(files["values.npy"], measured.shape, dtype)
     mask = read_array(files["mask.npy"], values.shape, "|u1")
-    if source is not None:
-        check_source(source, project, job, indices, centers, samples)
-    groups, measured, valid = calculate(samples, centers, request)
-    outputs = selection["outputs"]
-    if tuple(item["name"] for item in outputs) != PRODUCTS:
-        raise ValueError("Unexpected product order")
-    for group, output in zip(groups, outputs[:4], strict=True):
-        if list(indices[group]) != output["indices"]:
-            raise ValueError("Window indices differ")
     mismatch = (mask != valid) | np.where(valid, values != measured, ~np.isnan(values))
     if mismatch.any():
         k, row, col = np.unravel_index(mismatch.argmax(), mismatch.shape)
-        raise ValueError(f"{PRODUCTS[k]} at x={roi['x'] + col}, y={roi['y'] + row}: "
+        raise ValueError(f"{products[k]} at x={roi['x'] + col}, y={roi['y'] + row}: "
                          f"saved {values[k,row,col]} mask {mask[k,row,col]}, "
                          f"computed {measured[k,row,col]} mask {int(valid[k,row,col])}")
-    return dict(numpy=np.__version__, selectedSamples=samples.size, checkedValues=values.size,
+    return dict(numpy=np.__version__, selectedSamples=size, checkedValues=values.size,
                 validRatio=int(valid[-1].sum()), invalidRatio=int((~valid[-1]).sum()),
                 masksMatched=True, sourceChecked=source is not None, absoluteTolerance=0,
                 relativeTolerance=0)
@@ -225,6 +245,6 @@ def verify(root, source=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--source", type=Path, help="Also read the original WDF or pinned BCF independently")
+    parser.add_argument("--source", type=Path, help="Also read the original WDF, pinned BCF or T10SEG MTD_MSIL2A.xml independently")
     args = parser.parse_args()
     print(json.dumps(verify(args.directory, args.source), sort_keys=True))
