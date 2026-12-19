@@ -1,4 +1,4 @@
-"""Independently recompute a WDF, BCF or Sentinel-2 measurement from the NumPy subset."""
+"""Independently recompute a WDF, BCF, ENVI or Sentinel-2 measurement from the NumPy subset."""
 import argparse
 import hashlib
 import io
@@ -111,7 +111,7 @@ def members(centers, request):
     return groups
 
 
-def calculate(samples, centers, request):
+def calculate(samples, centers, request, missing=None):
     """Use increasing storage order and double precision for every addition."""
     groups = members(centers, request)
     if np.unique(np.concatenate(groups)).size != len(centers):
@@ -121,6 +121,8 @@ def calculate(samples, centers, request):
         result = np.zeros(samples.shape[:2], dtype=np.float64)
         for k in channels:
             column = samples[:, :, k].astype(np.float64)
+            if missing is not None:
+                column[column == missing] = np.nan
             result += np.where(np.isfinite(column), column, np.nan)
         if j in (1, 3):
             result /= len(channels)
@@ -201,20 +203,20 @@ def check_source(source, project, job, indices, centers, samples):
         raise ValueError("Selected samples differ from native stage positions")
 
 
-def check_products(selection, request, indices, groups):
+def check_products(selection, request, indices, groups, *, unit="counts", missing=None):
     """Check the saved recipe as well as its seven numerical planes."""
     if (selection["kind"] != "spectral" or selection["inclusion"] != "inclusive-centers"
             or selection["invalid"] != "propagate-nodata-nonfinite-zero-divisor"
-            or selection["missingSamples"] != []):
+            or selection["missingSamples"] != ([] if missing is None else [missing])):
         raise ValueError("Unexpected spectral selection or missing-sample policy")
     expected = []
     for i, (key, group) in enumerate(zip(WINDOWS, groups, strict=True)):
-        expected.append(dict(name=PRODUCTS[i], kind="window", unit="counts",
+        expected.append(dict(name=PRODUCTS[i], kind="window", unit=unit,
                              reduction="mean" if i % 2 else "sum", indices=indices[group].tolist(),
                              **request[key]))
     for name, peak, background, group in (("netA", "sumA", "meanA", groups[0]),
                                           ("netB", "sumB", "meanB", groups[2])):
-        expected.append(dict(name=name, kind="correction", unit="counts", peak=peak,
+        expected.append(dict(name=name, kind="correction", unit=unit, peak=peak,
                              background=background, peakChannels=len(group)))
     expected.append(dict(name="ratio", kind="ratio", unit="1", numerator="netA", denominator="netB"))
     if selection["outputs"] != expected:
@@ -226,11 +228,18 @@ def verify_spectra(job, project, files, source):
     selection = job["selection"]
     output = job["output"]
     w, h = request["roi"]["width"], request["roi"]["height"]
-    bcf = job["reader"]["id"] == "purejsimage/bcf"
-    profile = ("map/0", "keV", "energy", "uint32") if bcf else ("image", "cm⁻¹", "shift", "float32")
-    if (job["reader"]["id"] not in ("purejsimage/wdf", "purejsimage/bcf")
-            or request["operation"] != "peak-ratio" or selection["sampleUnit"] != "counts"
-            or (request["datasetId"], request["unit"], request["spectralAxis"], selection["sampleType"]) != profile
+    reader = job["reader"]["id"]
+    profiles = {
+        "purejsimage/wdf": ("image", "cm⁻¹", "shift", "counts", {"float32": ">f4"}),
+        "purejsimage/bcf": ("map/0", "keV", "energy", "counts", {"uint32": ">u4"}),
+        "purejsimage/envi": ("raster", "nm", "channel", None, {"int16": ">i2", "uint16": ">u2"}),
+    }
+    if reader not in profiles:
+        raise ValueError("Expected a calibrated spectral ratio and its ROI")
+    dataset, unit, axis, sample_unit, dtypes = profiles[reader]
+    if (request["operation"] != "peak-ratio" or selection["sampleUnit"] != sample_unit
+            or (request["datasetId"], request["unit"], request["spectralAxis"]) != (dataset, unit, axis)
+            or selection["sampleType"] not in dtypes
             or selection["axis"]["unit"] != request["unit"] or selection["axis"]["id"] != request["spectralAxis"]
             or output["sampleType"] != "float64" or output["shape"] != [7, h, w]):
         raise ValueError("Expected a calibrated spectral ratio and its ROI")
@@ -240,13 +249,18 @@ def verify_spectra(job, project, files, source):
             or not np.all(np.diff(indices) > 0) or indices[0] < 0 or indices[-1] >= selection["axis"]["length"]
             or centers.shape != indices.shape or not np.isfinite(centers).all()):
         raise ValueError("Invalid spectral selection")
-    if bcf:
+    if reader == "purejsimage/bcf":
         check_energy_axis(selection["axis"], indices, centers, request)
-    samples = read_array(files["samples.npy"], (h, w, len(indices)), ">u4" if bcf else ">f4")
-    if source is not None:
+    samples = read_array(files["samples.npy"], (h, w, len(indices)), dtypes[selection["sampleType"]])
+    missing = None
+    if reader == "purejsimage/envi":
+        from envi_measurement import check_envi
+        identity = project["sourceReferences"][0]["identity"]
+        missing = check_envi(job, identity, indices, centers, samples, source, members)
+    elif source is not None:
         check_source(source, project, job, indices, centers, samples)
-    groups, measured, valid = calculate(samples, centers, request)
-    check_products(selection, request, indices, groups)
+    groups, measured, valid = calculate(samples, centers, request, missing)
+    check_products(selection, request, indices, groups, unit=sample_unit, missing=missing)
     return samples.size, measured, valid, PRODUCTS
 
 
@@ -314,6 +328,6 @@ def verify(root, source=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--source", type=Path, help="Also read the original WDF, pinned BCF or T10SEG MTD_MSIL2A.xml independently")
+    parser.add_argument("--source", type=Path, help="Also read the original WDF, pinned BCF, ENVI .hdr pair or T10SEG MTD_MSIL2A.xml independently")
     args = parser.parse_args()
     print(json.dumps(verify(args.directory, args.source), sort_keys=True))

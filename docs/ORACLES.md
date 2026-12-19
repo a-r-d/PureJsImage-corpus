@@ -92,7 +92,7 @@ It checks centers, units, all results and every mask entry separately. These che
 use exact binary64 values unless the case declares an absolute tolerance.
 Each result counts against both frame and pixel limits.
 
-### Replay an exported WDF or BCF subset
+### Replay an exported WDF, BCF or ENVI subset
 
 Run the [standalone NumPy check](../oracles/verify_measurement.py) on a
 measurement directory saved with `--embed-subset`. It reads the NumPy files
@@ -107,6 +107,7 @@ ratio operands and missing-sample policy must also agree with the recipe.
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result --source /path/to/renishaw_test_streamline.wdf
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/eds --source /path/to/16x16_12bit_packed_8bit.bcf
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/envi --source .cache/materialized/scientific/envi/signal-bip/signal.hdr
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/ndvi --source .cache/materialized/geo/sentinel2/t10seg-20240625/MTD_MSIL2A.xml
 ```
 
@@ -124,6 +125,15 @@ source, supply the 16 × 16, 30 × 30 or 50 × 50 file from the
 [BCF cases](#bruker-spectrum-and-map-counts). The script matches the
 content hash to the catalog before RosettaSciIO opens the map. It checks
 the spatial and energy axes and the native counts at every selected pixel.
+
+For [ENVI](../oracles/envi_measurement.py), use an uncompressed Standard
+cube with int16 or uint16 samples and wavelengths in nm. Pass the local
+`.hdr` file and keep exactly one matching binary beside it, extensionless
+or ending in `.bin`, `.raw`, `.img` or `.dat`. The check hashes both files
+and gives Rasterio those same bytes, up to 1 MiB for the header and 128 MiB
+for the data. It reselects the channels from the full wavelength table and
+checks the missing marker and each native sample. The [offline controls](#small-offline-signal-controls)
+exercise BIP, BIL, BSQ and a matching header without units.
 
 ### WDF measurement selection
 
