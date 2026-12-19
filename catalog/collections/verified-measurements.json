@@ -7,6 +7,10 @@
   "networkPolicy": "optional",
   "maximumVendoredBytes": 26214400,
   "caseIds": [
+    "scientific/bcf/bruker-16x16-12bit-packed-8bit-bcf",
+    "scientific/bcf/bruker-30x30-instructively-packed-16bit-compressed-bcf",
+    "scientific/bcf/bruker-bcf-v2-50x50px-bcf",
+    "scientific/bcf/bruker-test-tem-bcf",
     "scientific/delmic/delmic-test-hyperspectral-h5",
     "scientific/envi/signal-bil",
     "scientific/envi/signal-bip",

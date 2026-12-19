@@ -13,6 +13,19 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_bcf_sparse_occupancy_differs_from_a_zero_spectrum(self):
+        from bcf_measurements import occupancy
+        header = struct.pack("<II408x", 2, 3)
+        def pixel(x):
+            return struct.pack("<I8xH2xHI", x, 1, 0, 0)
+        first = header + struct.pack("<I", 3) + pixel(2) + pixel(0) + pixel(1)
+        tail = struct.pack("<I", 2) + pixel(2)
+        self.assertEqual(occupancy(first + tail + pixel(0), (2, 3)), (1, 1))
+        with self.assertRaisesRegex(ValueError, "coordinate"):
+            occupancy(first + tail + pixel(2), (2, 3))
+        with self.assertRaisesRegex(ValueError, "framing"):
+            occupancy(first + tail + pixel(1) + b"X", (2, 3))
+
     def test_subset_replay_keeps_invalid_products_local(self):
         from verify_measurement import calculate
         centers = np.array([10, 12, 18, 25, 26], dtype=np.float64)

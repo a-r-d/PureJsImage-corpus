@@ -165,6 +165,36 @@ the sums as a valid number. Replay compares both complete arrays and the
 same 4 × 3 measurement on both layouts. It also checks raw planes at k = 5
 and the last partial chunk at k = 10.
 
+### Bruker spectrum and map counts
+
+The [BCF replay](../oracles/bcf_measurements.py) uses RosettaSciIO 0.16.0.
+Each pinned file has one hypermap index, one mapping and one detector
+spectrum. We check the map dimensions against the reference image and
+the channel count against the 2,048 stored bins. The map and XML spectrum
+share index 0. This links the records but does not establish equal exposure
+or counts. The first two files have header and spectrum times one second
+apart. The 50 × 50 spectrum lacks its own date and time.
+
+| File | Sum over pixels | XML sum | Bins that differ |
+| --- | ---: | ---: | ---: |
+| 16 × 16 packed | 20,194 | 20,198 | 4 |
+| 30 × 30 compressed | 18,621,362 | 18,621,587 | 188 |
+| 50 × 50 v2 | 949,769 | 949,769 | 0 |
+
+At 16 × 16 the XML has one extra count at each zero-based index 953, 1293,
+1519 and 1750. The reason is unknown. We retain both totals. Hash the
+XML counts as big-endian uint32. Separately, sum the decoded pixels over
+0.42–0.69 and 1.60–1.85 keV at each location. Hash each entire map in
+row order as big-endian float64. At (1, 2) check a 3 × 2 ratio with those
+peaks and backgrounds 0.80–1.00 and 1.90–2.00 keV. Include both endpoints
+and use the embedded linear calibration. All three checks are exact.
+
+For `test_TEM.bcf` inspect pixel addresses in the stored rows before
+interpreting RosettaSciIO's dense array. Ten rows omit 13 positions in
+total. Both sums are 26,005 but that does not establish that the missing
+pixels were observed. Check the image and stored spectrum. Do not derive
+spatial measurements from that array.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80

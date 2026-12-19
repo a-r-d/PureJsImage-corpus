@@ -120,6 +120,42 @@ async function* blocks(...items: unknown[]) {
   yield* items;
 }
 
+it('compares the BCF pixel total and stored aggregate separately before reduction', async () => {
+  const c = (await loadCatalog()).cases.find(
+    (item) => item.id === 'scientific/bcf/bruker-16x16-12bit-packed-8bit-bcf',
+  );
+  if (!c) throw Error('Missing BCF case');
+  c.expected.operations = ['metadata', 'region-read'];
+  c.expected.comparison = {
+    method: 'regions',
+    regions: [
+      {
+        ...region,
+        dataset: 'map/0',
+        reduction: { spectralAxis: 'energy', from: 0.42, to: 0.69, reduction: 'sum' },
+      },
+    ],
+  };
+  const bcf = { spectrum: 'SpectrumData0', spatialCounts: 20194, summedCounts: 20198 };
+  const doc = {
+    datasets: [{ id: 'map/0' }],
+    openDataset: () => ({ descriptor: { metadata: { bcf } } }),
+  };
+  const api = {
+    reduceSpectralRange: () => ({
+      descriptor: { axes: [], sampleType: 'uint16', components: [{}] },
+      readPlane: () => blocks(block),
+    }),
+  };
+  const check = async () => verdictFor(c, await runRegions(c, doc, 'scientific', 'test', api));
+  expect(await check()).toBe('pass');
+  bcf.spatialCounts = bcf.summedCounts;
+  expect(await check()).toBe('fail');
+  bcf.spatialCounts = 20194;
+  bcf.spectrum = 'SpectrumData1';
+  expect(await check()).toBe('fail');
+});
+
 it('normalizes padded planes and out-of-order tiles, releases blocks and respects view offsets', async () => {
   const release = vi.fn();
   const item = {

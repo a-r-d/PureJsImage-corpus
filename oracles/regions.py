@@ -592,11 +592,18 @@ def verify(case, root):
             from measurements import reference as supplemental
         elif item["operation"] == "hdf5_windows.py":
             from hdf5_windows import reference as supplemental
+        elif item["operation"] == "bcf_measurements.py":
+            from bcf_measurements import reference as supplemental
         else:
             continue
         extra = supplemental(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
         if extra["evidence"] != item:
             raise ValueError("Measurement digest or independent package version changed")
+        if item["operation"] == "bcf_measurements.py":
+            if extra["metadata"] != case["expected"]["metadata"]:
+                raise ValueError("BCF stored spectrum or spatial counts changed")
+            if any(e not in case["certification"]["evidence"] for e in extra["maps"]):
+                raise ValueError("BCF map digest or independent package version changed")
         result["regions"].extend(extra["regions"])
     expected = case["expected"]["comparison"]["regions"]
     if result["evidence"]["operation"] in ("weather.py", "cloud_zarr.py") and result.get("metadata", {}) != case["expected"]["metadata"]:

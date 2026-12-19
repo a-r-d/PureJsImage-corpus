@@ -422,6 +422,19 @@ export async function runRegions(
         )
       : document;
     const source = await callable(selected.openDataset, 'openDataset').call(selected, id);
+    if (
+      c.format.family === 'bcf' &&
+      c.expected.metadata.bcfSpatialCounts !== undefined &&
+      id === 'map/0' &&
+      !measured.has(id)
+    ) {
+      const raw = record(record(source, 'dataset').descriptor, 'descriptor');
+      const bcf = record(record(raw.metadata, 'metadata').bcf, 'BCF totals');
+      if (bcf.spectrum !== 'SpectrumData0') failures.push('Unexpected BCF detector spectrum');
+      observations.bcfSpatialCounts = nonnegative(bcf.spatialCounts, 'spatial counts');
+      observations.bcfSummedCounts = nonnegative(bcf.summedCounts, 'stored counts');
+      measured.add(id);
+    }
     const dataset = record(
       region.reduction
         ? callable(scientific?.reduceSpectralRange, 'reduceSpectralRange')(source, region.reduction)
