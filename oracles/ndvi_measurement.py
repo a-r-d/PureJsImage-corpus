@@ -34,29 +34,39 @@ def calculate_ndvi(samples, offsets, classes=None, indices=None):
     return np.where(valid, values, np.nan).astype("float32")
 
 
-def check_original(source, identity, grid, window, offsets, samples, quality, classes):
+def pinned_sources(source, screened):
     catalog = Path(__file__).resolve().parents[1] / "catalog/cases/geo/geo-sentinel2-t10seg-20240625.json"
     records = json.loads(catalog.read_bytes())["assets"]
     suffixes = {"primary": "MTD_MSIL2A.xml", "tile": "/MTD_TL.xml",
                 "B04": "_B04_10m.jp2", "B08": "_B08_10m.jp2"}
-    if quality is not None:
+    if screened:
         suffixes["SCL_20m"] = "_SCL_20m.jp2"
+    paths = {}
+    for key, suffix in suffixes.items():
+        expected, = (row for row in records if row["path"].endswith(suffix))
+        path = source if key == "primary" else source.parent / expected["path"]
+        if path.stat().st_size != expected["bytes"]:
+            raise ValueError(f"Unexpected T10SEG {key} size")
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != expected["sha256"]:
+                raise ValueError(f"Unexpected T10SEG {key} digest")
+        paths[key] = (path, expected)
+    return paths
+
+
+def check_original(source, identity, grid, window, offsets, samples, quality, classes):
+    pinned = pinned_sources(source, quality is not None)
     resources = identity["resources"]
-    if [r["id"] for r in resources] != sorted(suffixes):
+    if [r["id"] for r in resources] != sorted(pinned):
         raise ValueError("Incorrect SAFE resources for the selected mask")
     paths = {}
     for ref in resources:
         key = ref["id"]
-        expected, = (row for row in records if row["path"].endswith(suffixes[key]))
-        path = source if key == "primary" else source.parent / expected["path"]
+        path, expected = pinned[key]
         proof = ref["identity"]
         if (proof["kind"] != "content" or proof["algorithm"] != "sha256" or
-                proof["size"] != expected["bytes"] or path.stat().st_size != expected["bytes"] or
-                proof["digest"] != expected["sha256"]):
+                proof["size"] != expected["bytes"] or proof["digest"] != expected["sha256"]):
             raise ValueError(f"Expected the pinned T10SEG {key} resource")
-        with path.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != expected["sha256"]:
-                raise ValueError(f"Unexpected T10SEG {key} digest")
         paths[key] = path
     product = ET.parse(paths["primary"])
     declared = {int(n.attrib["band_id"]): int(n.text) for n in product.findall(".//BOA_ADD_OFFSET")}

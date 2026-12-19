@@ -521,6 +521,28 @@ then reopen the original JP2 files independently. The original-source
 check supports this T10SEG acquisition only. The generated STAC page
 below tests a separate input convention.
 
+For an exhaustive NDVI input check, hash each native tile with
+[Rasterio](../oracles/sentinel_tiles.py). Use the full resolution of
+each grid. A reduced JPEG 2000 overview produced SCL codes 12 and 13
+that do not occur in the 30,140,100 native cells. This separate replay
+keeps all 32 catalog regions and eight optical windows in revision 3.
+
+```sh
+scene=.cache/materialized/geo/sentinel2/t10seg-20240625/MTD_MSIL2A.xml
+.cache/oracles/bin/python -B oracles/sentinel_tiles.py "$scene" > .cache/t10seg.tsv
+sha256sum .cache/t10seg.tsv
+```
+
+The 323 tab-separated rows give the band, x, y, width, height and SHA-256
+of one tile's row-major samples. B04 and B08 each have 121 tiles of
+little-endian uint16. SCL has 81 tiles of uint8. The table digest with
+LF endings is `d75027977268f84073ee7dd314296d7c46d4fb5b2fb29982554697f4ece02eb6`.
+B08 tile 44 (zero-based, x = 0, y = 4096) exposes a packet header
+ending in FF. A screened 9 × 5 crop at (725, 4217) yields 25 valid
+water pixels and 20 excluded cloud pixels. The first two DNs are
+2,242 and 2,062. With the two offsets applied, NDVI is −180 / 2,304.
+Check the saved crop with `verify_measurement.py` and `--source "$scene"`.
+
 The [generated STAC case](../catalog/cases/geo/geo-sentinel2-stac-offset-applied.json)
 uses the older `sentinel-2-l2a` collection convention. Its page declares
 `earthsearch:boa_offset_applied` as true. The original −0.1 offset is

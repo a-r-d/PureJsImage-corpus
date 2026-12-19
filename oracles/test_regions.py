@@ -196,6 +196,20 @@ class IndependentMeasurements(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing"):
                 verify(root, reference)
 
+    def test_ndvi_native_check_refuses_a_replaced_product_before_reading_tiles(self):
+        from ndvi_measurement import pinned_sources
+        catalog = Path(__file__).resolve().parents[1] / "catalog/cases/geo/geo-sentinel2-t10seg-20240625.json"
+        primary, = (row for row in json.loads(catalog.read_bytes())["assets"]
+                    if row["path"] == "MTD_MSIL2A.xml")
+        with TemporaryDirectory() as root:
+            path = Path(root) / primary["path"]
+            path.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "primary size"):
+                pinned_sources(path, False)
+            path.write_bytes(bytes(primary["bytes"]))
+            with self.assertRaisesRegex(ValueError, "primary digest"):
+                pinned_sources(path, True)
+
     def test_ndvi_subset_calibration_and_odd_class_window(self):
         from ndvi_measurement import Affine, calculate_ndvi, quality_window
         samples = np.array([[[2096, 1857], [0, 1000], [900, 1100]],
