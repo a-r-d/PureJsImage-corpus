@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "plantcv-headwall",
+  "project": "PlantCV Headwall test data",
+  "homepage": "https://github.com/danforthcenter/plantcv",
+  "sourceType": "github-tree",
+  "trackingRef": "main",
+  "pinnedRevision": "76b9ecd4c8062b16e2e0ced253ec613bb22ed210",
+  "evidence": {
+    "sourceUrls": [
+      "https://github.com/danforthcenter/plantcv/tree/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/tests/testdata",
+      "https://github.com/danforthcenter/plantcv/blob/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/tests/conftest.py"
+    ],
+    "licenseUrls": [
+      "https://github.com/danforthcenter/plantcv/blob/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/LICENSE"
+    ]
+  },
+  "defaultRedistribution": "unknown",
+  "expectedStability": "repository",
+  "updatePolicy": "Review each new source revision and recheck the header and binary together.",
+  "notes": [
+    "The project code license does not establish rights to the original sensor data. Keep the complete files external."
+  ]
+}

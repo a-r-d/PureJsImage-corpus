@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/envi/headwall-dark",
+  "caseRevision": 1,
+  "title": "Headwall Hyperspec III dark reference",
+  "description": "One BIL row of 1,600 spatial samples and 978 wavelength centers in nm. The raw sensor baseline is unsigned 16-bit.",
+  "domain": "scientific",
+  "format": {
+    "family": "envi",
+    "extensions": ["hdr"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "axes.xy",
+      "companion-files",
+      "compression.none",
+      "discipline.spectroscopy",
+      "endian.little",
+      "format.envi",
+      "image.bit-depth.16",
+      "image.color.multiband",
+      "image.sample.unsigned",
+      "interleave.bil",
+      "layout.companion-set",
+      "operation.spectral-reduction",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.envi"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "darkReference",
+    "requiredPaths": ["darkReference", "darkReference.hdr"]
+  },
+  "assets": [
+    {
+      "path": "darkReference",
+      "role": "payload",
+      "storage": "external",
+      "sourceId": "plantcv-headwall",
+      "sourcePath": "tests/testdata/darkReference",
+      "resolvedUrl": "https://raw.githubusercontent.com/danforthcenter/plantcv/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/tests/testdata/darkReference",
+      "bytes": 3129600,
+      "sha256": "aab7488cd90b1f514f3f4ee87a4e70fdeb8f0cce19bbe334baa5a0456748479a"
+    },
+    {
+      "path": "darkReference.hdr",
+      "role": "header",
+      "storage": "external",
+      "sourceId": "plantcv-headwall",
+      "sourcePath": "tests/testdata/darkReference.hdr",
+      "resolvedUrl": "https://raw.githubusercontent.com/danforthcenter/plantcv/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/tests/testdata/darkReference.hdr",
+      "bytes": 9416,
+      "sha256": "1e2d62c85fcee38a2e53de54271e0e044cb52e449d14bf1631fb9e5d62ff076d"
+    }
+  ],
+  "provenance": {
+    "sourceId": "plantcv-headwall",
+    "originalUrl": "https://raw.githubusercontent.com/danforthcenter/plantcv/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/tests/testdata/darkReference",
+    "resolvedAt": "2026-12-19T10:27:11.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/danforthcenter/plantcv/blob/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/LICENSE",
+    "attribution": "PlantCV contributors. Headwall Hyperspec III dark reference, tests/testdata/darkReference and darkReference.hdr.",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "none",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "A sensor baseline without an imaged subject. The header includes instrument details and stays external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "measurements.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 1600
+            },
+            {
+              "id": "y",
+              "length": 1
+            },
+            {
+              "id": "channel",
+              "length": 978
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 489
+              }
+            ],
+            "x": 638,
+            "y": 0,
+            "width": 5,
+            "height": 1
+          },
+          "values": [12, 14, 13, 14, 13]
+        },
+        {
+          "dataset": "raster",
+          "axes": [
+            {
+              "id": "x",
+              "length": 1600
+            },
+            {
+              "id": "y",
+              "length": 1
+            },
+            {
+              "id": "channel",
+              "length": 978
+            }
+          ],
+          "sampleType": "uint16",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 1595,
+            "y": 0,
+            "width": 5,
+            "height": 1,
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 977
+              }
+            ]
+          },
+          "values": [12, 16, 15, 25, 15]
+        },
+        {
+          "dataset": "raster",
+          "axes": [
+            {
+              "id": "x",
+              "length": 1600
+            },
+            {
+              "id": "y",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 1444,
+            "y": 0,
+            "width": 9,
+            "height": 1,
+            "fixedIndices": []
+          },
+          "peakRatio": {
+            "spectralAxis": "channel",
+            "unit": "nm",
+            "sampleUnit": null,
+            "peakA": {
+              "from": 442.683,
+              "to": 444.593,
+              "indices": [100, 101, 102, 103],
+              "centers": [442.683, 443.32, 443.956, 444.593]
+            },
+            "backgroundA": {
+              "from": 490.425,
+              "to": 491.698,
+              "indices": [175, 176, 177],
+              "centers": [490.425, 491.062, 491.698]
+            },
+            "peakB": {
+              "from": 682.031,
+              "to": 685.214,
+              "indices": [476, 477, 478, 479, 480, 481],
+              "centers": [682.031, 682.668, 683.304, 683.941, 684.577, 685.214]
+            },
+            "backgroundB": {
+              "from": 996.494,
+              "to": 1000.95,
+              "indices": [970, 971, 972, 973, 974, 975, 976, 977],
+              "centers": [996.494, 997.13, 997.767, 998.403, 999.04, 999.677, 1000.31, 1000.95]
+            }
+          },
+          "sampleType": "float64",
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "values": [
+            51.0,
+            12.666666666666666,
+            77.0,
+            12.625,
+            0.3333333333333357,
+            1.25,
+            0.26666666666666855,
+            48.0,
+            12.0,
+            71.0,
+            15.25,
+            0.0,
+            -20.5,
+            -0.0,
+            57.0,
+            14.333333333333334,
+            84.0,
+            14.0,
+            -0.3333333333333357,
+            0.0,
+            null,
+            55.0,
+            14.0,
+            85.0,
+            13.125,
+            -1.0,
+            6.25,
+            -0.16,
+            60.0,
+            15.666666666666666,
+            88.0,
+            15.5,
+            -2.6666666666666643,
+            -5.0,
+            0.5333333333333329,
+            52.0,
+            13.0,
+            74.0,
+            14.125,
+            0.0,
+            -10.75,
+            -0.0,
+            57.0,
+            14.666666666666666,
+            86.0,
+            14.125,
+            -1.6666666666666643,
+            1.25,
+            -1.3333333333333315,
+            59.0,
+            15.333333333333334,
+            95.0,
+            15.875,
+            -2.3333333333333357,
+            -0.25,
+            9.333333333333343,
+            58.0,
+            14.666666666666666,
+            92.0,
+            14.625,
+            -0.6666666666666643,
+            4.25,
+            -0.15686274509803866
+          ]
+        },
+        {
+          "dataset": "raster",
+          "axes": [
+            {
+              "id": "x",
+              "length": 1600
+            },
+            {
+              "id": "y",
+              "length": 1
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 1597,
+            "y": 0,
+            "width": 3,
+            "height": 1,
+            "fixedIndices": []
+          },
+          "reduction": {
+            "spectralAxis": "channel",
+            "from": 379.027,
+            "to": 1000.95,
+            "reduction": "sum"
+          },
+          "sampleType": "float64",
+          "values": [13901.0, 15345.0, 14368.0]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 15000,
+      "maxInputBytes": 3139016,
+      "maxDecodedPixels": 76,
+      "maxFrames": 10,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "axes.xy",
+      "companion-files",
+      "compression.none",
+      "discipline.spectroscopy",
+      "endian.little",
+      "format.envi",
+      "image.bit-depth.16",
+      "image.color.multiband",
+      "image.sample.unsigned",
+      "interleave.bil",
+      "layout.companion-set",
+      "operation.spectral-reduction",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.envi"
+    ],
+    "selectionReason": "Select a calibrated dark reference on a single detector line. Check all-band sums, the last native channel and a real zero denominator.",
+    "priority": "high"
+  },
+  "notes": [
+    "The derived ratio checks the arithmetic and masks of a dark line. It has no interpretation as sample reflectance.",
+    "Rasterio reads the header and samples. NumPy independently reads every binary sample and checks agreement before selecting the reference values."
+  ]
+}

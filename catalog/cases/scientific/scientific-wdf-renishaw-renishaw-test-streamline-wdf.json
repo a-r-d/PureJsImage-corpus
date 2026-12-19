@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "Renishaw WiRE WDF / renishaw_test_streamline.wdf",
-  "description": "Renishaw WiRE WDF (renishaw/renishaw_test_streamline.wdf). Compare float32 samples in a 5 × 3 selection from x=45, y=49, shift=394.",
+  "description": "Renishaw WiRE WDF (renishaw/renishaw_test_streamline.wdf). Compare float32 samples in a 5 × 3 selection from x=45, y=49, shift=394. Check a corrected ratio using ORGN placement, the WDF1 header and the XLST centers. These windows test arithmetic and do not identify compounds.",
   "domain": "scientific",
   "format": {
     "family": "wdf",
@@ -13,6 +13,7 @@
       "discipline.spectroscopy",
       "format.wdf",
       "layout.single-file",
+      "operation.spectral-reduction",
       "oracle.region",
       "oracle.replay",
       "purejsimage.reader.wdf"
@@ -65,6 +66,13 @@
         "version": "0.16.0",
         "result": "success",
         "operation": "regions.py"
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "measurements.py",
+        "result": "success",
+        "canonicalOutputSha256": "1c5dee6114c2384a8c73e6e87571ec5a2e56d4d8d8416f43d83577f510fc1b77"
       }
     ]
   },
@@ -119,6 +127,213 @@
             1366.704833984375, 1144.433349609375, 1009.4828491210938
           ],
           "dataset": "image"
+        },
+        {
+          "dataset": "image",
+          "axes": [
+            {
+              "id": "x",
+              "length": 45,
+              "coordinateType": "linear",
+              "origin": -8100.3,
+              "step": 2.5999999999999917,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 49,
+              "coordinateType": "linear",
+              "origin": -1201.3,
+              "step": 2.599999999999999,
+              "unit": "µm"
+            },
+            {
+              "id": "shift",
+              "length": 394,
+              "unit": "cm⁻¹"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["shift"],
+            "x": 78,
+            "y": 0,
+            "width": 7,
+            "height": 1,
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 44
+              },
+              {
+                "axisId": "y",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "float32",
+          "values": [
+            476.1849670410156, 454.752197265625, 465.0721130371094, 448.7055358886719,
+            460.302001953125, 463.00250244140625, 459.3427429199219
+          ]
+        },
+        {
+          "dataset": "image",
+          "axes": [
+            {
+              "id": "x",
+              "length": 45,
+              "coordinateType": "linear",
+              "origin": -8100.3,
+              "step": 2.5999999999999917,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 49,
+              "coordinateType": "linear",
+              "origin": -1201.3,
+              "step": 2.599999999999999,
+              "unit": "µm"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 15,
+            "y": 9,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "peakRatio": {
+            "spectralAxis": "shift",
+            "unit": "cm⁻¹",
+            "sampleUnit": "counts",
+            "peakA": {
+              "from": 1022.390625,
+              "to": 1030.3359375,
+              "indices": [49, 50, 51, 52, 53],
+              "centers": [
+                1022.390625, 1024.3779296875, 1026.3642578125, 1028.3505859375, 1030.3359375
+              ]
+            },
+            "backgroundA": {
+              "from": 1118.990234375,
+              "to": 1122.8994140625,
+              "indices": [98, 99, 100],
+              "centers": [1118.990234375, 1120.9453125, 1122.8994140625]
+            },
+            "peakB": {
+              "from": 1309.2734375,
+              "to": 1320.5966796875,
+              "indices": [197, 198, 199, 200, 201, 202, 203],
+              "centers": [
+                1309.2734375, 1311.162109375, 1313.0498046875, 1314.9375, 1316.8251953125,
+                1318.7109375, 1320.5966796875
+              ]
+            },
+            "backgroundB": {
+              "from": 1491.345703125,
+              "to": 1496.82421875,
+              "indices": [295, 296, 297, 298],
+              "centers": [1491.345703125, 1493.171875, 1494.9990234375, 1496.82421875]
+            }
+          },
+          "sampleType": "float64",
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "values": [
+            8807.24755859375, 1507.0223795572917, 10360.88134765625, 1332.9287109375,
+            1272.135660807291, 1030.38037109375, 1.2346272274741779, 6856.6826171875,
+            1184.7308349609375, 8304.125122070312, 1125.6074829101562, 933.0284423828125,
+            424.87274169921875, 2.1960185975953563, 5286.2431640625, 1015.0594075520834,
+            7039.2916259765625, 957.6166381835938, 210.94612630208303, 335.97515869140625,
+            0.627862271495606, 8715.387084960938, 1497.64453125, 10302.690795898438,
+            1348.3304138183594, 1227.1644287109375, 864.3778991699219, 1.4197082432225607,
+            6840.3687744140625, 1224.7978515625, 8574.301513671875, 1134.1603393554688,
+            716.3795166015625, 635.1791381835938, 1.1278385474846915, 5482.5552978515625,
+            1036.8032633463542, 7321.3896484375, 992.8558654785156, 298.53898111979106,
+            371.3985900878906, 0.8038236791613628
+          ]
+        },
+        {
+          "dataset": "image",
+          "axes": [
+            {
+              "id": "x",
+              "length": 45,
+              "coordinateType": "linear",
+              "origin": -8100.3,
+              "step": 2.5999999999999917,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 49,
+              "coordinateType": "linear",
+              "origin": -1201.3,
+              "step": 2.599999999999999,
+              "unit": "µm"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 45,
+            "height": 49,
+            "fixedIndices": []
+          },
+          "reduction": {
+            "spectralAxis": "shift",
+            "reduction": "sum",
+            "from": 1122.8994140625,
+            "to": 1244.658203125
+          },
+          "sampleType": "float64",
+          "sha256": "1c5dee6114c2384a8c73e6e87571ec5a2e56d4d8d8416f43d83577f510fc1b77"
         }
       ]
     },
@@ -126,8 +341,8 @@
     "resourceLimits": {
       "timeoutMs": 10000,
       "maxInputBytes": 3689873,
-      "maxFrames": 1,
-      "maxDecodedPixels": 15,
+      "maxFrames": 10,
+      "maxDecodedPixels": 2269,
       "maxHeapMiB": 512
     }
   },
@@ -136,11 +351,12 @@
       "discipline.spectroscopy",
       "format.wdf",
       "layout.single-file",
+      "operation.spectral-reduction",
       "oracle.region",
       "oracle.replay",
       "purejsimage.reader.wdf"
     ],
-    "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_streamline.wdf with rosettasciio.",
+    "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_streamline.wdf with rosettasciio. Check each product and mask at asymmetric positions.",
     "priority": "high"
   },
   "notes": [

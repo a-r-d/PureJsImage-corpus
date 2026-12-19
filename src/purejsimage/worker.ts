@@ -5,6 +5,7 @@ import type { CorpusCase, Domain } from '../catalog/types.js';
 import { arrayValue, callable, numberValue, record, stringValue } from './guards.js';
 import { runMissionWindows } from './mission-products.js';
 import { runRegions } from './regions.js';
+import { openOffsetControl } from './stac.js';
 import type {
   PureJsImageAdapter,
   PureJsImageWorkerRequest,
@@ -738,6 +739,20 @@ async function runGeo(request: PureJsImageWorkerRequest): Promise<PureJsImageWor
     const node = record(nodeValue, 'scientific Node module');
     const readersModule = record(readersValue, 'geo readers module');
     const c = request.corpusCase;
+    if (c.format.family === 'sentinel2' && c.format.dialect === 'stac-offset-applied') {
+      const browser: unknown = await import(moduleUrl(request.libraryPath, 'geo/browser.js'));
+      const reader: unknown = await import(
+        moduleUrl(request.libraryPath, 'geo/readers/sentinel2.js')
+      );
+      operation = 'open';
+      const scene = await openOffsetControl(request.materializedDirectory, browser, reader);
+      return await readDocument(
+        request,
+        scene,
+        adapter,
+        'purejsimage/geo/readers/sentinel2#openSentinel2StacScene',
+      );
+    }
     const pyramid = c.coverage.features.includes('geo.zarr-pyramid');
     if (c.format.family === 'geozarr' && (pyramid || c.coverage.features.includes('geo.zarr-cf'))) {
       const api = record(

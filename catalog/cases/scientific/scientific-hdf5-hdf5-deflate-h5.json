@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "scientific/hdf5/hdf5-deflate-h5",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "HDF5 / deflate.h5",
-  "description": "HDF5 (hdf5/deflate.h5). Compare uint8 samples in a 5 × 3 selection from axis1=20, axis0=20.",
+  "description": "HDF5 (hdf5/deflate.h5). Compare uint8 samples in a 5 × 3 selection from axis1=20, axis0=20. Two overlapping patches cross the 1 × 2 shuffle and Deflate chunks and reach the bottom right pixel.",
   "domain": "scientific",
   "format": {
     "family": "hdf5",
     "extensions": ["h5"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "compression.deflate",
       "discipline.arrays",
       "format.hdf5",
       "layout.single-file",
@@ -65,6 +66,12 @@
         "version": "3.16.0",
         "result": "success",
         "operation": "regions.py"
+      },
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "hdf5_windows.py",
+        "result": "success"
       }
     ]
   },
@@ -97,6 +104,52 @@
           "sampleType": "uint8",
           "values": [123, 99, 107, 189, 173, 123, 115, 115, 90, 107, 123, 107, 148, 99, 115],
           "dataset": "/Band1"
+        },
+        {
+          "dataset": "/Band1",
+          "sampleType": "uint8",
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 20
+            },
+            {
+              "id": "axis0",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 11,
+            "y": 16,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "values": [123, 107, 115, 148, 107, 123, 107, 132, 132, 115, 123, 99, 132, 123, 132]
+        },
+        {
+          "dataset": "/Band1",
+          "sampleType": "uint8",
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 20
+            },
+            {
+              "id": "axis0",
+              "length": 20
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 15,
+            "y": 17,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "values": [115, 115, 107, 115, 107, 132, 132, 132, 99, 156, 107, 123, 115, 156, 148]
         }
       ]
     },
@@ -104,13 +157,14 @@
     "resourceLimits": {
       "timeoutMs": 10000,
       "maxInputBytes": 26420,
-      "maxFrames": 1,
-      "maxDecodedPixels": 15,
+      "maxFrames": 3,
+      "maxDecodedPixels": 45,
       "maxHeapMiB": 512
     }
   },
   "coverage": {
     "features": [
+      "compression.deflate",
       "discipline.arrays",
       "format.hdf5",
       "layout.single-file",
@@ -118,7 +172,7 @@
       "oracle.replay",
       "purejsimage.reader.hdf5"
     ],
-    "selectionReason": "Check native values and dimensions for hdf5/deflate.h5 with h5py.",
+    "selectionReason": "Check native values and dimensions for hdf5/deflate.h5 with h5py. Two overlapping patches cross the 1 × 2 shuffle and Deflate chunks and reach the bottom right pixel.",
     "priority": "high"
   },
   "notes": []

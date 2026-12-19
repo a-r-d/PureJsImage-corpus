@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "generated/scientific-envi-signal-unitless",
+  "kind": "generated",
+  "caseId": "scientific/envi/signal-unitless",
+  "description": "Generate ENVI BIP with no wavelength unit.",
+  "generator": "spectral-envi",
+  "parameters": {
+    "interleave": "bip",
+    "calibrated": false
+  }
+}

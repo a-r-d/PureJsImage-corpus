@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "scientific/bcf/bruker-30x30-instructively-packed-16bit-compressed-bcf",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Bruker BCF / 30x30_instructively_packed_16bit_compressed.bcf",
-  "description": "Bruker BCF (bruker/30x30_instructively_packed_16bit_compressed.bcf). Compare float64 samples in a 5 × 3 selection from x=30, y=30.",
+  "description": "Bruker BCF (bruker/30x30_instructively_packed_16bit_compressed.bcf). Compare float64 samples in a 5 × 3 selection from x=30, y=30. Check two separate full energy maps and a corrected ratio at six sites. The XML spectrum and spatial sum differ at 188 channels. Keep both totals.",
   "domain": "scientific",
   "format": {
     "family": "bcf",
@@ -66,6 +66,27 @@
         "version": "0.16.0",
         "result": "success",
         "operation": "regions.py"
+      },
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "bcf_measurements.py",
+        "result": "success",
+        "canonicalOutputSha256": "e7e5090f1ade60c4e88d87506b9597d1adeea54ae777fabfd93513edd13f8117"
+      },
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "bcf_measurements.sumA",
+        "result": "success",
+        "canonicalOutputSha256": "6b3d8f7d036bda006bc587e62f8c6ad3b7f73ebf172ec6dc9f2b318ab568b8d3"
+      },
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "bcf_measurements.sumB",
+        "result": "success",
+        "canonicalOutputSha256": "9d931750e3f247ecf30e9a2c6ba1b65d8a53e7c071c692227a4ce33f29356c67"
       }
     ]
   },
@@ -104,15 +125,257 @@
             "to": 1.758,
             "reduction": "sum"
           }
+        },
+        {
+          "dataset": "SpectrumData0",
+          "axes": [
+            {
+              "id": "energy",
+              "length": 2048,
+              "coordinateType": "linear",
+              "origin": -0.47225277,
+              "step": 0.009999,
+              "unit": "keV"
+            }
+          ],
+          "sampleType": "uint32",
+          "selection": {
+            "displayAxes": ["energy"],
+            "x": 0,
+            "y": 0,
+            "width": 2048,
+            "height": 1,
+            "fixedIndices": []
+          },
+          "sha256": "e7e5090f1ade60c4e88d87506b9597d1adeea54ae777fabfd93513edd13f8117"
+        },
+        {
+          "dataset": "map/0",
+          "axes": [
+            {
+              "id": "x",
+              "length": 30,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 1.66740910949363,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 30,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 1.66740910949362,
+              "unit": "µm"
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 30,
+            "height": 30,
+            "fixedIndices": []
+          },
+          "reduction": {
+            "spectralAxis": "energy",
+            "from": 0.42,
+            "to": 0.69,
+            "reduction": "sum"
+          },
+          "sha256": "6b3d8f7d036bda006bc587e62f8c6ad3b7f73ebf172ec6dc9f2b318ab568b8d3"
+        },
+        {
+          "dataset": "map/0",
+          "axes": [
+            {
+              "id": "x",
+              "length": 30,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 1.66740910949363,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 30,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 1.66740910949362,
+              "unit": "µm"
+            }
+          ],
+          "sampleType": "float64",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 0,
+            "y": 0,
+            "width": 30,
+            "height": 30,
+            "fixedIndices": []
+          },
+          "reduction": {
+            "spectralAxis": "energy",
+            "from": 1.6,
+            "to": 1.85,
+            "reduction": "sum"
+          },
+          "sha256": "9d931750e3f247ecf30e9a2c6ba1b65d8a53e7c071c692227a4ce33f29356c67"
+        },
+        {
+          "dataset": "map/0",
+          "axes": [
+            {
+              "id": "x",
+              "length": 30,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 1.66740910949363,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 30,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 1.66740910949362,
+              "unit": "µm"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 1,
+            "y": 2,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "peakRatio": {
+            "spectralAxis": "energy",
+            "unit": "keV",
+            "sampleUnit": "counts",
+            "peakA": {
+              "from": 0.42,
+              "to": 0.69,
+              "indices": [
+                90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108,
+                109, 110, 111, 112, 113, 114, 115, 116
+              ],
+              "centers": [
+                0.4276572299999999, 0.43765623, 0.44765522999999996, 0.45765422999999994,
+                0.4676532299999999, 0.4776522299999999, 0.4876512299999999, 0.49765022999999997,
+                0.50764923, 0.5176482299999999, 0.5276472299999999, 0.5376462299999999, 0.54764523,
+                0.5576442299999999, 0.5676432299999999, 0.57764223, 0.5876412299999999, 0.59764023,
+                0.6076392299999999, 0.61763823, 0.6276372299999998, 0.6376362299999999, 0.64763523,
+                0.6576342299999999, 0.66763323, 0.6776322299999998, 0.6876312299999999
+              ]
+            },
+            "backgroundA": {
+              "from": 0.8,
+              "to": 1.0,
+              "indices": [
+                128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144,
+                145, 146, 147
+              ],
+              "centers": [
+                0.8076192299999999, 0.81761823, 0.8276172299999999, 0.83761623, 0.8476152299999998,
+                0.8576142299999999, 0.86761323, 0.8776122299999999, 0.88761123, 0.8976102299999998,
+                0.9076092299999999, 0.9176082299999998, 0.9276072299999999, 0.93760623,
+                0.9476052299999999, 0.95760423, 0.9676032299999998, 0.9776022299999999, 0.98760123,
+                0.9976002299999999
+              ]
+            },
+            "peakB": {
+              "from": 1.6,
+              "to": 1.85,
+              "indices": [
+                208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224,
+                225, 226, 227, 228, 229, 230, 231, 232
+              ],
+              "centers": [
+                1.60753923, 1.61753823, 1.6275372300000002, 1.6375362299999998, 1.64753523,
+                1.65753423, 1.66753323, 1.6775322299999997, 1.6875312299999998, 1.69753023,
+                1.70752923, 1.71752823, 1.7275272299999997, 1.7375262299999998, 1.74752523,
+                1.75752423, 1.7675232300000001, 1.7775222299999998, 1.7875212299999998, 1.79752023,
+                1.80751923, 1.8175182300000001, 1.8275172299999998, 1.8375162299999999, 1.84751523
+              ]
+            },
+            "backgroundB": {
+              "from": 1.9,
+              "to": 2.0,
+              "indices": [238, 239, 240, 241, 242, 243, 244, 245, 246, 247],
+              "centers": [
+                1.90750923, 1.9175082300000001, 1.9275072299999998, 1.9375062299999999, 1.94750523,
+                1.95750423, 1.9675032299999997, 1.9775022299999998, 1.98750123, 1.99750023
+              ]
+            }
+          },
+          "sampleType": "float64",
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "values": [
+            1584.0, 7.05, 1817.0, 13.3, 1393.65, 1484.5, 0.9388009430784776, 1579.0, 7.75, 1805.0,
+            14.1, 1369.75, 1452.5, 0.9430292598967298, 1528.0, 8.05, 1821.0, 12.3, 1310.65, 1513.5,
+            0.865972910472415, 1636.0, 7.6, 1917.0, 13.9, 1430.8, 1569.5, 0.9116279069767441,
+            1584.0, 8.65, 1877.0, 11.8, 1350.45, 1582.0, 0.8536346396965866, 1614.0, 8.25, 1909.0,
+            16.0, 1391.25, 1509.0, 0.9219681908548708
+          ]
         }
       ]
     },
-    "metadata": {},
+    "metadata": {
+      "bcfSpatialCounts": 18621362,
+      "bcfSummedCounts": 18621587
+    },
     "resourceLimits": {
       "timeoutMs": 10000,
       "maxInputBytes": 954648,
-      "maxFrames": 1,
-      "maxDecodedPixels": 15,
+      "maxFrames": 11,
+      "maxDecodedPixels": 3905,
       "maxHeapMiB": 512
     }
   },
@@ -126,7 +389,7 @@
       "oracle.replay",
       "purejsimage.reader.bcf"
     ],
-    "selectionReason": "Check native values and dimensions for bruker/30x30_instructively_packed_16bit_compressed.bcf with rosettasciio.",
+    "selectionReason": "Check native values and dimensions for bruker/30x30_instructively_packed_16bit_compressed.bcf with rosettasciio. Check map sums against independently decoded pixels and the XML spectrum against its own channel data.",
     "priority": "high"
   },
   "notes": []

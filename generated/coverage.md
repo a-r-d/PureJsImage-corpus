@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 701
+Total cases: 713
 
 ## discipline
 
@@ -11,12 +11,12 @@ Total cases: 701
 | cameras | 6 |
 | chemistry | 7 |
 | diffraction | 31 |
-| earth | 13 |
-| geo | 114 |
+| earth | 14 |
+| geo | 115 |
 | medical | 21 |
-| microscopy | 171 |
+| microscopy | 174 |
 | planetary | 19 |
-| spectroscopy | 52 |
+| spectroscopy | 62 |
 | surfaces | 53 |
 | weather | 22 |
 
@@ -24,7 +24,7 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| regions | 623 |
+| regions | 635 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 701
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 548 |
+| replay | 561 |
 
 ## numericalCasesByFamily
 
@@ -72,7 +72,7 @@ Total cases: 701
 | elid | 5 |
 | empad | 1 |
 | emsa | 9 |
-| envi | 1 |
+| envi | 7 |
 | ers | 2 |
 | esri-ascii-grid | 7 |
 | evt3 | 1 |
@@ -98,7 +98,7 @@ Total cases: 701
 | hamamatsu-img | 5 |
 | hdf5 | 11 |
 | hfa | 5 |
-| hspy | 8 |
+| hspy | 9 |
 | igor-binary-wave | 5 |
 | image-world-file | 1 |
 | ims | 1 |
@@ -158,7 +158,7 @@ Total cases: 701
 | odim-h5 | 1 |
 | oir | 2 |
 | ome-tiff | 2 |
-| ome-zarr | 2 |
+| ome-zarr | 3 |
 | opd | 2 |
 | opdx | 2 |
 | opendx | 1 |
@@ -181,7 +181,7 @@ Total cases: 701
 | segy | 2 |
 | semper | 9 |
 | sentinel1 | 2 |
-| sentinel2 | 1 |
+| sentinel2 | 2 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -195,12 +195,12 @@ Total cases: 701
 | trivista | 9 |
 | tvips | 2 |
 | usgsdem | 1 |
-| velox-emd | 6 |
+| velox-emd | 8 |
 | ventana | 1 |
 | vicar | 14 |
 | vk | 3 |
 | vti | 2 |
-| wdf | 12 |
+| wdf | 13 |
 | x3p | 6 |
 | xisf | 4 |
 | xsf | 1 |
@@ -247,7 +247,7 @@ Total cases: 701
 | elid | 5 |
 | empad | 1 |
 | emsa | 9 |
-| envi | 1 |
+| envi | 7 |
 | ers | 2 |
 | esri-ascii-grid | 7 |
 | evt3 | 1 |
@@ -275,7 +275,7 @@ Total cases: 701
 | hdf5 | 11 |
 | heic | 4 |
 | hfa | 5 |
-| hspy | 8 |
+| hspy | 9 |
 | ico | 1 |
 | igor-binary-wave | 5 |
 | image-world-file | 3 |
@@ -339,7 +339,7 @@ Total cases: 701
 | odim-h5 | 1 |
 | oir | 2 |
 | ome-tiff | 2 |
-| ome-zarr | 2 |
+| ome-zarr | 3 |
 | opd | 2 |
 | opdx | 2 |
 | opendx | 1 |
@@ -370,7 +370,7 @@ Total cases: 701
 | segy | 2 |
 | semper | 9 |
 | sentinel1 | 2 |
-| sentinel2 | 1 |
+| sentinel2 | 2 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -386,12 +386,12 @@ Total cases: 701
 | trivista | 9 |
 | tvips | 2 |
 | usgsdem | 1 |
-| velox-emd | 6 |
+| velox-emd | 8 |
 | ventana | 1 |
 | vicar | 14 |
 | vk | 3 |
 | vti | 2 |
-| wdf | 12 |
+| wdf | 13 |
 | webp | 7 |
 | x3p | 6 |
 | xisf | 4 |
@@ -403,16 +403,17 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 701 |
+| stac-offset-applied | 1 |
+| unspecified | 712 |
 
 ## layoutType
 
 | Value | Cases |
 | --- | ---: |
 | archive | 2 |
-| companion-set | 51 |
-| directory-tree | 17 |
-| single-file | 631 |
+| companion-set | 58 |
+| directory-tree | 18 |
+| single-file | 635 |
 
 ## classification
 
@@ -420,7 +421,7 @@ Total cases: 701
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 686 |
+| valid | 698 |
 
 ## certification
 
@@ -428,7 +429,7 @@ Total cases: 701
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 617 |
+| single-oracle | 629 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -437,8 +438,8 @@ Total cases: 701
 | --- | ---: |
 | 1 | 2 |
 | 8 | 22 |
-| 16 | 21 |
-| 32 | 6 |
+| 16 | 28 |
+| 32 | 7 |
 | text | 1 |
 | unknown | 65 |
 
@@ -446,18 +447,18 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| float | 10 |
-| signed | 22 |
+| float | 11 |
+| signed | 28 |
 | unknown | 65 |
-| unsigned | 25 |
+| unsigned | 26 |
 
 ## colorModel
 
 | Value | Cases |
 | --- | ---: |
 | bilevel | 2 |
-| gray | 28 |
-| multiband | 4 |
+| gray | 29 |
+| multiband | 10 |
 | rgb | 4 |
 | rgba | 13 |
 | rgbe | 1 |
@@ -468,11 +469,11 @@ Total cases: 701
 | Value | Cases |
 | --- | ---: |
 | ccitt-2dh | 1 |
-| deflate | 8 |
+| deflate | 12 |
 | gzip | 8 |
 | jpeg2000 | 1 |
 | lzw | 1 |
-| none | 63 |
+| none | 71 |
 | qoi | 8 |
 | rle | 1 |
 | unknown | 64 |
@@ -482,22 +483,22 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| big | 23 |
-| little | 42 |
+| big | 25 |
+| little | 48 |
 
 ## frameCount
 
 | Value | Cases |
 | --- | ---: |
-| multiple | 3 |
+| multiple | 4 |
 | single | 114 |
 
 ## dimensionalityAndAxes
 
 | Value | Cases |
 | --- | ---: |
-| xy | 129 |
-| xyz | 35 |
+| xy | 136 |
+| xyz | 36 |
 
 ## tiling
 
@@ -513,21 +514,21 @@ Total cases: 701
 
 | Value | Cases |
 | --- | ---: |
-| no | 650 |
-| yes | 51 |
+| no | 655 |
+| yes | 58 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 684 |
-| yes | 17 |
+| no | 695 |
+| yes | 18 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 701 |
+| no | 713 |
 
 ## pureJsImageRegistration
 
@@ -557,7 +558,7 @@ Total cases: 701
 | eiger | 1 |
 | empad | 1 |
 | emsa | 9 |
-| envi | 1 |
+| envi | 7 |
 | esri-ascii-grid | 1 |
 | evt3 | 1 |
 | fits | 20 |
@@ -573,7 +574,7 @@ Total cases: 701
 | h5oina | 1 |
 | hdf5 | 11 |
 | heic | 4 |
-| hspy | 8 |
+| hspy | 9 |
 | ico | 1 |
 | igor-binary-wave | 5 |
 | image-world-file | 3 |
@@ -619,7 +620,7 @@ Total cases: 701
 | odim-h5 | 1 |
 | oir | 2 |
 | ome-tiff | 2 |
-| ome-zarr | 2 |
+| ome-zarr | 3 |
 | opendx | 1 |
 | par-rec | 2 |
 | pds3 | 2 |
@@ -635,7 +636,7 @@ Total cases: 701
 | sdt | 1 |
 | segy | 2 |
 | sentinel1 | 2 |
-| sentinel2 | 1 |
+| sentinel2 | 2 |
 | sfrm | 1 |
 | sif | 2 |
 | smv | 1 |
@@ -645,11 +646,11 @@ Total cases: 701
 | tia-emi | 1 |
 | tia-ser | 1 |
 | tiff | 10 |
-| velox-emd | 6 |
+| velox-emd | 8 |
 | ventana | 1 |
 | vicar | 14 |
 | vti | 2 |
-| wdf | 12 |
+| wdf | 13 |
 | webp | 7 |
 | x3p | 6 |
 | xisf | 4 |

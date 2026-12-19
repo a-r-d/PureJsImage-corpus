@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/velox-emd/ultrax-eels-eds",
+  "caseRevision": 1,
+  "title": "Velox UltraX detector event map",
+  "description": "One frame with six energy-calibrated streams. The active scan covers 20 × 16 points of a 128 × 128 raster.",
+  "domain": "scientific",
+  "format": {
+    "family": "velox-emd",
+    "extensions": ["emd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "discipline.spectroscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "example_velox_EELS_EDS.emd",
+    "requiredPaths": ["example_velox_EELS_EDS.emd"]
+  },
+  "assets": [
+    {
+      "path": "example_velox_EELS_EDS.emd",
+      "role": "primary",
+      "storage": "external",
+      "sourceId": "rosettasciio",
+      "sourcePath": "emd/velox_EELS_EDS.zip",
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/velox_EELS_EDS.zip",
+      "sha256": "11e5c0f8e69582c442b3db54466cf12c3ef107ca68ec84d9daaa53894d7a5169",
+      "bytes": 6697659,
+      "archive": {
+        "kind": "zip",
+        "member": "example_velox_EELS_EDS.emd",
+        "sha256": "11a15991d706c962ba304cca1227941dde8a946261ece8263a53e99c85d548f7",
+        "bytes": 1521121
+      }
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/velox_EELS_EDS.zip",
+    "resolvedAt": "2026-12-19T06:41:34.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, emd/velox_EELS_EDS.zip member example_velox_EELS_EDS.emd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Nonclinical electron microscopy test acquisition. No identifiable subjects in the selected counts. Keep the full container and instrument metadata external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "instrument_maps.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "SpectrumStream/4705390e52d444428a79cbab418b3747",
+          "axes": [
+            {
+              "id": "x",
+              "length": 20,
+              "coordinateType": "linear",
+              "origin": -5.5530313285891895e-6,
+              "step": 1.5865803795969113e-7,
+              "unit": "m"
+            },
+            {
+              "id": "y",
+              "length": 16,
+              "coordinateType": "linear",
+              "origin": -3.966450948992278e-6,
+              "step": 1.5865803795969113e-7,
+              "unit": "m"
+            },
+            {
+              "id": "frame",
+              "length": 1,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 2.9067738409999997,
+              "unit": "s"
+            },
+            {
+              "id": "energy",
+              "length": 4096,
+              "coordinateType": "linear",
+              "origin": -200.0,
+              "step": 10.0,
+              "unit": "eV"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["energy"],
+            "x": 8,
+            "y": 0,
+            "width": 21,
+            "height": 1,
+            "fixedIndices": [
+              {
+                "axisId": "x",
+                "index": 17
+              },
+              {
+                "axisId": "y",
+                "index": 13
+              },
+              {
+                "axisId": "frame",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "uint32",
+          "values": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "dataset": "SpectrumStream/4705390e52d444428a79cbab418b3747",
+          "axes": [
+            {
+              "id": "x",
+              "length": 20,
+              "coordinateType": "linear",
+              "origin": -5.5530313285891895e-6,
+              "step": 1.5865803795969113e-7,
+              "unit": "m"
+            },
+            {
+              "id": "y",
+              "length": 16,
+              "coordinateType": "linear",
+              "origin": -3.966450948992278e-6,
+              "step": 1.5865803795969113e-7,
+              "unit": "m"
+            },
+            {
+              "id": "frame",
+              "length": 1,
+              "coordinateType": "linear",
+              "origin": 0.0,
+              "step": 2.9067738409999997,
+              "unit": "s"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 4,
+            "y": 6,
+            "width": 6,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "frame",
+                "index": 0
+              }
+            ]
+          },
+          "reduction": {
+            "spectralAxis": "energy",
+            "from": 0,
+            "to": 30,
+            "reduction": "sum"
+          },
+          "sampleType": "float64",
+          "values": [1, 0, 2, 4, 2, 2, 0, 3, 1, 1, 1, 0, 3, 1, 2, 2, 3, 2]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 6697659,
+      "maxFrames": 2,
+      "maxDecodedPixels": 39,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "discipline.spectroscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "operation.spectral-reduction",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ],
+    "selectionReason": "Compare an asymmetric point spectrum and a 0 through 30 eV count map from one identified detector.",
+    "priority": "high"
+  },
+  "notes": [
+    "The h5py and NumPy replay checks every acquisition channel against its stored spectrum for all six detectors. It counts event separators without building a dense spectral cube.",
+    "The window is a numerical check near zero energy. It makes no element identification or claim about alignment with other image datasets."
+  ]
+}

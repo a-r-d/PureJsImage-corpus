@@ -565,7 +565,16 @@ def verify(case, root):
             if path.stat().st_size != a["bytes"] or hashlib.file_digest(stream, "sha256").hexdigest() != a["sha256"]:
                 raise ValueError(f"Input mismatch for {path}")
     options = {}
-    if any(e["operation"] == "cloud_zarr.py" for e in case["certification"]["evidence"]):
+    if any(e["operation"] == "ome_stack.py" for e in case["certification"]["evidence"]):
+        from ome_stack import reference as measure_case
+    elif any(e["operation"] == "stac_control.py" for e in case["certification"]["evidence"]):
+        from stac_control import reference as measure_case
+    elif {e["operation"] for e in case["certification"]["evidence"]
+          if not e["version"].startswith("reference-")} == {"hdf5_windows.py"}:
+        from hdf5_windows import reference as measure_case
+    elif any(e["operation"] == "instrument_maps.py" for e in case["certification"]["evidence"]):
+        from instrument_maps import reference as measure_case
+    elif any(e["operation"] == "cloud_zarr.py" for e in case["certification"]["evidence"]):
         from cloud_zarr import measure as measure_case
     elif any(e["operation"] == "weather.py" for e in case["certification"]["evidence"]):
         from weather import measure as measure_case
@@ -581,11 +590,38 @@ def verify(case, root):
         options["rpc_only"] = "geo.rpc-only" in case["coverage"]["features"]
         options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
+    for item in case["certification"]["evidence"]:
+        if item["operation"] == result["evidence"]["operation"]:
+            continue
+        if item["operation"] == "measurements.py":
+            from measurements import reference as supplemental
+        elif item["operation"] == "hdf5_windows.py":
+            from hdf5_windows import reference as supplemental
+        elif item["operation"] == "bcf_measurements.py":
+            from bcf_measurements import reference as supplemental
+        else:
+            continue
+        extra = supplemental(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
+        if extra["evidence"] != item:
+            raise ValueError("Measurement digest or independent package version changed")
+        if item["operation"] == "bcf_measurements.py":
+            if extra["metadata"] != case["expected"]["metadata"]:
+                raise ValueError("BCF stored spectrum or spatial counts changed")
+            if any(e not in case["certification"]["evidence"] for e in extra["maps"]):
+                raise ValueError("BCF map digest or independent package version changed")
+        result["regions"].extend(extra["regions"])
     expected = case["expected"]["comparison"]["regions"]
     if result["evidence"]["operation"] in ("weather.py", "cloud_zarr.py") and result.get("metadata", {}) != case["expected"]["metadata"]:
         raise ValueError("Climate field metadata drift")
     if result["evidence"]["operation"] == "mission_products.py" and result["metadata"] != case["expected"]["metadata"]:
         raise ValueError("Changed satellite packing or unit")
+    if result["evidence"]["operation"] == "ome_stack.py" and result["metadata"] != case["expected"]["metadata"]:
+        raise ValueError("Changed NGFF axis order, image version or channels")
+    if result["evidence"]["operation"] == "stac_control.py":
+        if (result["metadata"] != case["expected"]["metadata"] or
+                result["analysis"] != case["expected"]["comparison"].get("satellite") or
+                any(e not in case["certification"]["evidence"] for e in result["outputs"])):
+            raise ValueError("STAC control metadata, NDVI or mask changed")
     if result["evidence"]["operation"] == "satellites.py":
         if case["domain"] == "geo":
             from optical_analysis import measure
@@ -632,18 +668,38 @@ def verify(case, root):
         raise ValueError(f"Measurement or version drift for {case['id']}")
 
 
+def selected_cases(catalog, case_id=None, collection=None):
+    if collection is None:
+        return [c for c in catalog["cases"] if case_id is None or case_id == c["id"]]
+    definition = next((c for c in catalog["collections"] if c["id"] == collection), None)
+    if definition is None:
+        raise ValueError(f"Unknown collection {collection}")
+    if definition["selectors"]:
+        raise ValueError("Oracle replay by collection needs explicit case IDs")
+    ids = set(definition["caseIds"]) - set(definition["exclusions"])
+    cases = [c for c in catalog["cases"] if c["id"] in ids]
+    if {c["id"] for c in cases} != ids:
+        raise ValueError("Collection references missing cases")
+    return cases
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", help="Check one case ID")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--case", help="Check one case ID")
+    selection.add_argument("--collection", help="Replay a collection with explicit case IDs")
     parser.add_argument("--local", action="store_true", help="Read only vendored and generated cases")
     args = parser.parse_args()
     total = 0
-    for case in json.loads(Path("generated/catalog.json").read_text())["cases"]:
-        if args.case and args.case != case["id"]:
-            continue
-        if not any(e["operation"] in ("regions.py", "additional.py", "satellites.py", "mission_products.py", "weather.py", "cloud_zarr.py") for e in case["certification"]["evidence"]):
-            continue
+    catalog = json.loads(Path("generated/catalog.json").read_text())
+    scripts = {"regions.py", "additional.py", "satellites.py", "mission_products.py",
+               "weather.py", "cloud_zarr.py", "instrument_maps.py", "hdf5_windows.py", "stac_control.py", "ome_stack.py"}
+    for case in selected_cases(catalog, args.case, args.collection):
         if args.local and any(a["storage"] == "external" for a in case["assets"]):
+            continue
+        if not any(e["operation"] in scripts for e in case["certification"]["evidence"]):
+            if args.collection:
+                sys.exit(f"No local oracle recipe for {case['id']}")
             continue
         verify(case, Path(".cache/materialized") / case["id"])
         total += 1

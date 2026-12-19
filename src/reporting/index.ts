@@ -252,6 +252,8 @@ export function buildCoverage(catalog: Catalog): Record<string, unknown> {
       transforms: regions.filter((r) => r.pixelToWorld).length,
       masks: regions.filter((r) => r.validMask).length,
       reductions: regions.filter((r) => r.reduction).length,
+      peakRatios: regions.filter((r) => r.peakRatio).length,
+      unavailableWindows: regions.filter((r) => r.unavailableWindow).length,
       missingResearchFamilies: [
         ...new Set(research.map((c) => c.format.family).filter((f) => !measured.has(f))),
       ].sort(),

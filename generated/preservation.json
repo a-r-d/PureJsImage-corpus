@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "cutoffBytes": 100000000,
   "external": {
-    "references": 906,
+    "references": 913,
     "members": {
-      "objects": 896,
-      "bytes": 12504115907
+      "objects": 903,
+      "bytes": 12611366670
     },
     "transports": {
-      "objects": 871,
-      "bytes": 12284980934
+      "objects": 878,
+      "bytes": 12360570409
     }
   },
   "belowCutoff": {
-    "references": 896,
+    "references": 903,
     "members": {
-      "objects": 886,
-      "bytes": 3962910199
+      "objects": 893,
+      "bytes": 4070160962
     },
     "transports": {
-      "objects": 862,
-      "bytes": 3765913341
+      "objects": 869,
+      "bytes": 3841502816
     }
   },
   "dispositions": {
@@ -29,16 +29,16 @@
       "bytes": 0
     },
     "candidate": {
-      "objects": 118,
-      "bytes": 2330729917
+      "objects": 120,
+      "bytes": 2332696988
     },
     "size-review": {
       "objects": 2,
       "bytes": 211804671
     },
     "upstream-only": {
-      "objects": 751,
-      "bytes": 9742446346
+      "objects": 756,
+      "bytes": 9816068750
     }
   },
   "soleExternalCases": [
@@ -54,7 +54,6 @@
     "geo/nwt-grc/nwt-grc-nwt-grc-grc",
     "geo/nwt-grd/nwt-grd-nwt-grd-grd",
     "geo/pcraster/pcraster-ldd-map",
-    "geo/sentinel2/t10seg-20240625",
     "geo/terragen/terragen-float32-ter",
     "geo/usgsdem/usgsdem-record-1025-ending-with-linefeed-dem",
     "ordinary/libavif/irot-alpha",
@@ -755,6 +754,22 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "101512cb1e0d66b63ac62ef4390a8bd654714a41e416c94230229e14e0d9ea62",
+      "bytes": 9087880,
+      "references": [
+        {
+          "caseId": "scientific/velox-emd/superx-unbound-spectrum",
+          "path": "fei_emd_spectrum.emd",
+          "memberSha256": "343d736a1f2689cb5b32f10ac74c10fed1d8b60c131dd48d8c89fce5739f45c9"
+        }
+      ],
+      "reasons": [
+        "rights-unknown",
+        "whole-archive-review"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "10185ae0007007de979c90229c5eaa422267f5ce14a34cc7c66c6e0dbd6dd1c1",
       "bytes": 54700,
       "references": [
@@ -809,6 +824,22 @@
       ],
       "reasons": [
         "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "11a15991d706c962ba304cca1227941dde8a946261ece8263a53e99c85d548f7",
+      "bytes": 1521121,
+      "references": [
+        {
+          "caseId": "scientific/velox-emd/ultrax-eels-eds",
+          "path": "example_velox_EELS_EDS.emd",
+          "memberSha256": "11e5c0f8e69582c442b3db54466cf12c3ef107ca68ec84d9daaa53894d7a5169"
+        }
+      ],
+      "reasons": [
+        "rights-unknown",
+        "whole-archive-review"
       ],
       "disposition": "upstream-only"
     },
@@ -1644,6 +1675,21 @@
           "caseId": "scientific/astro-zarr/xradio-zarr",
           "path": "xradio.zarr/beam_params_label/0",
           "memberSha256": "1df5470fd35c7a65233131a6b0fb8252963d904b1d5b8b6c81df03d94b6fe0f5"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
+      "sha256": "1e2d62c85fcee38a2e53de54271e0e044cb52e449d14bf1631fb9e5d62ff076d",
+      "bytes": 9416,
+      "references": [
+        {
+          "caseId": "scientific/envi/headwall-dark",
+          "path": "darkReference.hdr",
+          "memberSha256": "1e2d62c85fcee38a2e53de54271e0e044cb52e449d14bf1631fb9e5d62ff076d"
         }
       ],
       "reasons": [
@@ -5969,6 +6015,21 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "71c98e6b00bd03b22a3f9d0a97f5e48dd693c5c51f89189d436336709493fb3e",
+      "bytes": 59874387,
+      "references": [
+        {
+          "caseId": "scientific/wdf/wood-delignified-se-acetylated",
+          "path": "Delignified_SE-acetylated_map.wdf",
+          "memberSha256": "6650527b089053c73911ea16687deb312499263f6b3ab4776bc28873f7f2b0be"
+        }
+      ],
+      "reasons": [
+        "whole-archive-review"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "721330315b6a695e4b55a01243d5dd70cb19e55381df8b8977a9c51ec5d219b9",
       "bytes": 125357,
       "references": [
@@ -8986,6 +9047,21 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "aab7488cd90b1f514f3f4ee87a4e70fdeb8f0cce19bbe334baa5a0456748479a",
+      "bytes": 3129600,
+      "references": [
+        {
+          "caseId": "scientific/envi/headwall-dark",
+          "path": "darkReference",
+          "memberSha256": "aab7488cd90b1f514f3f4ee87a4e70fdeb8f0cce19bbe334baa5a0456748479a"
+        }
+      ],
+      "reasons": [
+        "rights-unknown"
+      ],
+      "disposition": "upstream-only"
+    },
+    {
       "sha256": "aad0eee7c8a71375b715bf39cc2372e6e5f329ce0199f39ae82571a383aea41d",
       "bytes": 317,
       "references": [
@@ -11156,6 +11232,19 @@
       "disposition": "upstream-only"
     },
     {
+      "sha256": "d8613fd203822c09b4b079c6966ba3a8824a379c3cfb9a2902a7bf5e14b8a7ee",
+      "bytes": 1966080,
+      "references": [
+        {
+          "caseId": "scientific/envi/apple-skin-flesh",
+          "path": "square",
+          "memberSha256": "d8613fd203822c09b4b079c6966ba3a8824a379c3cfb9a2902a7bf5e14b8a7ee"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
+    },
+    {
       "sha256": "d8d06adeeedfdd6e20ab6874bdfc3495f3137a6186c14d483d3695a2e0ae4ce7",
       "bytes": 2244547,
       "references": [
@@ -12632,6 +12721,19 @@
         "rights-unknown"
       ],
       "disposition": "upstream-only"
+    },
+    {
+      "sha256": "f3265d442f40fb2c06130a5e02482d323f7582b6d9fe90e12a60cf8580ad733c",
+      "bytes": 991,
+      "references": [
+        {
+          "caseId": "scientific/envi/apple-skin-flesh",
+          "path": "square.hdr",
+          "memberSha256": "f3265d442f40fb2c06130a5e02482d323f7582b6d9fe90e12a60cf8580ad733c"
+        }
+      ],
+      "reasons": [],
+      "disposition": "candidate"
     },
     {
       "sha256": "f40485142df39dbdc06d7225983f3e0676c8a3a1caa614fbe5c1918c8a33b1c7",

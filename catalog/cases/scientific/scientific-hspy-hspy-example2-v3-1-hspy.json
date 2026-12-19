@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "scientific/hspy/hspy-example2-v3-1-hspy",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "HyperSpy HSpy / example2_v3.1.hspy",
-  "description": "HyperSpy HSpy (hspy/example2_v3.1.hspy). Exercise the single file layout from RosettaSciIO test data.",
+  "description": "HyperSpy HSpy (hspy/example2_v3.1.hspy). Exercise the single file layout from RosettaSciIO test data. An edge patch shares the 16 × 16 compressed diffraction chunk with the initial selection.",
   "domain": "scientific",
   "format": {
     "family": "hspy",
     "extensions": ["hspy"],
     "mediaTypes": ["application/octet-stream"],
     "features": [
+      "compression.deflate",
       "discipline.microscopy",
       "format.hspy",
       "layout.single-file",
@@ -65,6 +66,12 @@
         "version": "3.16.0",
         "operation": "additional.py",
         "result": "success"
+      },
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "hdf5_windows.py",
+        "result": "success"
       }
     ]
   },
@@ -99,6 +106,31 @@
           "values": [
             868, 969, 979, 1031, 1026, 938, 993, 996, 998, 1168, 1043, 1032, 987, 1061, 1046
           ]
+        },
+        {
+          "dataset": "test_diffraction_pattern",
+          "sampleType": "int32",
+          "axes": [
+            {
+              "id": "axis1",
+              "length": 16
+            },
+            {
+              "id": "axis0",
+              "length": 16
+            }
+          ],
+          "selection": {
+            "displayAxes": ["axis1", "axis0"],
+            "x": 11,
+            "y": 13,
+            "width": 5,
+            "height": 3,
+            "fixedIndices": []
+          },
+          "values": [
+            971, 979, 1044, 1067, 920, 1019, 1064, 1045, 1079, 988, 977, 969, 966, 944, 909
+          ]
         }
       ]
     },
@@ -113,6 +145,7 @@
   },
   "coverage": {
     "features": [
+      "compression.deflate",
       "discipline.microscopy",
       "format.hspy",
       "layout.single-file",
@@ -120,7 +153,7 @@
       "oracle.replay",
       "purejsimage.reader.hspy"
     ],
-    "selectionReason": "Exercise hspy/example2_v3.1.hspy in the RosettaSciIO test data hspy series. Compare a 5 × 3 window with h5py.",
+    "selectionReason": "Exercise hspy/example2_v3.1.hspy in the RosettaSciIO test data hspy series. Compare a 5 × 3 window with h5py. An edge patch shares the 16 × 16 compressed diffraction chunk with the initial selection.",
     "priority": "medium"
   },
   "notes": []

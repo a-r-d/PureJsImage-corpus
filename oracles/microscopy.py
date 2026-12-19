@@ -34,7 +34,7 @@ def x3p(path):
         return "numpy", region
 
 
-def lif(path):
+def lif_stack(path, max_block_bytes):
     # LIF v2. Channel order follows the XML, including non-monotone byte offsets.
     with path.open("rb") as f:
         _, _, _, chars = struct.unpack("<IIBI", f.read(13))
@@ -53,8 +53,8 @@ def lif(path):
             if f.read(count*2).decode("utf-16-le") == memory:
                 break
             f.seek(size, 1)
-        if size > 1_000_000:
-            raise ValueError("Expected a small calibration stack")
+        if size > max_block_bytes:
+            raise ValueError("LIF stack exceeds the recipe budget")
         payload = f.read(size)
     lengths = tuple(int(d.get("NumberOfElements")) for d in dims)
     strides = tuple(int(d.get("BytesInc")) for d in dims)
@@ -64,8 +64,14 @@ def lif(path):
                          offset=int(ch.get("BytesInc"))) for ch in channels]
     order = [i for i, name in enumerate(names) if name not in ("x", "y")] + [names.index("y"), names.index("x")]
     data = np.stack([plane.transpose(order) for plane in planes])
-    result = samples(data, ["channel"] + [names[i] for i in order], dataset=memory)
-    for name, dim, length in zip(names, dims, lengths, strict=True):
+    return memory, data, {names[i]: dims[i] for i in order}, channels
+
+
+def lif(path):
+    memory, data, dims, _ = lif_stack(path, 1_000_000)
+    result = samples(data, ["channel", *dims], dataset=memory)
+    for name, dim in dims.items():
+        length = int(dim.get("NumberOfElements"))
         if dim.get("Unit") and length > 1 and float(dim.get("Length", 0)):
             calibration(result, name, unit=dim.get("Unit"), origin=dim.get("Origin"),
                         step=float(dim.get("Length"))/(length-1))

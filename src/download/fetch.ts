@@ -7,8 +7,9 @@ import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { gunzipSync } from 'node:zlib';
 import { blobPath } from '../cache/paths.js';
-import type { CaseAsset } from '../catalog/types.js';
+import type { CaseAsset, ZipMemberRange } from '../catalog/types.js';
 import { extractAllowedZip } from '../materialize/archive.js';
+import { validZipRange } from '../validation/semantic.js';
 
 export interface DownloadOptions {
   cacheRoot: string;
@@ -71,10 +72,16 @@ async function acquireLock(path: string): Promise<() => Promise<void>> {
 
 // Public Planetary Computer downloads use temporary URLs. Persist and log
 // only the unsigned, pinned object path. Never follow a redirect with a grant.
-async function requestBody(url: string, request: typeof fetch, signal: AbortSignal) {
+async function requestBody(
+  url: string,
+  request: typeof fetch,
+  signal: AbortSignal,
+  interval?: string,
+) {
   const init = {
     headers: {
       'Accept-Encoding': 'identity',
+      ...(interval ? { Range: `bytes=${interval}` } : {}),
       'User-Agent': 'PureJsImage-corpus (https://github.com/PureJsImage/PureJsImage-corpus)',
     },
     signal,
@@ -119,15 +126,37 @@ async function fetchOnce(
   maximumBytes: number,
   timeoutMs: number,
   fetchImplementation: typeof fetch,
+  range?: ZipMemberRange,
 ): Promise<void> {
-  const response = await requestBody(url, fetchImplementation, AbortSignal.timeout(timeoutMs));
-  if (!response.ok || !response.body) throw new Error(`${response.status} ${response.statusText}`);
-  const finalUrl = new URL(response.url || url);
-  if (!['http:', 'https:'].includes(finalUrl.protocol)) {
-    throw new Error(`Unsafe redirect protocol: ${finalUrl.protocol}`);
+  const interval = range ? `${range.offset}-${range.offset + (asset.bytes - 1)}` : undefined;
+  const response = await requestBody(
+    url,
+    fetchImplementation,
+    AbortSignal.timeout(timeoutMs),
+    interval,
+  );
+  if (!response.ok || !response.body) {
+    await response.body?.cancel().catch(() => {});
+    throw new Error(`${response.status} ${response.statusText}`);
   }
   const declared = response.headers.get('content-length');
+  if (
+    range &&
+    (response.status !== 206 ||
+      response.headers.get('content-range') !== `bytes ${interval}/${range.objectBytes}` ||
+      (response.headers.get('content-encoding') ?? 'identity') !== 'identity' ||
+      (declared !== null && Number(declared) !== asset.bytes))
+  ) {
+    await response.body.cancel().catch(() => {});
+    throw new Error('Server did not return the exact ZIP member range');
+  }
+  const finalUrl = new URL(response.url || url);
+  if (!['http:', 'https:'].includes(finalUrl.protocol)) {
+    await response.body.cancel().catch(() => {});
+    throw new Error(`Unsafe redirect protocol: ${finalUrl.protocol}`);
+  }
   if (declared && Number(declared) > maximumBytes) {
+    await response.body.cancel().catch(() => {});
     throw new Error(`Declared size ${declared} exceeds maximum ${maximumBytes}`);
   }
   let bytes = 0;
@@ -153,6 +182,7 @@ async function fetchOnce(
         yield result.value;
       }
     } finally {
+      await reader.cancel().catch(() => {});
       reader.releaseLock();
     }
   }
@@ -235,19 +265,22 @@ async function unpack(asset: CaseAsset, source: string, destination: string): Pr
 }
 
 export async function fetchAsset(asset: CaseAsset, options: DownloadOptions): Promise<string> {
-  const destination = blobPath(asset.sha256, options.cacheRoot);
-  if (await validBlob(destination, asset.sha256, asset.bytes)) return destination;
   if (asset.archive) {
+    const destination = blobPath(asset.sha256, options.cacheRoot);
     const { archive, ...transport } = asset;
+    const range = archive.kind === 'zip' ? archive.range : undefined;
     if (
       archive.sha256 === asset.sha256 ||
       archive.bytes > archiveLimit(archive.kind) ||
-      asset.bytes > archiveLimit(archive.kind)
+      asset.bytes > archiveLimit(archive.kind) ||
+      (range && !validZipRange(range, archive.bytes))
     )
       throw new Error('Invalid archive bounds or identity');
-    const source = await fetchAsset(
+    if (await validBlob(destination, asset.sha256, asset.bytes)) return destination;
+    const source = await fetchTransport(
       { ...transport, sha256: archive.sha256, bytes: archive.bytes },
       options,
+      range,
     );
     const release = await acquireLock(`${destination}.lock`);
     try {
@@ -258,6 +291,16 @@ export async function fetchAsset(asset: CaseAsset, options: DownloadOptions): Pr
       await release();
     }
   }
+  return fetchTransport(asset, options);
+}
+
+async function fetchTransport(
+  asset: CaseAsset,
+  options: DownloadOptions,
+  range?: ZipMemberRange,
+): Promise<string> {
+  const destination = blobPath(asset.sha256, options.cacheRoot);
+  if (await validBlob(destination, asset.sha256, asset.bytes)) return destination;
   if (options.offline) throw new Error(`Offline cache miss for ${asset.sha256}`);
   const urls = [asset.resolvedUrl, ...(asset.mirrors ?? [])].filter(
     (candidate): candidate is string => candidate !== undefined,
@@ -281,6 +324,7 @@ export async function fetchAsset(asset: CaseAsset, options: DownloadOptions): Pr
             Math.min(options.maximumBytes ?? asset.bytes, asset.bytes),
             options.timeoutMs ?? Math.min(7_200_000, 60_000 + Math.ceil(asset.bytes / 1024)),
             options.fetchImplementation ?? fetch,
+            range,
           );
           await rename(temporary, destination);
           return destination;

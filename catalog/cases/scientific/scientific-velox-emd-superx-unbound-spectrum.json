@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/velox-emd/superx-unbound-spectrum",
+  "caseRevision": 1,
+  "title": "Velox SuperX aggregate with unassigned detector",
+  "description": "One 4,096-channel count spectrum. The aggregate name differs from all four individual detector names and has no detector index.",
+  "domain": "scientific",
+  "format": {
+    "family": "velox-emd",
+    "extensions": ["emd"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "discipline.microscopy",
+      "discipline.spectroscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ]
+  },
+  "layout": {
+    "kind": "single-file",
+    "entrypoint": "fei_emd_spectrum.emd",
+    "requiredPaths": ["fei_emd_spectrum.emd"]
+  },
+  "assets": [
+    {
+      "path": "fei_emd_spectrum.emd",
+      "role": "primary",
+      "storage": "external",
+      "sourceId": "rosettasciio",
+      "sourcePath": "emd/fei_emd_files.zip",
+      "resolvedUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_emd_files.zip",
+      "sha256": "343d736a1f2689cb5b32f10ac74c10fed1d8b60c131dd48d8c89fce5739f45c9",
+      "bytes": 2647704,
+      "archive": {
+        "kind": "zip",
+        "member": "fei_emd_spectrum.emd",
+        "sha256": "101512cb1e0d66b63ac62ef4390a8bd654714a41e416c94230229e14e0d9ea62",
+        "bytes": 9087880
+      }
+    }
+  ],
+  "provenance": {
+    "sourceId": "rosettasciio",
+    "originalUrl": "https://raw.githubusercontent.com/hyperspy/rosettasciio/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/rsciio/tests/data/emd/fei_emd_files.zip",
+    "resolvedAt": "2026-12-19T06:41:34.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Asset redistribution rights unconfirmed",
+    "evidenceUrl": "https://github.com/hyperspy/rosettasciio/blob/bc254db14cd7d4d23169b11aeb622a0a7eac1fbe/LICENSE",
+    "attribution": "RosettaSciIO test data contributors, emd/fei_emd_files.zip member fei_emd_spectrum.emd",
+    "redistribution": "unknown"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "unknown",
+    "gps": "unknown",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "Nonclinical electron microscopy test acquisition. No identifiable subjects in the selected counts. Keep the full container and instrument metadata external."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "h5py",
+        "version": "3.16.0",
+        "operation": "instrument_maps.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "dataset": "Spectrum/52356d20655c4bfbabd1bbae1da8e356",
+          "axes": [
+            {
+              "id": "energy",
+              "length": 4096,
+              "coordinateType": "index"
+            },
+            {
+              "id": "series",
+              "length": 1,
+              "coordinateType": "index"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["energy"],
+            "x": 96,
+            "y": 0,
+            "width": 12,
+            "height": 1,
+            "fixedIndices": [
+              {
+                "axisId": "series",
+                "index": 0
+              }
+            ]
+          },
+          "sampleType": "uint32",
+          "values": [
+            17451, 57232, 145708, 232065, 290475, 217745, 132847, 49557, 14103, 2609, 377, 67
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 30000,
+      "maxInputBytes": 2647704,
+      "maxFrames": 1,
+      "maxDecodedPixels": 12,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "discipline.microscopy",
+      "discipline.spectroscopy",
+      "format.velox-emd",
+      "layout.single-file",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.velox-emd"
+    ],
+    "selectionReason": "Check native counts at raw indices 96 through 107 without assigning an energy axis from a nearby detector.",
+    "priority": "high"
+  },
+  "notes": [
+    "h5py and NumPy also check the entire stored aggregate against the event histogram. The expectation requires index coordinates."
+  ]
+}

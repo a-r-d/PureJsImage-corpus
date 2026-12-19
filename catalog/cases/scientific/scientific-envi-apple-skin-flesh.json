@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "id": "scientific/envi/apple-skin-flesh",
+  "caseRevision": 1,
+  "title": "Apple skin and flesh with no ENVI wavelength unit",
+  "description": "An original 64 × 64 × 120 BSQ float32 crop. The header lists wavelength centers without specifying their unit.",
+  "domain": "scientific",
+  "format": {
+    "family": "envi",
+    "extensions": ["hdr"],
+    "mediaTypes": ["application/octet-stream"],
+    "features": [
+      "axes.xy",
+      "companion-files",
+      "compression.none",
+      "discipline.spectroscopy",
+      "endian.little",
+      "format.envi",
+      "image.bit-depth.32",
+      "image.color.multiband",
+      "image.sample.float",
+      "interleave.bsq",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.envi"
+    ]
+  },
+  "layout": {
+    "kind": "companion-set",
+    "entrypoint": "square",
+    "requiredPaths": ["square", "square.hdr"]
+  },
+  "assets": [
+    {
+      "path": "square",
+      "role": "payload",
+      "storage": "external",
+      "sourceId": "apple-hyperspectral-20719557",
+      "sourcePath": "square",
+      "resolvedUrl": "https://zenodo.org/api/records/20719557/files/square/content",
+      "bytes": 1966080,
+      "sha256": "d8613fd203822c09b4b079c6966ba3a8824a379c3cfb9a2902a7bf5e14b8a7ee"
+    },
+    {
+      "path": "square.hdr",
+      "role": "header",
+      "storage": "external",
+      "sourceId": "apple-hyperspectral-20719557",
+      "sourcePath": "square.hdr",
+      "resolvedUrl": "https://zenodo.org/api/records/20719557/files/square.hdr/content",
+      "bytes": 991,
+      "sha256": "f3265d442f40fb2c06130a5e02482d323f7582b6d9fe90e12a60cf8580ad733c"
+    }
+  ],
+  "provenance": {
+    "sourceId": "apple-hyperspectral-20719557",
+    "originalUrl": "https://zenodo.org/api/records/20719557/files/square/content",
+    "resolvedAt": "2026-12-19T10:23:57.000Z",
+    "method": "downloaded"
+  },
+  "rights": {
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "spdx": "CC-BY-4.0",
+    "evidenceUrl": "https://zenodo.org/records/20719557",
+    "attribution": "Maciej Jurewicz, Bartosz Świderski, Paulina Lipińska and Sylwia Stachowiak. Sample Hyperspectral Apple Skin and Flesh Dataset (SFTCI study). Zenodo (2026). https://doi.org/10.5281/zenodo.20719557 (CC BY 4.0).",
+    "redistribution": "allowed"
+  },
+  "privacy": {
+    "reviewStatus": "not-required",
+    "containsHumanData": false,
+    "phi": "none",
+    "burnedInText": "none",
+    "gps": "none",
+    "faces": "none",
+    "deidentified": "not-applicable",
+    "notes": [
+      "An apple surface and flesh sample. No subject images, annotations, location or other companions are required."
+    ]
+  },
+  "certification": {
+    "status": "single-oracle",
+    "evidence": [
+      {
+        "implementation": "rasterio",
+        "version": "1.5.2",
+        "operation": "additional.py",
+        "result": "success"
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "measurements.py",
+        "result": "success"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "valid",
+    "outcome": "success",
+    "operations": ["metadata", "region-read"],
+    "comparison": {
+      "method": "regions",
+      "regions": [
+        {
+          "axes": [
+            {
+              "id": "x",
+              "length": 64
+            },
+            {
+              "id": "y",
+              "length": 64
+            },
+            {
+              "id": "channel",
+              "length": 120
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 60
+              }
+            ],
+            "x": 23,
+            "y": 26,
+            "width": 5,
+            "height": 3
+          },
+          "values": [
+            3.558150053024292, 3.529590129852295, 3.5522172451019287, 3.628298282623291,
+            3.6857903003692627, 3.5343058109283447, 3.5233681201934814, 3.561206817626953,
+            3.6107821464538574, 3.6969830989837646, 3.555957794189453, 3.5603089332580566,
+            3.5555272102355957, 3.5974740982055664, 3.6631104946136475
+          ]
+        },
+        {
+          "dataset": "raster",
+          "axes": [
+            {
+              "id": "x",
+              "length": 64
+            },
+            {
+              "id": "y",
+              "length": 64
+            },
+            {
+              "id": "channel",
+              "length": 120,
+              "coordinateType": "lookup",
+              "lookup": [
+                400.0, 405.0, 410.1, 415.1, 420.2, 425.2, 430.3, 435.3, 440.3, 445.4, 450.4, 455.5,
+                460.5, 465.5, 470.6, 475.6, 480.7, 485.7, 490.8, 495.8, 500.8, 505.9, 510.9, 516.0,
+                521.0, 526.1, 531.1, 536.1, 541.2, 546.2, 551.3, 556.3, 561.3, 566.4, 571.4, 576.5,
+                581.5, 586.6, 591.6, 596.6, 601.7, 606.7, 611.8, 616.8, 621.8, 626.9, 631.9, 637.0,
+                642.0, 647.1, 652.1, 657.1, 662.2, 667.2, 672.3, 677.3, 682.4, 687.4, 692.4, 697.5,
+                702.5, 707.6, 712.6, 717.6, 722.7, 727.7, 732.8, 737.8, 742.9, 747.9, 752.9, 758.0,
+                763.0, 768.1, 773.1, 778.2, 783.2, 788.2, 793.3, 798.3, 803.4, 808.4, 813.4, 818.5,
+                823.5, 828.6, 833.6, 838.7, 843.7, 848.7, 853.8, 858.8, 863.9, 868.9, 873.9, 879.0,
+                884.0, 889.1, 894.1, 899.2, 904.2, 909.2, 914.3, 919.3, 924.4, 929.4, 934.5, 939.5,
+                944.5, 949.6, 954.6, 959.7, 964.7, 969.7, 974.8, 979.8, 984.9, 989.9, 995.0, 1000.0
+              ]
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 50,
+            "y": 18,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 0
+              }
+            ]
+          },
+          "values": [
+            0.00696007814258337, 0.00032993275090120733, 0.000978089403361082, 0.002620718441903591,
+            -0.0005483059212565422, 0.0023987439926713705
+          ],
+          "unavailableWindow": {
+            "spectralAxis": "channel",
+            "unit": "nm",
+            "from": 500,
+            "to": 550
+          }
+        },
+        {
+          "dataset": "raster",
+          "axes": [
+            {
+              "id": "x",
+              "length": 64
+            },
+            {
+              "id": "y",
+              "length": 64
+            },
+            {
+              "id": "channel",
+              "length": 120
+            }
+          ],
+          "sampleType": "float32",
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 60,
+            "y": 61,
+            "width": 4,
+            "height": 3,
+            "fixedIndices": [
+              {
+                "axisId": "channel",
+                "index": 119
+              }
+            ]
+          },
+          "values": [
+            0.9152314066886902, 0.9141954183578491, 0.9102218747138977, 0.9157463908195496,
+            0.9161558151245117, 0.9213162660598755, 0.9171385169029236, 0.9260079264640808,
+            0.923628568649292, 0.9201654195785522, 0.921854555606842, 0.9119836688041687
+          ]
+        }
+      ]
+    },
+    "metadata": {},
+    "resourceLimits": {
+      "timeoutMs": 15000,
+      "maxInputBytes": 1967071,
+      "maxDecodedPixels": 33,
+      "maxFrames": 3,
+      "maxHeapMiB": 512
+    }
+  },
+  "coverage": {
+    "features": [
+      "axes.xy",
+      "companion-files",
+      "compression.none",
+      "discipline.spectroscopy",
+      "endian.little",
+      "format.envi",
+      "image.bit-depth.32",
+      "image.color.multiband",
+      "image.sample.float",
+      "interleave.bsq",
+      "layout.companion-set",
+      "oracle.region",
+      "oracle.replay",
+      "purejsimage.reader.envi"
+    ],
+    "selectionReason": "Check negative values, the right and bottom edges, and a physical refusal on an unmodified ENVI file.",
+    "priority": "high"
+  },
+  "notes": [
+    "The source record describes nm. The files supplied to the reader contain no unit, so no wavelength unit is assigned.",
+    "Rasterio reads the header and samples. NumPy independently reads every binary sample and checks agreement before selecting the reference values."
+  ]
+}

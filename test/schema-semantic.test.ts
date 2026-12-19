@@ -127,6 +127,39 @@ function catalog(cases: CorpusCase[] = [corpusCase()]): Catalog {
 }
 
 describe('schema and semantic validation', () => {
+  it('accepts only safe and in-bounds ZIP member ranges', async () => {
+    const validators = await createSchemaValidators();
+    const value = corpusCase();
+    const asset = value.assets[0];
+    if (!asset) throw new Error('Fixture has no asset');
+    const range = { offset: 120, objectBytes: 220 };
+    asset.archive = {
+      kind: 'zip',
+      member: 'dir/in.bin',
+      bytes: 100,
+      sha256: '11'.repeat(32),
+      range,
+    };
+    expect(validators.case(value)).toBe(true);
+    expect(await validateSemantics(catalog([value]), '.')).toEqual([]);
+    range.offset++;
+    expect(await validateSemantics(catalog([value]), '.')).toContainEqual(
+      expect.objectContaining({ message: 'invalid or oversized archive member' }),
+    );
+    range.offset = -1;
+    expect(validators.case(value)).toBe(false);
+    range.offset = 0;
+    range.objectBytes = Number.MAX_SAFE_INTEGER + 1;
+    expect(validators.case(value)).toBe(false);
+    const gzip = {
+      kind: 'gzip',
+      sha256: asset.archive.sha256,
+      bytes: 100,
+      range: { offset: 0, objectBytes: 200 },
+    };
+    expect(validators.case({ ...value, assets: [{ ...asset, archive: gzip }] })).toBe(false);
+  });
+
   it('accepts a complete case schema and rejects extra properties', async () => {
     const validators = await createSchemaValidators();
     const value = corpusCase();

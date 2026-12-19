@@ -245,3 +245,107 @@ it.each(['zip', 'gzip'] as const)(
     expect(count).toBe(1);
   },
 );
+
+describe('range-selected ZIP transport', () => {
+  const member = 'instrument data/file.bin';
+  const contents = Buffer.from('measurement');
+  const archive = Buffer.from(zipSync({ unrelated: Buffer.alloc(4096, 7), [member]: contents }));
+  const start = archive.indexOf(member) - 30;
+  const end = start + 30 + Buffer.byteLength(member) + archive.readUInt32LE(start + 18);
+  const fragment = archive.subarray(start, end);
+  const digest = (input: Uint8Array) => createHash('sha256').update(input).digest('hex');
+  const range = { offset: start, objectBytes: archive.length };
+  const transport = {
+    kind: 'zip' as const,
+    member,
+    bytes: fragment.length,
+    sha256: digest(fragment),
+    range,
+  };
+  const requestRange = `bytes=${start}-${end - 1}`;
+  const responseRange = `bytes ${start}-${end - 1}/${archive.length}`;
+  async function setup(serve: Parameters<typeof listen>[0]) {
+    const cacheRoot = await mkdtemp(`${tmpdir()}/corpus-range-`);
+    cleanup.push(async () => rm(cacheRoot, { recursive: true }));
+    const port = await listen(serve);
+    const asset: CaseAsset = {
+      path: 'file.bin',
+      sourceId: 'test',
+      role: 'primary',
+      storage: 'external',
+      resolvedUrl: `http://127.0.0.1:${port}/input.zip`,
+      sha256: digest(contents),
+      bytes: contents.length,
+      archive: transport,
+    };
+    return { asset, options: { cacheRoot, retries: 0 } };
+  }
+
+  it('hashes a complete ZIP local record and verifies it again offline before extraction', async () => {
+    const requests: (string | undefined)[] = [];
+    const { asset, options } = await setup(
+      createServer((req, res) => {
+        requests.push(req.headers.range);
+        res.writeHead(206, { 'Content-Range': responseRange, 'Content-Length': fragment.length });
+        res.end(fragment);
+      }),
+    );
+    const [first, second] = await Promise.all([
+      fetchAsset(asset, options),
+      fetchAsset(asset, options),
+    ]);
+    expect(first).toBe(second);
+    expect(await readFile(first)).toEqual(contents);
+    await rm(first);
+    expect(await readFile(await fetchAsset(asset, { ...options, offline: true }))).toEqual(
+      contents,
+    );
+    expect(requests).toEqual([requestRange]);
+    await expect(
+      fetchAsset(
+        { ...asset, archive: { ...transport, range: { ...range, offset: archive.length } } },
+        options,
+      ),
+    ).rejects.toThrow('Invalid archive bounds');
+    await expect(fetchAsset({ ...asset, sha256: '66'.repeat(32) }, options)).rejects.toThrow(
+      'Unpacked checksum',
+    );
+    expect(requests).toHaveLength(1);
+  });
+
+  it.each(['ignored', 'different interval', 'different total', 'short', 'changed bytes'])(
+    'refuses %s and keeps the cache clean',
+    async (fault) => {
+      const { asset, options } = await setup(
+        createServer((_req, res) => {
+          if (fault === 'ignored') return res.end(archive);
+          const header =
+            fault === 'different interval'
+              ? `bytes 0-${fragment.length - 1}/${archive.length}`
+              : fault === 'different total'
+                ? `bytes ${start}-${end - 1}/${archive.length + 1}`
+                : responseRange;
+          const body =
+            fault === 'short'
+              ? fragment.subarray(1)
+              : fault === 'changed bytes'
+                ? Buffer.alloc(fragment.length, 2)
+                : fragment;
+          res.writeHead(206, { 'Content-Range': header, 'Content-Length': body.length });
+          res.end(body);
+        }),
+      );
+      await expect(fetchAsset(asset, options)).rejects.toThrow(
+        fault === 'changed bytes' ? 'Checksum mismatch' : 'exact ZIP member range',
+      );
+      await expect(fetchAsset(asset, { ...options, offline: true })).rejects.toThrow(
+        'Offline cache miss',
+      );
+      expect(
+        (await readdir(options.cacheRoot, { recursive: true })).some(
+          (path) => path.includes('.tmp-') || path.endsWith('.lock'),
+        ),
+      ).toBe(false);
+    },
+  );
+});

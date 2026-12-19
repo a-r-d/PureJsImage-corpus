@@ -148,6 +148,56 @@ function envi(interleave: 'bil' | 'bip' | 'bsq', offset = 0): GeneratedFile[] {
   ];
 }
 
+// One logical 7 x 5 signal stored three ways. The unlabelled control reuses
+// the complete BIP payload and omits just the wavelength unit in the header.
+function spectralEnvi(layout: unknown, calibrated: unknown): GeneratedFile[] {
+  if (layout !== 'bip' && layout !== 'bsq' && layout !== 'bil')
+    throw new Error('Invalid spectral ENVI interleave');
+  if (typeof calibrated !== 'boolean' || (!calibrated && layout !== 'bip'))
+    throw new Error('Expected a calibrated cube or the unitless BIP control');
+  const width = 7,
+    height = 5,
+    bands = 11;
+  const little = layout !== 'bil';
+  const header = text(`ENVI
+samples = ${width}
+lines = ${height}
+bands = ${bands}
+header offset = 3
+file type = ENVI Standard
+data type = 2
+interleave = ${layout}
+byte order = ${little ? 0 : 1}
+data ignore value = -32768
+wavelength = {400,410.25,414,419,427.5,470,488,490.25,505,540,575}
+${calibrated ? 'wavelength units = nm\n' : ''}`);
+  const payload = new Uint8Array(3 + width * height * bands * 2);
+  payload.set([0x45, 0x4e, 0x56]);
+  const view = new DataView(payload.buffer);
+  const signal = new Int16Array([0, 12, 28, 2, 4, 3, 9, 6, 3, 5, 17]);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const continuum = x * 11 + y * 79 - 300;
+      for (let k = 0; k < bands; k++) {
+        let contribution = signal[k] ?? 0;
+        if (k === 1 || k === 2) contribution += 2 * x;
+        if (k >= 5 && k <= 7) contribution = x === 4 && y === 2 ? 4 : contribution + y;
+        const missing = (x === 3 && y === 3 && k === 1) || (x === 5 && y === 2 && k === 8);
+        const index =
+          layout === 'bip'
+            ? (y * width + x) * bands + k
+            : layout === 'bsq'
+              ? (k * height + y) * width + x
+              : (y * bands + k) * width + x;
+        view.setInt16(3 + index * 2, missing ? -32768 : continuum + contribution, little);
+      }
+    }
+  return [
+    { path: 'signal.hdr', bytes: header },
+    { path: 'signal.bin', bytes: payload },
+  ];
+}
+
 function metaImage(): GeneratedFile[] {
   const raw = new Uint8Array(12);
   const view = new DataView(raw.buffer);
@@ -648,6 +698,8 @@ export function generateFixture(
       return zarr(true);
     case 'ome-zarr':
       return zarr(false);
+    case 'spectral-envi':
+      return spectralEnvi(parameters.interleave, parameters.calibrated);
     case 'envi': {
       const interleave = parameters.interleave;
       if (interleave !== 'bil' && interleave !== 'bip' && interleave !== 'bsq')

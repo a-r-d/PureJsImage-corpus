@@ -5,6 +5,7 @@ import type { Region } from '../src/catalog/types.js';
 import {
   assembleRegion,
   compareSamples,
+  ngffStackMetadata,
   runRegions,
   satelliteMetadata,
 } from '../src/purejsimage/regions.js';
@@ -12,6 +13,60 @@ import { verdictFor } from '../src/purejsimage/report.js';
 
 import { planeRequests } from '../src/purejsimage/worker.js';
 import { validateSemantics } from '../src/validation/semantic.js';
+
+it('preserves EIGER detector counts and frame order in the five-crop digest', async () => {
+  const catalog = await loadCatalog();
+  const c = catalog.cases.find((entry) => entry.id === 'scientific/eiger/200hz-0-1dpf-1-master-h5');
+  if (c?.expected.comparison.method !== 'regions') throw new Error('Missing EIGER reference');
+  const { processing, regions } = c.expected.comparison;
+  expect(processing).toEqual({ segment: 1 });
+  expect(regions.map((r) => r.selection.fixedIndices[0]?.index)).toEqual([49, 49, 0, 0, 49]);
+  const hash = createHash('sha256');
+  for (const region of regions) {
+    if (!('values' in region)) throw new Error('Expected raw detector codes');
+    const bytes = new Uint8Array(region.values.length * 2);
+    const view = new DataView(bytes.buffer);
+    for (const [index, value] of region.values.entries()) {
+      if (value === null || !Number.isInteger(value) || value < 0 || value > 65535)
+        throw new Error('Expected a uint16 sample');
+      view.setUint16(index * 2, value);
+    }
+    hash.update(bytes);
+  }
+  const evidence = c.certification.evidence.find((item) => item.operation === 'hdf5_windows.py');
+  expect(evidence?.canonicalOutputSha256).toBe(hash.digest('hex'));
+});
+
+it('detects NGFF dimension and channel order even when XY crops are unchanged', () => {
+  const c = {
+    id: 'c',
+    kind: 'channel',
+    length: 2,
+    entries: [
+      { name: 'A', color: 15 },
+      { name: 'B', color: 0x009911 },
+    ],
+  };
+  const z = { id: 'z', kind: 'space' };
+  const descriptor = {
+    axes: [c, z, { id: 'y' }, { id: 'x' }],
+    metadata: { omeNgffVersion: '0.4' },
+  };
+  const original = ngffStackMetadata(descriptor);
+  expect(original).toEqual({
+    ngffVersion: '0.4',
+    ngffAxes: 'c,z,y,x',
+    ngffChannels: 'A,B',
+    ngffColors: '00000F,009911',
+  });
+  expect(ngffStackMetadata({ ...descriptor, axes: [z, c, { id: 'y' }, { id: 'x' }] })).not.toEqual(
+    original,
+  );
+  c.entries.reverse();
+  expect(ngffStackMetadata(descriptor)).not.toEqual(original);
+  c.entries.pop();
+  expect(() => ngffStackMetadata(descriptor)).toThrow('Missing NGFF');
+});
 
 it('separates raw quality codes, missing temperature and calibrated zero probability', () => {
   const product = { metadata: { calibrationApplied: false, productId: 'scene' } };
@@ -119,6 +174,42 @@ const block = {
 async function* blocks(...items: unknown[]) {
   yield* items;
 }
+
+it('compares the BCF pixel total and stored aggregate separately before reduction', async () => {
+  const c = (await loadCatalog()).cases.find(
+    (item) => item.id === 'scientific/bcf/bruker-16x16-12bit-packed-8bit-bcf',
+  );
+  if (!c) throw Error('Missing BCF case');
+  c.expected.operations = ['metadata', 'region-read'];
+  c.expected.comparison = {
+    method: 'regions',
+    regions: [
+      {
+        ...region,
+        dataset: 'map/0',
+        reduction: { spectralAxis: 'energy', from: 0.42, to: 0.69, reduction: 'sum' },
+      },
+    ],
+  };
+  const bcf = { spectrum: 'SpectrumData0', spatialCounts: 20194, summedCounts: 20198 };
+  const doc = {
+    datasets: [{ id: 'map/0' }],
+    openDataset: () => ({ descriptor: { metadata: { bcf } } }),
+  };
+  const api = {
+    reduceSpectralRange: () => ({
+      descriptor: { axes: [], sampleType: 'uint16', components: [{}] },
+      readPlane: () => blocks(block),
+    }),
+  };
+  const check = async () => verdictFor(c, await runRegions(c, doc, 'scientific', 'test', api));
+  expect(await check()).toBe('pass');
+  bcf.spatialCounts = bcf.summedCounts;
+  expect(await check()).toBe('fail');
+  bcf.spatialCounts = 20194;
+  bcf.spectrum = 'SpectrumData1';
+  expect(await check()).toBe('fail');
+});
 
 it('normalizes padded planes and out-of-order tiles, releases blocks and respects view offsets', async () => {
   const release = vi.fn();

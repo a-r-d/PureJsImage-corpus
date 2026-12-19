@@ -11,6 +11,540 @@ not independent implementation evidence. `single-oracle`, `multi-oracle`,
 `upstream-conformance-vector`, and `spec-derived` require recorded evidence. Exact comparison
 hashes must be backed by evidence carrying the same canonical-output SHA-256.
 
+## Verified scientific measurements
+
+To check a library change, start with the [eight offline controls and
+browser exports](measurement-checks.md). This also runs the Python
+regressions and all three library evaluation tests. The larger comparison
+below requires external acquisitions.
+
+Sync the [collection](../catalog/collections/verified-measurements.json) once.
+Use the [pinned Python environment](../oracles/environment.txt) to replay the
+numerical reference. The comparison command reads a separate library build.
+
+```sh
+npm run corpus -- sync --collection verified-measurements
+npm run corpus -- verify --collection verified-measurements --offline
+.cache/oracles/bin/python -B oracles/regions.py --collection verified-measurements
+npm run report:purejsimage -- --library ../PureJsImage --offline --collection verified-measurements --output .cache/measurements/report
+```
+
+The collection uses 105 paths backed by 104 distinct blobs. Two ENVI
+headers refer to the same BIP binary. Keep [case records](../catalog/cases)
+with the results. They identify the exact companion paths, source and
+case revisions, sizes, SHA-256 digests, rights, attribution, privacy
+review and the reference software used for each selection. Keep the
+17 cases with unknown redistribution rights external. The [offline
+subset](../catalog/collections/verified-measurements-smoke.json) covers
+all eight self-contained cases. Keep comparison reports private.
+
+The Python collection option requires explicit case IDs. It rejects unknown
+cases and missing recipes. A replay checks the input sizes and hashes before
+reading samples. The [instrument recipe](../oracles/instrument_maps.py) uses
+NumPy 2.5.5 and h5py 3.16.0. All five new regions below use exact values or
+an exact digest. Linear coordinates use the runner's relative tolerance of
+1e-9. The selected datasets have no extra companions.
+
+* **Wood Raman map.** [Sultan et al.](https://doi.org/10.5281/zenodo.20675391)
+  provide the original map under CC BY 4.0. Their ZIP is 1,692,669,679 bytes.
+  Reading the last 65,568 bytes gave the central directory. The local record
+  at 257,768,704 has a 139-byte header and 59,874,248 compressed bytes.
+  The directory, local path, decoded size and CRC32 agreed. Sync pins the
+  [record and complete map](../catalog/cases/scientific/scientific-wdf-wood-delignified-se-acetylated.json)
+  separately. Its 92,799,313 bytes stay external. The recipe places each
+  spectrum by its two ORGN coordinates before checking WMAP. It reads the
+  last seven values at (149, 31), then sums channels 100 to 163 in storage
+  order and hashes all 22,500 big-endian float64 results in row order.
+* **UltraX event stream.** The fractional scan area on the 128 × 128 grid
+  covers 20 × 16 positions. Each detector has 319 pixel separators in its
+  one frame. Count events by pixel and bin. Match the full 4,096-bin
+  histogram to the stored spectrum for each of six named detectors. The
+  comparison checks the UltraX2 point at (17, 13) and a 6 × 3 crop at (4, 6)
+  summed from 0 through 30 eV inclusive. This near-zero signal tests bin
+  selection. It cannot identify an element. The recipe uses the sparse
+  events directly. RosettaSciIO's optional spectrum image reader requires
+  the extra `sparse` package.
+* **SuperX aggregate.** The aggregate detector name has no exact detector
+  match or index. The acquisition remains readable at raw indices 96
+  through 107. Its stored spectrum matches the complete event histogram.
+  The recipe does not borrow a calibration from one of the four detectors.
+
+Both EMDs are complete members of archives in the pinned
+[RosettaSciIO test data](../catalog/sources/rosettasciio.json). Asset
+redistribution rights remain unknown. The case records preserve the archive
+and member identities. No instrument file or raw metadata is stored in Git.
+
+### Calibrated peak ratios
+
+The [measurement recipe](../oracles/measurements.py) appends checks to
+existing evidence. It selects inclusive physical bounds and records the
+contributing indices and centers in native index order. Each `peakRatio`
+region stores seven consecutive float64 results per pixel, first across
+columns, then down rows. The order is peak A sum, background A arithmetic
+mean, peak B sum, background B mean, corrected A, corrected B and A/B.
+For each corrected sum subtract one background mean per peak channel.
+Overlapping windows share samples. Invalid inputs propagate to the
+dependent products. A zero denominator invalidates the ratio. JSON null
+represents NaN. Each value has a validity flag. The comparison checks
+the planned crop, display axes, fixed indices, resolution level, source
+type and invalid-sample policy even when the measured values agree.
+It checks centers, units, all results and every mask entry separately. These checks
+use exact binary64 values unless the case declares an absolute tolerance.
+Each result counts against both frame and pixel limits.
+
+### Replay an exported WDF, BCF or ENVI subset
+
+Run the [standalone NumPy check](../oracles/verify_measurement.py) on a
+measurement directory saved with `--embed-subset`. It reads the NumPy files
+directly. The subset has shape Y, X, channel. Values and masks have shape
+product, Y, X. The check verifies file sizes and SHA-256, reads only the
+expected NPY v1 shapes and types and compares values and masks with zero
+tolerance. For spectroscopy it selects the inclusive windows again and
+checks all seven products. The saved reduction, unit, correction factors,
+ratio operands and missing-sample policy must also agree with the recipe.
+
+```sh
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result --source /path/to/renishaw_test_streamline.wdf
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/eds --source /path/to/16x16_12bit_packed_8bit.bcf
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/envi --source .cache/materialized/scientific/envi/signal-bip/signal.hdr
+.cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/ndvi --source .cache/materialized/geo/sentinel2/t10seg-20240625/MTD_MSIL2A.xml
+```
+
+Without the original file this establishes consistency with the saved
+samples. The optional second command checks the SHA-256 of a local WDF up to
+128 MiB. It uses ORGN to reconstruct the grid, checks WMAP and reselects
+the channels from the full XLST before comparing the native samples. Use
+only for the regular monotone Raman maps covered by the WDF recipe.
+
+For BCF, the script reconstructs every energy center from the saved origin,
+step and full length before selecting the required channels. This detects a
+missing channel even if other centers fall inside the same window. It reads
+big-endian uint32 counts and does subtraction in float64. To check the
+source, supply the 16 × 16, 30 × 30 or 50 × 50 file from the
+[BCF cases](#bruker-spectrum-and-map-counts). The script matches the
+content hash to the catalog before RosettaSciIO opens the map. It checks
+the spatial and energy axes and the native counts at every selected pixel.
+
+For [ENVI](../oracles/envi_measurement.py), use an uncompressed Standard
+cube with int16 or uint16 samples and wavelengths in nm. Pass the local
+`.hdr` file and keep exactly one matching binary beside it, extensionless
+or ending in `.bin`, `.raw`, `.img` or `.dat`. The check hashes both files
+and gives Rasterio those same bytes, up to 1 MiB for the header and 128 MiB
+for the data. It reselects the channels from the full wavelength table and
+checks the missing marker and each native sample. The [offline controls](#small-offline-signal-controls)
+exercise BIP, BIL, BSQ and a matching header without units.
+
+### WDF measurement selection
+
+For a WDF map with N channels, the four windows start at the integer
+parts of N/8, N/4, N/2 and 3N/4. Their lengths are 5, 3, 7 and 4.
+The recipe takes the actual endpoints, sorts each pair, then selects by
+physical coordinate. Map and map2 store wavelengths in nanometers.
+Their Raman shift in inverse centimeters equals the WDF1 incident
+wavenumber minus 10⁷ divided by wavelength. StreamLine and wood store
+shifts directly. Each scan's DATA positions come from ORGN and must agree
+with WMAP. The recipe checks the rightmost spectrum on the first row of
+all three Renishaw maps. For StreamLine it also checks a digest of the
+complete sum map for channels 100 through 163 in spatial row order.
+These eight additional selections leave the earlier evidence intact.
+
+### WDF range benchmark
+
+After syncing `verified-measurements`, run
+`.cache/oracles/bin/python -B oracles/remote_windows.py`. This offline
+[control](../oracles/remote_windows.py) hashes the two input files. It
+uses NumPy 2.5.5 to check the same four physical selections on StreamLine
+and wood. It also checks the selected centers and indices against each
+catalog entry.
+
+Start at (2, 3) with a 16 × 19 crop, repeat it, move to (11, 12), then
+to the last 16 columns and 19 rows. Sample the point (4, 5) and return
+to the first crop. Repeats must match the first digest. The point has
+one pixel. The three rectangles have 304 each. The eight digests are
+benchmark controls outside the count of catalog regions.
+
+For each pixel in spatial row order, write peak A, background A, peak B,
+background B, both corrected peaks and their ratio. Each result occupies
+nine bytes. Pack a big-endian float64 followed by its validity byte.
+Use zero and 0 for an invalid result. A measured zero has validity 1.
+
+### Packed BCF window benchmarks
+
+After syncing the collection, run this offline from the corpus root.
+
+```sh
+.cache/oracles/bin/python -B oracles/bcf_measurements.py
+```
+
+The three complete maps have 2,048 channels. Check the asset digest,
+pixel occupancy and differences from the stored spectrum before using
+RosettaSciIO 0.16.0 to compute the controls. The sparse map cannot
+serve as a complete acquisition.
+
+* Sum channel 100, then channels 100 and 101 inclusive. For two distant
+  windows, return counts at 100 and 2,047 as separate products.
+* Resolve all four physical windows in `WINDOWS` against each embedded
+  keV axis. Check all seven products on the whole XY map, the existing
+  3 × 2 selection at (1, 2) and the bottom-right pixel. Hash big-endian
+  float64 values and mask bytes in pixel order as above.
+* For the whole map, hash the union of 82 selected channels as
+  big-endian uint32 counts in Y, X, increasing channel order. A valid
+  zero is distinct from an invalid ratio.
+
+These timing controls use the cataloged acquisitions. They do not add
+cases, vendored bytes or catalog regions.
+
+### Offline measurement task scoring
+
+The library's `benchmark/scientific/agent-eval.ts` creates six local
+tasks using small fixtures already in that checkout. Install the
+pinned oracle environment here first. During a trial give the candidate
+only its work directory, a built library and its public examples and
+documentation. Keep these grading scripts and earlier submissions
+separate. No model client is needed.
+
+From this checkout, check an existing work directory without changing
+the operator's trial records. Replace `WORK` with the path printed by
+the harness for this attempt.
+
+```sh
+.cache/oracles/bin/python -B oracles/score_measurement_task.py raman WORK
+```
+
+The [scorer](../oracles/score_measurement_task.py) returns JSON.
+Inspect `passed`. Both an incorrect answer and a correct answer
+produce a score. A missing Python package or a failed process prevents
+grading. This program reads local files only. It rejects symlinks,
+caps file sizes and never runs candidate code. Run the scorer in a
+separate workspace when the candidate may still be editing files.
+
+To compare a result from another tool, use `--neutral` when starting
+an attempt with the library harness. This asks for values and missing
+cells in `answer/outcome.json`, an explicit reason for refusing an
+unusable map, or an OME-NGFF 0.4 store in `answer/stack.zarr`.
+Use the same prompt and input for every tool. The operator can also run
+the [outcome check](../oracles/score_measurement_outcome.py) directly.
+
+```sh
+.cache/oracles/bin/python -B oracles/score_measurement_outcome.py raman WORK
+```
+
+The outcome check reads the original input and tests all products and
+masks, including intermediate sums. A correct ratio can hide a reordered
+map. The stack check reads 24 uncompressed chunks, compares 36 native
+samples and checks the channel labels, colors and physical positions.
+It accepts either byte order. This check also accepts the corresponding
+arrays and decisions from the library format. It makes no claim about a
+saved plan, source receipt or reproducibility. Use the full scorer above
+for those checks. Keep both results when a correct calculation fails the
+file requirements.
+
+* The WDF check obtains the mapping and original samples from ORGN
+  and DATA. The input hash and four native shift coordinates are fixed.
+* Three EDS tasks use the same physical request. One map has two
+  spectra in a three-pixel row. A second can provide spatial values.
+  The third lacks both calibration coefficients. The two refusals
+  require an inspection, the attempted request, the planning diagnostic
+  and a decision identifying the remaining raw datasets.
+* RosettaSciIO 0.16.0 could not open the synthetic SFS file. For the
+  complete map the scorer uses a fixed transcription of records at
+  offsets 420, 503, 581 and 614 in the map stream. These include a
+  nibble pair, extra events and a four-byte count of 70,000. The pinned
+  original and the XML calibration fix the expected subset and units.
+* Rasterio reads a 7 × 5 rectangle on each of the B04 and B08 grids
+  and twelve SCL cells. The grid and radiometry come from the pinned
+  SAFE XML. The small JP2 files have no geotransform.
+* For the LIF task, the [CZYX check](../oracles/verify_ome_export.py)
+  reconstructs the original channel table and calibrated axes, reads
+  all 36 float32 samples with Zarr Python and checks the stored chunks.
+  The scorer also checks all 19 field decisions and the receipt digest
+  over the three saved metadata objects.
+
+All three numeric tasks check source bindings and the plan, verify
+the saved original-check receipt against the result summary, replay
+the subset and compare every output and mask at zero tolerance.
+For these fixed tasks the scorer independently computes the hashes of
+the rectangle, selection, graph, bindings and invocation. The JSON
+encoding applies to the decimal numbers and ASCII keys in these tasks.
+Use the library's verifier for other projects.
+
+The logical I/O comes from the saved result or inspection. A measured
+answer must account for both complete identity reads, respect the
+declared read and memory limits and release the recorded kernel leases.
+The scorer checks these totals against the input sizes and selected
+samples. It cannot observe separate tools the candidate might have used.
+The operator records time, interventions and token counts separately.
+These tasks add no assets or catalog regions.
+
+### Small offline signal controls
+
+The [offline collection](../catalog/collections/verified-measurements-smoke.json)
+can run in a fresh checkout without instrument downloads. Use the commands
+above with `--collection verified-measurements-smoke` and add `--offline` to
+the sync command. The four ENVI cases share one logical 7 × 5 × 11 control.
+The original 3 × 2 `scientific/envi/bsq-int16` and the three georeferenced
+`geo/envi` cases have two bands and no wavelength selection.
+
+The [generator](../src/generators/fixtures.ts) writes int16 samples and a
+three-byte prefix. BIL is big-endian. BSQ and BIP are little-endian.
+Rasterio 1.5.2 reads all bands and identifies the eleven irregular centers,
+header offset and missing marker. NumPy 2.5.5 checks the corrected ratio
+in the 4 × 3 rectangle at (2, 1). The four intervals in nm are
+[410.25, 414], [419, 427.5], [470, 490.25] and [505, 540]. A common
+background of `11x + 79y − 300` cancels. The ratio is
+`(34 + 4x) / (6 + 3y)` except at (4, 2) where the corrected denominator
+is zero and at (3, 3) and (5, 2) where a sample is missing. The three
+layouts must have identical results and masks.
+
+The unitless control reuses the entire BIP binary. Its header omits only
+the unit line. The final raw channel remains readable at (4, 3) over 3 × 2
+pixels. The `unavailableWindow` field records the physical request that
+cannot be justified. A missing API is reported as unsupported. The test
+requires a specific calibration refusal after the raw sample check.
+
+### ENVI sensor data
+
+Use the extensionless payload as the entry point. Its only companion
+is the same name with `.hdr` appended. Both pairs stay external.
+[Rasterio](../oracles/containers.py) reads the middle band and
+[NumPy](../oracles/measurements.py) decodes the entire binary according
+to the inspected layout. The recipe checks every native value against
+Rasterio and compares the regions below exactly.
+
+* The [apple sample](https://doi.org/10.5281/zenodo.20719557) has a
+  1,966,080-byte float32 BSQ payload and a 991-byte header. The record
+  describes 400 to 1,000 nm. The header contains 120 coordinates and
+  no unit. Check the header on its own. Decline 500 through 550 nm.
+  Preserve the negative sample at (51, 19) on band zero and the last
+  4 × 3 block of band 119. All pixel and band indices start at zero.
+  The [case](../catalog/cases/scientific/scientific-envi-apple-skin-flesh.json)
+  cites Jurewicz and colleagues and the CC BY 4.0 license for the
+  published sample. The remaining study data are outside this case.
+* The [PlantCV Headwall reference](../catalog/cases/scientific/scientific-envi-headwall-dark.json)
+  has a 3,129,600-byte uint16 BIL payload and a 9,416-byte header.
+  One line spans 1,600 detector positions and 978 channels. The
+  [pinned header](https://github.com/danforthcenter/plantcv/blob/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/tests/testdata/darkReference.hdr)
+  gives nm. Use channels 100–103, 175–177, 476–481 and 970–977 in
+  the four-window formula at positions 1444 through 1452. At 1446
+  the denominator is exactly `84 − 6 × 14 = 0`. Only the ratio is
+  missing. Check the final raw channel and independently sum every
+  channel at the last three positions in uint64. The sums are 13,901,
+  15,345 and 14,368. This file measures the dark baseline. No sample
+  reflectance is inferred. Rights to the sensor data remain unconfirmed.
+
+### HDF5 chunk boundaries
+
+The [HDF5 replay](../oracles/hdf5_windows.py) checks the native shape, type,
+chunk dimensions and ordered filter IDs before reading the samples. The
+original cases retain their earlier checks and full decode limits.
+
+* Two 5 × 3 patches in `deflate.h5` start at (11, 16) and (15, 17).
+  They share two of the sixteen distinct 1 × 2 chunks.
+* `example2_v3.1.hspy` contains a single 16 × 16 diffraction chunk.
+  The second patch ends at its lower right corner.
+* Delmic `test_hyperspectral.h5` has 512 wavelengths in acquisition 2.
+  Two gzip chunks each span 256 channels and the entire 4 × 4 field.
+  The embedded wavelength centers in metres at indices 252–259, 250–253,
+  504–511 and 300–303 define the inclusive intervals. The 3 × 3 result
+  starts at (0, 1). A separate 3 × 2 plane at wavelength 511 starts at (1, 0).
+  A reader that exposes wavelength against X alone cannot read these planes.
+
+The offline collection also includes a [generated HSpy scan](../catalog/cases/scientific/scientific-hspy-signal.json).
+The [Python recipe](../recipes/independent/scientific-hspy-signal.json) uses
+h5py 3.16.0 with HDF5 2.0.0. The collection replay regenerates and compares
+all 16,489 bytes before opening the file. The Node checks use the pinned blob.
+One experiment is contiguous. The second uses 3 × 4 × 4 chunks, shuffle,
+Deflate and Fletcher32. Both store 5 rows, 7 columns and 11 channels with
+centers from 10 to 12.5 eV in 0.25 eV steps. The signed big-endian count at
+(x, y, k) is `100y + 10x − 7 + k²(x + 1) + yk`, except for y ≥ 3, x ≥ 4 and
+4 ≤ k ≤ 7. That unallocated chunk has storage fill −23. It contributes to
+the sums as a valid number. Replay compares both complete arrays and the
+same 4 × 3 measurement on both layouts. It also checks raw planes at k = 5
+and the last partial chunk at k = 10.
+
+### EIGER detector frames
+
+For [the EIGER case](../catalog/cases/scientific/scientific-eiger-200hz-0-1dpf-1-master-h5.json) load the master
+and only the first numbered companion. The master lists 900 links.
+The [h5py recipe](../oracles/hdf5_windows.py) checks the name and
+target of that first link before opening the pinned companion by name.
+It verifies images 1 through 50 and the pitch of each spatial axis from
+the master. The nominal pitch is 75 µm. The stored float32 value in
+metres is used for both axes with zero as the first pixel index.
+
+In h5py 3.16.0 with hdf5plugin 7.1.0, filter 32008 uses Bitshuffle
+with LZ4. Each 1 × 3269 × 3110 chunk contains 20,333,180 decoded
+bytes. Verify that neither selected frame skips the filter. Frame
+numbers in selections start at zero. The first region retains the
+published 5 × 3 selection. The second overlaps it. Check the same
+position on frame zero and the boundary at X = 1030, keeping every
+stored 65535. Finally return to frame 49 and read the last corner.
+The 87 counts in that order, packed as big-endian uint16 in row order,
+give SHA-256 `b029691399344cc1736cf566681d94df811de2cf9ccd698e55dbfe48001209d3`.
+No detector correction or mask is applied.
+
+### Bruker spectrum and map counts
+
+The [BCF replay](../oracles/bcf_measurements.py) uses RosettaSciIO 0.16.0.
+Each pinned file has one hypermap index, one mapping and one detector
+spectrum. We check the map dimensions against the reference image and
+the channel count against the 2,048 stored bins. The map and XML spectrum
+share index 0. This links the records but does not establish equal exposure
+or counts. The first two files have header and spectrum times one second
+apart. The 50 × 50 spectrum lacks its own date and time.
+
+| File | Sum over pixels | XML sum | Bins that differ |
+| --- | ---: | ---: | ---: |
+| 16 × 16 packed | 20,194 | 20,198 | 4 |
+| 30 × 30 compressed | 18,621,362 | 18,621,587 | 188 |
+| 50 × 50 v2 | 949,769 | 949,769 | 0 |
+
+At 16 × 16 the XML has one extra count at each zero-based index 953, 1293,
+1519 and 1750. The reason is unknown. We retain both totals. Hash the
+XML counts as big-endian uint32. Separately, sum the decoded pixels over
+0.42–0.69 and 1.60–1.85 keV at each location. Hash each entire map in
+row order as big-endian float64. At (1, 2) check a 3 × 2 ratio with those
+peaks and backgrounds 0.80–1.00 and 1.90–2.00 keV. Include both endpoints
+and use the embedded linear calibration. All three checks are exact.
+
+For `test_TEM.bcf` inspect pixel addresses in the stored rows before
+interpreting RosettaSciIO's dense array. Ten rows omit 13 positions in
+total. Both sums are 26,005 but that does not establish that the missing
+pixels were observed. Check the image and stored spectrum. Do not derive
+spatial measurements from that array.
+
+### Calibrated CZYX control
+
+The [NGFF 0.4 control](../catalog/cases/scientific/scientific-ome-zarr-calibrated-czyx.json)
+is a three-channel Zarr v2 directory. The [Python recipe](../oracles/ome_stack.py)
+regenerates every byte using Zarr 3.4.2 and NumPy 2.5.5. It sorts the JSON
+keys and uses a single newline after each metadata object. The 36 chunks
+retain the exact little-endian int16 bytes written by Zarr. The 40 objects
+total 2,637 bytes. The values and channel labels are synthetic.
+
+The native order is C, Z, Y, X. The shape is 3 × 3 × 7 × 11 and the chunks
+are 1 × 1 × 4 × 6. At zero-based indices the value is
+`10000*c + 2000*z + 37*y + 7*x - 12000`. The first XY cell at channel 1
+and depth 1 is a valid zero. The high corner is 12,292. The X, Y and Z
+origins are −0.25, 12.125 and −7.5 µm with steps 0.25, 0.75 and 2.5 µm.
+Read all 693 values with Zarr Python, then inspect every physical chunk
+separately to distinguish edge padding from real zeros. The six region
+checks include both seams. The runner compares channel labels, RGB colors,
+axis order, units, origins and spacing as well as the requested samples.
+
+Use the existing Ajv installation for a separate check of the root image
+attributes against the [upstream schema](https://github.com/ome/ngff-spec/blob/c38936e37020815c56e1f8dd520958f305f24be3/schemas/image.schema).
+The [validator](../src/validation/ngff-image.ts) checks the SHA-256 before
+compilation. Keep this schema in the local cache. Reuse it for output
+directories by adding their paths to the final command.
+
+```sh
+spec=c38936e37020815c56e1f8dd520958f305f24be3
+curl -fsSL "https://raw.githubusercontent.com/ome/ngff-spec/$spec/schemas/image.schema" -o .cache/image-0.4.schema
+node --import tsx src/validation/ngff-image.ts .cache/image-0.4.schema \
+  .cache/materialized/scientific/ome-zarr/calibrated-czyx
+```
+
+Zarr checks array decoding. The Python recipe interprets the axes and
+transforms for this specific profile using the
+[0.4 specification](https://ngff.openmicroscopy.org/0.4/). The schema
+checks attribute structure. These checks establish neither generic NGFF
+conformance nor compatibility with a particular viewer.
+
+### Verify the calibrated stack writer
+
+The [export verifier](../oracles/verify_ome_export.py) cross-checks the
+provisional writer in the library at `390d3799`. Run `npm run build` in
+the library first. Use the synced `verified-measurements` collection and
+the schema from the preceding section. Keep converted instrument data
+in a private temporary directory. The original acquisition remains external.
+
+```sh
+library=../PureJsImage
+example="$library/examples/verified-measurements/export-stack.ts"
+input=.cache/materialized/scientific
+project="$input/lif/project007-lif/Project007.lif"
+small="$library/tests/fixtures/scientific-containers/channels.lif"
+control="$input/ome-zarr/calibrated-czyx/.zgroup"
+out=$(mktemp -d)
+node "$example" create lif "$project" MemBlock_2642 "$out/project" --report
+node "$example" create lif "$small" Scan "$out/small" --report --tile-width 2 --tile-height 2
+node "$example" create ome-zarr "$control" image "$out/control" --report --tile-width 6 --tile-height 4
+node --import tsx src/validation/ngff-image.ts .cache/image-0.4.schema "$out/project" "$out/small" "$out/control"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/project" --lif "$project"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/small" --lif "$small"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/control" --control
+```
+
+For Leica, verify the source size and SHA-256 against the
+[Project007](../catalog/cases/scientific/scientific-lif-project007-lif.json)
+or [channels](../catalog/cases/scientific/scientific-lif-channels-lif.json)
+case. Use the [Leica recipe](../oracles/microscopy.py) to interpret the
+first image using its XML channel offsets, dimension strides and physical
+extents. The smaller file has descending depth and non-monotone channel
+offsets. Reverse its Z planes and move the origin to the opposite end.
+For the control, regenerate values and coordinates from the formula above.
+
+The independent profile check compares CZYX axis types, physical units,
+positive scale followed by translation, dye labels, RGB colors, display
+limits and storage descriptors. Check every physical chunk against native
+samples in output byte order, including zero padding. Read the entire array
+and selected rectangles with Zarr 3.4.2. Compare exact bytes with NumPy
+2.5.5 and separately recompute the SHA-256 of the ordered chunk digests.
+Consult the receipt last. The verifier never takes reference pixels or
+coordinates from the output. For these five report-mode examples, it
+checks the claimed native type, shape, chunk sizes, padding cost and
+channel identities against the stored array and the source. It also
+checks the original axis order, signed depth step, units, origin and
+field decisions. Each decision needs a nonempty reason. These checks
+apply to this writer profile and the pinned examples only. Zarr and
+NGFF readers do not need to understand the extra receipt.
+
+`querySha256` pins a separate timing workload using only the reference
+array. Concatenate the six native C-order squares in the order returned
+by the recipe, then hash their bytes. Use 32 × 32 for Project007 and
+2 × 2 for the smaller stacks. Keep those coordinates unchanged when
+comparing 256-pixel and 512-pixel tiles. `chunkTableSha256` depends on
+chunk dimensions and padding. The query digest is independent of both.
+
+| Input | dtype | Native samples | Physical chunks | Additional rectangle reads |
+| --- | --- | ---: | ---: | ---: |
+| Project007, MemBlock_2642 | uint8 | 7,340,032 | 112 | 6 |
+| channels, Scan | big-endian float32 | 36 | 12 | 4 |
+| Generated calibrated control | big-endian int16 | 693 | 36 | 6 |
+| Generated unsigned words | big-endian uint16 | 72 | 24 | 6 |
+| Generated float words | big-endian float32 | 72 | 24 | 6 |
+
+These local comparisons passed. They reuse existing sources and contribute
+no additional catalog cases, region counts or vendored bytes. The
+[negative tests](../oracles/test_regions.py) change the transform order,
+channel order, byte order, stored samples, edge padding and digest. They
+also remove a chunk that a reader might otherwise replace with fill.
+
+The two native word checks need no instrument files. Use the library
+branch with `scripts/generate-ome-zarr-native.ts`. After installing the
+oracle environment and preparing the pinned schema above, run from
+the corpus root.
+
+```sh
+out=$(mktemp -d)
+node ../PureJsImage/scripts/generate-ome-zarr-native.ts "$out/native"
+node --import tsx src/validation/ngff-image.ts .cache/image-0.4.schema "$out/native/uint16" "$out/native/float32"
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/native/uint16" --native uint16
+.cache/oracles/bin/python -B oracles/verify_ome_export.py "$out/native/float32" --native float32
+```
+
+The TypeScript source stores six 4 × 3 planes in little-endian order.
+The NumPy reference reconstructs each plane from its word indices,
+reverses depth and checks the big-endian bytes without converting any
+NaN to a Python float. This distinguishes two zero signs, subnormals,
+infinities and different NaN payloads. The original markers are 65,535
+and negative zero. They stay in the sidecar. The storage fill is zero
+for both stacks. Two original color values outside 24-bit RGB also
+stay in the sidecar. Standard channels A and C use white for display
+and B keeps its blue. The generated arrays have no instrument identity.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80
@@ -39,11 +573,66 @@ The [NumPy calculation](../oracles/optical_analysis.py) uses Rasterio for
 input and coordinates. These cases remain single-oracle because the
 calculations share the same decoder.
 
-| Scene | 7 × 3 crops | 600 × 420 crops | Layer results | Numerical components |
-| --- | ---: | ---: | ---: | ---: |
-| Sentinel-2A | 4 | 1 | 25 | 2,268,756 |
-| Landsat 4, 5 or 7 (each) | 5 | 2 | 42 | 5,041,050 |
-| Landsat 9 | 5 | 2 | 42 | 5,041,050 |
+| Scene | 7 × 3 crops | 9 × 5 crops | 600 × 420 crops | Layer results | Numerical components |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sentinel-2A | 4 | 3 | 1 | 40 | 2,269,971 |
+| Landsat 4, 5 or 7 (each) | 5 | 0 | 2 | 42 | 5,041,050 |
+| Landsat 9 | 5 | 0 | 2 | 42 | 5,041,050 |
+
+Revision 3 of [T10SEG](../catalog/cases/geo/geo-sentinel2-t10seg-20240625.json)
+adds a cirrus boundary and a separate data edge. The 9 × 5 crop at
+(2061, 233) has 45 valid NDVI values. Class 10 excludes 36 with cloud
+screening. The first pixel has red DN 2,096 and near-infrared DN 1,857.
+Subtract 1,000 from each and divide by 10,000 to get reflectances 0.1096
+and 0.0857. NDVI is −239 / 1,953 before rounding to float32. At
+(2499, 5117), another 9 × 5 crop spans the row 5120 tile boundary.
+Twenty positions have no data, leaving 25 valid ratios without screening.
+
+The [NDVI subset check](../oracles/ndvi_measurement.py) uses the raw
+uint16 red and near-infrared pairs. The common quantification factor
+10,000 cancels in the ratio. Add each band's signed integer offset before
+dividing and round once to float32. For cloud screening the artifact also
+holds the unique 20 m SCL cells. Locate them from the 10 m pixel centers
+with Rasterio and check the exact crop and mask. With `--source`, verify
+each selected resource against the pinned catalog hash and the project,
+then reopen the original JP2 files independently. The original-source
+check supports this T10SEG acquisition only. The generated STAC page
+below tests a separate input convention.
+
+For an exhaustive NDVI input check, hash each native tile with
+[Rasterio](../oracles/sentinel_tiles.py). Use the full resolution of
+each grid. A reduced JPEG 2000 overview produced SCL codes 12 and 13
+that do not occur in the 30,140,100 native cells. This separate replay
+keeps all 32 catalog regions and eight optical windows in revision 3.
+
+```sh
+scene=.cache/materialized/geo/sentinel2/t10seg-20240625/MTD_MSIL2A.xml
+.cache/oracles/bin/python -B oracles/sentinel_tiles.py "$scene" > .cache/t10seg.tsv
+sha256sum .cache/t10seg.tsv
+```
+
+The 323 tab-separated rows give the band, x, y, width, height and SHA-256
+of one tile's row-major samples. B04 and B08 each have 121 tiles of
+little-endian uint16. SCL has 81 tiles of uint8. The table digest with
+LF endings is `d75027977268f84073ee7dd314296d7c46d4fb5b2fb29982554697f4ece02eb6`.
+B08 tile 44 (zero-based, x = 0, y = 4096) exposes a packet header
+ending in FF. A screened 9 × 5 crop at (725, 4217) yields 25 valid
+water pixels and 20 excluded cloud pixels. The first two DNs are
+2,242 and 2,062. With the two offsets applied, NDVI is −180 / 2,304.
+Check the saved crop with `verify_measurement.py` and `--source "$scene"`.
+
+The [generated STAC case](../catalog/cases/geo/geo-sentinel2-stac-offset-applied.json)
+uses the older `sentinel-2-l2a` collection convention. Its page declares
+`earthsearch:boa_offset_applied` as true. The original −0.1 offset is
+still present in each reflectance band's metadata. The stored values
+already include that adjustment. Apply the scale 0.0001 only.
+At (14, 13) the NDVI is (2924 − 1307) / (2924 + 1307). Cloud screening
+rejects that pixel. In the 5 × 5 region starting at (13, 13), two pixels
+are missing a band. The 23 remaining ratios become 11 with screening.
+The [recipe](../oracles/stac_control.py) regenerates all 6,436 bytes.
+The [local transport](../src/purejsimage/stac.ts) serves only the page
+and pinned files. Run the offline collection to check the STAC search,
+tile ranges, native samples and both NDVI windows without a network.
 
 The reference computes reflectance from the declared coefficients. For
 these files it can use exact integer numerators before division. Sentinel-2
@@ -412,11 +1001,13 @@ GDAL 3.12.2. Shared libraries and platform wheels can affect results.
 python3.12 -m venv .cache/oracles
 .cache/oracles/bin/python -m pip install -r oracles/environment.txt
 npm run corpus -- sync --collection numeric-smoke --offline
+npm run corpus -- sync --collection verified-measurements-smoke --offline
 .cache/oracles/bin/python oracles/regions.py --local
 .cache/oracles/bin/python oracles/test_regions.py
 ```
 
-The local selection covers 58 cases. The larger run downloads several gigabytes including medical data under
+The two offline collections cover 65 distinct cases. The larger run
+downloads several gigabytes including medical data under
 pending privacy review. Use an isolated, approved environment. After sync
 there is no network requirement. Use `--case <id>` to check one measurement.
 
@@ -451,8 +1042,10 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 539 cases
-have local Python replay. A single measurement covers its stated view and
+original tools for these 75 cases were not rerun here. The EIGER case
+also has a new local check of the published selection and four extra
+crops. This gives 561 local Python cases, including 560 outside the
+published collection. A single measurement covers its stated view and
 cannot certify the entire dataset.
 
 ## Additional measurement profiles

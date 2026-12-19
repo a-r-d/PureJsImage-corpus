@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "scientific/bcf/bruker-test-tem-bcf",
-  "caseRevision": 2,
+  "caseRevision": 3,
   "title": "Bruker BCF / test_TEM.bcf",
-  "description": "Bruker BCF (bruker/test_TEM.bcf). Exercise the single file layout from RosettaSciIO test data.",
+  "description": "Bruker BCF (bruker/test_TEM.bcf). Exercise the single file layout from RosettaSciIO test data. The stored map omits 13 pixels in ten rows. Check the image and all 2048 channels of the stored spectrum without assigning values to absent pixels.",
   "domain": "scientific",
   "format": {
     "family": "bcf",
@@ -65,6 +65,13 @@
         "version": "0.16.0",
         "operation": "additional.py",
         "result": "success"
+      },
+      {
+        "implementation": "rosettasciio",
+        "version": "0.16.0",
+        "operation": "bcf_measurements.py",
+        "result": "success",
+        "canonicalOutputSha256": "d961a5285f7c92202106c727051315c3567ffa50b2ef5d17122208a22f72481c"
       }
     ]
   },
@@ -99,6 +106,29 @@
             43519, 43366, 38215, 27963, 26127, 37042, 39592, 35971, 28983, 25515, 32961, 37144,
             41989, 43570, 47548
           ]
+        },
+        {
+          "dataset": "SpectrumData0",
+          "axes": [
+            {
+              "id": "energy",
+              "length": 2048,
+              "coordinateType": "linear",
+              "origin": -0.47544754,
+              "step": 0.010001,
+              "unit": "keV"
+            }
+          ],
+          "sampleType": "uint32",
+          "selection": {
+            "displayAxes": ["energy"],
+            "x": 0,
+            "y": 0,
+            "width": 2048,
+            "height": 1,
+            "fixedIndices": []
+          },
+          "sha256": "d961a5285f7c92202106c727051315c3567ffa50b2ef5d17122208a22f72481c"
         }
       ]
     },
@@ -120,7 +150,7 @@
       "oracle.replay",
       "purejsimage.reader.bcf"
     ],
-    "selectionReason": "Exercise bruker/test_TEM.bcf in the RosettaSciIO test data bcf series. Compare a 5 × 3 window with rosettasciio.",
+    "selectionReason": "Exercise bruker/test_TEM.bcf in the RosettaSciIO test data bcf series. Compare a 5 × 3 window with rosettasciio. Distinguish absent map coordinates from zero counts.",
     "priority": "medium"
   },
   "notes": []

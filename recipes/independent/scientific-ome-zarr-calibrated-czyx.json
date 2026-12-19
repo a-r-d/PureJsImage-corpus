@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "generated/scientific-ome-zarr-calibrated-czyx",
+  "kind": "generated",
+  "caseId": "scientific/ome-zarr/calibrated-czyx",
+  "description": "Generate the CZYX store with Zarr Python. Check the array, physical edge padding, channel labels and coordinate transforms independently.",
+  "generator": "oracles/ome_stack.py:generate",
+  "parameters": {
+    "zarr": "3.4.2",
+    "numpy": "2.5.5",
+    "python": "3.12.13"
+  }
+}

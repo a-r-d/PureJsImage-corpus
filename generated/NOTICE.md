@@ -498,6 +498,18 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://github.com/danforthcenter/plantcv/blob/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/LICENSE
+
+Attribution:
+
+- PlantCV contributors. Headwall Hyperspec III dark reference, tests/testdata/darkReference and darkReference.hdr.
+
+Cases:
+
+- scientific/envi/headwall-dark
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://github.com/ecmwf/cfgrib/tree/86cf6c29c4239b347162c900c3141df3d7557902
 
 Attribution:
@@ -716,9 +728,11 @@ Attribution:
 - RosettaSciIO test data contributors, emd/example_metadata.emd
 - RosettaSciIO test data contributors, emd/example_signal.emd
 - RosettaSciIO test data contributors, emd/example_spectrum.emd
+- RosettaSciIO test data contributors, emd/fei_emd_files.zip member fei_emd_spectrum.emd
 - RosettaSciIO test data contributors, emd/fei_example_complex_fft.emd
 - RosettaSciIO test data contributors, emd/fei_example_dpc_titles.emd
 - RosettaSciIO test data contributors, emd/fei_example_tem_stack.emd
+- RosettaSciIO test data contributors, emd/velox_EELS_EDS.zip member example_velox_EELS_EDS.emd
 - RosettaSciIO test data contributors, hamamatsu/focus_mode.img
 - RosettaSciIO test data contributors, hamamatsu/operate_mode.img
 - RosettaSciIO test data contributors, hamamatsu/photon_counting.img
@@ -977,6 +991,8 @@ Cases:
 - scientific/velox-emd/emd-fei-example-tem-stack-emd
 - scientific/velox-emd/emd-fftcomplexeven-emd
 - scientific/velox-emd/emd-fftcomplexodd-emd
+- scientific/velox-emd/superx-unbound-spectrum
+- scientific/velox-emd/ultrax-eels-eds
 - scientific/wdf/renishaw-renishaw-test-exptime1-acc1-wdf
 - scientific/wdf/renishaw-renishaw-test-exptime1-acc2-wdf
 - scientific/wdf/renishaw-renishaw-test-exptime10-acc1-wdf
@@ -1911,6 +1927,7 @@ Cases:
 - geo/geozarr/int16-2x3
 - geo/netcdf/cf-latlon-int16
 - geo/netcdf/classic-int16
+- geo/sentinel2/stac-offset-applied
 - geo/srtm-hgt/n00e000-1201
 - geo/world-file/png-affine
 - negative/geozarr/invalid-metadata
@@ -1942,8 +1959,13 @@ Cases:
 - scientific/cbf/uint8-3x2
 - scientific/ebsd-text/two-phase-ang
 - scientific/envi/bsq-int16
+- scientific/envi/signal-bil
+- scientific/envi/signal-bip
+- scientific/envi/signal-bsq
+- scientific/envi/signal-unitless
 - scientific/fits/int16-3x2
 - scientific/gsf/float32-3x2
+- scientific/hspy/signal
 - scientific/meta-image/int16-3x2
 - scientific/mrc/int16-3x2
 - scientific/nanonis-sxm/float32-3x2
@@ -1984,6 +2006,7 @@ Cases:
 - scientific/nrrd/uint32-raw-be
 - scientific/nrrd/uint32-raw-le
 - scientific/ome-tiff/uint8-2x2
+- scientific/ome-zarr/calibrated-czyx
 - scientific/ome-zarr/int16-2x3
 - scientific/rpl/uint16-3x2
 - scientific/x3p/float32-3x2
@@ -2040,6 +2063,30 @@ Cases:
 - ordinary/migrated/libultrahdr-apple-gainmap-new
 - ordinary/migrated/libultrahdr-minnie-rgb
 - ordinary/migrated/libultrahdr-minnie-yuv-icc
+
+## Creative Commons Attribution 4.0 International
+
+Evidence: https://zenodo.org/records/20675391
+
+Attribution:
+
+- Md. Tipu Sultan, Mikko Juhani Valkonen, Muhammad Awais, Paula Nousiainen, Kristiina Lillqvist, Shennan Wang and Lauri Rautkari. Acetylation of Never-Dried Wood via Diffusion-Driven Solvent Exchange. Zenodo (2026). https://doi.org/10.5281/zenodo.20675391 (CC BY 4.0).
+
+Cases:
+
+- scientific/wdf/wood-delignified-se-acetylated
+
+## Creative Commons Attribution 4.0 International
+
+Evidence: https://zenodo.org/records/20719557
+
+Attribution:
+
+- Maciej Jurewicz, Bartosz Świderski, Paulina Lipińska and Sylwia Stachowiak. Sample Hyperspectral Apple Skin and Flesh Dataset (SFTCI study). Zenodo (2026). https://doi.org/10.5281/zenodo.20719557 (CC BY 4.0).
+
+Cases:
+
+- scientific/envi/apple-skin-flesh
 
 ## Creative Commons Attribution 4.0 International
 

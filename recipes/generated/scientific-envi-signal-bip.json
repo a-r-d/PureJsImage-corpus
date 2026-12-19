@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "generated/scientific-envi-signal-bip",
+  "kind": "generated",
+  "caseId": "scientific/envi/signal-bip",
+  "description": "Generate ENVI BIP with uneven wavelengths.",
+  "generator": "spectral-envi",
+  "parameters": {
+    "interleave": "bip",
+    "calibrated": true
+  }
+}

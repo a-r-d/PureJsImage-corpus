@@ -3,6 +3,7 @@ import type { CorpusCase, Region, SampleType } from '../catalog/types.js';
 import type { PureJsImageWorkerSuccess } from './types.js';
 import { record, callable, numberValue, arrayValue, stringValue } from './guards.js';
 import { compareSatelliteAnalysis } from './satellite.js';
+import { checkUnavailableWindow, readPeakRatio } from './spectral.js';
 
 type Fields = Record<string, unknown>;
 const sampleBytes: Record<SampleType, number> = {
@@ -50,16 +51,17 @@ function nonnegative(value: unknown, label: string): number {
   return n;
 }
 
-// Scientific blocks expose canonical big-endian bytes. Geo tiles use native typed arrays.
+// Scientific blocks expose big-endian bytes. Numeric and geo tiles use native typed arrays.
 export async function assembleRegion(
   region: Region,
   blocks: unknown,
   channels: number,
-  geo: boolean,
+  native: boolean,
+  expectedMask?: readonly boolean[],
 ): Promise<Uint8Array> {
   const { x, y, width, height, displayAxes } = region.selection;
   const series = displayAxes.length === 1;
-  if (series && (geo || height !== 1 || y !== 0)) throw new Error('Invalid series extent');
+  if (series && (native || height !== 1 || y !== 0)) throw new Error('Invalid series extent');
   const bytes = sampleBytes[region.sampleType];
   const stride = channels * bytes;
   const size = width * height * stride;
@@ -77,10 +79,10 @@ export async function assembleRegion(
   for await (const item of blocks as AsyncIterable<unknown>) {
     const block = record(item, 'block');
     try {
-      const format = geo ? block : record(block.format, 'format');
+      const format = native ? block : record(block.format, 'format');
       if (
         format.sampleType !== region.sampleType ||
-        (geo ? block.componentCount : format.channels) !== channels
+        (native ? block.componentCount : format.channels) !== channels
       )
         throw new Error('Block sample type or component count changed');
       const left = nonnegative(series ? block.start : block.x, 'x') - x,
@@ -89,13 +91,13 @@ export async function assembleRegion(
         h = series ? 1 : nonnegative(block.height, 'height');
       if (!w || !h || left < 0 || top < 0 || left + w > width || top + h > height)
         throw new Error('Block outside requested region');
-      const planar = geo ? block.layout === 'planar' : format.planar === true;
+      const planar = native ? block.layout === 'planar' : format.planar === true;
       const row = series
         ? w * (planar ? bytes : stride)
-        : geo
+        : native
           ? nonnegative(block.rowStrideElements, 'row stride') * bytes
           : nonnegative(block.stride, 'stride');
-      const plane = geo
+      const plane = native
         ? nonnegative(block.planeStrideElements ?? (h * row) / bytes, 'plane stride') * bytes
         : nonnegative(block.planeStride ?? h * row, 'plane stride');
       if (!ArrayBuffer.isView(block.data)) throw new Error('Missing block data');
@@ -110,7 +112,17 @@ export async function assembleRegion(
         (planar ? (channels - 1) * plane : 0) + (h - 1) * row + span > data.length
       )
         throw new Error('Invalid block strides or truncated data');
-      const swap = geo && new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
+      if (
+        expectedMask &&
+        (!native ||
+          !planar ||
+          channels !== 7 ||
+          !(block.data instanceof Float64Array) ||
+          !(block.valid instanceof Uint8Array) ||
+          typeof block.release !== 'function')
+      )
+        throw new Error('Expected planar float64 peak ratio with validity and release');
+      const swap = native && new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
       for (let j = 0; j < h; j++) {
         const base = (top + j) * width + left;
         if (seen.subarray(base, base + w).includes(1)) throw new Error('Overlapping region blocks');
@@ -123,6 +135,14 @@ export async function assembleRegion(
           for (let c = 0; c < channels; c++) {
             const source = j * row + (planar ? c * plane + i * bytes : i * stride + c * bytes);
             const dest = (base + i) * stride + c * bytes;
+            if (
+              expectedMask &&
+              block.valid instanceof Uint8Array &&
+              block.valid[source / bytes] !== Number(expectedMask[dest / bytes])
+            )
+              throw new Error(
+                `Peak ratio mask mismatch at (${left + x + i},${top + y + j}), component ${c}`,
+              );
             for (let b = 0; b < bytes; b++)
               pixels[dest + b] = data[source + (swap ? bytes - 1 - b : b)] ?? 0;
           }
@@ -365,6 +385,31 @@ export function satelliteMetadata(
   };
 }
 
+/** Check the array dimension order independently of XY crop assembly. */
+export function ngffStackMetadata(descriptor: Fields) {
+  const axes = arrayValue(descriptor.axes, 'NGFF axes').map((v) => record(v, 'NGFF axis'));
+  const channel = axes.find((a) => a.kind === 'channel');
+  const entries = arrayValue(channel?.entries, 'NGFF channel entries').map((e) =>
+    record(e, 'NGFF channel'),
+  );
+  if (entries.length !== channel?.length) throw new Error('Missing NGFF channel entries');
+  const labels = entries.map((e) => stringValue(e.name, 'NGFF label'));
+  const colors = entries.map((e) => {
+    const n = numberValue(e.color, 'NGFF RGB');
+    if (!Number.isInteger(n) || n < 0 || n > 0xffffff) throw new Error('Invalid NGFF RGB');
+    return n.toString(16).toUpperCase().padStart(6, '0');
+  });
+  return {
+    ngffVersion: stringValue(
+      record(descriptor.metadata, 'NGFF metadata').omeNgffVersion,
+      'NGFF version',
+    ),
+    ngffAxes: axes.map((a) => stringValue(a.id, 'NGFF dimension')).join(','),
+    ngffChannels: labels.join(','),
+    ngffColors: colors.join(','),
+  };
+}
+
 export async function runRegions(
   c: CorpusCase,
   document: Fields,
@@ -383,12 +428,15 @@ export async function runRegions(
   const optical = c.coverage.features.includes('satellite.reflectance');
   const failures: string[] = [];
   let outputBytes = 0,
-    decodedPixels = 0;
+    decodedPixels = 0,
+    frames = 0;
   for (const [index, region] of comparison.regions.entries()) {
-    decodedPixels += region.selection.width * region.selection.height;
+    const products = region.peakRatio ? 7 : 1;
+    frames += products;
+    decodedPixels += region.selection.width * region.selection.height * products;
     if (
       decodedPixels > c.expected.resourceLimits.maxDecodedPixels ||
-      index >= c.expected.resourceLimits.maxFrames
+      frames > c.expected.resourceLimits.maxFrames
     )
       throw new Error('Region limit exceeded');
     const id = region.dataset ?? stringValue(record(summaries[0], 'dataset').id, 'dataset id');
@@ -399,6 +447,30 @@ export async function runRegions(
         )
       : document;
     const source = await callable(selected.openDataset, 'openDataset').call(selected, id);
+    if (
+      c.format.family === 'ome-zarr' &&
+      c.expected.metadata.ngffAxes !== undefined &&
+      !measured.has(id)
+    ) {
+      Object.assign(
+        observations,
+        ngffStackMetadata(record(record(source, 'dataset').descriptor, 'NGFF descriptor')),
+      );
+      measured.add(id);
+    }
+    if (
+      c.format.family === 'bcf' &&
+      c.expected.metadata.bcfSpatialCounts !== undefined &&
+      id === 'map/0' &&
+      !measured.has(id)
+    ) {
+      const raw = record(record(source, 'dataset').descriptor, 'descriptor');
+      const bcf = record(record(raw.metadata, 'metadata').bcf, 'BCF totals');
+      if (bcf.spectrum !== 'SpectrumData0') failures.push('Unexpected BCF detector spectrum');
+      observations.bcfSpatialCounts = nonnegative(bcf.spatialCounts, 'spatial counts');
+      observations.bcfSummedCounts = nonnegative(bcf.summedCounts, 'stored counts');
+      measured.add(id);
+    }
     const dataset = record(
       region.reduction
         ? callable(scientific?.reduceSpectralRange, 'reduceSpectralRange')(source, region.reduction)
@@ -535,7 +607,7 @@ export async function runRegions(
       )
         issues.push('Expected uncalibrated Zarr index axes in y, x order');
     }
-    if (descriptor.sampleType !== region.sampleType) {
+    if (!region.peakRatio && descriptor.sampleType !== region.sampleType) {
       failures.push(
         id +
           ' sample type expected ' +
@@ -546,7 +618,18 @@ export async function runRegions(
       continue;
     }
     let data: Uint8Array;
-    if (adapter === 'geo') data = await readGeo(dataset, descriptor, region, issues);
+    if (region.peakRatio) {
+      if (adapter !== 'scientific' || !region.validMask)
+        throw new Error('Expected scientific peak mask');
+      compareAxes(
+        region,
+        arrayValue(descriptor.axes, 'axes').map((a) => record(a, 'axis')),
+        issues,
+      );
+      const tiles = readPeakRatio(scientific, dataset, region.selection, region.peakRatio, issues);
+      data = await assembleRegion(region, tiles, products, true, region.validMask);
+      outputBytes += region.validMask.length;
+    } else if (adapter === 'geo') data = await readGeo(dataset, descriptor, region, issues);
     else {
       compareAxes(
         region,
@@ -573,7 +656,15 @@ export async function runRegions(
         false,
       );
     }
-    if (adapter === 'scientific' && region.validMask)
+    if (region.unavailableWindow)
+      checkUnavailableWindow(
+        scientific,
+        dataset,
+        region.selection,
+        region.unavailableWindow,
+        issues,
+      );
+    if (adapter === 'scientific' && region.validMask && !region.peakRatio)
       checkMask(region, data, descriptor.noDataValue, issues);
     outputBytes += data.byteLength;
     const mismatch = compareSamples(region, data);
@@ -591,7 +682,7 @@ export async function runRegions(
       comparison.satellite,
       document,
       geo,
-      limits.maxFrames - comparison.regions.length,
+      limits.maxFrames - frames,
       limits.maxDecodedPixels - decodedPixels,
     );
     failures.push(...analysis.failures);
