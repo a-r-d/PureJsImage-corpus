@@ -1,0 +1,27 @@
+oracles/test_regions.py
+  s_54f3aec499a630::t_b9b95d11bc8f1e 16-32
+docs/ORACLES.md
+  s_54f3aec499a630::t_b9b95d11bc8f1e 78,90,99-106
+  s_54f3aec499a630::t_9ca63dcc44e88b 107
+oracles/bcf_measurements.py
+  s_54f3aec499a630::t_ff708d11b24843 50,52,70,72-80
+oracles/verify_measurement.py
+  s_54f3aec499a630::t_3bed55b84ba35f 179-180,188-192
+  s_54f3aec499a630::t_ff708d11b24843 1,11,84-121,130-133,141-142,173-174,176-178,184,199-201,228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5001be0c2cddcfb8e250cd2eeb0fa5b7e9699eeb",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
