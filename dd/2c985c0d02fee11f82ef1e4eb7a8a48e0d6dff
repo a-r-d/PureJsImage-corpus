@@ -1,0 +1,42 @@
+src/purejsimage/check-measurements.ts
+  s_54f3aec499a630::t_c01e77820edabb 24,27-29,40,44,94
+  s_54f3aec499a630::t_f1b2e486b7cbe8 1-8,11,13-23,30-39,41,43,47,57-61,63-86,91-93,95-97,104-107,116,118-124,131-139,141-150
+  s_54f3aec499a630::t_1a040f3dba1e97 25-26
+  s_54f3aec499a630::t_368bf83e5973cb 9-10,12,42,48-56,62,117,140
+  s_54f3aec499a630::t_68acff20d0da50 45-46,87-90,98-103,108-115,125-130
+docs/ORACLES.md
+  s_54f3aec499a630::t_1dafad545673b6 16-20
+.github/workflows/ci.yml
+  s_54f3aec499a630::t_1dafad545673b6 17-18
+docs/measurement-checks.md
+  s_54f3aec499a630::t_2b9e8d5494d77c 61
+  s_54f3aec499a630::t_c01e77820edabb 51
+  s_54f3aec499a630::t_1dafad545673b6 1-50,52-60,62-122
+oracles/test_environment.py
+  s_54f3aec499a630::t_f1b2e486b7cbe8 1-18
+src/purejsimage/measurement-gate.ts
+  s_54f3aec499a630::t_7ce0f11121c6fc 1-44,55-58
+  s_54f3aec499a630::t_68acff20d0da50 45-54
+package.json
+  s_54f3aec499a630::t_7ce0f11121c6fc 17
+test/measurement-gate.test.ts
+  s_54f3aec499a630::t_5da560d460fa5c 1-5,12-42,46-47,49-70,73-75,87-89,115-117
+  s_54f3aec499a630::t_4cb92832515725 6-11,43-45,48,71-72,76-86
+  s_54f3aec499a630::t_1ee6ee87e8431f 90-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd2c985c0d02fee11f82ef1e4eb7a8a48e0d6dff",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
