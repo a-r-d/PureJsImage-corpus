@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "scientific/wdf/wood-delignified-se-acetylated",
-  "caseRevision": 1,
+  "caseRevision": 2,
   "title": "Delignified solvent-exchanged wood Raman map",
-  "description": "An original 150 × 150 Raman scan with 1,015 descending shift values at each position.",
+  "description": "An original 150 × 150 Raman scan with 1,015 descending shift values at each position. Check a corrected ratio using ORGN placement, the WDF1 header and the XLST centers. These windows test arithmetic and do not identify compounds.",
   "domain": "scientific",
   "format": {
     "family": "wdf",
@@ -80,6 +80,12 @@
         "operation": "instrument_maps.py",
         "result": "success",
         "canonicalOutputSha256": "9690466760e67c579a97537197e52c83757dd11f48f10b2cda907701bf573671"
+      },
+      {
+        "implementation": "numpy",
+        "version": "2.5.5",
+        "operation": "measurements.py",
+        "result": "success"
       }
     ]
   },
@@ -174,6 +180,126 @@
           },
           "sampleType": "float64",
           "sha256": "9690466760e67c579a97537197e52c83757dd11f48f10b2cda907701bf573671"
+        },
+        {
+          "dataset": "image",
+          "axes": [
+            {
+              "id": "x",
+              "length": 150,
+              "coordinateType": "linear",
+              "origin": 12665.797872340425,
+              "step": 0.3000000000000049,
+              "unit": "µm"
+            },
+            {
+              "id": "y",
+              "length": 150,
+              "coordinateType": "linear",
+              "origin": -30300.848416666664,
+              "step": 0.3000000000000049,
+              "unit": "µm"
+            }
+          ],
+          "selection": {
+            "displayAxes": ["x", "y"],
+            "x": 50,
+            "y": 30,
+            "width": 3,
+            "height": 2,
+            "fixedIndices": []
+          },
+          "peakRatio": {
+            "spectralAxis": "shift",
+            "unit": "cm⁻¹",
+            "sampleUnit": "counts",
+            "peakA": {
+              "from": 2087.47265625,
+              "to": 2093.0,
+              "indices": [126, 127, 128, 129, 130],
+              "centers": [2093.0, 2091.619140625, 2090.2373046875, 2088.85546875, 2087.47265625]
+            },
+            "backgroundA": {
+              "from": 1911.65625,
+              "to": 1914.517578125,
+              "indices": [253, 254, 255],
+              "centers": [1914.517578125, 1913.0869140625, 1911.65625]
+            },
+            "peakB": {
+              "from": 1528.6337890625,
+              "to": 1537.869140625,
+              "indices": [507, 508, 509, 510, 511, 512, 513],
+              "centers": [
+                1537.869140625, 1536.3310546875, 1534.7919921875, 1533.25390625, 1531.7138671875,
+                1530.1748046875, 1528.6337890625
+              ]
+            },
+            "backgroundB": {
+              "from": 1127.162109375,
+              "to": 1132.1435546875,
+              "indices": [761, 762, 763, 764],
+              "centers": [1132.1435546875, 1130.4833984375, 1128.8232421875, 1127.162109375]
+            }
+          },
+          "sampleType": "float64",
+          "noData": null,
+          "validMask": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "values": [
+            29.762007474899292, 7.186860879262288, 115.23242473602295, 77.79391479492188,
+            -6.172296921412148, -429.3249788284302, 0.014376747745392108, 37.20225751399994,
+            6.588442325592041, 101.86573123931885, 82.43647193908691, 4.260045886039734,
+            -475.18957233428955, -0.008964939750493617, 31.61803889274597, 7.187361240386963,
+            130.26525115966797, 78.17910575866699, -4.318767309188843, -416.988489151001,
+            0.010357042032459844, 42.78093361854553, 6.5881086985270185, 143.62998390197754,
+            76.24492454528809, 9.840390125910439, -390.08448791503906, -0.02522630463596822,
+            39.06181597709656, 5.390270709991455, 116.90099906921387, 76.63214111328125,
+            12.110462427139282, -419.5239887237549, -0.028867151230090187, 31.616527318954468,
+            4.192766427993774, 131.9323558807373, 73.92042541503906, 10.652695178985596,
+            -385.51062202453613, -0.027632689141072735
+          ]
         }
       ]
     },
@@ -181,8 +307,8 @@
     "resourceLimits": {
       "timeoutMs": 30000,
       "maxInputBytes": 92799313,
-      "maxFrames": 2,
-      "maxDecodedPixels": 22507,
+      "maxFrames": 9,
+      "maxDecodedPixels": 22549,
       "maxHeapMiB": 512
     }
   },
@@ -196,7 +322,7 @@
       "oracle.replay",
       "purejsimage.reader.wdf"
     ],
-    "selectionReason": "Compare the last seven channels of an edge spectrum and all 22,500 float64 sums for indices 100 through 163.",
+    "selectionReason": "Compare the last seven channels of an edge spectrum and all 22,500 float64 sums for indices 100 through 163. Check each product and mask at asymmetric positions.",
     "priority": "high"
   },
   "notes": [

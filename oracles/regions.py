@@ -583,6 +583,12 @@ def verify(case, root):
         options["rpc_only"] = "geo.rpc-only" in case["coverage"]["features"]
         options["c1"] = "compression.ccitt-2dh" in case["coverage"]["features"]
     result = measure_case(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"], **options)
+    if any(e["operation"] == "measurements.py" for e in case["certification"]["evidence"]):
+        from measurements import reference as measurements
+        extra = measurements(root / case["layout"]["entrypoint"], case["format"]["family"], case["domain"])
+        if extra["evidence"] not in case["certification"]["evidence"]:
+            raise ValueError("Measurement digest or independent package version changed")
+        result["regions"].extend(extra["regions"])
     expected = case["expected"]["comparison"]["regions"]
     if result["evidence"]["operation"] in ("weather.py", "cloud_zarr.py") and result.get("metadata", {}) != case["expected"]["metadata"]:
         raise ValueError("Climate field metadata drift")

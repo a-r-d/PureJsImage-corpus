@@ -23,12 +23,14 @@
   "numerical": {
     "cases": 626,
     "families": 168,
-    "regions": 879,
-    "series": 55,
-    "calibrated": 117,
+    "regions": 887,
+    "series": 58,
+    "calibrated": 125,
     "transforms": 285,
-    "masks": 243,
-    "reductions": 7,
+    "masks": 247,
+    "reductions": 8,
+    "peakRatios": 4,
+    "unavailableWindows": 0,
     "missingResearchFamilies": []
   },
   "dimensions": {

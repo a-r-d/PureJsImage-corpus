@@ -82,6 +82,25 @@ export type Processing =
   | { timeGate: { fromNs: number; toNs: number } }
   | { massWindow: { from: number; to: number; reduction: 'sum' } };
 
+export interface SignalInterval {
+  from: number;
+  to: number;
+  indices: number[];
+  centers: number[];
+}
+
+/** Pixel order is peak A sum, background A mean, peak B sum, background B
+ * mean, corrected A, corrected B and their ratio. Each entry has its own mask. */
+export interface PeakRatio {
+  spectralAxis: string;
+  unit: string;
+  sampleUnit: string | null;
+  peakA: SignalInterval;
+  backgroundA: SignalInterval;
+  peakB: SignalInterval;
+  backgroundB: SignalInterval;
+}
+
 export type Region = {
   timeWindow?: { fromUs: number; toUs: number };
   dataset?: string;
@@ -109,6 +128,9 @@ export type Region = {
     resolutionLevel?: number;
   };
   reduction?: { spectralAxis: string; from: number; to: number; reduction: 'sum' | 'mean' };
+  peakRatio?: PeakRatio;
+  /** This raw plane is readable, but this physical window lacks calibration. */
+  unavailableWindow?: { spectralAxis: string; unit: string; from: number; to: number };
   sampleType: SampleType;
 } & ({ values: (number | null)[]; tolerance?: number } | { sha256: string });
 

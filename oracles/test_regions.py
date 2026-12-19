@@ -13,6 +13,19 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_peak_ratio_windows_and_independent_masks(self):
+        from measurements import peak_ratio
+        centers = np.array([20, 18, 17.5, 14, 11, 10])
+        cube = np.array([[[5, 9, 3, 7, 4, 1], [5, 9, 3, 1, 1, 1],
+                          [5, -999, 3, 7, 4, 1]]], dtype=np.int16)
+        region = peak_ratio("map", [], dict(width=3, height=1), "shift", "cm⁻¹",
+                            "counts", centers, cube, [(18, 20), (17.5, 17.5),
+                                                       (11, 14), (10, 10)], -999)
+        self.assertEqual(region["peakRatio"]["peakA"]["indices"], [0, 1])
+        self.assertEqual(region["values"], [14, 3, 11, 1, 8, 9, 8/9, 14, 3, 2, 1, 8, 0, None,
+                                            None, 3, 11, 1, None, 9, None])
+        self.assertEqual([i for i, v in enumerate(region["validMask"]) if not v], [13, 14, 18, 20])
+
     def test_explicit_collection_selection(self):
         group = dict(id="sample", caseIds=["a", "b"], exclusions=["a"], selectors=[])
         catalog = dict(cases=[dict(id=k) for k in "abc"], collections=[group])

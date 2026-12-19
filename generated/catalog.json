@@ -136083,9 +136083,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/wdf/renishaw-renishaw-test-map-wdf",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "Renishaw WiRE WDF / renishaw_test_map.wdf",
-      "description": "Renishaw WiRE WDF (renishaw/renishaw_test_map.wdf). Compare float32 samples in a 3 × 3 selection from x=3, y=3, shift=47.",
+      "description": "Renishaw WiRE WDF (renishaw/renishaw_test_map.wdf). Compare float32 samples in a 3 × 3 selection from x=3, y=3, shift=47. Check a corrected ratio using ORGN placement, the WDF1 header and the XLST centers. These windows test arithmetic and do not identify compounds.",
       "domain": "scientific",
       "format": {
         "family": "wdf",
@@ -136099,6 +136099,7 @@
           "discipline.spectroscopy",
           "format.wdf",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay",
           "purejsimage.reader.wdf"
@@ -136155,6 +136156,12 @@
             "version": "0.16.0",
             "result": "success",
             "operation": "regions.py"
+          },
+          {
+            "implementation": "numpy",
+            "version": "2.5.5",
+            "operation": "measurements.py",
+            "result": "success"
           }
         ]
       },
@@ -136212,6 +136219,230 @@
                 1.719652771949768
               ],
               "dataset": "image"
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 3,
+                  "coordinateType": "linear",
+                  "origin": -100,
+                  "step": 100,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 3,
+                  "coordinateType": "linear",
+                  "origin": -100,
+                  "step": 100,
+                  "unit": "µm"
+                },
+                {
+                  "id": "shift",
+                  "length": 47,
+                  "unit": "cm⁻¹"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "shift"
+                ],
+                "x": 9,
+                "y": 0,
+                "width": 7,
+                "height": 1,
+                "fixedIndices": [
+                  {
+                    "axisId": "x",
+                    "index": 2
+                  },
+                  {
+                    "axisId": "y",
+                    "index": 0
+                  }
+                ]
+              },
+              "sampleType": "float32",
+              "values": [
+                1.3846651315689087,
+                1.7300331592559814,
+                2.766775608062744,
+                1.7284363508224487,
+                1.7276380062103271,
+                2.072207450866699,
+                1.3808329105377197
+              ]
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 3,
+                  "coordinateType": "linear",
+                  "origin": -100,
+                  "step": 100,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 3,
+                  "coordinateType": "linear",
+                  "origin": -100,
+                  "step": 100,
+                  "unit": "µm"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 1,
+                "y": 0,
+                "width": 2,
+                "height": 2,
+                "fixedIndices": []
+              },
+              "peakRatio": {
+                "spectralAxis": "shift",
+                "unit": "cm⁻¹",
+                "sampleUnit": "counts",
+                "peakA": {
+                  "from": 2190.6713670262325,
+                  "to": 2218.3856451592947,
+                  "indices": [
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                  ],
+                  "centers": [
+                    2218.3856451592947,
+                    2211.4633605507333,
+                    2204.5352283933644,
+                    2197.606225137977,
+                    2190.6713670262325
+                  ]
+                },
+                "backgroundA": {
+                  "from": 2162.9082267372905,
+                  "to": 2176.796536362399,
+                  "indices": [
+                    11,
+                    12,
+                    13
+                  ],
+                  "centers": [
+                    2176.796536362399,
+                    2169.854067647306,
+                    2162.9082267372905
+                  ]
+                },
+                "peakB": {
+                  "from": 2051.3367924552076,
+                  "to": 2093.2713335279223,
+                  "indices": [
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29
+                  ],
+                  "centers": [
+                    2093.2713335279223,
+                    2086.2907501230256,
+                    2079.3067673226687,
+                    2072.3193826430943,
+                    2065.326079217448,
+                    2058.331882093,
+                    2051.3367924552076
+                  ]
+                },
+                "backgroundB": {
+                  "from": 1988.2095683299376,
+                  "to": 2009.2819491516675,
+                  "indices": [
+                    35,
+                    36,
+                    37,
+                    38
+                  ],
+                  "centers": [
+                    2009.2819491516675,
+                    2002.2604097721996,
+                    1995.2354410327353,
+                    1988.2095683299376
+                  ]
+                }
+              },
+              "sampleType": "float64",
+              "noData": null,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "values": [
+                10.7413729429245,
+                1.036902129650116,
+                11.676706790924072,
+                1.3671756237745285,
+                5.55686229467392,
+                2.1064774245023727,
+                2.637988060084078,
+                6.930190861225128,
+                2.074283321698507,
+                15.112178683280945,
+                1.537822961807251,
+                -3.4412257472674064,
+                4.347417950630188,
+                -0.7915562263270725,
+                7.620128810405731,
+                1.4980313777923584,
+                12.365207016468048,
+                1.7085102200508118,
+                0.1299719214439392,
+                0.4056354761123657,
+                0.3204155679123477,
+                8.315814077854156,
+                1.4979249636332195,
+                11.674789905548096,
+                1.964900553226471,
+                0.8261892596880589,
+                -2.079513967037201,
+                -0.39729921163509985
+              ]
             }
           ]
         },
@@ -136219,8 +136450,8 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 332110,
-          "maxFrames": 1,
-          "maxDecodedPixels": 9,
+          "maxFrames": 9,
+          "maxDecodedPixels": 44,
           "maxHeapMiB": 512
         }
       },
@@ -136229,11 +136460,12 @@
           "discipline.spectroscopy",
           "format.wdf",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay",
           "purejsimage.reader.wdf"
         ],
-        "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_map.wdf with rosettasciio.",
+        "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_map.wdf with rosettasciio. Check each product and mask at asymmetric positions.",
         "priority": "high"
       },
       "notes": []
@@ -136241,9 +136473,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/wdf/renishaw-renishaw-test-map2-wdf",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "Renishaw WiRE WDF / renishaw_test_map2.wdf",
-      "description": "Renishaw WiRE WDF (renishaw/renishaw_test_map2.wdf). Compare float32 samples in a 5 × 3 selection from x=20, y=20, shift=1015.",
+      "description": "Renishaw WiRE WDF (renishaw/renishaw_test_map2.wdf). Compare float32 samples in a 5 × 3 selection from x=20, y=20, shift=1015. Check a corrected ratio using ORGN placement, the WDF1 header and the XLST centers. These windows test arithmetic and do not identify compounds.",
       "domain": "scientific",
       "format": {
         "family": "wdf",
@@ -136257,6 +136489,7 @@
           "discipline.spectroscopy",
           "format.wdf",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay",
           "purejsimage.reader.wdf"
@@ -136313,6 +136546,12 @@
             "version": "0.16.0",
             "result": "success",
             "operation": "regions.py"
+          },
+          {
+            "implementation": "numpy",
+            "version": "2.5.5",
+            "operation": "measurements.py",
+            "result": "success"
           }
         ]
       },
@@ -136376,6 +136615,258 @@
                 9.657649993896484
               ],
               "dataset": "image"
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 20,
+                  "coordinateType": "linear",
+                  "origin": 4950.8,
+                  "step": 1,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 20,
+                  "coordinateType": "linear",
+                  "origin": -105970.3,
+                  "step": 1,
+                  "unit": "µm"
+                },
+                {
+                  "id": "shift",
+                  "length": 1015,
+                  "unit": "cm⁻¹"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "shift"
+                ],
+                "x": 203,
+                "y": 0,
+                "width": 7,
+                "height": 1,
+                "fixedIndices": [
+                  {
+                    "axisId": "x",
+                    "index": 19
+                  },
+                  {
+                    "axisId": "y",
+                    "index": 0
+                  }
+                ]
+              },
+              "sampleType": "float32",
+              "values": [
+                22.02549171447754,
+                22.016666412353516,
+                24.2086238861084,
+                21.999011993408203,
+                18.031949996948242,
+                20.662471771240234,
+                18.456918716430664
+              ]
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 20,
+                  "coordinateType": "linear",
+                  "origin": 4950.8,
+                  "step": 1,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 20,
+                  "coordinateType": "linear",
+                  "origin": -105970.3,
+                  "step": 1,
+                  "unit": "µm"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 6,
+                "y": 4,
+                "width": 3,
+                "height": 2,
+                "fixedIndices": []
+              },
+              "peakRatio": {
+                "spectralAxis": "shift",
+                "unit": "cm⁻¹",
+                "sampleUnit": "counts",
+                "peakA": {
+                  "from": 5851.966436833121,
+                  "to": 5873.13163954156,
+                  "indices": [
+                    126,
+                    127,
+                    128,
+                    129,
+                    130
+                  ],
+                  "centers": [
+                    5873.13163954156,
+                    5867.841818157467,
+                    5862.553534635103,
+                    5857.259216627375,
+                    5851.966436833121
+                  ]
+                },
+                "backgroundA": {
+                  "from": 5173.492498619384,
+                  "to": 5184.619924160761,
+                  "indices": [
+                    253,
+                    254,
+                    255
+                  ],
+                  "centers": [
+                    5184.619924160761,
+                    5179.0574210316045,
+                    5173.492498619384
+                  ]
+                },
+                "peakB": {
+                  "from": 3655.0026762403395,
+                  "to": 3692.3406202236765,
+                  "indices": [
+                    507,
+                    508,
+                    509,
+                    510,
+                    511,
+                    512,
+                    513
+                  ],
+                  "centers": [
+                    3692.3406202236765,
+                    3686.1236531837567,
+                    3679.903830601681,
+                    3673.68339100961,
+                    3667.460093996895,
+                    3661.2316950348722,
+                    3655.0026762403395
+                  ]
+                },
+                "backgroundB": {
+                  "from": 1992.685799663217,
+                  "to": 2013.7995737170168,
+                  "indices": [
+                    761,
+                    762,
+                    763,
+                    764
+                  ],
+                  "centers": [
+                    2013.7995737170168,
+                    2006.76509243088,
+                    1999.7271685888518,
+                    1992.685799663217
+                  ]
+                }
+              },
+              "sampleType": "float64",
+              "noData": null,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "values": [
+                138.37342262268066,
+                18.98632876078288,
+                57.867431640625,
+                2.1317661702632904,
+                43.44177881876627,
+                42.94506844878197,
+                1.0115661794922204,
+                138.3755226135254,
+                18.5528351465861,
+                66.3545446395874,
+                1.8760763257741928,
+                45.61134688059488,
+                53.22201035916805,
+                0.8570015783467646,
+                139.2807960510254,
+                19.272801717122395,
+                66.35383033752441,
+                1.5347059071063995,
+                42.91678746541342,
+                55.61088898777962,
+                0.7717335264114246,
+                131.57024765014648,
+                20.42436981201172,
+                54.779664039611816,
+                1.3642169535160065,
+                29.44839859008789,
+                45.23014536499977,
+                0.6510790171564605,
+                137.4681510925293,
+                18.84137725830078,
+                58.63700485229492,
+                2.55829393863678,
+                43.26126480102539,
+                40.72894728183746,
+                1.0621748826863782,
+                136.55781173706055,
+                21.143508911132812,
+                61.342397689819336,
+                2.387455999851227,
+                30.840267181396484,
+                44.63020569086075,
+                0.6910178141462582
+              ]
             }
           ]
         },
@@ -136383,8 +136874,8 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 2072786,
-          "maxFrames": 1,
-          "maxDecodedPixels": 15,
+          "maxFrames": 9,
+          "maxDecodedPixels": 64,
           "maxHeapMiB": 512
         }
       },
@@ -136393,11 +136884,12 @@
           "discipline.spectroscopy",
           "format.wdf",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay",
           "purejsimage.reader.wdf"
         ],
-        "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_map2.wdf with rosettasciio.",
+        "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_map2.wdf with rosettasciio. Check each product and mask at asymmetric positions.",
         "priority": "high"
       },
       "notes": []
@@ -136557,9 +137049,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
-      "caseRevision": 2,
+      "caseRevision": 3,
       "title": "Renishaw WiRE WDF / renishaw_test_streamline.wdf",
-      "description": "Renishaw WiRE WDF (renishaw/renishaw_test_streamline.wdf). Compare float32 samples in a 5 × 3 selection from x=45, y=49, shift=394.",
+      "description": "Renishaw WiRE WDF (renishaw/renishaw_test_streamline.wdf). Compare float32 samples in a 5 × 3 selection from x=45, y=49, shift=394. Check a corrected ratio using ORGN placement, the WDF1 header and the XLST centers. These windows test arithmetic and do not identify compounds.",
       "domain": "scientific",
       "format": {
         "family": "wdf",
@@ -136573,6 +137065,7 @@
           "discipline.spectroscopy",
           "format.wdf",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay",
           "purejsimage.reader.wdf"
@@ -136629,6 +137122,13 @@
             "version": "0.16.0",
             "result": "success",
             "operation": "regions.py"
+          },
+          {
+            "implementation": "numpy",
+            "version": "2.5.5",
+            "operation": "measurements.py",
+            "result": "success",
+            "canonicalOutputSha256": "1c5dee6114c2384a8c73e6e87571ec5a2e56d4d8d8416f43d83577f510fc1b77"
           }
         ]
       },
@@ -136700,6 +137200,298 @@
                 1009.4828491210938
               ],
               "dataset": "image"
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 45,
+                  "coordinateType": "linear",
+                  "origin": -8100.3,
+                  "step": 2.5999999999999917,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 49,
+                  "coordinateType": "linear",
+                  "origin": -1201.3,
+                  "step": 2.599999999999999,
+                  "unit": "µm"
+                },
+                {
+                  "id": "shift",
+                  "length": 394,
+                  "unit": "cm⁻¹"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "shift"
+                ],
+                "x": 78,
+                "y": 0,
+                "width": 7,
+                "height": 1,
+                "fixedIndices": [
+                  {
+                    "axisId": "x",
+                    "index": 44
+                  },
+                  {
+                    "axisId": "y",
+                    "index": 0
+                  }
+                ]
+              },
+              "sampleType": "float32",
+              "values": [
+                476.1849670410156,
+                454.752197265625,
+                465.0721130371094,
+                448.7055358886719,
+                460.302001953125,
+                463.00250244140625,
+                459.3427429199219
+              ]
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 45,
+                  "coordinateType": "linear",
+                  "origin": -8100.3,
+                  "step": 2.5999999999999917,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 49,
+                  "coordinateType": "linear",
+                  "origin": -1201.3,
+                  "step": 2.599999999999999,
+                  "unit": "µm"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 15,
+                "y": 9,
+                "width": 3,
+                "height": 2,
+                "fixedIndices": []
+              },
+              "peakRatio": {
+                "spectralAxis": "shift",
+                "unit": "cm⁻¹",
+                "sampleUnit": "counts",
+                "peakA": {
+                  "from": 1022.390625,
+                  "to": 1030.3359375,
+                  "indices": [
+                    49,
+                    50,
+                    51,
+                    52,
+                    53
+                  ],
+                  "centers": [
+                    1022.390625,
+                    1024.3779296875,
+                    1026.3642578125,
+                    1028.3505859375,
+                    1030.3359375
+                  ]
+                },
+                "backgroundA": {
+                  "from": 1118.990234375,
+                  "to": 1122.8994140625,
+                  "indices": [
+                    98,
+                    99,
+                    100
+                  ],
+                  "centers": [
+                    1118.990234375,
+                    1120.9453125,
+                    1122.8994140625
+                  ]
+                },
+                "peakB": {
+                  "from": 1309.2734375,
+                  "to": 1320.5966796875,
+                  "indices": [
+                    197,
+                    198,
+                    199,
+                    200,
+                    201,
+                    202,
+                    203
+                  ],
+                  "centers": [
+                    1309.2734375,
+                    1311.162109375,
+                    1313.0498046875,
+                    1314.9375,
+                    1316.8251953125,
+                    1318.7109375,
+                    1320.5966796875
+                  ]
+                },
+                "backgroundB": {
+                  "from": 1491.345703125,
+                  "to": 1496.82421875,
+                  "indices": [
+                    295,
+                    296,
+                    297,
+                    298
+                  ],
+                  "centers": [
+                    1491.345703125,
+                    1493.171875,
+                    1494.9990234375,
+                    1496.82421875
+                  ]
+                }
+              },
+              "sampleType": "float64",
+              "noData": null,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "values": [
+                8807.24755859375,
+                1507.0223795572917,
+                10360.88134765625,
+                1332.9287109375,
+                1272.135660807291,
+                1030.38037109375,
+                1.2346272274741779,
+                6856.6826171875,
+                1184.7308349609375,
+                8304.125122070312,
+                1125.6074829101562,
+                933.0284423828125,
+                424.87274169921875,
+                2.1960185975953563,
+                5286.2431640625,
+                1015.0594075520834,
+                7039.2916259765625,
+                957.6166381835938,
+                210.94612630208303,
+                335.97515869140625,
+                0.627862271495606,
+                8715.387084960938,
+                1497.64453125,
+                10302.690795898438,
+                1348.3304138183594,
+                1227.1644287109375,
+                864.3778991699219,
+                1.4197082432225607,
+                6840.3687744140625,
+                1224.7978515625,
+                8574.301513671875,
+                1134.1603393554688,
+                716.3795166015625,
+                635.1791381835938,
+                1.1278385474846915,
+                5482.5552978515625,
+                1036.8032633463542,
+                7321.3896484375,
+                992.8558654785156,
+                298.53898111979106,
+                371.3985900878906,
+                0.8038236791613628
+              ]
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 45,
+                  "coordinateType": "linear",
+                  "origin": -8100.3,
+                  "step": 2.5999999999999917,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 49,
+                  "coordinateType": "linear",
+                  "origin": -1201.3,
+                  "step": 2.599999999999999,
+                  "unit": "µm"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 0,
+                "y": 0,
+                "width": 45,
+                "height": 49,
+                "fixedIndices": []
+              },
+              "reduction": {
+                "spectralAxis": "shift",
+                "reduction": "sum",
+                "from": 1122.8994140625,
+                "to": 1244.658203125
+              },
+              "sampleType": "float64",
+              "sha256": "1c5dee6114c2384a8c73e6e87571ec5a2e56d4d8d8416f43d83577f510fc1b77"
             }
           ]
         },
@@ -136707,8 +137499,8 @@
         "resourceLimits": {
           "timeoutMs": 10000,
           "maxInputBytes": 3689873,
-          "maxFrames": 1,
-          "maxDecodedPixels": 15,
+          "maxFrames": 10,
+          "maxDecodedPixels": 2269,
           "maxHeapMiB": 512
         }
       },
@@ -136717,11 +137509,12 @@
           "discipline.spectroscopy",
           "format.wdf",
           "layout.single-file",
+          "operation.spectral-reduction",
           "oracle.region",
           "oracle.replay",
           "purejsimage.reader.wdf"
         ],
-        "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_streamline.wdf with rosettasciio.",
+        "selectionReason": "Check native values and dimensions for renishaw/renishaw_test_streamline.wdf with rosettasciio. Check each product and mask at asymmetric positions.",
         "priority": "high"
       },
       "notes": [
@@ -137041,9 +137834,9 @@
     {
       "schemaVersion": 1,
       "id": "scientific/wdf/wood-delignified-se-acetylated",
-      "caseRevision": 1,
+      "caseRevision": 2,
       "title": "Delignified solvent-exchanged wood Raman map",
-      "description": "An original 150 × 150 Raman scan with 1,015 descending shift values at each position.",
+      "description": "An original 150 × 150 Raman scan with 1,015 descending shift values at each position. Check a corrected ratio using ORGN placement, the WDF1 header and the XLST centers. These windows test arithmetic and do not identify compounds.",
       "domain": "scientific",
       "format": {
         "family": "wdf",
@@ -137126,6 +137919,12 @@
             "operation": "instrument_maps.py",
             "result": "success",
             "canonicalOutputSha256": "9690466760e67c579a97537197e52c83757dd11f48f10b2cda907701bf573671"
+          },
+          {
+            "implementation": "numpy",
+            "version": "2.5.5",
+            "operation": "measurements.py",
+            "result": "success"
           }
         ]
       },
@@ -137233,6 +138032,203 @@
               },
               "sampleType": "float64",
               "sha256": "9690466760e67c579a97537197e52c83757dd11f48f10b2cda907701bf573671"
+            },
+            {
+              "dataset": "image",
+              "axes": [
+                {
+                  "id": "x",
+                  "length": 150,
+                  "coordinateType": "linear",
+                  "origin": 12665.797872340425,
+                  "step": 0.3000000000000049,
+                  "unit": "µm"
+                },
+                {
+                  "id": "y",
+                  "length": 150,
+                  "coordinateType": "linear",
+                  "origin": -30300.848416666664,
+                  "step": 0.3000000000000049,
+                  "unit": "µm"
+                }
+              ],
+              "selection": {
+                "displayAxes": [
+                  "x",
+                  "y"
+                ],
+                "x": 50,
+                "y": 30,
+                "width": 3,
+                "height": 2,
+                "fixedIndices": []
+              },
+              "peakRatio": {
+                "spectralAxis": "shift",
+                "unit": "cm⁻¹",
+                "sampleUnit": "counts",
+                "peakA": {
+                  "from": 2087.47265625,
+                  "to": 2093,
+                  "indices": [
+                    126,
+                    127,
+                    128,
+                    129,
+                    130
+                  ],
+                  "centers": [
+                    2093,
+                    2091.619140625,
+                    2090.2373046875,
+                    2088.85546875,
+                    2087.47265625
+                  ]
+                },
+                "backgroundA": {
+                  "from": 1911.65625,
+                  "to": 1914.517578125,
+                  "indices": [
+                    253,
+                    254,
+                    255
+                  ],
+                  "centers": [
+                    1914.517578125,
+                    1913.0869140625,
+                    1911.65625
+                  ]
+                },
+                "peakB": {
+                  "from": 1528.6337890625,
+                  "to": 1537.869140625,
+                  "indices": [
+                    507,
+                    508,
+                    509,
+                    510,
+                    511,
+                    512,
+                    513
+                  ],
+                  "centers": [
+                    1537.869140625,
+                    1536.3310546875,
+                    1534.7919921875,
+                    1533.25390625,
+                    1531.7138671875,
+                    1530.1748046875,
+                    1528.6337890625
+                  ]
+                },
+                "backgroundB": {
+                  "from": 1127.162109375,
+                  "to": 1132.1435546875,
+                  "indices": [
+                    761,
+                    762,
+                    763,
+                    764
+                  ],
+                  "centers": [
+                    1132.1435546875,
+                    1130.4833984375,
+                    1128.8232421875,
+                    1127.162109375
+                  ]
+                }
+              },
+              "sampleType": "float64",
+              "noData": null,
+              "validMask": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ],
+              "values": [
+                29.762007474899292,
+                7.186860879262288,
+                115.23242473602295,
+                77.79391479492188,
+                -6.172296921412148,
+                -429.3249788284302,
+                0.014376747745392108,
+                37.20225751399994,
+                6.588442325592041,
+                101.86573123931885,
+                82.43647193908691,
+                4.260045886039734,
+                -475.18957233428955,
+                -0.008964939750493617,
+                31.61803889274597,
+                7.187361240386963,
+                130.26525115966797,
+                78.17910575866699,
+                -4.318767309188843,
+                -416.988489151001,
+                0.010357042032459844,
+                42.78093361854553,
+                6.5881086985270185,
+                143.62998390197754,
+                76.24492454528809,
+                9.840390125910439,
+                -390.08448791503906,
+                -0.02522630463596822,
+                39.06181597709656,
+                5.390270709991455,
+                116.90099906921387,
+                76.63214111328125,
+                12.110462427139282,
+                -419.5239887237549,
+                -0.028867151230090187,
+                31.616527318954468,
+                4.192766427993774,
+                131.9323558807373,
+                73.92042541503906,
+                10.652695178985596,
+                -385.51062202453613,
+                -0.027632689141072735
+              ]
             }
           ]
         },
@@ -137240,8 +138236,8 @@
         "resourceLimits": {
           "timeoutMs": 30000,
           "maxInputBytes": 92799313,
-          "maxFrames": 2,
-          "maxDecodedPixels": 22507,
+          "maxFrames": 9,
+          "maxDecodedPixels": 22549,
           "maxHeapMiB": 512
         }
       },
@@ -137255,7 +138251,7 @@
           "oracle.replay",
           "purejsimage.reader.wdf"
         ],
-        "selectionReason": "Compare the last seven channels of an edge spectrum and all 22,500 float64 sums for indices 100 through 163.",
+        "selectionReason": "Compare the last seven channels of an edge spectrum and all 22,500 float64 sums for indices 100 through 163. Check each product and mask at asymmetric positions.",
         "priority": "high"
       },
       "notes": [
@@ -141475,6 +142471,8 @@
       "caseIds": [
         "scientific/velox-emd/superx-unbound-spectrum",
         "scientific/velox-emd/ultrax-eels-eds",
+        "scientific/wdf/renishaw-renishaw-test-map-wdf",
+        "scientific/wdf/renishaw-renishaw-test-map2-wdf",
         "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
         "scientific/wdf/wood-delignified-se-acetylated"
       ],

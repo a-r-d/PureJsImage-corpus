@@ -4,7 +4,46 @@ import { stat } from 'node:fs/promises';
 import { isAbsolute, win32 } from 'node:path';
 import { vendoredBlobPath } from '../cache/paths.js';
 import { selectCollection } from '../catalog/load.js';
-import type { Catalog, CorpusCase, ZipMemberRange } from '../catalog/types.js';
+import type { Catalog, CorpusCase, PeakRatio, Region, ZipMemberRange } from '../catalog/types.js';
+
+function validPeakRatio(region: Region, ratio: PeakRatio) {
+  const { width, height, fixedIndices, displayAxes } = region.selection;
+  const count = width * height * 7;
+  if (
+    region.sampleType !== 'float64' ||
+    !('values' in region) ||
+    region.values.length !== count ||
+    region.validMask?.length !== count ||
+    region.noData !== null ||
+    region.values.some((v, i) => (v !== null) !== region.validMask?.[i]) ||
+    fixedIndices.some((item) => item.axisId === ratio.spectralAxis) ||
+    displayAxes.some((id) => id === ratio.spectralAxis)
+  )
+    return false;
+  const selected = new Map<number, number>();
+  const intervals = [ratio.peakA, ratio.backgroundA, ratio.peakB, ratio.backgroundB];
+  for (const { from, to, indices, centers } of intervals) {
+    if (from > to || indices.length !== centers.length) return false;
+    for (const [i, k] of indices.entries()) {
+      const center = centers[i];
+      if (
+        center === undefined ||
+        center < from ||
+        center > to ||
+        k <= (indices[i - 1] ?? -1) ||
+        (selected.has(k) && selected.get(k) !== center)
+      )
+        return false;
+      selected.set(k, center);
+    }
+  }
+  // Shared centers must occur in every closed interval that covers them.
+  return intervals.every(({ from, to, indices }) => {
+    const present = new Set(indices);
+    for (const [k, c] of selected) if (c >= from && c <= to && !present.has(k)) return false;
+    return true;
+  });
+}
 
 export interface ValidationIssue {
   location: string;
@@ -351,7 +390,35 @@ export async function validateSemantics(
         )
           issues.push(issue(corpusCase.id, 'invalid geo source band selection'));
         if (
+          (region.peakRatio || region.unavailableWindow) &&
+          (corpusCase.domain !== 'scientific' ||
+            displayAxes.length !== 2 ||
+            region.reduction ||
+            region.timeWindow ||
+            (region.peakRatio && region.unavailableWindow))
+        )
+          issues.push(issue(corpusCase.id, 'spectral measurements need a scientific plane'));
+        if (region.peakRatio) {
+          if (!validPeakRatio(region, region.peakRatio))
+            issues.push(issue(corpusCase.id, 'invalid calibrated peak ratio'));
+          frames += 6;
+          pixels += 6 * count;
+        }
+        const decline = region.unavailableWindow;
+        if (
+          decline &&
+          (decline.from > decline.to ||
+            !fixedIndices.some((a) => a.axisId === decline.spectralAxis) ||
+            !region.axes?.some(
+              (a) => a.id === decline.spectralAxis && (a.coordinateType === 'index' || !a.unit),
+            ))
+        )
+          issues.push(
+            issue(corpusCase.id, 'unavailable window requires a fixed uncalibrated raw axis'),
+          );
+        if (
           region.validMask &&
+          !region.peakRatio &&
           (region.validMask.length !== count ||
             (corpusCase.domain !== 'geo' &&
               !(

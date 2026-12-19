@@ -52,9 +52,17 @@ def wdf_grid(path):
         if flag not in (0, 2) or w * h != points or depth != 1 or min(w, h) < 2:
             raise ValueError("Expected a complete XY acquisition")
         f.seek(blocks[b"XLST"][0])
-        if struct.unpack("<II", f.read(8)) != (1, 1) or blocks[b"XLST"][1] != 8 + 4 * bands:
-            raise ValueError("This recipe requires stored shifts in inverse centimetres")
+        axis, unit = struct.unpack("<II", f.read(8))
+        if axis != 1 or unit not in (1, 3) or blocks[b"XLST"][1] != 8 + 4 * bands:
+            raise ValueError("Expected Raman shifts or wavelengths")
         shifts = np.fromfile(f, dtype="<f4", count=bands).astype(np.float64)
+        if unit == 3:
+            f.seek(156)
+            laser, = struct.unpack("<f", f.read(4))
+            if not np.isfinite(laser) or laser <= 0 or np.any(shifts <= 0):
+                raise ValueError("Invalid wavelength calibration")
+            # Incident wavenumber less the detected wavenumber in cm^-1.
+            shifts = laser - 1e7 / shifts
         if not np.isfinite(shifts).all() or not (np.all(np.diff(shifts) > 0) or np.all(np.diff(shifts) < 0)):
             raise ValueError("Expected strictly monotone finite Raman shifts")
         f.seek(blocks[b"ORGN"][0])

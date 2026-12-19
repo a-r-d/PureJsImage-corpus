@@ -59,6 +59,34 @@ Both EMDs are complete members of archives in the pinned
 redistribution rights remain unknown. The case records preserve the archive
 and member identities. No instrument file or raw metadata is stored in Git.
 
+### Calibrated peak ratios
+
+The [measurement recipe](../oracles/measurements.py) appends checks to
+existing evidence. It selects inclusive physical bounds and records the
+contributing indices and centers in native index order. Each `peakRatio`
+region stores seven consecutive float64 results per pixel, first across
+columns, then down rows. The order is peak A sum, background A arithmetic
+mean, peak B sum, background B mean, corrected A, corrected B and A/B.
+For each corrected sum subtract one background mean per peak channel.
+Overlapping windows share samples. Invalid inputs propagate to the
+dependent products. A zero denominator invalidates the ratio. JSON null
+represents NaN. Each value has a validity flag. The comparison checks
+centers, units, all results and every mask entry separately. These checks
+use exact binary64 values unless the case declares an absolute tolerance.
+Each result counts against both frame and pixel limits.
+
+For a WDF map with N channels, the four windows start at the integer
+parts of N/8, N/4, N/2 and 3N/4. Their lengths are 5, 3, 7 and 4.
+The recipe takes the actual endpoints, sorts each pair, then selects by
+physical coordinate. Map and map2 store wavelengths in nanometers.
+Their Raman shift in inverse centimeters equals the WDF1 incident
+wavenumber minus 10⁷ divided by wavelength. StreamLine and wood store
+shifts directly. Each scan's DATA positions come from ORGN and must agree
+with WMAP. The recipe checks the rightmost spectrum on the first row of
+all three Renishaw maps. For StreamLine it also checks a digest of the
+complete sum map for channels 100 through 163 in spatial row order.
+These eight additional selections leave the earlier evidence intact.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80

@@ -9,6 +9,8 @@
   "caseIds": [
     "scientific/velox-emd/superx-unbound-spectrum",
     "scientific/velox-emd/ultrax-eels-eds",
+    "scientific/wdf/renishaw-renishaw-test-map-wdf",
+    "scientific/wdf/renishaw-renishaw-test-map2-wdf",
     "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
     "scientific/wdf/wood-delignified-se-acetylated"
   ],
