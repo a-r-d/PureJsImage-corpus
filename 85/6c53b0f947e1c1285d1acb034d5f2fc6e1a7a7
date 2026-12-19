@@ -1,0 +1,35 @@
+oracles/verify_ome_export.py
+  s_54f3aec499a630::t_47e93f4ef76ab6 189-193,195
+oracles/test_regions.py
+  s_54f3aec499a630::t_47e93f4ef76ab6 125-131,134,145-149
+  s_54f3aec499a630::t_2e070d03e29287 16-23,34,46
+  s_54f3aec499a630::t_016d4802444f73 24-26,31-33
+  s_54f3aec499a630::t_20bf88a4e6e1e9 35-37,43-45
+  s_54f3aec499a630::t_12d72834a316dc 47-49
+  s_54f3aec499a630::t_b1ab6c364b8fbc 27-30,38-42,50-54
+oracles/score_measurement_task.py
+  s_54f3aec499a630::t_2e070d03e29287 5,63-65,68,71-88,240-256,267,284
+  s_54f3aec499a630::t_9d3ce622eeb33f 1-4,6-9,11-62,66-67,69-70,89-178,181-187,189-234,238-239,257-266,268-283,285-290
+  s_54f3aec499a630::t_c95c6bf645ef1c 10
+  s_54f3aec499a630::t_ff545ec8769491 179-180
+  s_54f3aec499a630::t_da698cdc7bfb5a 188
+  s_54f3aec499a630::t_d3fcc95bc0b970 235-237
+docs/ORACLES.md
+  s_54f3aec499a630::t_45c2bbb473e013 154-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "856c53b0f947e1c1285d1acb034d5f2fc6e1a7a7",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
