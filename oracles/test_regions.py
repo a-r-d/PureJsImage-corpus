@@ -13,6 +13,15 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_range_controls_hash_masks_in_pixel_order(self):
+        from remote_windows import digest
+        encoded = bytes.fromhex("3ff800000000000001 000000000000000000 c00000000000000001")
+        region = {"values": [1.5, None, -2], "validMask": [True, False, True]}
+        self.assertEqual(digest(region), hashlib.sha256(encoded).hexdigest())
+        for values in [[1.5, 0, -2], [1.5, None, np.inf], [None, None, -2], [1.5, None]]:
+            with self.assertRaises(ValueError):
+                digest(dict(region, values=values))
+
     def test_stac_offset_is_applied_once_before_cloud_screening(self):
         from stac_control import generate, reference
         with TemporaryDirectory() as root:

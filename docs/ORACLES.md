@@ -131,6 +131,26 @@ all three Renishaw maps. For StreamLine it also checks a digest of the
 complete sum map for channels 100 through 163 in spatial row order.
 These eight additional selections leave the earlier evidence intact.
 
+### WDF range benchmark
+
+After syncing `verified-measurements`, run
+`.cache/oracles/bin/python -B oracles/remote_windows.py`. This offline
+[control](../oracles/remote_windows.py) hashes the two input files. It
+uses NumPy 2.5.5 to check the same four physical selections on StreamLine
+and wood. It also checks the selected centers and indices against each
+catalog entry.
+
+Start at (2, 3) with a 16 × 19 crop, repeat it, move to (11, 12), then
+to the last 16 columns and 19 rows. Sample the point (4, 5) and return
+to the first crop. Repeats must match the first digest. The point has
+one pixel. The three rectangles have 304 each. The eight digests are
+benchmark controls outside the count of catalog regions.
+
+For each pixel in spatial row order, write peak A, background A, peak B,
+background B, both corrected peaks and their ratio. Each result occupies
+nine bytes. Pack a big-endian float64 followed by its validity byte.
+Use zero and 0 for an invalid result. A measured zero has validity 1.
+
 ### Small offline signal controls
 
 The [offline collection](../catalog/collections/verified-measurements-smoke.json)
