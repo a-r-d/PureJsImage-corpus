@@ -1,0 +1,63 @@
+catalog/cases/scientific/scientific-wdf-wood-delignified-se-acetylated.json
+  s_54f3aec499a630::t_6117e3365da578 4,6,83-88,183-302,310-311,325
+src/purejsimage/regions.ts
+  s_54f3aec499a630::t_b8ba8c77e46e74 6,54,59-60,64,82,85,94,97,100,124-125,409-411,414,561,572,582,610,618,636
+  s_54f3aec499a630::t_9f2f0b9ab56532 115-123,138-145,406-407,573-581,583,611-617
+oracles/test_regions.py
+  s_54f3aec499a630::t_32cac42915991c 16-28
+docs/ORACLES.md
+  s_54f3aec499a630::t_d5165688f8898a 62-89
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_6117e3365da578 12-13
+src/catalog/types.ts
+  s_54f3aec499a630::t_b546ceb0495ab3 85-103,131-133
+src/reporting/index.ts
+  s_54f3aec499a630::t_773f2622c5a1a8 255-256
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-streamline-wdf.json
+  s_54f3aec499a630::t_6117e3365da578 4,6,16,69-75,130-336,344-345,354,359
+generated/cases.jsonl
+  s_54f3aec499a630::t_6117e3365da578 681-682,684,687
+generated/coverage.json
+  s_54f3aec499a630::t_6117e3365da578 26-28,30-33
+schemas/case.schema.json
+  s_54f3aec499a630::t_9f2f0b9ab56532 1038-1046
+  s_54f3aec499a630::t_b546ceb0495ab3 855-875,1026-1037,1047-1058
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-map-wdf.json
+  s_54f3aec499a630::t_6117e3365da578 4,6,16,69-74,120-274,282-283,292,297
+test/spectral-measurements.test.ts
+  s_54f3aec499a630::t_b682aa739dadd0 1-8,18,26-28,65,67-68,91-92,130,134,136-137,139,142-144,159,166-168,182,184,186-188,190,193-194
+  s_54f3aec499a630::t_24444f56c40180 60-62,174
+  s_54f3aec499a630::t_a4252e2dc39d53 9-17,19-25,29-59,63-64,66,69-90,93-129,131-133,135,138,140-141,145-158,160-165,169-173,175-181,183,185,189,191-192
+src/validation/semantic.ts
+  s_54f3aec499a630::t_9f2f0b9ab56532 21-22,25,29-35,37,41,392-399,402-403,408-418,421
+  s_54f3aec499a630::t_773f2622c5a1a8 7-20,23-24,26-28,36,38-40,42-46,400-401,404-407
+catalog/cases/scientific/scientific-wdf-renishaw-renishaw-test-map2-wdf.json
+  s_54f3aec499a630::t_6117e3365da578 4,6,16,69-74,121-293,301-302,311,316
+oracles/instrument_maps.py
+  s_54f3aec499a630::t_de3dfa7d2c39c8 55-57,59-65
+oracles/regions.py
+  s_54f3aec499a630::t_cde582f2822176 586-591
+src/purejsimage/spectral.ts
+  s_54f3aec499a630::t_37031d20f8e9f8 1-28,33-34,37,50,60,62-63,72,76,95-97,105,107-110,116-118,120,127-128,137-138
+  s_54f3aec499a630::t_9f2f0b9ab56532 29-32,35-36,38-49,51-59,61,64-71,73-75,77-94,98-104,106,111-115,119,121-126,129-136
+oracles/measurements.py
+  s_54f3aec499a630::t_bed92758afcf24 1-86
+generated/catalog.json
+  s_54f3aec499a630::t_f759a6a683f08e 136086,136088,136102,136159-136164,136222-136445,136453-136454,136463,136468,136476,136478,136492,136549-136554,136618-136869,136877-136878,136887,136892,137052,137054,137068,137125-137131,137152-137268,137273,137276,137284-137288,137290-137410,137412-137474,137476-137494,137502-137503,137512,137517,137837,137839,137922-137927,138035-138231,138239-138240,138254,142474-142475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7bf0738c8cef7a3885f368524d728a25933e6772",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
