@@ -1,0 +1,33 @@
+src/purejsimage/spectral.ts
+  s_54f3aec499a630::t_76eac15f18e8d6 18-51,80,85-92
+docs/ORACLES.md
+  s_54f3aec499a630::t_1f563c360e4df2 84-86
+  s_54f3aec499a630::t_9dc82bead67bfe 460-466
+test/spectral-measurements.test.ts
+  s_54f3aec499a630::t_b1a03930bda43e 130-137,223-235,246
+  s_54f3aec499a630::t_4d72782bb77322 5,254-255,260-263,268-275
+  s_54f3aec499a630::t_d6aebf66cb1d0b 256-259,264-267
+  s_54f3aec499a630::t_b9f39ec5a76ddf 276-277
+oracles/test_regions.py
+  s_54f3aec499a630::t_41f30673229d79 203-209,217-223,227,235-246
+  s_54f3aec499a630::t_cb2dabfbd54927 201-202,210-213,225-226
+oracles/verify_ome_export.py
+  s_54f3aec499a630::t_93da93b91654b9 187,213-235,238-253,257-261,268-271,276-279,281,286-288,301,303
+  s_54f3aec499a630::t_cb2dabfbd54927 236-237,254-256,262-267,272-275,280,282-285,307-308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d175ac8f7e93a76d24ff4476be9a0125b7906672",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
