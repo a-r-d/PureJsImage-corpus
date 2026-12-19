@@ -198,12 +198,33 @@ class IndependentMeasurements(unittest.TestCase):
                 (root / key).write_text(json.dumps(data, sort_keys=True, separators=(",", ":")))
             encoded = json.dumps({key: json.loads((root / key).read_bytes()) for key in attributes},
                                  sort_keys=True, separators=(",", ":")).encode()
+            axes = [dict(id="c", kind="channel", length=3, coordinates=dict(type="linear", origin=0, step=1),
+                         entries=[dict(name=name, color=int(rgb, 16)) for name, rgb in reference.channels])]
+            for i, name in enumerate("zyx", 1):
+                axes.append(dict(id=name, kind="space", length=reference.data.shape[i], unit="micrometer",
+                                 coordinates=dict(type="linear", origin=reference.origin[i],
+                                                  step=reference.scale[i])))
+            for i, axis in enumerate(axes):
+                axis["calibration"] = dict(kind="embedded", locator=f"ome:multiscales/0/axes/{i}",
+                                           resourceId=".zattrs")
+            fields = {"retained": ["dtype", "endianness", "channels", "x", "y", "z", "coordinate transforms",
+                                   "x.unit", "y.unit", "z.unit", "axis order", "missing data"],
+                      "transformed": ["fill", "display window"], "dropped": ["metadata", "display settings"],
+                      "sidecar-only": ["axis names", "component annotations", "calibration", "channel annotations"]}
             receipt = {
                 "schemaVersion": 1, "writer": "purejsimage/czyx-v1",
                 "metadataSha256": hashlib.sha256(encoded).hexdigest(),
-                "plan": dict(scale=reference.scale, translation=reference.origin,
+                "fields": [dict(field=name, disposition=status, reason="Test control.")
+                           for status, names in fields.items() for name in names],
+                "plan": dict(profile="ngff-0.4-zarr-v2-czyx", fidelity="report", source=dict(axes=axes),
+                             channelAxis="c", sampleType="int16", dtype=">i2", shape=[3, 3, 7, 11],
+                             channels=[dict(label=n, color=c) for n, c in reference.channels],
+                             chunks=[1, 1, 4, 6], chunkBytes=48, paddedBytes=1728, digestTableBytes=1152,
+                             spaceUnits=reference.units, scale=reference.scale, translation=reference.origin,
                              chunkCount=36, reverseZ=False),
-                "source": dict(selection=dict(datasetId="image"), chunkTableSha256=digests.hexdigest()),
+                "source": dict(selection=dict(datasetId="image", reader=dict(id="purejsimage/ome-zarr")),
+                               order="czyx-padded-sha256",
+                               chunkTableSha256=digests.hexdigest()),
             }
             sidecar = root / "purejsimage.json"
             sidecar.write_text(json.dumps(receipt))
@@ -211,6 +232,18 @@ class IndependentMeasurements(unittest.TestCase):
             self.assertEqual((result["samples"], result["probes"]), (693, 6))
             self.assertEqual(result["querySha256"],
                              "9f9c4ca005e0df8a917890ba89b786e9ad57e07a57b2dbd42d2342776b18773b")
+            # The native chunks, NGFF metadata and both digests stay intact throughout.
+            for obj, key, bad in [(receipt["plan"], "dtype", "<i2"), (receipt["plan"], "chunkBytes", 96),
+                                  (receipt["plan"], "chunks", [1, 1, 6, 4]), (axes[2], "unit", "second"),
+                                  (axes[1]["coordinates"], "step", -2.5), (axes[0]["entries"][0], "name", "A"),
+                                  (axes[-1]["calibration"], "locator", "other"), (receipt, "fields", []),
+                                  (receipt["fields"][0], "reason", ""), (receipt["fields"][-2], "disposition", "dropped")]:
+                old, obj[key] = obj[key], bad
+                sidecar.write_text(json.dumps(receipt))
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, "receipt"):
+                    verify(root, reference)
+                obj[key] = old
+            sidecar.write_text(json.dumps(receipt))
             stored = manifest.read_bytes()
             manifest.write_bytes(stored + b"\n")
             with self.assertRaisesRegex(ValueError, "receipt"):

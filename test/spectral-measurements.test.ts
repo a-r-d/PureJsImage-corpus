@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest';
 import { loadCatalog, selectCollection } from '../src/catalog/load.js';
 import type { CorpusCase, PeakRatio, Region } from '../src/catalog/types.js';
 import { runRegions } from '../src/purejsimage/regions.js';
-import { checkUnavailableWindow } from '../src/purejsimage/spectral.js';
+import { checkUnavailableWindow, readPeakRatio } from '../src/purejsimage/spectral.js';
 import { createSchemaValidators } from '../src/validation/schema.js';
 import { validateSemantics } from '../src/validation/semantic.js';
 
@@ -127,6 +127,14 @@ function measurement() {
   const data = new Float64Array([8, 10, 2, 6, 6, 2, 3, 2, 6, 4, 3, 0, 2, Number.NaN]);
   const valid = Uint8Array.from(data, (v) => (Number.isFinite(v) ? 1 : 0));
   const plan = {
+    selection: {
+      ...selection,
+      displayAxes: [...selection.displayAxes],
+      resolutionLevel: 0,
+      fixedIndices: new Array<{ axisId: string; index: number }>(),
+    },
+    sampleType: 'uint16',
+    invalid: 'propagate-nodata-nonfinite-zero-divisor',
     spectralAxis: 'energy',
     unit: 'keV',
     sampleUnit: 'counts',
@@ -212,6 +220,19 @@ it('checks measured centers, units, planar products and masks independently and 
   await expect(runRegions(c, doc, 'scientific', 'test', {})).rejects.toThrow(
     'UNSUPPORTED_OPERATION',
   );
+  // Correct live values cannot excuse a plan that would replay different pixels.
+  plan.selection.displayAxes.reverse();
+  plan.selection.x++;
+  plan.invalid = 'ignore';
+  plan.sampleType = 'int16';
+  expect((await run()).regionFailures).toEqual([
+    expect.stringContaining('plane selection'),
+    expect.stringContaining('sample type or invalid'),
+  ]);
+  plan.selection.displayAxes.reverse();
+  plan.selection.x--;
+  plan.invalid = 'propagate-nodata-nonfinite-zero-divisor';
+  plan.sampleType = 'uint16';
   plan.centers[2] = 13.5;
   plan.unit = 'eV';
   data[13] = 0;
@@ -222,12 +243,36 @@ it('checks measured centers, units, planar products and masks independently and 
   ]);
   valid[13] = 1;
   await expect(run()).rejects.toThrow('mask mismatch at (3,3), component 6');
-  expect(release).toHaveBeenCalledTimes(3);
+  expect(release).toHaveBeenCalledTimes(4);
   c.expected.resourceLimits.maxDecodedPixels = 13;
   await expect(run()).rejects.toThrow('limit');
   c.expected.resourceLimits.maxDecodedPixels = 14;
   c.expected.resourceLimits.maxFrames = 6;
   await expect(run()).rejects.toThrow('limit');
+});
+
+it('checks fixed coordinates independently of singleton expansion and axis order', () => {
+  const { scientific, plan } = measurement();
+  const axes = [
+    { id: 'z', length: 5 },
+    { id: 'time', length: 1 },
+  ];
+  const source = { descriptor: { sampleType: 'uint16', axes } };
+  const request = { ...selection, fixedIndices: [{ axisId: 'z', index: 3 }] };
+  const issues: string[] = [];
+  const check = () => readPeakRatio(scientific, source, request, peakRatio, issues);
+  plan.selection.fixedIndices = [
+    { axisId: 'time', index: 0 },
+    { axisId: 'z', index: 3 },
+  ];
+  check();
+  expect(issues).toEqual([]);
+  plan.selection.fixedIndices[1] = { axisId: 'z', index: 2 };
+  check();
+  expect(issues).toEqual([expect.stringContaining('plane selection')]);
+  plan.selection.fixedIndices = [...request.fixedIndices, ...request.fixedIndices];
+  check();
+  expect(issues).toHaveLength(2);
 });
 
 it('does not accept wrong units, a missing reader, an arbitrary exception or raw success as a calibration refusal', () => {

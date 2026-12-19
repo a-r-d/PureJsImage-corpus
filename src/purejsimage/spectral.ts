@@ -15,6 +15,40 @@ function compareNumbers(actual: unknown, expected: number[], label: string, issu
     issues.push(`Unexpected ${label}`);
 }
 
+function samePlane(
+  value: unknown,
+  selection: Region['selection'],
+  descriptor: Fields,
+  spectralAxis: string,
+) {
+  const plane = record(value, 'spectral selection');
+  const display = arrayValue(plane.displayAxes, 'display axes');
+  if (
+    display.length !== 2 ||
+    selection.displayAxes.some((axis, i) => display[i] !== axis) ||
+    plane.resolutionLevel !== (selection.resolutionLevel ?? 0) ||
+    plane.x !== selection.x ||
+    plane.y !== selection.y ||
+    plane.width !== selection.width ||
+    plane.height !== selection.height
+  )
+    return false;
+  // A normalized request fixes omitted singleton axes at zero, in descriptor order.
+  const fixed = new Map(selection.fixedIndices.map(({ axisId, index }) => [axisId, index]));
+  for (const item of arrayValue(descriptor.axes, 'axes')) {
+    const { id, length } = record(item, 'axis');
+    if (typeof id === 'string' && length === 1 && id !== spectralAxis && !display.includes(id))
+      fixed.set(id, 0);
+  }
+  for (const item of arrayValue(plane.fixedIndices, 'fixed indices')) {
+    const { axisId, index } = record(item, 'fixed index');
+    if (typeof axisId !== 'string' || !fixed.has(axisId) || fixed.get(axisId) !== index)
+      return false;
+    fixed.delete(axisId);
+  }
+  return fixed.size === 0;
+}
+
 /** Compare the physical selection separately from the resulting values. */
 export function readPeakRatio(
   scientific: Fields | undefined,
@@ -43,11 +77,19 @@ export function readPeakRatio(
       windows,
       corrections,
       ratios: [ratio],
-      selection,
+      selection: structuredClone(selection),
     }),
     'prepared spectral measurement',
   );
   const plan = record(prepared.plan, 'spectral plan');
+  const descriptor = record(source.descriptor, 'descriptor');
+  if (!samePlane(plan.selection, selection, descriptor, spectralAxis))
+    issues.push('Spectral plane selection mismatch');
+  if (
+    plan.sampleType !== descriptor.sampleType ||
+    plan.invalid !== 'propagate-nodata-nonfinite-zero-divisor'
+  )
+    issues.push('Spectral sample type or invalid-sample policy mismatch');
   if (
     plan.spectralAxis !== spectralAxis ||
     plan.unit !== unit ||

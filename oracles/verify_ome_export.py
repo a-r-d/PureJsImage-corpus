@@ -184,7 +184,7 @@ def verify_array(root, reference):
         sl = (c, z, slice(y, y+2), slice(x, x+2))
         if image[sl].tobytes() != data[sl].tobytes():
             raise ValueError(f"Zarr rectangle mismatch at {(c, z, y, x)}")
-    return dict(chunks=count, chunkTableSha256=digest, probes=len(probes),
+    return dict(chunks=count, chunkShape=image.chunks, chunkTableSha256=digest, probes=len(probes),
                 samples=int(data.size), shape=data.shape, dtype=data.dtype.str)
 
 
@@ -210,6 +210,82 @@ def query_digest(reference):
     return digest.hexdigest()
 
 
+def check_plan(receipt, reference, report):
+    """Check the claims about these five inputs after independently reading the array."""
+    plan = receipt["plan"]
+    data, count, chunks = reference.data, report["chunks"], report["chunkShape"]
+    chunk_bytes = int(np.prod(chunks)) * data.dtype.itemsize
+    control = reference.dataset == "image"
+    native = reference.dataset is None
+    channel = "c" if control or native else "channel"
+    expected = dict(profile="ngff-0.4-zarr-v2-czyx", fidelity="report",
+                    sampleType=data.dtype.name, dtype=data.dtype.str, shape=list(data.shape),
+                    chunks=list(chunks), chunkBytes=chunk_bytes, chunkCount=count,
+                    paddedBytes=chunk_bytes * count, digestTableBytes=32 * count,
+                    scale=reference.scale, translation=reference.origin, spaceUnits=reference.units,
+                    channelAxis=channel, reverseZ=reference.reverse_z,
+                    channels=[dict(label=name, color=color) for name, color in reference.channels])
+    if (any(plan.get(k) != v for k, v in expected.items()) or
+            receipt["source"]["order"] != "czyx-padded-sha256"):
+        raise ValueError("Writer receipt contradicts the output layout or channel metadata")
+
+    axes = plan["source"]["axes"]
+    if [a["id"] for a in axes] != (NAMES if control else ["x", "y", "z", channel]):
+        raise ValueError("Writer receipt changed source axis order")
+    by_id = {a["id"]: a for a in axes}
+    entries = by_id[channel]["entries"]
+    labels = [e["name"] for e in entries]
+    if (by_id[channel]["kind"] != "channel" or by_id[channel]["length"] != data.shape[0] or
+            labels != [name for name, _ in reference.channels]):
+        raise ValueError("Writer receipt changed source channels")
+    for i, name in enumerate(NAMES[1:], 1):
+        axis, length = by_id[name], data.shape[i]
+        origin, step = reference.origin[i], reference.scale[i]
+        if name == "z" and reference.reverse_z:
+            origin += (length - 1) * step
+            step = -step
+        unit = reference.units[i - 1]
+        if not control:
+            unit = {"meter": "m", "micrometer": "um", "nanometer": "nm"}[unit]
+        if (axis["kind"] != "space" or axis["length"] != length or axis["unit"] != unit or
+                axis["coordinates"] != dict(type="linear", origin=origin, step=step)):
+            raise ValueError(f"Writer receipt changed the original {name} calibration")
+    if control:
+        if ([e["color"] for e in entries] != [int(color, 16) for _, color in reference.channels]
+                or by_id[channel]["coordinates"] != dict(type="linear", origin=0, step=1)):
+            raise ValueError("Writer receipt changed NGFF channel annotations")
+        for i, axis in enumerate(axes):
+            if axis["calibration"] != dict(kind="embedded", resourceId=".zattrs",
+                                          locator=f"ome:multiscales/0/axes/{i}"):
+                raise ValueError("Writer receipt changed NGFF calibration evidence")
+
+    check_decisions(receipt["fields"], reference)
+
+
+def check_decisions(fields, reference):
+    native, control = reference.dataset is None, reference.dataset == "image"
+    decisions = {row["field"]: row["disposition"] for row in fields}
+    required = {"dtype": "retained", "endianness": "retained", "fill": "transformed",
+                "calibration": "retained" if native else "sidecar-only",
+                "channels": "retained" if control else "transformed",
+                "axis order": "retained" if control else "transformed",
+                "x": "retained", "y": "retained", "z": "transformed" if reference.reverse_z else "retained",
+                "coordinate transforms": "retained", "display window": "transformed"}
+    for name in "xyz":
+        required[f"{name}.unit"] = "retained" if control else "transformed"
+    if native:
+        required.update({"noDataValue": "sidecar-only", "channel colors": "sidecar-only"})
+    else:
+        required.update({"missing data": "retained", "metadata": "dropped",
+                         "axis names": "sidecar-only", "component annotations": "sidecar-only",
+                         "channel annotations": "sidecar-only"})
+    if control:
+        required["display settings"] = "dropped"
+    if (len(decisions) != len(fields) or decisions != required or
+            any(not isinstance(row["reason"], str) or not row["reason"].strip() for row in fields)):
+        raise ValueError("Writer receipt does not explain the expected field decisions")
+
+
 def verify(root, reference):
     report = verify_array(root, reference)
     # Only compare the sidecar after the independent checks above.
@@ -222,13 +298,14 @@ def verify(root, reference):
         json.dumps(key).encode() + b":" + object_bytes(root, key, 1 << 20) for key in keys) + b"}"
     if (receipt["schemaVersion"] != 1 or receipt["writer"] != "purejsimage/czyx-v1"
             or receipt["metadataSha256"] != hashlib.sha256(metadata).hexdigest()
-            or source["chunkTableSha256"] != report["chunkTableSha256"]
-            or plan["reverseZ"] != reference.reverse_z or plan["translation"] != reference.origin
-            or plan["scale"] != reference.scale or plan["chunkCount"] != report["chunks"]):
+            or source["chunkTableSha256"] != report["chunkTableSha256"]):
         raise ValueError("Writer receipt differs from checked source or stored bytes")
+    check_plan(receipt, reference, report)
     if reference.dataset is None:
         check_native_annotations(receipt, reference)
     elif (not isinstance(source["selection"], dict) or source["selection"].get("datasetId") != reference.dataset
+          or source["selection"]["reader"]["id"] != (
+              "purejsimage/ome-zarr" if reference.dataset == "image" else "purejsimage/lif")
           or "noDataValue" in plan.get("source", {})):
         raise ValueError("Writer receipt differs from checked source or stored bytes")
     elif reference.dataset != "image":

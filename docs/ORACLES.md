@@ -81,7 +81,9 @@ For each corrected sum subtract one background mean per peak channel.
 Overlapping windows share samples. Invalid inputs propagate to the
 dependent products. A zero denominator invalidates the ratio. JSON null
 represents NaN. Each value has a validity flag. The comparison checks
-centers, units, all results and every mask entry separately. These checks
+the planned crop, display axes, fixed indices, resolution level, source
+type and invalid-sample policy even when the measured values agree.
+It checks centers, units, all results and every mask entry separately. These checks
 use exact binary64 values unless the case declares an absolute tolerance.
 Each result counts against both frame and pixel limits.
 
@@ -455,7 +457,13 @@ samples in output byte order, including zero padding. Read the entire array
 and selected rectangles with Zarr 3.4.2. Compare exact bytes with NumPy
 2.5.5 and separately recompute the SHA-256 of the ordered chunk digests.
 Consult the receipt last. The verifier never takes reference pixels or
-coordinates from the output.
+coordinates from the output. For these five report-mode examples, it
+checks the claimed native type, shape, chunk sizes, padding cost and
+channel identities against the stored array and the source. It also
+checks the original axis order, signed depth step, units, origin and
+field decisions. Each decision needs a nonempty reason. These checks
+apply to this writer profile and the pinned examples only. Zarr and
+NGFF readers do not need to understand the extra receipt.
 
 `querySha256` pins a separate timing workload using only the reference
 array. Concatenate the six native C-order squares in the order returned
