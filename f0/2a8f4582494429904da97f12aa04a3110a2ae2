@@ -1,0 +1,52 @@
+oracles/bcf_measurements.py
+  s_54f3aec499a630::t_56776a9b599943 1-93
+  s_54f3aec499a630::t_55ad230426aab0 94-96
+generated/coverage.json
+  s_54f3aec499a630::t_5250dce34edfa8 26-28,30-32
+catalog/cases/scientific/scientific-bcf-bruker-bcf-v2-50x50px-bcf.json
+  s_54f3aec499a630::t_3793dd3cf428d7 4,6,16,69-75,124-361,365-368,382,387
+  s_54f3aec499a630::t_5250dce34edfa8 76-89
+oracles/regions.py
+  s_54f3aec499a630::t_1c0492a1ed09ba 595-596
+  s_54f3aec499a630::t_55ad230426aab0 602-606
+docs/ORACLES.md
+  s_54f3aec499a630::t_cb4a225320c8c4 168-197
+catalog/cases/scientific/scientific-bcf-bruker-test-tem-bcf.json
+  s_54f3aec499a630::t_3793dd3cf428d7 4,6,68-74,109-131,153
+catalog/cases/scientific/scientific-bcf-bruker-16x16-12bit-packed-8bit-bcf.json
+  s_54f3aec499a630::t_5250dce34edfa8 76-89
+  s_54f3aec499a630::t_3793dd3cf428d7 4,6,16,69-75,124-364,368-371,385,390
+catalog/cases/scientific/scientific-bcf-bruker-30x30-instructively-packed-16bit-compressed-bcf.json
+  s_54f3aec499a630::t_3793dd3cf428d7 4,6,69-75,128-366,370-373,377-378,392
+  s_54f3aec499a630::t_5250dce34edfa8 76-89
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_3793dd3cf428d7 10-13
+src/purejsimage/regions.ts
+  s_54f3aec499a630::t_1c0492a1ed09ba 425-437
+generated/cases.jsonl
+  s_54f3aec499a630::t_5250dce34edfa8 216-217,219,223
+oracles/test_regions.py
+  s_54f3aec499a630::t_1c0492a1ed09ba 16-28
+test/regions.test.ts
+  s_54f3aec499a630::t_698bee8d2ffc3e 123-127,129-130,138-158
+  s_54f3aec499a630::t_cb4a225320c8c4 128
+  s_54f3aec499a630::t_f0e1744b8c6f8b 131-137
+generated/catalog.json
+  s_54f3aec499a630::t_a821a5beb9bf80 60804,60806,60820,60877-60897,60952-61379,61383-61386,61400,61405,61413,61415,61486-61506,61567-61994,61998-62001,62005-62006,62020,62183,62185,62199,62256-62276,62331-62758,62762-62765,62779,62784,63254,63256,63326-63332,63387-63411,63433,146746-146749
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f02a8f4582494429904da97f12aa04a3110a2ae2",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
