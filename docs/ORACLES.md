@@ -219,6 +219,27 @@ grading. This program reads local files only. It rejects symlinks,
 caps file sizes and never runs candidate code. Run the scorer in a
 separate workspace when the candidate may still be editing files.
 
+To compare a result from another tool, use `--neutral` when starting
+an attempt with the library harness. This asks for values and missing
+cells in `answer/outcome.json`, an explicit reason for refusing an
+unusable map, or an OME-NGFF 0.4 store in `answer/stack.zarr`.
+Use the same prompt and input for every tool. The operator can also run
+the [outcome check](../oracles/score_measurement_outcome.py) directly.
+
+```sh
+.cache/oracles/bin/python -B oracles/score_measurement_outcome.py raman WORK
+```
+
+The outcome check reads the original input and tests all products and
+masks, including intermediate sums. A correct ratio can hide a reordered
+map. The stack check reads 24 uncompressed chunks, compares 36 native
+samples and checks the channel labels, colors and physical positions.
+It accepts either byte order. This check also accepts the corresponding
+arrays and decisions from the library format. It makes no claim about a
+saved plan, source receipt or reproducibility. Use the full scorer above
+for those checks. Keep both results when a correct calculation fails the
+file requirements.
+
 * The WDF check obtains the mapping and original samples from ORGN
   and DATA. The input hash and four native shift coordinates are fixed.
 * Three EDS tasks use the same physical request. One map has two
