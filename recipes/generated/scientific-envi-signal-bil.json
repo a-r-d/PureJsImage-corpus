@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "generated/scientific-envi-signal-bil",
+  "kind": "generated",
+  "caseId": "scientific/envi/signal-bil",
+  "description": "Generate ENVI BIL with uneven wavelengths.",
+  "generator": "spectral-envi",
+  "parameters": {
+    "interleave": "bil",
+    "calibrated": true
+  }
+}

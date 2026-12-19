@@ -1,6 +1,6 @@
 # Corpus coverage
 
-Total cases: 704
+Total cases: 708
 
 ## discipline
 
@@ -16,7 +16,7 @@ Total cases: 704
 | medical | 21 |
 | microscopy | 173 |
 | planetary | 19 |
-| spectroscopy | 55 |
+| spectroscopy | 59 |
 | surfaces | 53 |
 | weather | 22 |
 
@@ -24,7 +24,7 @@ Total cases: 704
 
 | Value | Cases |
 | --- | ---: |
-| regions | 626 |
+| regions | 630 |
 | structural | 78 |
 
 ## numericalEvidence
@@ -32,7 +32,7 @@ Total cases: 704
 | Value | Cases |
 | --- | ---: |
 | published | 75 |
-| replay | 551 |
+| replay | 555 |
 
 ## numericalCasesByFamily
 
@@ -72,7 +72,7 @@ Total cases: 704
 | elid | 5 |
 | empad | 1 |
 | emsa | 9 |
-| envi | 1 |
+| envi | 5 |
 | ers | 2 |
 | esri-ascii-grid | 7 |
 | evt3 | 1 |
@@ -247,7 +247,7 @@ Total cases: 704
 | elid | 5 |
 | empad | 1 |
 | emsa | 9 |
-| envi | 1 |
+| envi | 5 |
 | ers | 2 |
 | esri-ascii-grid | 7 |
 | evt3 | 1 |
@@ -403,14 +403,14 @@ Total cases: 704
 
 | Value | Cases |
 | --- | ---: |
-| unspecified | 704 |
+| unspecified | 708 |
 
 ## layoutType
 
 | Value | Cases |
 | --- | ---: |
 | archive | 2 |
-| companion-set | 51 |
+| companion-set | 55 |
 | directory-tree | 17 |
 | single-file | 634 |
 
@@ -420,7 +420,7 @@ Total cases: 704
 | --- | ---: |
 | invalid | 14 |
 | nonconformant | 1 |
-| valid | 689 |
+| valid | 693 |
 
 ## certification
 
@@ -428,7 +428,7 @@ Total cases: 704
 | --- | ---: |
 | generator-reviewed | 26 |
 | multi-oracle | 6 |
-| single-oracle | 620 |
+| single-oracle | 624 |
 | uncertified | 52 |
 
 ## bitDepth
@@ -437,7 +437,7 @@ Total cases: 704
 | --- | ---: |
 | 1 | 2 |
 | 8 | 22 |
-| 16 | 21 |
+| 16 | 25 |
 | 32 | 6 |
 | text | 1 |
 | unknown | 65 |
@@ -447,7 +447,7 @@ Total cases: 704
 | Value | Cases |
 | --- | ---: |
 | float | 10 |
-| signed | 22 |
+| signed | 26 |
 | unknown | 65 |
 | unsigned | 25 |
 
@@ -457,7 +457,7 @@ Total cases: 704
 | --- | ---: |
 | bilevel | 2 |
 | gray | 28 |
-| multiband | 4 |
+| multiband | 8 |
 | rgb | 4 |
 | rgba | 13 |
 | rgbe | 1 |
@@ -472,7 +472,7 @@ Total cases: 704
 | gzip | 8 |
 | jpeg2000 | 1 |
 | lzw | 1 |
-| none | 63 |
+| none | 67 |
 | qoi | 8 |
 | rle | 1 |
 | unknown | 64 |
@@ -482,8 +482,8 @@ Total cases: 704
 
 | Value | Cases |
 | --- | ---: |
-| big | 23 |
-| little | 42 |
+| big | 24 |
+| little | 45 |
 
 ## frameCount
 
@@ -496,7 +496,7 @@ Total cases: 704
 
 | Value | Cases |
 | --- | ---: |
-| xy | 129 |
+| xy | 133 |
 | xyz | 35 |
 
 ## tiling
@@ -514,20 +514,20 @@ Total cases: 704
 | Value | Cases |
 | --- | ---: |
 | no | 653 |
-| yes | 51 |
+| yes | 55 |
 
 ## directoryTrees
 
 | Value | Cases |
 | --- | ---: |
-| no | 687 |
+| no | 691 |
 | yes | 17 |
 
 ## httpRange
 
 | Value | Cases |
 | --- | ---: |
-| no | 704 |
+| no | 708 |
 
 ## pureJsImageRegistration
 
@@ -557,7 +557,7 @@ Total cases: 704
 | eiger | 1 |
 | empad | 1 |
 | emsa | 9 |
-| envi | 1 |
+| envi | 5 |
 | esri-ascii-grid | 1 |
 | evt3 | 1 |
 | fits | 20 |

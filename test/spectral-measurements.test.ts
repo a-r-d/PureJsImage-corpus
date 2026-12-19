@@ -6,6 +6,30 @@ import { checkUnavailableWindow } from '../src/purejsimage/spectral.js';
 import { validateSemantics } from '../src/validation/semantic.js';
 import { createSchemaValidators } from '../src/validation/schema.js';
 
+it('keeps the three ENVI encodings equivalent and shares only the BIP payload with the unitless control', async () => {
+  const catalog = await loadCatalog();
+  const cases = catalog.cases.filter((c) => c.id.startsWith('scientific/envi/signal-'));
+  const cube = (suffix: string) => {
+    const c = cases.find((c) => c.id === 'scientific/envi/signal-' + suffix);
+    if (!c || c.expected.comparison.method !== 'regions') throw new Error('Missing signal');
+    return {
+      payload: c.assets.find((a) => a.role === 'payload')?.sha256,
+      header: c.assets.find((a) => a.role === 'header')?.sha256,
+      regions: c.expected.comparison.regions,
+    };
+  };
+  const bip = cube('bip');
+  const control = cube('unitless');
+  expect(control.payload).toBe(bip.payload);
+  expect(control.header).not.toBe(bip.header);
+  expect(control.regions[1]?.unavailableWindow?.unit).toBe('nm');
+  expect(control.regions[0]).toEqual(bip.regions[0]);
+  expect(cube('bsq').regions).toEqual(bip.regions);
+  expect(cube('bil').regions).toEqual(bip.regions);
+  expect(bip.regions[1]?.validMask?.filter((v) => !v)).toHaveLength(7);
+  expect(new Set([bip.payload, cube('bsq').payload, cube('bil').payload]).size).toBe(3);
+});
+
 const selection = {
   displayAxes: ['x', 'y'],
   fixedIndices: [],

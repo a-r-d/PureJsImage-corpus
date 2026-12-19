@@ -74,10 +74,49 @@ def wdf(path):
     return regions
 
 
+def envi(path):
+    import rasterio
+    with rasterio.open(path.with_suffix(".bin")) as raster:
+        tags = raster.tags(ns="ENVI")
+        centers = np.array([float(s) for s in tags["wavelength"].strip("{}").split(",")])
+        unit = tags.get("wavelength_units")
+        data = raster.read()
+        if (data.shape != (11, 5, 7) or data.dtype.name != "int16" or
+                raster.nodata != -32768 or tags["header_offset"] != "3"):
+            raise ValueError("Unexpected signal geometry, marker or header offset")
+        np.testing.assert_array_equal(raster.read_masks() != 0, data != -32768)
+    axes = [dict(id="x", length=7), dict(id="y", length=5)]
+    if unit is None:
+        # Centers alone cannot specify a physical unit. Still check the last band.
+        return [dict(dataset="raster", sampleType="int16",
+                     axes=axes + [dict(id="channel", length=11, coordinateType="lookup",
+                                      lookup=centers.tolist())],
+                     selection=xy_selection(4, 3, 3, 2, channel=10),
+                     values=data[10, 3:, 4:].ravel().tolist(),
+                     unavailableWindow={"spectralAxis": "channel", "unit": "nm",
+                                        "from": 410.25, "to": 414})]
+    if unit != "nm":
+        raise ValueError("Unknown wavelength unit")
+    region = peak_ratio("raster", axes, xy_selection(2, 1, 4, 3), "channel", unit, None,
+                        centers, data[:, 1:4, 2:6].transpose(1, 2, 0),
+                        [(410.25, 414), (419, 427.5), (470, 490.25), (505, 540)], -32768)
+    for p, value in enumerate(region["values"][6::7]):
+        x, y = 2 + p % 4, 1 + p // 4
+        expected = None if (x, y) in ((4, 2), (3, 3), (5, 2)) else (34 + 4*x) / (6 + 3*y)
+        if value != expected:
+            raise ValueError(f"ENVI analytic ratio differs at {(x, y)}")
+    return [region]
+
+
 def reference(path, family, domain):
-    if family != "wdf" or domain != "scientific":
+    if domain != "scientific":
+        raise ValueError("Expected a scientific measurement")
+    if family == "wdf":
+        regions = wdf(path)
+    elif family == "envi" and path.name == "signal.hdr":
+        regions = envi(path)
+    else:
         raise ValueError("Unknown measurement recipe")
-    regions = wdf(path)
     evidence = dict(implementation="numpy", version=version("numpy"),
                     operation="measurements.py", result="success")
     for region in regions:

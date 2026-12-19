@@ -87,6 +87,32 @@ all three Renishaw maps. For StreamLine it also checks a digest of the
 complete sum map for channels 100 through 163 in spatial row order.
 These eight additional selections leave the earlier evidence intact.
 
+### Small offline signal controls
+
+The [offline collection](../catalog/collections/verified-measurements-smoke.json)
+can run in a fresh checkout without instrument downloads. Use the commands
+above with `--collection verified-measurements-smoke` and add `--offline` to
+the sync command. The four ENVI cases share one logical 7 × 5 × 11 control.
+The original 3 × 2 `scientific/envi/bsq-int16` and the three georeferenced
+`geo/envi` cases have two bands and no wavelength selection.
+
+The [generator](../src/generators/fixtures.ts) writes int16 samples and a
+three-byte prefix. BIL is big-endian. BSQ and BIP are little-endian.
+Rasterio 1.5.2 reads all bands and identifies the eleven irregular centers,
+header offset and missing marker. NumPy 2.5.5 checks the corrected ratio
+in the 4 × 3 rectangle at (2, 1). The four intervals in nm are
+[410.25, 414], [419, 427.5], [470, 490.25] and [505, 540]. A common
+background of `11x + 79y − 300` cancels. The ratio is
+`(34 + 4x) / (6 + 3y)` except at (4, 2) where the corrected denominator
+is zero and at (3, 3) and (5, 2) where a sample is missing. The three
+layouts must have identical results and masks.
+
+The unitless control reuses the entire BIP binary. Its header omits only
+the unit line. The final raw channel remains readable at (4, 3) over 3 × 2
+pixels. The `unavailableWindow` field records the physical request that
+cannot be justified. A missing API is reported as unsupported. The test
+requires a specific calibration refusal after the raw sample check.
+
 ## Satellite acquisitions
 
 The [collection](../catalog/collections/satellite-acquisitions.json) has 80

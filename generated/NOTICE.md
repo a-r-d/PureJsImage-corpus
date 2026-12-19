@@ -1946,6 +1946,10 @@ Cases:
 - scientific/cbf/uint8-3x2
 - scientific/ebsd-text/two-phase-ang
 - scientific/envi/bsq-int16
+- scientific/envi/signal-bil
+- scientific/envi/signal-bip
+- scientific/envi/signal-bsq
+- scientific/envi/signal-unitless
 - scientific/fits/int16-3x2
 - scientific/gsf/float32-3x2
 - scientific/meta-image/int16-3x2

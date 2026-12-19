@@ -7,6 +7,10 @@
   "networkPolicy": "optional",
   "maximumVendoredBytes": 26214400,
   "caseIds": [
+    "scientific/envi/signal-bil",
+    "scientific/envi/signal-bip",
+    "scientific/envi/signal-bsq",
+    "scientific/envi/signal-unitless",
     "scientific/velox-emd/superx-unbound-spectrum",
     "scientific/velox-emd/ultrax-eels-eds",
     "scientific/wdf/renishaw-renishaw-test-map-wdf",

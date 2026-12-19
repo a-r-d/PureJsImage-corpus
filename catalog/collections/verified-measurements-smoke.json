@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "verified-measurements-smoke",
+  "title": "Offline scientific measurements",
+  "description": "Small self-contained controls for scientific measurement workflows.",
+  "intendedUse": "Run numerical and missing-calibration checks without external inputs.",
+  "networkPolicy": "offline",
+  "maximumVendoredBytes": 2097152,
+  "caseIds": [
+    "scientific/envi/signal-bil",
+    "scientific/envi/signal-bip",
+    "scientific/envi/signal-bsq",
+    "scientific/envi/signal-unitless"
+  ],
+  "selectors": [],
+  "exclusions": []
+}
