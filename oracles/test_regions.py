@@ -53,13 +53,32 @@ class IndependentMeasurements(unittest.TestCase):
                 check_sources("raman", path)
 
     def test_range_controls_hash_masks_in_pixel_order(self):
-        from remote_windows import digest
+        from measurements import digest
         encoded = bytes.fromhex("3ff800000000000001 000000000000000000 c00000000000000001")
         region = {"values": [1.5, None, -2], "validMask": [True, False, True]}
         self.assertEqual(digest(region), hashlib.sha256(encoded).hexdigest())
         for values in [[1.5, 0, -2], [1.5, None, np.inf], [None, None, -2], [1.5, None]]:
             with self.assertRaises(ValueError):
                 digest(dict(region, values=values))
+
+    def test_bcf_digests_include_disjoint_channels_and_original_uint32_counts(self):
+        from bcf_measurements import map_digests
+        centers = np.arange(2048, dtype=np.float64) / 100
+        data = np.zeros((4, 4, 2048), dtype=np.uint32)
+        data[:, :, 100] = 70000
+        data[:, :, 101] = 3
+        data[3, 3, -1] = 27
+        result = map_digests(centers, data)
+        self.assertEqual(result["single"], hashlib.sha256(struct.pack(">dB", 70000, 1) * 16).hexdigest())
+        self.assertEqual(result["pair"], hashlib.sha256(struct.pack(">dB", 70003, 1) * 16).hexdigest())
+        distant = struct.pack(">dBdB", 70000, 1, 0, 1) * 15 + struct.pack(">dBdB", 70000, 1, 27, 1)
+        self.assertEqual(result["distant"], hashlib.sha256(distant).hexdigest())
+        self.assertEqual(result["invalidRatios"], 16)
+        self.assertEqual(result["channels"], 28 + 21 + 26 + 11)
+        packed = bytes(4 * 48) + struct.pack(">I", 70000) + bytes(4 * 37)
+        self.assertEqual(result["samples"], hashlib.sha256(packed * 16).hexdigest())
+        with self.assertRaisesRegex(ValueError, "increasing"):
+            map_digests(centers[::-1], data)
 
     def test_stac_offset_is_applied_once_before_cloud_screening(self):
         from stac_control import generate, reference

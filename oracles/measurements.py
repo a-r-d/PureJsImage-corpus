@@ -1,10 +1,21 @@
 """Independent physical selections. Only the requested samples enter arithmetic."""
 import hashlib
+import struct
 from importlib.metadata import version
 
 import numpy as np
 
 from instrument_maps import series, wdf_grid, xy_selection
+
+
+def digest(region):
+    """Pixel-major binary64 values followed individually by validity bytes."""
+    h = hashlib.sha256()
+    for value, valid in zip(region["values"], region["validMask"], strict=True):
+        if valid != (value is not None) or (valid and not np.isfinite(value)):
+            raise ValueError("Inconsistent measurement validity")
+        h.update(struct.pack(">dB", value if valid else 0, int(valid)))
+    return h.hexdigest()
 
 
 def peak_ratio(dataset, axes, selection, axis, unit, sample_unit, centers, cube, bounds, missing=None):

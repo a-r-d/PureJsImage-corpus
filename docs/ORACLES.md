@@ -151,6 +151,32 @@ background B, both corrected peaks and their ratio. Each result occupies
 nine bytes. Pack a big-endian float64 followed by its validity byte.
 Use zero and 0 for an invalid result. A measured zero has validity 1.
 
+### Packed BCF window benchmarks
+
+After syncing the collection, run this offline from the corpus root.
+
+```sh
+.cache/oracles/bin/python -B oracles/bcf_measurements.py
+```
+
+The three complete maps have 2,048 channels. Check the asset digest,
+pixel occupancy and differences from the stored spectrum before using
+RosettaSciIO 0.16.0 to compute the controls. The sparse map cannot
+serve as a complete acquisition.
+
+* Sum channel 100, then channels 100 and 101 inclusive. For two distant
+  windows, return counts at 100 and 2,047 as separate products.
+* Resolve all four physical windows in `WINDOWS` against each embedded
+  keV axis. Check all seven products on the whole XY map, the existing
+  3 × 2 selection at (1, 2) and the bottom-right pixel. Hash big-endian
+  float64 values and mask bytes in pixel order as above.
+* For the whole map, hash the union of 82 selected channels as
+  big-endian uint32 counts in Y, X, increasing channel order. A valid
+  zero is distinct from an invalid ratio.
+
+These timing controls use the cataloged acquisitions. They do not add
+cases, vendored bytes or catalog regions.
+
 ### Offline measurement task scoring
 
 The library's `benchmark/scientific/agent-eval.ts` creates six local

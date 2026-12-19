@@ -2,27 +2,16 @@
 import hashlib
 import json
 from pathlib import Path
-import struct
 
 import numpy as np
 
 from instrument_maps import wdf_grid, xy_selection
-from measurements import peak_ratio
+from measurements import digest, peak_ratio
 
 MAPS = {
     "streamline": "scientific/wdf/renishaw-renishaw-test-streamline-wdf",
     "wood": "scientific/wdf/wood-delignified-se-acetylated",
 }
-
-
-def digest(region):
-    """Pixel-major binary64 values followed individually by validity bytes."""
-    h = hashlib.sha256()
-    for value, valid in zip(region["values"], region["validMask"], strict=True):
-        if valid != (value is not None) or (valid and not np.isfinite(value)):
-            raise ValueError("Inconsistent measurement validity")
-        h.update(struct.pack(">dB", value if valid else 0, valid))
-    return h.hexdigest()
 
 
 def measure(case, root):
