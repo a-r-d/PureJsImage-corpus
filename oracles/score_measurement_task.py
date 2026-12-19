@@ -110,6 +110,50 @@ def check_identities(task, root, project):
               and identity["digest"] == digest, "Wrong original digest")
 
 
+def canonical(value):
+    # These three fixture plans contain only simple decimal numbers and ASCII keys.
+    # Keep this encoding local to the pinned tasks.
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
+def fingerprint(domain, value):
+    return hashlib.sha256((domain + "\0" + canonical(value)).encode()).hexdigest()
+
+
+def check_project(job, project):
+    """Bind this one-node measurement to the submitted source, rectangle and calculation."""
+    request = job["request"]
+    roi = dict(schemaVersion=1, id="selection", coordinateSpace="pixel", axisIds=["x", "y"],
+               fixedIndices=[], geometry=dict(kind="rectangle", **request["roi"]))
+    roi_domain = "purejsimage.roi-semantics.v1"
+    roi_hash = fingerprint(roi_domain, canonical(roi))
+    check(project["roiSet"] == dict(schemaVersion=1, rois=[roi]) and job["roiHash"] == roi_hash,
+          "Wrong measurement rectangle or ROI hash")
+    ref, = project["sourceReferences"]
+    selection, source = sorted(project["bindings"], key=lambda b: b["input"])
+    check(selection["input"] == "selection" and selection["value"] == dict(kind="roi", roiId="selection")
+          and selection["identity"] == dict(kind="semantic-json", domain=roi_domain, sha256=roi_hash)
+          and source["input"] == "source" and source["identity"] == ref["identity"]
+          and source["value"] == dict(kind="source", sourceReference=ref["id"])
+          and ref["identity"]["reader"] == job["reader"]
+          and ref["identity"]["datasetId"] == request["datasetId"], "Wrong project bindings")
+    graph = project["graph"]
+    node, = graph["nodes"]
+    parameters = {k: v for k, v in request.items() if k not in ("schemaVersion", "operation", "roi")}
+    parameters["selectionHash"] = fingerprint("purejsimage.measurements.selection.v1",
+                                             {k: job[k] for k in ("reader", "spatialAxes", "selection")})
+    check(node["parameters"] == parameters and
+          node["operation"] == dict(id="purejsimage.measurements." + request["operation"], version=1),
+          "Project operation differs from the job")
+    ordered = dict(graph, inputs=sorted(graph["inputs"], key=lambda i: i["name"]))
+    graph_hash = fingerprint("purejsimage.analysis-graph.canonical-json.v2", ordered)
+    identities = [{k: b[k] for k in ("input", "valueType", "identity")} for b in (selection, source)]
+    binding_hash = fingerprint("purejsimage.analysis-bindings.v1", identities)
+    invocation = fingerprint("purejsimage.analysis-invocation.v1", dict(graphHash=graph_hash, bindingHash=binding_hash))
+    check(project["hashes"] == dict(graph=graph_hash, bindings=binding_hash, invocation=invocation)
+          and job["graphHash"] == graph_hash, "Incorrect project hashes")
+
+
 def check_eds(job, bundle):
     # Small synthetic SFS, pinned above. At row 0, X=1 contains the
     # nibble pair 0x18, a 19-count run and two trailing events (1, 2).
@@ -121,8 +165,9 @@ def check_eds(job, bundle):
     selection = job["selection"]
     check(selection["centers"] == [0.25, 0.375, 0.5, 0.625] and
           selection["selectedIndices"] == [0, 1, 2, 3], "Wrong EDS calibration")
-    for axis, step in zip(job["spatialAxes"], [0.5, 0.75], strict=True):
-        check(axis["unit"] == "µm" and axis["coordinates"] == dict(type="linear", origin=0, step=step),
+    for axis, step, length in zip(job["spatialAxes"], [0.5, 0.75], [3, 2], strict=True):
+        check(axis["length"] == length and axis["unit"] == "µm"
+              and axis["coordinates"] == dict(type="linear", origin=0, step=step),
               "Wrong microscope grid")
 
 
@@ -168,6 +213,50 @@ def check_summary(task, job, bundle, project, summary):
               "Product summary differs from independently checked values")
 
 
+def reported_bytes(task, root, manifest, summary):
+    observed = manifest["observed"]
+    job = manifest["job"]
+    costs, limits, access = job["costs"], job["limits"], job["withSubset"]
+    sizes = [(root / path).stat().st_size for path, _ in SOURCES[task].values()]
+    # Every task resource fits in a single 1 MiB identity read.
+    identity = dict(bytes=sum(sizes), largestRead=max(sizes), reads=len(sizes))
+    check(observed["identityBefore"] == identity == observed["identityAfter"]
+          and costs["identityPasses"] == 2
+          and costs["identityBytesPerPass"] == sum(sizes) <= limits["maxIdentityBytes"],
+          "Identity I/O differs from the original files")
+    roi = job["request"]["roi"]
+    output_bytes = (5 if task == "ndvi" else 7 * 9) * roi["width"] * roi["height"]
+    kernel = observed["kernel"]
+    check(costs["outputBytesWithMask"] == output_bytes
+          and costs["selectedSampleBytes"] == summary["embeddedSampleBytes"] <= limits["maxSubsetBytes"]
+          and kernel["liveLeases"] == 0 and kernel["droppedAllocations"] == 0
+          and type(kernel["peakManagedBytes"]) is int
+          and 0 < kernel["peakManagedBytes"] <= access["maxKernelBytes"] <= limits["maxWorkingBytes"],
+          "Inconsistent output or memory costs")
+    total = 2 * sum(sizes)
+    for phase in ("metadata", "revalidation", "execution"):
+        stats = observed[phase]
+        n, reads, largest = stats["bytes"], stats["reads"], stats["largestRead"]
+        check(all(type(i) is int and 0 <= i <= 1 << 26 for i in (n, reads, largest)), "Invalid I/O report")
+        if phase == "execution" and task == "eds-b":
+            check(n == reads == largest == 0, "Packed BCF acquisition is already in memory")
+            continue
+        scope = "Execution" if phase == "execution" else "Metadata"
+        check(0 < reads <= n <= reads * largest and largest <= min(n, max(sizes))
+              and reads <= limits["max" + scope + "Reads"] and n <= limits["max" + scope + "Bytes"],
+              "Inconsistent source read counts")
+        if phase == "execution":
+            check(largest <= access["maxReadBytes"], "Execution exceeds a read limit")
+            if task == "ndvi":
+                check(n >= job["selection"]["minimumExecutionBytes"]
+                      and reads >= job["selection"]["minimumExecutionReads"], "Incomplete JP2 scan")
+            else:
+                check(n >= summary["embeddedSampleBytes"] and n % 4 == 0 and largest % 4 == 0,
+                      "Incomplete WDF selection")
+        total += n
+    return total
+
+
 def check_measurement(task, root, answer):
     check({p.name for p in answer.iterdir()} == {"job.json", "result", "verify.json"},
           "Need job.json, result and verify.json")
@@ -178,9 +267,10 @@ def check_measurement(task, root, answer):
     check(job == manifest["job"], "Saved job differs from executed job")
     project = read_doc(bundle / "project.json")
     check_identities(task, root, project)
+    check_project(job, project)
     proof = read_doc(answer / "verify.json")
-    check(proof["mode"] == "original" and proof["verified"] is True
-          and proof["firstDifference"] is None
+    check(proof["schemaVersion"] == 1 and proof["mode"] == "original" and proof["verified"] is True
+          and proof["firstDifference"] is None and proof["checks"]["subsetRecomputed"] is False
           and all(proof["checks"][k] is True for k in ("originalContentMatched", "integrity",
                   "embeddedSamplesMatched", "numericValuesAndMaskMatched"))
           and proof["summary"] == read_doc(bundle / "summary.json"), "Original check missing or mismatched")
@@ -190,12 +280,9 @@ def check_measurement(task, root, answer):
         check_eds(job, bundle)
     elif task == "ndvi":
         check_safe(job, bundle, root)
-    reads = [manifest["observed"][k]["bytes"] for k in
-             ("metadata", "revalidation", "identityBefore", "execution", "identityAfter")]
-    check(all(type(n) is int and 0 <= n <= 1 << 26 for n in reads), "Invalid I/O report")
     return dict(outcome="measured", checkedValues=report["checkedValues"],
                 valid=report["validRatio"], invalid=report["invalidRatio"],
-                reportedSourceBytes=sum(reads))
+                reportedSourceBytes=reported_bytes(task, root, manifest, proof["summary"]))
 
 
 def check_decline(task, answer):

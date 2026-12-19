@@ -149,6 +149,26 @@ def check_source(source, project, job, indices, centers, samples):
         raise ValueError("Selected samples differ from native stage positions")
 
 
+def check_products(selection, request, indices, groups):
+    """Check the saved recipe as well as its seven numerical planes."""
+    if (selection["kind"] != "spectral" or selection["inclusion"] != "inclusive-centers"
+            or selection["invalid"] != "propagate-nodata-nonfinite-zero-divisor"
+            or selection["missingSamples"] != []):
+        raise ValueError("Unexpected spectral selection or missing-sample policy")
+    expected = []
+    for i, (key, group) in enumerate(zip(WINDOWS, groups, strict=True)):
+        expected.append(dict(name=PRODUCTS[i], kind="window", unit="counts",
+                             reduction="mean" if i % 2 else "sum", indices=indices[group].tolist(),
+                             **request[key]))
+    for name, peak, background, group in (("netA", "sumA", "meanA", groups[0]),
+                                          ("netB", "sumB", "meanB", groups[2])):
+        expected.append(dict(name=name, kind="correction", unit="counts", peak=peak,
+                             background=background, peakChannels=len(group)))
+    expected.append(dict(name="ratio", kind="ratio", unit="1", numerator="netA", denominator="netB"))
+    if selection["outputs"] != expected:
+        raise ValueError("Recorded products differ from the requested windows or arithmetic")
+
+
 def verify_spectra(job, project, files, source):
     request = job["request"]
     selection = job["selection"]
@@ -174,12 +194,7 @@ def verify_spectra(job, project, files, source):
     if source is not None:
         check_source(source, project, job, indices, centers, samples)
     groups, measured, valid = calculate(samples, centers, request)
-    outputs = selection["outputs"]
-    if tuple(item["name"] for item in outputs) != PRODUCTS:
-        raise ValueError("Unexpected product order")
-    for group, output in zip(groups, outputs[:4], strict=True):
-        if list(indices[group]) != output["indices"]:
-            raise ValueError("Window indices differ")
+    check_products(selection, request, indices, groups)
     return samples.size, measured, valid, PRODUCTS
 
 

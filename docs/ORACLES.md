@@ -93,7 +93,8 @@ directly. The subset has shape Y, X, channel. Values and masks have shape
 product, Y, X. The check verifies file sizes and SHA-256, reads only the
 expected NPY v1 shapes and types and compares values and masks with zero
 tolerance. For spectroscopy it selects the inclusive windows again and
-checks all seven products.
+checks all seven products. The saved reduction, unit, correction factors,
+ratio operands and missing-sample policy must also agree with the recipe.
 
 ```sh
 .cache/oracles/bin/python -B oracles/verify_measurement.py /path/to/result
@@ -225,9 +226,17 @@ separate workspace when the candidate may still be editing files.
 All three numeric tasks check source bindings and the plan, verify
 the saved original-check receipt against the result summary, replay
 the subset and compare every output and mask at zero tolerance.
-The reported logical I/O is taken from the saved result or inspection.
-It does not measure other tools the candidate might have used. The
-operator records time, interventions and token counts separately.
+For these fixed tasks the scorer independently computes the hashes of
+the rectangle, selection, graph, bindings and invocation. The JSON
+encoding applies to the decimal numbers and ASCII keys in these tasks.
+Use the library's verifier for other projects.
+
+The logical I/O comes from the saved result or inspection. A measured
+answer must account for both complete identity reads, respect the
+declared read and memory limits and release the recorded kernel leases.
+The scorer checks these totals against the input sizes and selected
+samples. It cannot observe separate tools the candidate might have used.
+The operator records time, interventions and token counts separately.
 These tasks add no assets or catalog regions.
 
 ### Small offline signal controls

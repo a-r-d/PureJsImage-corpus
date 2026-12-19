@@ -13,6 +13,38 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_scored_costs_include_both_original_reads_and_stay_within_budget(self):
+        from score_measurement_task import reported_bytes
+        access = dict(maxKernelBytes=512, maxReadBytes=96)
+        limits = dict(maxMetadataReads=18, maxMetadataBytes=920, maxExecutionReads=3,
+                      maxExecutionBytes=96, maxIdentityBytes=920, maxSubsetBytes=96, maxWorkingBytes=512)
+        costs = dict(identityPasses=2, identityBytesPerPass=920, selectedSampleBytes=96,
+                     outputBytesWithMask=378)
+        job = dict(request=dict(roi=dict(width=3, height=2)), costs=costs, limits=limits, withSubset=access)
+        identity = dict(bytes=920, largestRead=920, reads=1)
+        metadata = dict(bytes=844, largestRead=512, reads=17)
+        execution = dict(bytes=96, largestRead=32, reads=3)
+        kernel = dict(liveLeases=0, droppedAllocations=0, peakManagedBytes=502)
+        observed = dict(metadata=metadata, revalidation=metadata, identityBefore=identity,
+                        identityAfter=identity, execution=execution, kernel=kernel)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "raman.wdf").write_bytes(bytes(920))
+
+            def count(record):
+                return reported_bytes("raman", root, dict(observed=record, job=job),
+                                      dict(embeddedSampleBytes=96))
+
+            self.assertEqual(count(observed), 3624)
+            for key, update in (("identityAfter", {"bytes": 0}), ("metadata", {"reads": 0}),
+                                ("execution", {"largestRead": 31}), ("execution", {"bytes": 95}),
+                                ("kernel", {"liveLeases": 1}), ("kernel", {"peakManagedBytes": 513})):
+                with self.subTest(key=key, update=update), self.assertRaises(ValueError):
+                    count({**observed, key: {**observed[key], **update}})
+            limits["maxIdentityBytes"] -= 1
+            with self.assertRaisesRegex(ValueError, "Identity I/O"):
+                count(observed)
+
     def test_task_inventory_counts_empty_directories_too(self):
         from score_measurement_task import inventory
         with TemporaryDirectory() as root:
@@ -263,6 +295,33 @@ class IndependentMeasurements(unittest.TestCase):
         _, products, valid = calculate(raw, centers, request)
         np.testing.assert_array_equal(products[:, 0, 0], [4, 3, 70002, 70000, -2, 2, -1])
         self.assertTrue(valid.all())
+
+    def test_check_the_saved_arithmetic_even_when_the_samples_are_correct(self):
+        from score_measurement_task import expected_request
+        from verify_measurement import check_products, members
+        request = expected_request("eds-b")
+        indices = np.arange(4)
+        groups = members(np.array([0.25, 0.375, 0.5, 0.625]), request)
+        outputs = [
+            dict(name="sumA", kind="window", reduction="sum", unit="counts", indices=[0, 1], **request["peakA"]),
+            dict(name="meanA", kind="window", reduction="mean", unit="counts", indices=[2], **request["backgroundA"]),
+            dict(name="sumB", kind="window", reduction="sum", unit="counts", indices=[3], **request["peakB"]),
+            dict(name="meanB", kind="window", reduction="mean", unit="counts", indices=[1], **request["backgroundB"]),
+            dict(name="netA", kind="correction", unit="counts", peak="sumA", background="meanA", peakChannels=2),
+            dict(name="netB", kind="correction", unit="counts", peak="sumB", background="meanB", peakChannels=1),
+            dict(name="ratio", kind="ratio", unit="1", numerator="netA", denominator="netB"),
+        ]
+        selection = dict(kind="spectral", inclusion="inclusive-centers", missingSamples=[],
+                         invalid="propagate-nodata-nonfinite-zero-divisor", outputs=outputs)
+        check_products(selection, request, indices, groups)
+        for index, update in [(0, dict(reduction="mean")), (1, dict(indices=[1])), (2, dict(unit="keV")),
+                              (4, dict(peakChannels=1)), (6, dict(denominator="netA"))]:
+            altered = outputs.copy()
+            altered[index] = dict(altered[index], **update)
+            with self.assertRaisesRegex(ValueError, "Recorded products"):
+                check_products(dict(selection, outputs=altered), request, indices, groups)
+        with self.assertRaisesRegex(ValueError, "policy"):
+            check_products(dict(selection, invalid="all-valid"), request, indices, groups)
 
     def test_bcf_sparse_occupancy_differs_from_a_zero_spectrum(self):
         from bcf_measurements import occupancy
