@@ -1,0 +1,69 @@
+src/generators/fixtures.ts
+  s_54f3aec499a630::t_b129efd0e18bf6 151-157,161-174,176,194,199-200,701-702
+  s_54f3aec499a630::t_fbb74e1c9d4df4 158-160,175,177-193,195-198
+catalog/collections/verified-measurements-smoke.json
+  s_54f3aec499a630::t_c9807673b59af6 1-17
+assets/vendored/sha256/5f/5fbf11b5fb7299426942b8465362d22b417b32f34b51ebd6f65246bf1cd59bf8
+  s_54f3aec499a630::t_c9807673b59af6 1-12
+recipes/generated/scientific-envi-signal-bsq.json
+  s_54f3aec499a630::t_c9807673b59af6 1-12
+catalog/collections/verified-measurements.json
+  s_54f3aec499a630::t_c9807673b59af6 10-13
+assets/vendored/sha256/d8/d87eef3808f4131905f67157989c9660ada3c3a33f53d333af75bc67de017bd1
+  s_54f3aec499a630::t_c9807673b59af6 1-12
+oracles/measurements.py
+  s_54f3aec499a630::t_a5ae2142f94964 77-110,112-118
+catalog/cases/scientific/scientific-envi-signal-bsq.json
+  s_54f3aec499a630::t_c9807673b59af6 1-404
+catalog/cases/scientific/scientific-envi-signal-bil.json
+  s_54f3aec499a630::t_c9807673b59af6 1-404
+README.md
+  s_54f3aec499a630::t_c9807673b59af6 21,218,369
+generated/checksums.sha256
+  s_54f3aec499a630::t_c9807673b59af6 20,43,73,79,85,89,99
+assets/vendored/sha256/35/3583eb0896ab8c95d71086ff12efc1fd0ab1a268aed314cd607d7b6d4924e9aa
+  s_54f3aec499a630::t_c9807673b59af6 1-11
+assets/vendored/sha256/e3/e3e94d066569ff14294a17a6b575daca7f8b04fd0697c2b9a0164440c880f0de
+  s_54f3aec499a630::t_c9807673b59af6 1-12
+recipes/generated/scientific-envi-signal-bil.json
+  s_54f3aec499a630::t_c9807673b59af6 1-12
+catalog/cases/scientific/scientific-envi-signal-unitless.json
+  s_54f3aec499a630::t_c9807673b59af6 1-220
+generated/coverage.json
+  s_54f3aec499a630::t_c9807673b59af6 3,6,11-12,24,26,30,32-33,48,53,58,95,267,420,424,431,436,442,449,456,468,475-476,483,490,493,497,524
+generated/cases.jsonl
+  s_54f3aec499a630::t_c9807673b59af6 362-365
+generated/coverage.md
+  s_54f3aec499a630::t_c9807673b59af6 3,19,27,35,75,250,406,413,423,431,440,450,460,475,485-486,499,517,523,530,560
+catalog/cases/scientific/scientific-envi-signal-bip.json
+  s_54f3aec499a630::t_c9807673b59af6 1-398
+docs/ORACLES.md
+  s_54f3aec499a630::t_19f75112c424fb 90-115
+recipes/generated/scientific-envi-signal-bip.json
+  s_54f3aec499a630::t_c9807673b59af6 1-12
+recipes/generated/scientific-envi-signal-unitless.json
+  s_54f3aec499a630::t_c9807673b59af6 1-12
+test/spectral-measurements.test.ts
+  s_54f3aec499a630::t_fd19bcf06875e6 9,11-19,29-30
+  s_54f3aec499a630::t_19f75112c424fb 10,20-28,31-32
+generated/NOTICE.md
+  s_54f3aec499a630::t_c9807673b59af6 1949-1952
+generated/catalog.json
+  s_54f3aec499a630::t_707c8c39cc0828 84004-85660,144129-144132,144142-144158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f39b5830e2a5d2daa56cadf8397245fc5d68175a",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
