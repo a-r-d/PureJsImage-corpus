@@ -1,0 +1,23 @@
+oracles/remote_windows.py
+  s_54f3aec499a630::t_061f8f60b4ef40 1-62
+docs/ORACLES.md
+  s_54f3aec499a630::t_562e5530111901 134-153
+oracles/test_regions.py
+  s_54f3aec499a630::t_c842d9254077d4 16-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b6751231222a61013646ba8e9ba09478d60a276",
+  "prompts": {},
+  "sessions": {
+    "s_54f3aec499a630": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cf2-b981-7850-ad6b-45e7a404712c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
