@@ -24,12 +24,12 @@ npm run corpus -- verify --collection verified-measurements --offline
 npm run report:purejsimage -- --library ../PureJsImage --offline --collection verified-measurements --output .cache/measurements/report
 ```
 
-The collection uses 99 paths backed by 98 distinct blobs. Two ENVI
+The collection uses 103 paths backed by 102 distinct blobs. Two ENVI
 headers refer to the same BIP binary. Keep [case records](../catalog/cases)
 with the results. They identify the exact companion paths, source and
 case revisions, sizes, SHA-256 digests, rights, attribution, privacy
 review and the reference software used for each selection. Keep the
-15 cases with unknown redistribution rights external. The [offline
+16 cases with unknown redistribution rights external. The [offline
 subset](../catalog/collections/verified-measurements-smoke.json) covers
 all eight self-contained cases. Keep comparison reports private.
 
@@ -156,6 +156,36 @@ the unit line. The final raw channel remains readable at (4, 3) over 3 × 2
 pixels. The `unavailableWindow` field records the physical request that
 cannot be justified. A missing API is reported as unsupported. The test
 requires a specific calibration refusal after the raw sample check.
+
+### ENVI sensor data
+
+Use the extensionless payload as the entry point. Its only companion
+is the same name with `.hdr` appended. Both pairs stay external.
+[Rasterio](../oracles/containers.py) reads the middle band and
+[NumPy](../oracles/measurements.py) decodes the entire binary according
+to the inspected layout. The recipe checks every native value against
+Rasterio and compares the regions below exactly.
+
+* The [apple sample](https://doi.org/10.5281/zenodo.20719557) has a
+  1,966,080-byte float32 BSQ payload and a 991-byte header. The record
+  describes 400 to 1,000 nm. The header contains 120 coordinates and
+  no unit. Check the header on its own. Decline 500 through 550 nm.
+  Preserve the negative sample at (51, 19) on band zero and the last
+  4 × 3 block of band 119. All pixel and band indices start at zero.
+  The [case](../catalog/cases/scientific/scientific-envi-apple-skin-flesh.json)
+  cites Jurewicz and colleagues and the CC BY 4.0 license for the
+  published sample. The remaining study data are outside this case.
+* The [PlantCV Headwall reference](../catalog/cases/scientific/scientific-envi-headwall-dark.json)
+  has a 3,129,600-byte uint16 BIL payload and a 9,416-byte header.
+  One line spans 1,600 detector positions and 978 channels. The
+  [pinned header](https://github.com/danforthcenter/plantcv/blob/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/tests/testdata/darkReference.hdr)
+  gives nm. Use channels 100–103, 175–177, 476–481 and 970–977 in
+  the four-window formula at positions 1444 through 1452. At 1446
+  the denominator is exactly `84 − 6 × 14 = 0`. Only the ratio is
+  missing. Check the final raw channel and independently sum every
+  channel at the last three positions in uint64. The sums are 13,901,
+  15,345 and 14,368. This file measures the dark baseline. No sample
+  reflectance is inferred. Rights to the sensor data remain unconfirmed.
 
 ### HDF5 chunk boundaries
 
@@ -792,7 +822,7 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 558 cases
+original tools for these 75 cases were not rerun here. The other 560 cases
 have local Python replay. A single measurement covers its stated view and
 cannot certify the entire dataset.
 

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "apple-hyperspectral-20719557",
+  "project": "Sample Hyperspectral Apple Skin and Flesh Dataset (SFTCI study)",
+  "homepage": "https://zenodo.org/records/20719557",
+  "sourceType": "archive",
+  "trackingRef": "https://zenodo.org/records/20719557",
+  "pinnedRevision": "10.5281/zenodo.20719557",
+  "evidence": {
+    "sourceUrls": [
+      "https://zenodo.org/records/20719557",
+      "https://doi.org/10.5281/zenodo.20719557",
+      "https://zenodo.org/api/records/20719557"
+    ],
+    "licenseUrls": [
+      "https://zenodo.org/records/20719557",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "defaultRedistribution": "allowed",
+  "expectedStability": "release",
+  "updatePolicy": "Review each new source revision and recheck the header and binary together.",
+  "notes": [
+    "The public sample has an extensionless binary and a text header. Retain only these two ENVI companions in the external cache.",
+    "Maciej Jurewicz, Bartosz Świderski, Paulina Lipińska and Sylwia Stachowiak. Sample Hyperspectral Apple Skin and Flesh Dataset (SFTCI study). Zenodo (2026). https://doi.org/10.5281/zenodo.20719557 (CC BY 4.0)."
+  ]
+}

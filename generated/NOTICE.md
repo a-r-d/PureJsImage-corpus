@@ -498,6 +498,18 @@ Cases:
 
 ## Asset redistribution rights unconfirmed
 
+Evidence: https://github.com/danforthcenter/plantcv/blob/76b9ecd4c8062b16e2e0ced253ec613bb22ed210/LICENSE
+
+Attribution:
+
+- PlantCV contributors. Headwall Hyperspec III dark reference, tests/testdata/darkReference and darkReference.hdr.
+
+Cases:
+
+- scientific/envi/headwall-dark
+
+## Asset redistribution rights unconfirmed
+
 Evidence: https://github.com/ecmwf/cfgrib/tree/86cf6c29c4239b347162c900c3141df3d7557902
 
 Attribution:
@@ -2063,6 +2075,18 @@ Attribution:
 Cases:
 
 - scientific/wdf/wood-delignified-se-acetylated
+
+## Creative Commons Attribution 4.0 International
+
+Evidence: https://zenodo.org/records/20719557
+
+Attribution:
+
+- Maciej Jurewicz, Bartosz Świderski, Paulina Lipińska and Sylwia Stachowiak. Sample Hyperspectral Apple Skin and Flesh Dataset (SFTCI study). Zenodo (2026). https://doi.org/10.5281/zenodo.20719557 (CC BY 4.0).
+
+Cases:
+
+- scientific/envi/apple-skin-flesh
 
 ## Creative Commons Attribution 4.0 International
 

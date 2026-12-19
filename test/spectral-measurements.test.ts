@@ -41,6 +41,45 @@ it('keeps the three ENVI encodings equivalent and shares only the BIP payload wi
   expect(new Set([bip.payload, cube('bsq').payload, cube('bil').payload]).size).toBe(3);
 });
 
+it('keeps the native apple minimum and the masked detector ratio in the replay inputs', async () => {
+  const focus = selectCollection(await loadCatalog(), 'verified-measurements');
+  const regions = (name: string) => {
+    const c = focus.find((entry) => entry.id === `scientific/envi/${name}`);
+    if (c?.expected.comparison.method !== 'regions') throw new Error('Missing ENVI acquisition');
+    const data = c.layout.entrypoint;
+    expect(c.layout.requiredPaths).toEqual([data, `${data}.hdr`]);
+    expect(c.assets.every((a) => a.storage === 'external')).toBe(true);
+    return c.expected.comparison.regions;
+  };
+  const apple = regions('apple-skin-flesh').find((r) => r.unavailableWindow);
+  const dark = regions('headwall-dark').find((r) => r.peakRatio);
+  if (!apple || !dark || !('values' in apple) || !('values' in dark))
+    throw new Error('Missing calibration examples');
+  expect(apple.values[4]).toBe(-0.0005483059212565422);
+  expect(apple.axes?.find((a) => a.id === 'channel')?.unit).toBeUndefined();
+  expect(apple.unavailableWindow?.unit).toBe('nm');
+  expect(dark.peakRatio?.backgroundB.indices.at(-1)).toBe(977);
+  const start = (1446 - dark.selection.x) * 7;
+  expect(dark.values.slice(start, start + 7)).toEqual([
+    57,
+    43 / 3,
+    84,
+    14,
+    57 - 4 * (43 / 3),
+    0,
+    null,
+  ]);
+  expect(dark.validMask?.slice(start, start + 7)).toEqual([
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+  ]);
+});
+
 it('keeps the HSpy commands identical across layouts and counts storage fill as data', async () => {
   const catalog = await loadCatalog();
   const sample = catalog.cases.find((item) => item.id === 'scientific/hspy/signal');

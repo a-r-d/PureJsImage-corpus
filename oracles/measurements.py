@@ -74,6 +74,62 @@ def wdf(path):
     return regions
 
 
+def instrument_envi(path):
+    """Check the two extensionless payloads against their own ENVI fields."""
+    import rasterio
+    apple = path.name == "square"
+    bands, height, width, dtype = (120, 64, 64, "<f4") if apple else (978, 1, 1600, "<u2")
+    if path.stat().st_size != bands * height * width * np.dtype(dtype).itemsize:
+        raise ValueError("Unexpected raw ENVI size")
+    # BSQ and one-line BIL both store a complete X row per band.
+    data = np.fromfile(path, dtype=dtype).reshape(bands, height, width)
+    with rasterio.open(path) as raster:
+        tags = raster.tags(ns="ENVI")
+        if (raster.count != bands or raster.shape != (height, width) or
+                tags["interleave"] != ("bsq" if apple else "bil") or
+                tags["header_offset"] != "0" or tags["byte_order"] != "0" or
+                raster.nodata is not None):
+            raise ValueError("Unexpected ENVI layout or missing value marker")
+        np.testing.assert_array_equal(data, raster.read(), strict=True)
+        centers = np.array([float(s) for s in tags["wavelength"].strip("{}").split(",")])
+        unit = tags.get("wavelength_units")
+    if (len(centers) != bands or not np.all(np.diff(centers) > 0) or
+            not np.isfinite(centers).all() or not np.isfinite(data).all()):
+        raise ValueError("Expected a finite cube and an increasing coordinate table")
+    axes = [dict(id="x", length=width), dict(id="y", length=height)]
+
+    def raw(k, x, y, w, h):
+        return dict(dataset="raster", axes=axes + [dict(id="channel", length=bands)],
+                    sampleType=data.dtype.name, selection=xy_selection(x, y, w, h, channel=k),
+                    values=data[k, y:y+h, x:x+w].ravel().tolist())
+
+    if apple:
+        if unit is not None or (centers[0], centers[-1]) != (400, 1000):
+            raise ValueError("The apple header must have numeric centers without a unit")
+        # This off-center crop includes the negative minimum. Never clip it.
+        first = raw(0, 50, 18, 3, 2)
+        first["axes"][-1].update(coordinateType="lookup", lookup=centers.tolist())
+        first["unavailableWindow"] = {"spectralAxis": "channel", "unit": "nm",
+                                      "from": 500, "to": 550}
+        return [first, raw(119, 60, 61, 4, 3)]
+
+    if unit != "nm" or (centers[0], centers[-1]) != (379.027, 1000.95):
+        raise ValueError("Expected the Headwall dark reference calibration")
+    ratio = peak_ratio("raster", axes, xy_selection(1444, 0, 9, 1), "channel", unit, None,
+                       centers, data[:, :, 1444:1453].transpose(1, 2, 0),
+                       [(442.683, 444.593), (490.425, 491.698),
+                        (682.031, 685.214), (996.494, 1000.95)])
+    # Cross-check the denominator with integer arithmetic before division.
+    zero = 8 * data[476:482, 0, :].sum(axis=0) == 6 * data[970:978, 0, :].sum(axis=0)
+    if ratio["validMask"][6::7] != (~zero[1444:1453]).tolist() or not zero[1446]:
+        raise ValueError("Dark reference ratio mask changed")
+    total = dict(dataset="raster", axes=axes, selection=xy_selection(1597, 0, 3, 1),
+                 reduction={"spectralAxis": "channel", "from": 379.027, "to": 1000.95,
+                            "reduction": "sum"}, sampleType="float64",
+                 values=data[:, 0, -3:].sum(axis=0, dtype=np.uint64).astype(np.float64).tolist())
+    return [raw(977, 1595, 0, 5, 1), ratio, total]
+
+
 def envi(path):
     import rasterio
     with rasterio.open(path.with_suffix(".bin")) as raster:
@@ -113,6 +169,8 @@ def reference(path, family, domain):
         raise ValueError("Expected a scientific measurement")
     if family == "wdf":
         regions = wdf(path)
+    elif family == "envi" and path.name in ("square", "darkReference"):
+        regions = instrument_envi(path)
     elif family == "envi" and path.name == "signal.hdr":
         regions = envi(path)
     else:
