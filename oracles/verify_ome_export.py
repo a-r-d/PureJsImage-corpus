@@ -186,7 +186,13 @@ def verify(root, reference):
     # Only compare the sidecar after the independent checks above.
     receipt = json.loads(object_bytes(root, "purejsimage.json", 1 << 20))
     plan, source = receipt["plan"], receipt["source"]
+    # Each stored metadata object already has the writer's canonical JSON
+    # spelling. Bind those exact bytes without rounding floats in Python.
+    keys = (".zattrs", "0/.zarray", "0/.zattrs")
+    metadata = b"{" + b",".join(
+        json.dumps(key).encode() + b":" + object_bytes(root, key, 1 << 20) for key in keys) + b"}"
     if (receipt["schemaVersion"] != 1 or receipt["writer"] != "purejsimage/czyx-v1"
+            or receipt["metadataSha256"] != hashlib.sha256(metadata).hexdigest()
             or source["selection"]["datasetId"] != reference.dataset
             or source["chunkTableSha256"] != report["chunkTableSha256"]
             or plan["reverseZ"] != reference.reverse_z or plan["translation"] != reference.origin

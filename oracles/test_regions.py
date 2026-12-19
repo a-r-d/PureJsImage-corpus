@@ -13,6 +13,45 @@ from selection import samples
 
 
 class IndependentMeasurements(unittest.TestCase):
+    def test_task_inventory_counts_empty_directories_too(self):
+        from score_measurement_task import inventory
+        with TemporaryDirectory() as root:
+            for index in range(160):
+                (Path(root) / str(index)).mkdir()
+            with self.assertRaisesRegex(ValueError, "Too many"):
+                inventory(Path(root))
+
+    def test_task_score_recomputes_a_summary_with_missing_pixels(self):
+        from score_measurement_task import check_summary, expected_request
+        request = expected_request("ndvi")
+        job = dict(request=request, output=dict(shape=[1, 5, 7]))
+        project = dict(hashes=dict(graph="graph"))
+        values = np.full((1, 5, 7), np.nan, dtype=">f4")
+        values[0, 0, 0:2] = [-0.5, 0.25]
+        product = dict(name="ndvi", unit="ratio", minimum=-0.5, maximum=0.25, valid=2, invalid=33)
+        summary = dict(schemaVersion=1, operation="ndvi", hashes=project["hashes"], products=[product],
+                       roi=request["roi"], embeddedSampleBytes=152)
+        with TemporaryDirectory() as root:
+            path = Path(root)
+            np.save(path / "values.npy", values, allow_pickle=False)
+            check_summary("ndvi", job, path, project, summary)
+            for update in [dict(valid=35), dict(maximum=0), dict(minimum=0), dict(unit="counts")]:
+                with self.assertRaisesRegex(ValueError, "Product summary"):
+                    check_summary("ndvi", job, path, project, dict(summary, products=[dict(product, **update)]))
+            with self.assertRaisesRegex(ValueError, "identify"):
+                check_summary("ndvi", job, path, project, dict(summary, hashes={}))
+
+    def test_task_score_refuses_an_altered_source_or_link_before_reading_answers(self):
+        from score_measurement_task import check_sources
+        with TemporaryDirectory() as root:
+            path = Path(root)
+            (path / "raman.wdf").write_bytes(bytes(920))
+            with self.assertRaisesRegex(ValueError, "input changed"):
+                check_sources("raman", path)
+            (path / "unexpected").symlink_to("raman.wdf")
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                check_sources("raman", path)
+
     def test_range_controls_hash_masks_in_pixel_order(self):
         from remote_windows import digest
         encoded = bytes.fromhex("3ff800000000000001 000000000000000000 c00000000000000001")
@@ -83,8 +122,16 @@ class IndependentMeasurements(unittest.TestCase):
                 raw = np.frombuffer(entry.read_bytes(), dtype="<i2").byteswap().tobytes()
                 entry.write_bytes(raw)
                 digests.update(hashlib.sha256(raw).digest())
+            attributes = [".zattrs", "0/.zarray", "0/.zattrs"]
+            for key in attributes:
+                # Emulate the writer's compact, individually sorted JSON files.
+                data = json.loads((root / key).read_bytes())
+                (root / key).write_text(json.dumps(data, sort_keys=True, separators=(",", ":")))
+            encoded = json.dumps({key: json.loads((root / key).read_bytes()) for key in attributes},
+                                 sort_keys=True, separators=(",", ":")).encode()
             receipt = {
                 "schemaVersion": 1, "writer": "purejsimage/czyx-v1",
+                "metadataSha256": hashlib.sha256(encoded).hexdigest(),
                 "plan": dict(scale=reference.scale, translation=reference.origin,
                              chunkCount=36, reverseZ=False),
                 "source": dict(selection=dict(datasetId="image"), chunkTableSha256=digests.hexdigest()),
@@ -95,6 +142,11 @@ class IndependentMeasurements(unittest.TestCase):
             self.assertEqual((result["samples"], result["probes"]), (693, 6))
             self.assertEqual(result["querySha256"],
                              "9f9c4ca005e0df8a917890ba89b786e9ad57e07a57b2dbd42d2342776b18773b")
+            stored = manifest.read_bytes()
+            manifest.write_bytes(stored + b"\n")
+            with self.assertRaisesRegex(ValueError, "receipt"):
+                verify(root, reference)
+            manifest.write_bytes(stored)
             receipt["source"]["chunkTableSha256"] = "0" * 64
             sidecar.write_text(json.dumps(receipt))
             with self.assertRaisesRegex(ValueError, "receipt"):

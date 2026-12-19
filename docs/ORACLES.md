@@ -151,6 +151,59 @@ background B, both corrected peaks and their ratio. Each result occupies
 nine bytes. Pack a big-endian float64 followed by its validity byte.
 Use zero and 0 for an invalid result. A measured zero has validity 1.
 
+### Offline measurement task scoring
+
+The library's `benchmark/scientific/agent-eval.ts` creates six local
+tasks using small fixtures already in that checkout. Install the
+pinned oracle environment here first. During a trial give the candidate
+only its work directory, a built library and its public examples and
+documentation. Keep these grading scripts and earlier submissions
+separate. No model client is needed.
+
+From this checkout, check an existing work directory without changing
+the operator's trial records. Replace `WORK` with the path printed by
+the harness for this attempt.
+
+```sh
+.cache/oracles/bin/python -B oracles/score_measurement_task.py raman WORK
+```
+
+The [scorer](../oracles/score_measurement_task.py) returns JSON.
+Inspect `passed`. Both an incorrect answer and a correct answer
+produce a score. A missing Python package or a failed process prevents
+grading. This program reads local files only. It rejects symlinks,
+caps file sizes and never runs candidate code. Run the scorer in a
+separate workspace when the candidate may still be editing files.
+
+* The WDF check obtains the mapping and original samples from ORGN
+  and DATA. The input hash and four native shift coordinates are fixed.
+* Three EDS tasks use the same physical request. One map has two
+  spectra in a three-pixel row. A second can provide spatial values.
+  The third lacks both calibration coefficients. The two refusals
+  require an inspection, the attempted request, the planning diagnostic
+  and a decision identifying the remaining raw datasets.
+* RosettaSciIO 0.16.0 could not open the synthetic SFS file. For the
+  complete map the scorer uses a fixed transcription of records at
+  offsets 420, 503, 581 and 614 in the map stream. These include a
+  nibble pair, extra events and a four-byte count of 70,000. The pinned
+  original and the XML calibration fix the expected subset and units.
+* Rasterio reads a 7 × 5 rectangle on each of the B04 and B08 grids
+  and twelve SCL cells. The grid and radiometry come from the pinned
+  SAFE XML. The small JP2 files have no geotransform.
+* For the LIF task, the [CZYX check](../oracles/verify_ome_export.py)
+  reconstructs the original channel table and calibrated axes, reads
+  all 36 float32 samples with Zarr Python and checks the stored chunks.
+  The scorer also checks all 19 field decisions and the receipt digest
+  over the three saved metadata objects.
+
+All three numeric tasks check source bindings and the plan, verify
+the saved original-check receipt against the result summary, replay
+the subset and compare every output and mask at zero tolerance.
+The reported logical I/O is taken from the saved result or inspection.
+It does not measure other tools the candidate might have used. The
+operator records time, interventions and token counts separately.
+These tasks add no assets or catalog regions.
+
 ### Small offline signal controls
 
 The [offline collection](../catalog/collections/verified-measurements-smoke.json)
