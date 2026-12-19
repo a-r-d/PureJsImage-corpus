@@ -1,17 +1,28 @@
 import { expect, it, vi } from 'vitest';
-import { loadCatalog } from '../src/catalog/load.js';
-import type { PeakRatio, Region } from '../src/catalog/types.js';
+import { loadCatalog, selectCollection } from '../src/catalog/load.js';
+import type { CorpusCase, PeakRatio, Region } from '../src/catalog/types.js';
 import { runRegions } from '../src/purejsimage/regions.js';
 import { checkUnavailableWindow } from '../src/purejsimage/spectral.js';
-import { validateSemantics } from '../src/validation/semantic.js';
 import { createSchemaValidators } from '../src/validation/schema.js';
+import { validateSemantics } from '../src/validation/semantic.js';
+
+it('keeps the offline measurements reproducible from the two documented sync commands', async () => {
+  const catalog = await loadCatalog();
+  const focus = selectCollection(catalog, 'verified-measurements');
+  const offline = selectCollection(catalog, 'verified-measurements-smoke');
+  const local = (c: CorpusCase) => c.assets.every((a) => a.storage !== 'external');
+  expect(offline.map((c) => c.id)).toEqual(focus.filter(local).map((c) => c.id));
+  const ids = new Set([...selectCollection(catalog, 'numeric-smoke'), ...offline].map((c) => c.id));
+  const replay = selectCollection(catalog, 'oracle-replay').filter(local);
+  expect(replay.filter((c) => !ids.has(c.id)).map((c) => c.id)).toEqual([]);
+});
 
 it('keeps the three ENVI encodings equivalent and shares only the BIP payload with the unitless control', async () => {
   const catalog = await loadCatalog();
   const cases = catalog.cases.filter((c) => c.id.startsWith('scientific/envi/signal-'));
   const cube = (suffix: string) => {
-    const c = cases.find((c) => c.id === 'scientific/envi/signal-' + suffix);
-    if (!c || c.expected.comparison.method !== 'regions') throw new Error('Missing signal');
+    const c = cases.find((c) => c.id === `scientific/envi/signal-${suffix}`);
+    if (c?.expected.comparison.method !== 'regions') throw new Error('Missing signal');
     return {
       payload: c.assets.find((a) => a.role === 'payload')?.sha256,
       header: c.assets.find((a) => a.role === 'header')?.sha256,

@@ -19,9 +19,19 @@ numerical reference. The comparison command reads a separate library build.
 
 ```sh
 npm run corpus -- sync --collection verified-measurements
+npm run corpus -- verify --collection verified-measurements --offline
 .cache/oracles/bin/python -B oracles/regions.py --collection verified-measurements
 npm run report:purejsimage -- --library ../PureJsImage --offline --collection verified-measurements --output .cache/measurements/report
 ```
+
+The collection uses 99 paths backed by 98 distinct blobs. Two ENVI
+headers refer to the same BIP binary. Keep [case records](../catalog/cases)
+with the results. They identify the exact companion paths, source and
+case revisions, sizes, SHA-256 digests, rights, attribution, privacy
+review and the reference software used for each selection. Keep the
+15 cases with unknown redistribution rights external. The [offline
+subset](../catalog/collections/verified-measurements-smoke.json) covers
+all eight self-contained cases. Keep comparison reports private.
 
 The Python collection option requires explicit case IDs. It rejects unknown
 cases and missing recipes. A replay checks the input sizes and hashes before
@@ -741,11 +751,13 @@ GDAL 3.12.2. Shared libraries and platform wheels can affect results.
 python3.12 -m venv .cache/oracles
 .cache/oracles/bin/python -m pip install -r oracles/environment.txt
 npm run corpus -- sync --collection numeric-smoke --offline
+npm run corpus -- sync --collection verified-measurements-smoke --offline
 .cache/oracles/bin/python oracles/regions.py --local
 .cache/oracles/bin/python oracles/test_regions.py
 ```
 
-The local selection covers 58 cases. The larger run downloads several gigabytes including medical data under
+The two offline collections cover 65 distinct cases. The larger run
+downloads several gigabytes including medical data under
 pending privacy review. Use an isolated, approved environment. After sync
 there is no network requirement. Use `--case <id>` to check one measurement.
 
@@ -780,7 +792,7 @@ The case notes identify the zero-based selection index, original software or
 byte-level method and operation. A `reference-` version identifies the record
 when the original tool version was unspecified. These values were checked
 against the cited input identities and replayed through the consumer. The
-original tools for these 75 cases were not rerun here. The other 539 cases
+original tools for these 75 cases were not rerun here. The other 558 cases
 have local Python replay. A single measurement covers its stated view and
 cannot certify the entire dataset.
 
